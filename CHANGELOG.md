@@ -10,6 +10,10 @@ version from this file.
 - "Make a junction here" also joins three or more roads that end at one place, carries a road that
   stops up to 12 m short on to the road it leads to, and says why where it makes no junction
   (a bridge, too sharp an angle, the map's own junction).
+- Drawing modes for roads: straight, simple curve (start, corner, end), complex curve (two
+  corners), blocks (a grid of streets with its junctions in three clicks) and replace (a click
+  gives a road the chosen type and makes its junctions again).
+- Parallel roads: a second road beside each one drawn, the other way where it is one-way.
 - Oval roundabouts (Roads tool > Roundabout > Oval): click the centre, the far tip and the side.
   Roads that run along its side are cut back and brought in to the ring.
 

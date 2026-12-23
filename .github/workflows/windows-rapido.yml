@@ -1,3 +1,6 @@
+# Arma openMapper para Windows con cada cambio subido a main. Si Cargo.toml trae una version que
+# todavia no tiene release, ademas pasa las pruebas y publica el release, con las notas de esa
+# version de NOVEDADES.md.
 name: Windows rapido
 
 on:
@@ -10,8 +13,10 @@ on:
       - "locales/**"
       - "assets/**"
       - "Cargo.*"
+      - "NOVEDADES.md"
       - ".github/workflows/windows-rapido.yml"
 
+# Solo el trabajo "release" escribe en el repositorio.
 permissions:
   contents: read
 
@@ -19,13 +24,46 @@ concurrency:
   group: windows-rapido
   cancel-in-progress: true
 
-env:
-  CARGO_PROFILE_RELEASE_LTO: "off"
-  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
-
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      nueva: ${{ steps.v.outputs.nueva }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        name: Version y notas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          nueva=no
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ -z "$(git ls-remote --tags origin "refs/tags/v$version")" ]; then
+            nueva=si
+            grep -q "^## $version " NOVEDADES.md || { echo "::error::NOVEDADES.md no tiene notas para $version"; exit 1; }
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "nueva=$nueva" >> "$GITHUB_OUTPUT"
+          echo "version $version, release nuevo: $nueva"
+
+  pruebas:
+    needs: version
+    if: needs.version.outputs.nueva == 'si'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libxkbcommon-dev libwayland-dev
+      - run: cargo test --locked
+
   windows:
+    needs: version
     runs-on: windows-latest
+    env:
+      CARGO_PROFILE_RELEASE_LTO: "off"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
@@ -38,3 +76,31 @@ jobs:
           name: openMapper-windows
           path: target/package/*.zip
           if-no-files-found: error
+
+  release:
+    needs: [version, pruebas, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: openMapper-windows
+          path: packages
+      - name: Publicar el release
+        run: |
+          awk -v v="$VERSION" 'index($0, "## " v " ") == 1 {on=1; next} /^## / {on=0} on' NOVEDADES.md > notas.md
+          [ -s notas.md ] || { echo "::error::no hay notas para $VERSION"; exit 1; }
+          cat >> notas.md <<FIN
+
+          ---
+          **Descarga:** \`openMapper-$VERSION-windows-x64.zip\` (Windows de 64 bits). Descomprimilo y abrí \`openmapper.exe\`.
+
+          Versión modificada de [openMapper](https://github.com/turbo-devv/openMapper), licencia AGPL-3.0.
+          FIN
+          (cd packages && sha256sum * > SHA256SUMS && cat SHA256SUMS)
+          gh release create "v$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "OpenAgus $VERSION" --notes-file notas.md --latest

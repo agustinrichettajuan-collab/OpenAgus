@@ -4,7 +4,7 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
-## Unreleased
+## 0.4.0 - 2026-12-23
 
 ### Added
 - "Make a junction here" also joins three or more roads that end at one place, carries a road that
@@ -33,6 +33,10 @@ version from this file.
   across the inside of the bend.
 - "Make a junction here" finds long roads that pass the click, not only those whose spline
   starts within 25 m of it, and leaves other meetings of the same roads alone.
+
+### Changed
+- Updates are looked for in the releases of OpenAgus, not in those of the original openMapper,
+  which would put a version without these changes in its place.
 
 ## 0.3.15 - 2026-12-19
 

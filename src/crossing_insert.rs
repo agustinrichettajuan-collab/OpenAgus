@@ -76,6 +76,11 @@ impl Editor {
     /// A crossing put into spline `id` at `at` m along it, all of it one undo step: the road
     /// cut and [`GAP`] m of it taken out, the piece laid in the gap. The piece's IDCode.
     pub fn insert_crossing_at(&mut self, assets: &mut Assets, k: TileKey, id: i64, at: f64) -> Option<i64> {
+        self.insert_piece_at(assets, k, id, at, None)
+    }
+
+    /// The same with a hump, a raised crossing or a dip instead.
+    pub fn insert_piece_at(&mut self, assets: &mut Assets, k: TileKey, id: i64, at: f64, hump: Option<crate::junction::hump::Hump>) -> Option<i64> {
         let Some(doc) = self.doc.as_ref() else { return None };
         let file = doc.spline(k, id)?.file.clone();
         let (Some(content), asphalt) = (self.content_dir.clone(), self.asphalt.clone()) else {
@@ -87,7 +92,7 @@ impl Editor {
             return None;
         };
         let left_hand = doc.global.left_hand_traffic;
-        let lights = self.insert_crossing.lights;
+        let lights = self.insert_crossing.lights && hump.is_none();
         let near = doc.spline(k, id).map(|s| omsi_geometry::SplineCurve::from_map(s, tile_origin(k)).point_at(at).truncate())?;
         let doc = self.doc.as_mut()?;
         self.history.begin(tr("Insert crossing", "Вставить переход"));
@@ -119,6 +124,10 @@ impl Editor {
                 return None;
             }
             let opts = crate::junction::Options { look: look.clone(), ..piece_options(out_a, out_b, carriageway(&model), lights, left_hand) };
+            let opts = match hump {
+                Some(h) => crate::junction::Options { crossings: if h.shape == crate::junction::hump::Shape::Table { opts.crossings.clone() } else { Vec::new() }, hump: Some(h), ..opts },
+                None => opts,
+            };
             crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), (pa + pb) * 0.5, &arms, &opts).map_err(|e| log::warn!("crossing: {e}")).ok()
         })();
         let Some(doc) = self.doc.as_mut() else { return None };
@@ -127,12 +136,14 @@ impl Editor {
                 self.history.commit();
                 let pk = doc.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == piece)).map(|(k, _)| *k).unwrap_or(k);
                 self.set_selection(vec![Sel::Object(pk, piece)]);
-                self.toast(tr("Crossing put in: cars give way to people on it", "Переход вставлен: машины уступают людям на нём"));
+                if hump.is_none() {
+                    self.toast(tr("Crossing put in: cars give way to people on it", "Переход вставлен: машины уступают людям на нём"));
+                }
                 Some(piece)
             }
             None => {
                 self.history.rollback(doc);
-                self.error(tr("There is no room for a crossing here: too near the road's end or a junction", "Здесь нет места для перехода: слишком близко к концу дороги или перекрёстку"));
+                self.error(if hump.is_some() { tr("There is no room for it here: too near the road's end or a junction", "Здесь нет места: слишком близко к концу дороги или перекрёстку") } else { tr("There is no room for a crossing here: too near the road's end or a junction", "Здесь нет места для перехода: слишком близко к концу дороги или перекрёстку") });
                 None
             }
         }

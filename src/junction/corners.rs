@@ -209,7 +209,7 @@ pub fn outline(doc: &Document, assets: &mut Assets, arms: &[Arm], pulls: &[[Shif
         lost: f64,
     }
     let look = |geo: &[ArmGeo], lanes: &[LaneEnd]| -> Look {
-        let mesh = junction_mesh(geo, centre, None, 8.0, 0.0, 0.0);
+        let mesh = junction_mesh(geo, centre, None, 8.0, 0.0, 0.0, None);
         let far = |v: &[SideProfile]| v.iter().flat_map(|p| p.points.iter()).map(|q| q.0).fold(0.0, f64::max);
         let tight = mesh
             .corners

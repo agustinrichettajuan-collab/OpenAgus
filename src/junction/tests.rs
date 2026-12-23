@@ -502,7 +502,7 @@ fn paint_lies_on_a_plate_whose_arms_are_at_different_heights() {
         geo.push(arm_geo_of(&model, false, false, end, out, 0.0));
         lanes.extend(lanes_at(&model, 1.0, i, false, |x, z| end + DVec3::new(r.x * x, r.y * x, z), out));
     }
-    let mut mesh = junction_mesh(&geo, DVec3::ZERO, None, 8.0, 0.0, 0.0);
+    let mut mesh = junction_mesh(&geo, DVec3::ZERO, None, 8.0, 0.0, 0.0, None);
     let arm_paints: Vec<Option<ArmPaint>> = geo.iter().map(|g| arm_paint(&paint, g.vdir)).collect();
     let marks = plate_marks(&mesh, &geo, &lanes, &arm_paints, &[], true, DVec3::ZERO);
     assert_eq!(marks.iter().filter(|m| m.stop).count(), 4, "{marks:?}");
@@ -595,7 +595,7 @@ fn a_junction_mesh_reads_back_through_openomsi() {
         road_z: 0.0,
     };
     let arms = vec![arm(DVec3::new(10.0, 0.0, 0.0), 90.0), arm(DVec3::new(-10.0, 0.0, 0.0), 270.0), arm(DVec3::new(0.0, 10.0, 0.0), 0.0)];
-    let mesh = junction_mesh(&arms, DVec3::ZERO, None, 8.0, 0.0, 0.0);
+    let mesh = junction_mesh(&arms, DVec3::ZERO, None, 8.0, 0.0, 0.0, None);
     assert!(mesh.tris.len() > 20);
     // every roadway triangle faces up
     for (f, mat) in &mesh.tris {
@@ -637,7 +637,7 @@ fn asphalt_on_map(roads: &[(&SplineModel, f64, bool)], dir: &Path) -> Vec<Asphal
     let plate = plate_frame(&geo, &files, &[], centre, false);
     let (tex, period, along) = roadway_texture(&plate.arms, Some(dir), None);
     assert!(tex.is_some(), "the plate's asphalt is made from its roads'");
-    let mesh = junction_mesh(&plate.arms, DVec3::ZERO, tex, period, along, 0.0);
+    let mesh = junction_mesh(&plate.arms, DVec3::ZERO, tex, period, along, 0.0, None);
     let tris: Vec<_> = mesh.tris.iter().filter(|(_, mat)| *mat == 0).collect();
     assert!(!tris.is_empty());
     tris.iter()

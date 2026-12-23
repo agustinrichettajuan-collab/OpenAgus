@@ -68,10 +68,10 @@ fn drop_at(along: f64) -> f64 {
 }
 
 /// One corner of a polygon being cut: place, normal, texture place.
-type Corner = (DVec3, DVec3, DVec2);
+pub(super) type Corner = (DVec3, DVec3, DVec2);
 
 /// The part of a polygon on the side of `cut` (along `d` from `mid`) that `keep_above` says.
-fn clip(poly: &[Corner], mid: DVec2, d: DVec2, cut: f64, keep_above: bool) -> Vec<Corner> {
+pub(super) fn clip(poly: &[Corner], mid: DVec2, d: DVec2, cut: f64, keep_above: bool) -> Vec<Corner> {
     let f = |c: &Corner| ((c.0.truncate() - mid).dot(d) - cut) * if keep_above { 1.0 } else { -1.0 };
     let mut out = Vec::with_capacity(poly.len() + 1);
     for k in 0..poly.len() {

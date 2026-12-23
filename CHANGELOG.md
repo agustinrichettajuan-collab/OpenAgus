@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.5 - 2026-12-23
+
+### Added
+- Speed humps, raised crossings and dips cut into a road: the roadway itself rises or sinks, the AI's lanes with it.
+- Dead ends: a road's free end closed with its kerb and footway, or with a bulb the traffic turns in.
+
 ## 0.5.4 - 2026-12-23
 
 ### Added

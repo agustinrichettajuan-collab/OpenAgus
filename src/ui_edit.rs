@@ -1336,6 +1336,65 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
     });
 }
 
+/// A hump, a raised crossing or a dip: which, how high, or gone.
+fn hump_rows(ui: &mut egui::Ui, ed: &mut Editor, id: i64, now: crate::junction::hump::Hump, arms: &[f64], mut new: crate::junction::Options) {
+    use crate::junction::hump::{Hump, Shape, HEIGHTS};
+    let mut set = None;
+    ui.horizontal_wrapped(|ui| {
+        for s in Shape::ALL {
+            if ui.selectable_label(now.shape == s, crate::ctx_menu::items::hump_name(s)).clicked() && now.shape != s {
+                set = Some(Hump::new(s));
+            }
+        }
+    });
+    let tid = egui::Id::new(("hump", id));
+    let mut cm: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || now.high * 100.0));
+    prop_row(ui, if now.shape == Shape::Dip { tr("Depth", "Глубина") } else { tr("Height", "Высота") }, |ui| {
+        let r = ui.add(egui::DragValue::new(&mut cm).speed(0.1).range(HEIGHTS.start() * 100.0..=HEIGHTS.end() * 100.0).suffix(" cm"));
+        if (r.drag_stopped() || r.lost_focus()) && (cm / 100.0 - now.high).abs() > 0.0005 {
+            set = Some(Hump { high: cm / 100.0, ..now });
+        }
+    });
+    ui.data_mut(|d| d.insert_temp(tid, cm));
+    if let Some(h) = set {
+        // (a raised crossing has its zebra; the others none)
+        new.crossings = if h.shape == Shape::Table { arms.iter().take(1).copied().collect() } else { Vec::new() };
+        new.hump = Some(h);
+        ed.set_junction_options(id, new);
+    } else if ui.small_button(tr("Take it out", "Убрать")).on_hover_text(tr("The piece goes and the road is joined across the gap", "Кусок убирается, дорога соединяется через разрыв")).clicked() {
+        ed.set_junction_options(id, crate::junction::Options::default());
+    }
+}
+
+/// The end of a street: closed straight across, or a bulb and its radius.
+fn dead_end_rows(ui: &mut egui::Ui, ed: &mut Editor, id: i64, now: f64, mut new: crate::junction::Options) {
+    ui.label(RichText::new(tr("Dead end", "Тупик")).strong());
+    let mut set = None;
+    ui.horizontal_wrapped(|ui| {
+        if ui.selectable_label(now <= 0.0, tr("Closed with a kerb", "Закрыт бордюром")).clicked() && now > 0.0 {
+            set = Some(0.0);
+        }
+        if ui.selectable_label(now > 0.0, tr("With a bulb", "С кругом")).clicked() && now <= 0.0 {
+            set = Some(crate::editor::BULB);
+        }
+    });
+    if now > 0.0 {
+        let tid = egui::Id::new(("bulb", id));
+        let mut r: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || now));
+        prop_row(ui, tr("Radius", "Радиус"), |ui| {
+            let resp = ui.add(egui::DragValue::new(&mut r).speed(0.1).range(crate::junction::dead_end::RADII).suffix(" m")).on_hover_text(tr("A long bus needs about 13 m to turn without reversing", "Большому автобусу для разворота без заднего хода нужно около 13 м"));
+            if (resp.drag_stopped() || resp.lost_focus()) && (r - now).abs() > 0.04 {
+                set = Some(r);
+            }
+        });
+        ui.data_mut(|d| d.insert_temp(tid, r));
+    }
+    if let Some(r) = set {
+        new.dead_end = Some(r);
+        ed.set_junction_options(id, new);
+    }
+}
+
 /// The street corners cut off or rounded, and how far.
 fn chamfer_row(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
     let now = ed.chamfer_of(k, id);
@@ -1519,6 +1578,15 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, k: Ti
     section(ui, Icon::Junction, tr("Junction", "Перекрёсток"));
     let mut new = opts.clone();
     let mut apply = false;
+    if let Some(now) = opts.hump {
+        egui::Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| hump_rows(ui, ed, id, now, &arms, new));
+        return;
+    }
+    // (the end of a street has nothing else to set)
+    if let Some(now) = opts.dead_end {
+        egui::Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| dead_end_rows(ui, ed, id, now, new));
+        return;
+    }
     egui::Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
         median_rows(ui, ed, k, id);
         if !opts.fork && !opts.mid_crossing && arms.len() > 2 {

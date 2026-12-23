@@ -142,6 +142,10 @@ pub enum Do {
     Retype(String),
     /// A lane more (or less) on the selected roads, on a side or both.
     Lanes(crate::editor::lane_buttons::Which, bool),
+    /// The road's free end nearest the click closed (or with a bulb to turn in).
+    DeadEnd(bool),
+    /// A hump, a raised crossing or a dip cut into the road here.
+    HumpHere(crate::junction::hump::Shape),
     /// A garage entrance at the kerb by the click.
     DrivewayHere,
     /// One before the garage gate of this building.
@@ -206,7 +210,7 @@ impl Do {
             Do::Lock => Icon::Lock,
             Do::UnlockAll => Icon::Unlock,
             Do::Replace(_) | Do::Retype(_) => Icon::Swap,
-            Do::DrivewayHere | Do::DrivewayAtGate(_) => Icon::Road,
+            Do::HumpHere(_) | Do::DeadEnd(_) | Do::DrivewayHere | Do::DrivewayAtGate(_) => Icon::Road,
             Do::Lanes(_, add) => if *add { Icon::Add } else { Icon::Delete },
             Do::LeanGround => Icon::Terrain,
             Do::LeanSurface => Icon::Layers,
@@ -275,6 +279,9 @@ impl Do {
             Do::UnlockAll => tr("Unlock all", "Разблокировать всё").into(),
             Do::AlikeTile => tr("Same type on this tile", "Такие же на этом тайле").into(),
             Do::AlikeMap => tr("Same type on the map", "Такие же на всей карте").into(),
+            Do::HumpHere(s) => hump_name(*s).into(),
+            Do::DeadEnd(false) => tr("Close it with a kerb", "Закрыть бордюром").into(),
+            Do::DeadEnd(true) => tr("A bulb to turn round in", "Круг для разворота").into(),
             Do::DrivewayHere => tr("Garage entrance here", "Въезд в гараж здесь").into(),
             Do::DrivewayAtGate(_) => tr("Garage entrance before its gate", "Въезд в гараж перед его воротами").into(),
             Do::Lanes(which, add) => lanes_name(*which, *add).into(),
@@ -387,6 +394,9 @@ impl Do {
             Do::AlikeTile => tr("Every one of this type on the tile it stands on", "Все такие на тайле, где он стоит"),
             Do::AlikeMap => tr("Select every one of this type on the map", "Выбрать все такие на карте"),
             Do::Replace(_) => tr("This object takes this one's place, where it stands, turned so", "Этот объект встаёт на его место, так же повёрнутый"),
+            Do::HumpHere(_) => tr("The roadway itself rises or sinks there, 6 m of road; its height is in its properties", "Там поднимается или опускается сама проезжая часть, 6 м дороги; высота задаётся в свойствах"),
+            Do::DeadEnd(false) => tr("The kerb and the footway run round the end of the road", "Бордюр и тротуар идут вокруг конца дороги"),
+            Do::DeadEnd(true) => tr("The road ends in a circle and the traffic turns there; its radius is in its properties", "Дорога кончается кругом, где машины разворачиваются; радиус задаётся в свойствах"),
             Do::DrivewayHere | Do::DrivewayAtGate(_) => tr("A ramp over the kerb and a strip of concrete across the footway, as wide as a garage gate", "Пандус через бордюр и бетонная полоса поперёк тротуара, шириной с гаражные ворота"),
             Do::Lanes(..) => lanes_help(),
             Do::Retype(_) => tr("The selected roads become this type", "Выделенные дороги становятся этим типом"),
@@ -473,6 +483,15 @@ pub enum Item {
     Sub(&'static str, Icon, &'static str, Vec<Item>),
     Panel(Panel),
     Sep,
+}
+
+pub fn hump_name(s: crate::junction::hump::Shape) -> &'static str {
+    use crate::junction::hump::Shape;
+    match s {
+        Shape::Hump => tr("Speed hump", "Лежачий полицейский"),
+        Shape::Table => tr("Raised crossing", "Приподнятый переход"),
+        Shape::Dip => tr("Dip for the water", "Водоотводный лоток"),
+    }
 }
 
 /// What a lane button says.
@@ -688,6 +707,10 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             v.push(on(Do::JoinNext, unless(f.next, tr("Nothing is joined at its end", "К его концу ничего не присоединено"))));
             v.push(on(Do::JoinPrev, unless(f.prev, tr("Nothing runs on into its start", "В его начало ничего не входит"))));
             v.push(lanes_sub());
+            let loading = if !f.assets { Some(tr("The models are not loaded yet", "Модели ещё не загружены")) } else { None };
+            let here = loading.or(if f.road_here { None } else { Some(tr("Right-click on the road itself to cut it there", "Кликните правой кнопкой по самой дороге, чтобы разрезать её там")) });
+            v.push(Item::Sub(tr("Hump or dip here", "Лежачий полицейский или лоток здесь"), Icon::Slope, tr("The roadway itself rises or sinks there, 6 m of road; its height is in its properties", "Там поднимается или опускается сама проезжая часть, 6 м дороги; высота задаётся в свойствах"), crate::junction::hump::Shape::ALL.into_iter().map(|s| on(Do::HumpHere(s), here)).collect()));
+            v.push(Item::Sub(tr("Dead end", "Тупик"), Icon::Road, tr("The free end of this road nearest the click", "Свободный конец этой дороги, ближайший к щелчку"), vec![on(Do::DeadEnd(false), loading), on(Do::DeadEnd(true), loading)]));
             v.push(on(Do::DrivewayHere, unless(f.road_here, tr("Right-click on the road itself, on the side the garage is on", "Кликните правой кнопкой по самой дороге, с той стороны, где гараж"))));
             v.push(Item::Sub(tr("Road type", "Тип дороги"), Icon::Swap, tr("Another road type for the selected roads: search the catalogue", "Другой тип для выделенных дорог: поиск по каталогу"), vec![Item::Panel(Panel::Retype)]));
             v.push(Item::Sub(

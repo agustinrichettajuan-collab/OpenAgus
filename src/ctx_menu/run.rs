@@ -163,6 +163,16 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::Retype(rel) => ed.retype_splines(rel),
+        Do::HumpHere(s) => {
+            if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) && let Some((k, id, s0)) = ed.road_at(g.truncate()) {
+                ed.insert_piece_at(a, k, id, s0, Some(crate::junction::hump::Hump::new(*s)));
+            }
+        }
+        Do::DeadEnd(bulb) => {
+            if let (Target::Spline(k, id), Some(a), Some(g)) = (t, r.assets.as_deref_mut(), at) {
+                ed.dead_end_near(a, k, id, g.truncate(), if *bulb { crate::editor::BULB } else { 0.0 });
+            }
+        }
         Do::DrivewayHere => {
             if let Some(g) = at {
                 r.actions.push(Action::DrivewayAt(g.truncate(), 3.0));

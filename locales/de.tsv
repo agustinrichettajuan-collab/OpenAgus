@@ -4475,6 +4475,24 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+There is no room for it here: too near the road's end or a junction	Hier ist kein Platz: zu nah am Straßenende oder an einer Kreuzung
+Close it with a kerb	Mit einem Bordstein schließen
+A bulb to turn round in	Ein Wendekreis
+The roadway itself rises or sinks there, 6 m of road; its height is in its properties	Dort hebt oder senkt sich die Fahrbahn selbst, 6 m Straße; die Höhe steht in den Eigenschaften
+The kerb and the footway run round the end of the road	Bordstein und Gehweg laufen um das Ende der Straße herum
+The road ends in a circle and the traffic turns there; its radius is in its properties	Die Straße endet in einem Kreis, in dem der Verkehr wendet; der Radius steht in den Eigenschaften
+Speed hump	Bremsschwelle
+Raised crossing	Erhöhter Überweg
+Dip for the water	Wasserrinne
+Hump or dip here	Schwelle oder Rinne hier
+Dead end	Sackgasse
+The free end of this road nearest the click	Das freie Ende dieser Straße, das dem Klick am nächsten liegt
+Both ends of this road lead on somewhere	Beide Enden dieser Straße führen irgendwohin weiter
+Take it out	Herausnehmen
+The piece goes and the road is joined across the gap	Das Stück verschwindet und die Straße wird über die Lücke verbunden
+Closed with a kerb	Mit Bordstein geschlossen
+With a bulb	Mit Wendekreis
+A long bus needs about 13 m to turn without reversing	Ein langer Bus braucht etwa 13 m, um ohne Zurücksetzen zu wenden
 Cut the street corners off	Straßenecken abschrägen
 As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties	Wie in argentinischen Städten (Ochava): der Gehweg verläuft gerade über die Ecke und ist dort breiter. Jede Kreuzung lässt sich danach in ihren Eigenschaften ändern
 The same corners at every junction of the map	Dieselben Ecken an allen Kreuzungen der Karte

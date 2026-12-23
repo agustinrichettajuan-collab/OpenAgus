@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.5 - 2026-12-23
+
+### Nuevo
+- **Lomos de burro y badenes.** Clic derecho sobre la calle, "Lomo de burro o badén acá". Hay tres:
+  - **Lomo de burro**, con las franjas amarillas.
+  - **Senda peatonal elevada**, plana arriba y con la senda pintada.
+  - **Badén**, un tramo hundido de cemento.
+  - Sube o baja la calzada misma, no es un dibujo, y los recorridos del tráfico siguen el relieve. La altura va de 3 a 12 cm y se cambia en sus propiedades. Desde ahí también se saca y la calle se vuelve a unir.
+- **Calle sin salida.** Clic derecho sobre la calle, "Calle sin salida": el final más cercano se cierra con cordón y vereda, o termina en una rotondita donde el tráfico da la vuelta.
+  - El radio de la rotondita se cambia en sus propiedades, de 5 a 20 m. Para un colectivo largo hacen falta unos 13 m.
+
+### A tener en cuenta
+- Lo que se siente al pasar por un lomo o un badén depende de OMSI y de la suspensión de cada colectivo. Probalo en el juego y ajustá la altura.
+- Cada lomo o badén ocupa 6 m de calle y no entra pegado a un cruce.
+- Si después dibujás una calle que cruza el final cerrado, se abre y queda un cruce común.
+
 ## 0.5.4 - 2026-12-23
 
 ### Nuevo

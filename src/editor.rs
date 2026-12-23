@@ -2017,6 +2017,8 @@ mod frame;
 mod grab;
 mod junctions;
 pub mod lane_buttons;
+mod dead_ends;
+pub use dead_ends::BULB;
 mod lane_links;
 pub mod medians;
 mod road_type_junctions;
@@ -2056,6 +2058,10 @@ mod median_tests;
 mod lane_tests;
 #[cfg(test)]
 mod chamfer_tests;
+#[cfg(test)]
+mod dead_end_tests;
+#[cfg(test)]
+mod hump_tests;
 #[cfg(test)]
 mod light_tests;
 #[cfg(test)]

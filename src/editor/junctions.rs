@@ -351,7 +351,11 @@ impl Editor {
             let history = &mut self.history;
             problem = crate::junction::fit_roads(doc, assets, &mut arms, &had, &mut opts.turns, &mut |d, k| history.touch_tile(d, k)).first().copied();
         }
-        let centre = doc.object_world(jk, &o, abs);
+        let mut centre = doc.object_world(jk, &o, abs);
+        // (the end of a street: where its road ends now)
+        if let (Some(r), [arm]) = (opts.dead_end, &arms[..]) && let Some(c) = crate::junction::dead_end::centre(doc, assets, arm, r) {
+            centre = c;
+        }
         self.history.touch_tile(doc, jk);
         for a in &arms {
             self.history.touch_tile(doc, a.key);
@@ -403,7 +407,7 @@ impl Editor {
         }
         match arms.len() {
             // (a crossing piece stays a plate of its two arms)
-            n if n >= 3 || (n == 2 && opts.mid_crossing) => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
+            n if n >= 3 || (n == 2 && opts.mid_crossing) || (n == 1 && opts.dead_end.is_some()) => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(new) => {
                     super::replan::remember(doc, &content, new, &known);
                     if was_selected {

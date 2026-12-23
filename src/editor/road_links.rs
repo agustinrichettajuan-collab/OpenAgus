@@ -76,6 +76,48 @@ fn meeting_place(ends: &[FreeEnd]) -> DVec3 {
     if (p - mid.truncate()).length() > ONE_PLACE_ASKED { mid } else { p.extend(mid.z) }
 }
 
+fn last_id(x: &(TileKey, MapSpline)) -> (TileKey, i64) {
+    (x.0, x.1.id)
+}
+
+/// A road carried straight on from its free end by `len` metres.
+pub(super) fn run_on(doc: &mut Document, end: (TileKey, i64, bool), len: f64) {
+    let Some(old) = doc.spline(end.0, end.1).cloned() else { return };
+    let c = omsi_geometry::SplineCurve::from_map(&old, tile_origin(end.0));
+    let (p, out) = if end.2 { (c.end_point(), c.heading_at(old.length)) } else { (c.point_at(0.0), c.heading_at(0.0) + 180.0) };
+    let far = p.truncate() + roads::dir(out) * len;
+    let (start, heading) = if end.2 { (p.truncate(), out) } else { (far, out + 180.0) };
+    let k = tile_of(start);
+    if !doc.tiles.contains_key(&k) || (if end.2 { old.next_id } else { old.prev_id }) != 0 {
+        return;
+    }
+    let id = doc.new_id();
+    let org = tile_origin(k);
+    let piece = MapSpline {
+        file: old.file.clone(),
+        id,
+        pos: [start.x - org.x, start.y - org.y, p.z],
+        heading: roads::norm_deg(heading),
+        length: len,
+        delta_h: Some(0.0),
+        is_h: true,
+        mirror: old.mirror,
+        prev_id: if end.2 { end.1 } else { 0 },
+        next_id: if end.2 { 0 } else { end.1 },
+        ..Default::default()
+    };
+    if let Some(t) = doc.tiles.get_mut(&k) {
+        t.tile.splines.push(piece);
+        t.touch_content();
+    }
+    if let Some(t) = doc.tiles.get_mut(&end.0) {
+        if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == end.1) {
+            if end.2 { s.next_id = id } else { s.prev_id = id }
+        }
+        t.touch_content();
+    }
+}
+
 impl Editor {
     /// The free ends of the roads in a circle, but those at a junction piece's connector (joined
     /// already) and those where the map's author made a junction.
@@ -343,6 +385,9 @@ impl Editor {
                     continue;
                 }
                 let Some((abs, h)) = plate_helpers(content, assets, &o.file) else { continue };
+                if crate::junction::merged::is_merged(&omsi_cfg::resolve_path(content, &o.file)) {
+                    continue;
+                }
                 let r = h.iter().map(|h| DVec2::new(h[0] as f64, h[1] as f64).length()).fold(0.0, f64::max);
                 if d < r {
                     return Some((o.id, doc.object_world(*k, o, abs), r));
@@ -355,6 +400,81 @@ impl Editor {
     /// The junction plates of openMapper's on the map.
     pub(super) fn own_plates(&self) -> std::collections::HashSet<i64> {
         self.doc.iter().flat_map(|d| d.tiles.values()).flat_map(|t| t.tile.objects.iter()).filter(|o| is_own_junction(&o.file)).map(|o| o.id).collect()
+    }
+
+    /// Two roads that met at a corner were joined by a bend cut across it; a road that now runs
+    /// through that corner would pass the bend by, joined to neither. The bend is taken away and
+    /// both run on to the corner again, to meet the new road there. Inside an open history step.
+    pub(super) fn open_bends(&mut self, made: &[(TileKey, i64)]) -> Vec<DVec2> {
+        let Some(doc) = self.doc.as_mut() else { return Vec::new() };
+        let ours: Vec<Vec<(DVec2, f64)>> = made.iter().filter_map(|m| doc.spline(m.0, m.1).map(|s| crate::junction::polyline(&omsi_geometry::SplineCurve::from_map(s, tile_origin(m.0))))).collect();
+        let off = |p: DVec2| ours.iter().flat_map(|l| l.windows(2)).map(|w| roads::dist_to_segment(p, w[0].0, w[1].0)).fold(f64::MAX, f64::min);
+        let mut found = Vec::new();
+        for (k, t) in &doc.tiles {
+            let org = tile_origin(*k);
+            for s in t.tile.splines.iter().filter(|s| !s.deleted && s.radius != 0.0 && s.radius.abs() < 45.0 && s.prev_id != 0 && s.next_id != 0 && !made.iter().any(|m| m.1 == s.id)) {
+                if off(DVec2::new(org.x + s.pos[0], org.y + s.pos[1])) > 60.0 {
+                    continue;
+                }
+                // (one arc, or two that turn the same way: as `join_arms` lays them)
+                let Some((nk, n)) = doc.find_spline(s.next_id) else { continue };
+                let two = n.radius * s.radius > 0.0 && n.radius.abs() < 45.0 && n.prev_id == s.id && n.next_id != 0;
+                let before = doc.find_spline(s.prev_id).filter(|p| p.1.next_id == s.id);
+                if before.is_some_and(|p| p.1.radius * s.radius > 0.0 && p.1.radius.abs() < 45.0) {
+                    continue;
+                }
+                let last = if two { (nk, n.clone()) } else { (*k, s.clone()) };
+                let (c0, c1) = (omsi_geometry::SplineCurve::from_map(s, org), omsi_geometry::SplineCurve::from_map(&last.1, tile_origin(last.0)));
+                let (p, q) = (c0.point_at(0.0).truncate(), c1.end_point().truncate());
+                let (h0, h1) = (c0.heading_at(0.0), c1.heading_at(last.1.length));
+                let turn = roads::signed_deg(h1 - h0).abs();
+                if !(20.0..170.0).contains(&turn) || (p - q).length() > 70.0 {
+                    continue;
+                }
+                let (d0, d1) = (roads::dir(h0), roads::dir(h1));
+                let a = (q - p).perp_dot(d1) / d0.perp_dot(d1);
+                let corner = p + d0 * a;
+                let b = (q - corner).dot(d1);
+                if a <= 0.0 || b <= 0.0 || a > 60.0 || b > 60.0 || off(corner) > 2.5 {
+                    continue;
+                }
+                let gone: Vec<(TileKey, i64)> = if two { vec![(*k, s.id), last_id(&last)] } else { vec![(*k, s.id)] };
+                found.push((s.prev_id, last.1.next_id, gone, a, b, corner));
+            }
+        }
+        let mut out = Vec::new();
+        for (before, after, gone, a, b, corner) in found {
+            let ids: Vec<i64> = gone.iter().map(|g| g.1).collect();
+            let side = |doc: &Document, id: i64| doc.find_spline(id).map(|(k, s)| (k, s.id, ids.contains(&s.next_id)));
+            let (Some(x), Some(y)) = (side(doc, before), side(doc, after)) else { continue };
+            for (k, id) in gone {
+                doc.delete_spline(k, id);
+            }
+            run_on(doc, x, a);
+            run_on(doc, y, b);
+            out.push(corner);
+        }
+        out
+    }
+
+    /// A road laid and joined to what it meets, as the Roads tool's clicks do it: one step.
+    #[cfg(test)]
+    pub(super) fn lay_drawn(&mut self, assets: &mut Assets, rel: &str, segs: &[Seg], half: f64) {
+        let Some(made) = self.build_road(assets, rel, segs, 0.0, 0.0, Anchor { pos: segs[0].start.extend(0.0), heading: segs[0].heading, ..Default::default() }, None, half) else { return };
+        let plates = self.own_plates();
+        self.fold_now = true;
+        self.road_plan = Some((segs.to_vec(), 0.0, 0.0, None));
+        let ends = [(made[0], false), (*made.last().unwrap(), true)].map(|(e, at_end)| self.road_middle_at(assets, e, at_end, &made.iter().map(|m| m.1).collect::<Vec<_>>()));
+        self.make_junctions(assets, &made, half, ends[0], ends[1]);
+        self.fold_now = false;
+        self.take_in_loose_ends(assets, Some((&made, &plates)));
+        // (its own ends on a plate: an arm of it, as a click on a plate makes them)
+        for p in [segs[0].start, segs.last().unwrap().end()] {
+            self.aj_area = Some((p, 1.0));
+            self.take_in_loose_ends(assets, None);
+        }
+        self.aj_area = None;
+        self.finish_step();
     }
 
     /// Why "Make a junction here" made none, for the person who asked.

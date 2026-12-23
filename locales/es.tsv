@@ -4474,6 +4474,9 @@ The whole road	Toda la carretera
 Join with the piece before	Unir con la pieza anterior
 Straighten	Enderezar
 Make a junction here	Hacer un cruce aquí
+Make the junctions round here again	Rehacer los cruces de esta zona
+openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Los cruces de openMapper a menos de 60 m del clic se hacen de nuevo todos juntos; los que están demasiado cerca se convierten en uno solo. Se pierden los semáforos y otros ajustes de los anteriores
+Junctions made again	Cruces rehechos
 Bus bay here	Apartadero de autobús aquí
 Copy its profile	Copiar su perfil
 Same east	Mismo este

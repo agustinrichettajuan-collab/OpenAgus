@@ -14,14 +14,23 @@ version from this file.
   corners), blocks (a grid of streets with its junctions in three clicks) and replace (a click
   gives a road the chosen type and makes its junctions again).
 - Parallel roads: a second road beside each one drawn, the other way where it is one-way.
+- Junctions that would run into one another are made one, of the roads as they were drawn: its
+  surface is that of the roads run together, whatever the angle, and the lanes go from each road
+  to every other along them. It is the same in whatever order the roads are drawn. A roundabout
+  with streets close together, or several streets that end at one place, comes out whole. Such a
+  junction has no zebra crossings, traffic lights, lane paint or paths for people on foot.
+- "Make the junctions round here again" (right click on a road or junction): openMapper's
+  junctions within 60 m are taken apart into their roads and made again, all together.
+- The junctions a road will make are shown while it is drawn: green one by one, yellow where
+  several become one.
 - Oval roundabouts (Roads tool > Roundabout > Oval): click the centre, the far tip and the side.
   Roads that run along its side are cut back and brought in to the ring.
 
 ### Fixed
 - A road drawn across two streets a little offset from each other joins both in one junction:
   the second street was left lying under the plate, or both junctions were made into bends.
-- Two streets that meet a ring or a tight bend close together each keep a junction of their own,
-  the older one giving up room it does not need: made one, it cut across the inside of the bend.
+- Two streets that meet a ring or a tight bend close together no longer make a junction that cuts
+  across the inside of the bend.
 - "Make a junction here" finds long roads that pass the click, not only those whose spline
   starts within 25 m of it, and leaves other meetings of the same roads alone.
 

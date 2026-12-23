@@ -146,6 +146,8 @@ pub enum Do {
     /// The selected splines' lanes as one object of AI paths (an AI cube).
     AiPathsObject,
     JunctionHere,
+    /// The junctions round the click taken apart and made again, together.
+    JunctionsAgain,
     BayHere,
     SplineEditor(String),
     CopyProfile(String),
@@ -214,7 +216,7 @@ impl Do {
             Do::CompleteTo => Icon::Complete,
             Do::PolygonFromSplines => Icon::Line,
             Do::AiPathsObject => Icon::Route,
-            Do::JunctionHere => Icon::Junction,
+            Do::JunctionHere | Do::JunctionsAgain => Icon::Junction,
             Do::BayHere => Icon::Bus,
             Do::SplineEditor(_) => Icon::Profile,
             Do::LineUp => Icon::LineUp,
@@ -288,6 +290,7 @@ impl Do {
             Do::PolygonFromSplines => tr("From the selected splines", "По выделенным сплайнам").into(),
             Do::AiPathsObject => tr("AI paths object from the splines", "Объект путей ИИ из сплайнов").into(),
             Do::JunctionHere => tr("Make a junction here", "Сделать перекрёсток здесь").into(),
+            Do::JunctionsAgain => tr("Make the junctions round here again", "Перестроить перекрёстки вокруг").into(),
             Do::BayHere => tr("Bus bay here", "Автобусный карман здесь").into(),
             Do::SplineEditor(_) => tr("Spline editor…", "Редактор сплайнов…").into(),
             Do::CopyProfile(_) => tr("Copy its profile", "Копировать его профиль").into(),
@@ -394,6 +397,7 @@ impl Do {
             Do::PolygonFromSplines => tr("A flat polygon object inside the selected splines (a square, a car park)", "Плоский многоугольник внутри выделенных сплайнов (площадь, парковка)"),
             Do::AiPathsObject => tr("The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor", "Полосы выделенных сплайнов (невидимых сплайнов ИИ или целых дорог) становятся путями [path] отдельного объекта (куба ИИ), сохраняются как самостоятельный .sco и открываются в редакторе перекрёстков"),
             Do::JunctionHere => tr("Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them", "Где дороги встречаются или пересекаются в 25 м от клика, делается перекрёсток, как это делает авто-перекрёсток"),
+            Do::JunctionsAgain => tr("openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost", "Перекрёстки openMapper в 60 м от клика строятся заново все вместе; слишком близкие друг к другу становятся одним. Светофоры и другие настройки прежних теряются"),
             Do::BayHere => tr("A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool", "Автобусный карман с той стороны дороги, где был клик, с настройками кармана инструмента «Дороги»"),
             Do::SplineEditor(_) => tr("Edit this spline's .sli: its cross-section, textures and paths", "Править .sli этого сплайна: сечение, текстуры и пути"),
             Do::CopyProfile(_) => tr("Remember its road type: Road type then offers it for other roads, and the Roads tool draws with it", "Запомнить тип дороги: «Тип дороги» предложит его для других дорог, и инструмент «Дороги» рисует им"),
@@ -603,6 +607,9 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             v.push(Item::Sep);
             if matches!(sel, Sel::Object(..)) {
                 v.push(ok(Do::CrossingEditor));
+                if f.file.as_deref().is_some_and(crate::editor::is_own_junction) {
+                    v.push(on(Do::JunctionsAgain, if f.assets { None } else { Some(tr("The models are not loaded yet", "Модели ещё не загружены")) }));
+                }
             }
             if let Some(file) = &f.file {
                 if matches!(sel, Sel::Object(..)) {
@@ -639,6 +646,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             v.push(Item::Sub(tr("Objects along it", "Объекты вдоль неё"), Icon::Fence, tr("Rows of lamps, posts or trees along the road", "Ряды фонарей, столбов или деревьев вдоль дороги"), vec![Item::Panel(Panel::Rows)]));
             let needs = if !f.assets { Some(tr("The models are not loaded yet", "Модели ещё не загружены")) } else { None };
             v.push(on(Do::JunctionHere, needs));
+            v.push(on(Do::JunctionsAgain, needs));
             v.push(on(Do::BayHere, needs.or(unless(f.road_here, tr("Right-click on the road where the bay is to be", "Кликните правой кнопкой по дороге там, где нужен карман")))));
             if let Some(file) = &f.file {
                 v.push(ok(Do::SplineEditor(file.clone())));

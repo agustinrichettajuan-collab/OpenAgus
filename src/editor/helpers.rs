@@ -256,7 +256,7 @@ pub(super) fn plate_ending_at(doc: &Document, assets: &mut Assets, content: &Pat
                 continue;
             }
             let Some((abs, helpers)) = plate_helpers(content, assets, &o.file) else { continue };
-            if selection::helper_points(doc, *k, o.id, abs, &helpers).iter().any(|(p, _)| (p.truncate() - far).length() < 1.5) {
+            if selection::helper_points(doc, *k, o.id, abs, &helpers).iter().any(|(p, _)| (p.truncate() - far).length() < 1.5) && !crate::junction::merged::is_merged(&omsi_cfg::resolve_path(content, &o.file)) {
                 return Some((*k, o.id));
             }
         }

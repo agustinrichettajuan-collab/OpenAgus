@@ -503,6 +503,22 @@ impl Editor {
                         }
                     }
                 }
+                // the junctions a click would make: green one by one, yellow those made one
+                if self.auto_junctions && !self.drawing_paths() && self.joins(assets) {
+                    for g in self.junctions_ahead(assets) {
+                        let colour = if g.len() > 1 { [1.0, 0.8, 0.2, 0.9] } else { [0.35, 0.95, 0.5, 0.9] };
+                        for (p, r) in &g {
+                            // (the outline of the whole: no line inside another's circle)
+                            let on = |i: usize| { let q = p.truncate() + roads::dir(i as f64 * 10.0) * *r; (q, g.iter().any(|o| (o.0 - *p).length() > 0.01 && (o.0.truncate() - q).length() < o.1 - 0.05)) };
+                            for i in 0..36 {
+                                let (a, b) = (on(i), on(i + 1));
+                                if !(a.1 && b.1) {
+                                    line(&mut x.overlay, cam, a.0.extend(p.z + 0.4), b.0.extend(p.z + 0.4), w, colour);
+                                }
+                            }
+                        }
+                    }
+                }
                 if let Some((s, _)) = &self.road_start {
                     disc(&mut x.overlay, cam, s.pos, dw * 1.5, GREEN);
                 }

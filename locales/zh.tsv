@@ -4470,6 +4470,9 @@ The whole road	整条道路
 Join with the piece before	与前一段连接
 Straighten	拉直
 Make a junction here	在此创建路口
+Make the junctions round here again	重建此处附近的路口
+openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	点击处 60 m 范围内由 openMapper 创建的路口会一起重建；彼此太近的会合并为一个。旧路口的红绿灯和其他设置将丢失
+Junctions made again	已重建路口
 Bus bay here	此处建巴士港湾
 Copy its profile	复制其断面
 Same east	东向对齐

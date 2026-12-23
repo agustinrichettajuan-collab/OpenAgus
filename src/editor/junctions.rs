@@ -198,6 +198,10 @@ impl Editor {
                     continue;
                 }
                 let Some(m) = assets.object(&o.file) else { continue };
+                // (one made of roads run together has no middle to go to: see `on_merged`)
+                if self.content_dir.as_deref().is_some_and(|c| crate::junction::merged::is_merged(&omsi_cfg::resolve_path(c, &o.file))) {
+                    continue;
+                }
                 let r = m.helpers.iter().map(|h| DVec2::new(h.0[0] as f64, h.0[1] as f64).length()).fold(0.0, f64::max);
                 // (its middle, or anywhere on the plate itself: a corner reaches past the
                 // arms' ends)
@@ -302,6 +306,9 @@ impl Editor {
         let adapt = self.auto_adapt;
         let follow = self.follow_ground;
         let was_selected = self.selection().iter().any(|s| matches!(s, Sel::Object(_, x) if *x == id));
+        if self.doc.as_ref().and_then(|d| d.tiles.values().find_map(|t| t.tile.objects.iter().find(|o| o.id == id))).is_some_and(|o| crate::junction::merged::is_merged(&omsi_cfg::resolve_path(&content, &o.file))) {
+            return self.remake_merged(assets, id);
+        }
         let Some(doc) = self.doc.as_mut() else { return };
         let Some((jk, o)) = doc.tiles.iter().find_map(|(k, t)| t.tile.objects.iter().find(|o| o.id == id).map(|o| (*k, o.clone()))) else { return };
         let mut arms: Vec<crate::junction::Arm> = Vec::new();
@@ -361,6 +368,7 @@ impl Editor {
             self.history.touch_tile(doc, k);
             doc.delete_object(k, c);
         }
+        let known = crate::junction::merged::drawn(&omsi_cfg::resolve_path(&content, &o.file), centre, o.rot[0]);
         doc.delete_object(jk, id);
         self.junction_options.remove(&id);
         // (roads joined to it at sharp angles: cut back further, for the corners between them
@@ -387,6 +395,7 @@ impl Editor {
             // (a crossing piece stays a plate of its two arms)
             n if n >= 3 || (n == 2 && opts.mid_crossing) => match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(new) => {
+                    super::replan::remember(doc, &content, new, &known);
                     if was_selected {
                         let k = doc.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == new)).map(|(k, _)| *k).unwrap_or(jk);
                         let v: Vec<Sel> = self.selection().into_iter().map(|s| if s == Sel::Object(jk, id) { Sel::Object(k, new) } else { s }).collect();

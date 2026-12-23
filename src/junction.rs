@@ -19,6 +19,7 @@ use crate::doc::{tile_of, tile_origin, Document, TileKey};
 use crate::roads::{self, Seg};
 
 mod lanes_conn;
+pub mod merged;
 mod signals;
 mod turn_lane;
 pub use lanes_conn::{lane_curve, lane_view, LaneView, Link};
@@ -1434,7 +1435,7 @@ pub fn cut_back(doc: &Document, assets: &mut Assets, ends: &[Option<(TileKey, i6
     let arms: Vec<(usize, &ArmGeo)> = geo.iter().enumerate().filter_map(|(i, g)| g.as_ref().map(|g| (i, &g.0))).collect();
     let widest = arms.iter().map(|(_, g)| g.left_w.max(g.right_w)).fold(0.0, f64::max);
     // (as far as a sharp corner may ask for)
-    let most = (radius(&geo.iter().flatten().map(|g| g.1).collect::<Vec<_>>()) * 3.0).max(r);
+    let most = (radius(&geo.iter().flatten().map(|g| g.1).collect::<Vec<_>>()) * 4.5).max(r);
     geo.iter()
         .enumerate()
         .map(|(i, g)| {

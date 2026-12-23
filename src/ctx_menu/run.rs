@@ -206,6 +206,12 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
                 }
             }
         }
+        Do::JunctionsAgain => {
+            if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) {
+                let made = ed.remake_junctions(a, g.truncate(), 60.0);
+                toast_n(ed, tr("Junctions made:", "Сделано перекрёстков:"), made);
+            }
+        }
         Do::BayHere => {
             if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) {
                 ed.bay_at(a, lib, g);

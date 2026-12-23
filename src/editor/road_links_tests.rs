@@ -124,7 +124,10 @@ fn roads_that_end_at_one_place_are_joined() {
 fn a_place_left_alone_says_why_and_one_undo_takes_a_junction_back() {
     let d = roads::dir(110.0);
     let s = AT - d * 80.0;
-    let (ed, n) = joined("sharp", &[MAIN, (s.x, s.y, 110.0, 160.0)], &[], true);
+    // (asked for, it is made of the roads run together; over the whole map it is left)
+    let (_, n) = joined("sharp-asked", &[MAIN, (s.x, s.y, 110.0, 160.0)], &[], true);
+    assert_eq!((n.0, n.1, n.3), (1, 4, 0));
+    let (ed, n) = joined("sharp", &[MAIN, (s.x, s.y, 110.0, 160.0)], &[], false);
     assert_eq!(n.0, 0);
     assert!(matches!(ed.aj_left, Some(AjLeft::Sharp(a)) if (a - 20.0).abs() < 0.5), "{:?}", ed.aj_left);
     let (mut ed, mut a, dir) = laid("bridge", &[MAIN, (150.0, 260.0, 180.0, 200.0)], &[]);

@@ -4474,6 +4474,9 @@ The whole road	Tutta la strada
 Join with the piece before	Unisci al pezzo precedente
 Straighten	Raddrizza
 Make a junction here	Crea un incrocio qui
+Make the junctions round here again	Rifai gli incroci di questa zona
+openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Gli incroci di openMapper entro 60 m dal clic vengono rifatti tutti insieme; quelli troppo vicini tra loro diventano uno solo. I semafori e le altre impostazioni dei precedenti vanno persi
+Junctions made again	Incroci rifatti
 Bus bay here	Baia bus qui
 Copy its profile	Copia il suo profilo
 Same east	Stesso est

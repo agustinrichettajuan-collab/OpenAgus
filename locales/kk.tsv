@@ -4474,6 +4474,9 @@ The whole road	Бүкіл жол
 Join with the piece before	Алдыңғы бөлікпен қосу
 Straighten	Түзету
 Make a junction here	Осы жерде қиылыс жасау
+Make the junctions round here again	Осы маңдағы қиылыстарды қайта жасау
+openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Басқан жерден 60 м ішіндегі openMapper қиылыстары бәрі бірге қайта жасалады; бір-біріне тым жақындары біріктіріледі. Бұрынғыларының бағдаршамдары мен басқа параметрлері жоғалады
+Junctions made again	Қиылыстар қайта жасалды
 Bus bay here	Мұнда автобус қалтасы
 Copy its profile	Оның профилін көшіру
 Same east	Бірдей шығыс

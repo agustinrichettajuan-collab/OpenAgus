@@ -234,6 +234,30 @@ fn streets_close_together_on_a_ring_keep_the_ring() {
         }
     }
     for (i, apart, n, e, inside) in seen {
-        assert!(n == 2 && e == 8 && inside < 8.0, "{i}, {apart} m apart: {n} plates, {e} ends, {inside:.1} m in");
+        // (one of both where they would touch: the ring's two ends and the streets' four)
+        assert!((n == 2 && e == 8 || n == 1 && e == 6) && inside < 9.0, "{i}, {apart} m apart: {n} plates, {e} ends, {inside:.1} m in");
+    }
+}
+
+/// With the mouse: two streets too close for a junction each make one with the road across them;
+/// a road drawn from it or into it is one more arm, and each click one undo step.
+#[test]
+fn a_road_clicked_on_a_junction_of_several_roads_joins_it() {
+    for (tag, a4, b4) in [("from", (112.0, 101.0), (170.0, 170.0)), ("into", (30.0, 40.0), (99.0, 99.0)), ("across", (60.0, 60.0), (160.0, 145.0))] {
+        let (mut ed, mut a, d, _, _) = begin(&format!("several{tag}"), RoadMode::Straight);
+        for x in [100.0, 118.0] {
+            click(&mut ed, &mut a, &[(x, 30.0), (x, 180.0)]);
+        }
+        click(&mut ed, &mut a, &[(30.0, 100.0), (200.0, 100.0)]);
+        let n = (plates(&ed), ends(&roads_of(&ed)).len());
+        assert_eq!(n.0, 1, "{tag}: one of both");
+        click(&mut ed, &mut a, &[a4, b4]);
+        let m = (plates(&ed), ends(&roads_of(&ed)).len());
+        println!("{tag}: {n:?} then {m:?}");
+        // (an arm more: its end at the junction and its far one)
+        assert_eq!(m, (1, n.1 + if tag == "across" { 4 } else { 2 }), "{tag}");
+        ed.undo();
+        assert_eq!((plates(&ed), ends(&roads_of(&ed)).len()), n, "{tag}: undone in one step");
+        let _ = std::fs::remove_dir_all(d);
     }
 }

@@ -251,6 +251,9 @@ impl Editor {
     /// A junction taken apart: the roads it was made of laid again, meeting where they met.
     pub(super) fn dissolve(&mut self, assets: &mut Assets, id: i64) -> bool {
         let Some(content) = self.content_dir.clone() else { return false };
+        if let Some(k) = self.doc.as_ref().and_then(|d| d.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == id)).map(|(k, _)| *k)) {
+            self.note_medians(assets, k, id);
+        }
         let Some(doc) = self.doc.as_mut() else { return false };
         let Some((k, o)) = doc.tiles.iter().find_map(|(k, t)| t.tile.objects.iter().find(|o| o.id == id).map(|o| (*k, o.clone()))) else { return false };
         let Some((abs, helpers)) = plate_helpers(&content, assets, &o.file) else { return false };
@@ -485,6 +488,7 @@ impl Editor {
 
     fn plain_junction(&mut self, assets: &mut Assets, content: &std::path::Path, streets: &[Street], m: &Meet) -> bool {
         let (styles, asphalt, follow) = (self.road_styles.clone(), self.asphalt.clone(), self.follow_ground);
+        let medians = self.medians.clone();
         let Some(doc) = self.doc.as_mut() else { return false };
         let mut sides: Vec<Option<Side>> = Vec::new();
         let mut pairs: Vec<[Option<Side>; 2]> = Vec::new();
@@ -516,7 +520,7 @@ impl Editor {
         if arms.len() < 2 {
             return false;
         }
-        let opts = style_options(doc, &styles, &arms, centre);
+        let opts = style_options(doc, assets, &medians, &styles, &arms, centre);
         let done = crate::junction::make_with(doc, assets, content, asphalt.as_deref(), centre, &arms, &opts);
         if let Ok(id) = &done {
             remember(doc, content, *id, &known);
@@ -531,6 +535,7 @@ impl Editor {
 
     fn merged_junction(&mut self, assets: &mut Assets, content: &std::path::Path, streets: &[Street], runs: &[(usize, f64, f64, bool, bool)]) -> bool {
         let (asphalt, follow) = (self.asphalt.clone(), self.follow_ground);
+        let medians = self.medians.clone();
         let Some(doc) = self.doc.as_mut() else { return false };
         let mut lines: Vec<merged::Line> = Vec::new();
         for &(i, a, b, open_a, open_b) in runs {
@@ -621,8 +626,9 @@ impl Editor {
             }
             let arm = |s: Option<Side>| s.map(|s| crate::junction::Arm { key: s.0, id: s.1, at_end: s.2 });
             let arms = [arm(out[0]), arm(out[1])];
-            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms, pulls: Default::default() });
+            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms, pulls: Default::default(), median: false });
         }
+        medians.set(assets, &mut lines);
         match merged::make(doc, assets, content, asphalt.as_deref(), &lines) {
             Ok(_) => {
                 if follow {
@@ -958,7 +964,7 @@ pub(super) fn roads_through(doc: &Document, through: &[[(Option<Side>, f64); 2]]
         }
         let z = |s: Side| crate::roundabout::back_along(doc, s, 0.0).map(|p| p.0.z).unwrap_or(0.0);
         let h = a.or(b).map(|x| z(x.0)).unwrap_or(0.0);
-        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()], pulls: Default::default() });
+        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()], pulls: Default::default(), median: false });
     };
     for [a, b] in through {
         one(a.0.map(|s| (s, a.1)), b.0.map(|s| (s, b.1)));

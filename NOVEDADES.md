@@ -3,6 +3,26 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.1 - 2026-12-23
+
+### Nuevo
+- **El boulevard puede seguir entero por el cruce.** Se activa o desactiva en cada cruce, cuando quieras, también en los que ya tenías hechos: seleccioná el cruce y marcá "El boulevard sigue entero por el cruce", o hacelo con clic derecho.
+  - Activado, el pasto y el cordón de la avenida pasan de largo y nadie cruza por encima, tampoco el tráfico: desde la calle lateral solo se dobla a la derecha.
+  - Si el cruce tiene paso peatonal sobre la avenida, el boulevard le deja el hueco.
+  - Funciona también en dos cruces muy juntos que el editor une en uno: el boulevard se ve de corrido.
+  - Se conserva al rehacer o mover el cruce, y se deshace en un paso.
+- **"Mantener el boulevard en los cruces"**, en el panel de carreteras: los cruces nuevos ya salen con el boulevard entero. Viene desactivado.
+
+### Arreglado
+- En los cruces unidos, los giros hacían un quiebre brusco en avenidas anchas. Ahora son curvas.
+- En los cruces unidos, dos carriles ya no doblan a la vez hacia una calle de un solo carril: a la derecha dobla el del cordón y a la izquierda el del medio.
+
+### A tener en cuenta
+- Si se cruzan dos avenidas con boulevard, sigue una sola y la elegís vos. La opción automática deja las dos cortadas.
+- Si del otro lado del cruce la calle no tiene un boulevard igual, el editor avisa y lo deja cortado.
+- Agregar un carril de giro a la izquierda en esa avenida vuelve a cortar el boulevard en ese cruce.
+- Los cruces unidos que ya tenías toman los giros nuevos cuando los rehacés.
+
 ## 0.5.0 - 2026-12-23
 
 ### Nuevo

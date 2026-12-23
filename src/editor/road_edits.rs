@@ -1171,6 +1171,7 @@ impl Editor {
     pub(super) fn junctions_at_nodes(&mut self, assets: &mut Assets, ends: &[(TileKey, i64, bool)]) -> usize {
         let (Some(content), asphalt) = (self.content_dir.clone(), self.asphalt.clone()) else { return 0 };
         let styles = self.road_styles.clone();
+        let medians = self.medians.clone();
         let follow = self.follow_ground;
         let adapt = self.auto_adapt;
         let mut made = 0;
@@ -1242,7 +1243,7 @@ impl Editor {
             if arms.len() < 3 {
                 continue;
             }
-            let opts = style_options(doc, &styles, &arms, centre);
+            let opts = style_options(doc, assets, &medians, &styles, &arms, centre);
             match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(_) => {
                     made += 1;
@@ -1272,6 +1273,7 @@ impl Editor {
         let follow = self.follow_ground;
         let adapt = self.auto_adapt;
         let styles = self.road_styles.clone();
+        let medians = self.medians.clone();
         let mine_style = self.road_type.as_deref().map(|r| styles.get(r)).unwrap_or_default();
         let corners = if self.fold_now { self.open_bends(made) } else { Vec::new() };
         // (where junctions would run into one another: all of them joined together first)
@@ -1378,7 +1380,7 @@ impl Editor {
             }
             let arms: Vec<crate::junction::Arm> = arms.iter().flatten().map(|x| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }).collect();
             if arms.len() >= 3 {
-                let opts = style_options(doc, &styles, &arms, centre);
+                let opts = style_options(doc, assets, &medians, &styles, &arms, centre);
                 match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                     Ok(id) => {
                         super::replan::remember(doc, &content, id, &known);
@@ -1551,7 +1553,7 @@ impl Editor {
             skip.push((id1, id2));
             let arms: Vec<crate::junction::Arm> = arms.iter().flatten().map(|x| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }).collect();
             if arms.len() >= 3 {
-                let opts = style_options(doc, &styles, &arms, centre);
+                let opts = style_options(doc, assets, &medians, &styles, &arms, centre);
                 match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                     Ok(id) => {
                         super::replan::remember(doc, &content, id, &known);

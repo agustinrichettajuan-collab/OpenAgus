@@ -27,6 +27,8 @@ pub struct Line {
     /// The corners moved by hand at its start and end: the right one and the left one, as seen
     /// looking out from the junction.
     pub pulls: [[Shift; 2]; 2],
+    /// Its median runs on through the junction (see [`median`](super::median)).
+    pub median: bool,
 }
 
 struct Band {
@@ -90,7 +92,7 @@ impl Band {
     }
 }
 
-fn station(segs: &[Seg], s: f64) -> (DVec2, f64) {
+pub(super) fn station(segs: &[Seg], s: f64) -> (DVec2, f64) {
     let mut left = s.max(0.0);
     for (i, g) in segs.iter().enumerate() {
         if left <= g.length || i + 1 == segs.len() {
@@ -125,6 +127,11 @@ fn stretch(segs: &[Seg], a: f64, b: f64, x: f64) -> Vec<Seg> {
             if g.radius == 0.0 || r.signum() != g.radius.signum() || r.abs() < 0.5 { Seg { start, ..*g } } else { Seg { start, radius: r, length: g.length * r / g.radius, ..*g } }
         })
         .collect()
+}
+
+/// A line `x` metres right of this one, all the way.
+pub(super) fn beside(segs: &[Seg], x: f64) -> Vec<Seg> {
+    stretch(segs, 0.0, roads::total_length(segs), x)
 }
 
 /// A lane of a line: its place right of the line, its height, which way it runs (along: +1).
@@ -173,9 +180,21 @@ fn meetings(bands: &[Band]) -> Vec<Meeting> {
 }
 
 /// The ways through: from every road coming in to every road going out, along the lines.
-fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usize, usize)], base: f64) -> Vec<PathRec> {
+fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usize, usize)], base: f64, medians: &[Option<super::median::Median>]) -> Vec<PathRec> {
     let meets = meetings(bands);
     let drives = |l: usize, way: f64| lanes[l].iter().any(|q| q.way == way);
+    // (a road whose median runs on is met from its own side only, and left to it, and no road
+    // goes on past it)
+    let past = |l: usize, s: f64, w: f64| meets.iter().flat_map(|m| [(m[0], m[1]), (m[1], m[0])]).filter(|(me, other)| me.0 == l && medians[other.0].is_some() && (me.1 - s) * w > 0.5).map(|(me, _)| (me.1 - s) * w).fold(f64::MAX, f64::min);
+    // (the side the lanes driven that way lie on, right of the line, and whether `d` points there)
+    let own_side = |l: usize, s: f64, w: f64, d: DVec2| {
+        if medians[l].is_none() {
+            return true;
+        }
+        let of = |w: f64| { let v: Vec<f64> = lanes[l].iter().filter(|q| q.way == w).map(|q| q.x).collect(); v.iter().sum::<f64>() / v.len().max(1) as f64 };
+        let to = d.dot(roads::right(station(&lines[l].segs, s).1));
+        to.abs() < 0.1 || to * (of(w) - of(-w)) > 0.0
+    };
     let mut out = Vec::new();
     for (arm, &(l0, e0)) in ends.iter().enumerate() {
         let w0 = if e0 == 0 { 1.0 } else { -1.0 };
@@ -188,16 +207,18 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
         let mut open: Vec<(f64, usize, f64, f64, Vec<Leg>)> = vec![(0.0, l0, s0, w0, Vec::new())];
         let mut done: std::collections::HashSet<(usize, i64, bool)> = Default::default();
         let mut reached: std::collections::HashSet<usize> = Default::default();
+        let (mut led, mut spare): (std::collections::HashSet<usize>, Vec<(usize, Vec<PathRec>)>) = Default::default();
         while !open.is_empty() {
             let i = (0..open.len()).min_by(|a, b| open[*a].0.total_cmp(&open[*b].0)).unwrap();
             let (cost, l, s, w, legs) = open.swap_remove(i);
             if !done.insert((l, (s * 10.0).round() as i64, w > 0.0)) || legs.len() > 12 {
                 continue;
             }
+            let past = past(l, s, w);
             // on along this line to its next meeting, and off it there
             for m in &meets {
                 for (me, other) in [(m[0], m[1]), (m[1], m[0])] {
-                    if me.0 != l || (me.1 - s) * w < -0.01 {
+                    if me.0 != l || (me.1 - s) * w < -0.01 || (me.1 - s) * w > past + 0.5 {
                         continue;
                     }
                     let run = (me.1 - s).abs();
@@ -205,7 +226,7 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
                     for w2 in [1.0, -1.0] {
                         let room = if w2 > 0.0 { bands[other.0].len - other.1 } else { other.1 };
                         let there = station(&lines[other.0].segs, other.1).1 + if w2 > 0.0 { 0.0 } else { 180.0 };
-                        if room < 1.0 || !drives(other.0, w2) || roads::signed_deg(there - here).abs() > 150.0 || (run < 0.5 && !legs.is_empty()) {
+                        if room < 1.0 || !drives(other.0, w2) || roads::signed_deg(there - here).abs() > 150.0 || (run < 0.5 && !legs.is_empty()) || !own_side(l, me.1, w, roads::dir(there)) || !own_side(other.0, other.1, w2, -roads::dir(here)) {
                             continue;
                         }
                         let mut legs = legs.clone();
@@ -217,6 +238,9 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
             // or to its end, where a road goes on
             let e = if w > 0.0 { 1 } else { 0 };
             let Some(to) = ends.iter().position(|x| *x == (l, e)) else { continue };
+            if past < f64::MAX {
+                continue;
+            }
             if to == arm || !reached.insert(to) {
                 continue;
             }
@@ -224,18 +248,49 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
             legs.push((l, s, if w > 0.0 { bands[l].len } else { 0.0 }, w));
             // each lane coming in, in its order from the kerb
             let pick = |l: usize, w: f64| { let mut v: Vec<Lane> = lanes[l].iter().copied().filter(|q| q.way == w).collect(); v.sort_by(|a, b| (b.x * w).total_cmp(&(a.x * w))); v };
-            for n in 0..pick(l0, w0).len() {
+            let (own, w1) = (pick(l0, w0).len(), legs.last().unwrap());
+            let along = |l: usize, s: f64, w: f64| station(&lines[l].segs, s).1 + if w > 0.0 { 0.0 } else { 180.0 };
+            let turn = roads::signed_deg(along(w1.0, w1.2, w1.3) - along(l0, s0, w0));
+            for n in 0..own {
+                // (a turn to the right keeps by the kerb, one to the left by the middle; a lane
+                // with none there waits: it takes it only when it has no other way)
+                let lane = |v: &[Lane]| -> (Lane, bool) {
+                    let i = if turn < -40.0 { (v.len() + n).checked_sub(own) } else { Some(n) };
+                    let fits = turn.abs() < 40.0 || i.is_some_and(|i| i < v.len());
+                    (v[i.unwrap_or(0).min(v.len() - 1)], fits)
+                };
+                let at: Vec<(Lane, bool)> = legs.iter().map(|(l, _, _, w)| lane(&pick(*l, *w))).collect();
+                // (where the lanes of one leg and the next meet: how far short of the lines'
+                // meeting, and past it)
+                let corners: Vec<(f64, f64)> = legs.windows(2).zip(at.windows(2)).map(|(l, q)| {
+                    let (h1, h2) = (along(l[0].0, l[0].2, l[0].3), along(l[1].0, l[1].1, l[1].3));
+                    let (d1, d2) = (roads::dir(h1), roads::dir(h2));
+                    let cross = d1.perp_dot(d2);
+                    if cross.abs() < 0.25 {
+                        return (0.0, 0.0);
+                    }
+                    let apart = roads::right(h2) * (q[1].0.x * l[1].3) - roads::right(h1) * (q[0].0.x * l[0].3);
+                    (-apart.perp_dot(d2) / cross, apart.perp_dot(d1) / cross)
+                }).collect();
+                // (the length of each leg between its corners, and the room a bend takes of it)
+                let free = |i: usize| {
+                    let whole = (legs[i].2 - legs[i].1).abs();
+                    let (a, b) = (if i > 0 { corners[i - 1].1 } else { 0.0 }, corners.get(i).map_or(0.0, |c| c.0));
+                    (whole - a - b) * if i > 0 && i + 1 < legs.len() { 0.5 } else { 0.9 }
+                };
+                let bend = |i: usize| {
+                    let to = roads::signed_deg(along(legs[i + 1].0, legs[i + 1].1, legs[i + 1].3) - along(legs[i].0, legs[i].2, legs[i].3));
+                    if to > 40.0 { 7.0f64 } else { 9.0 }.min(free(i)).min(free(i + 1)).max(0.0)
+                };
                 let mut segs: Vec<Seg> = Vec::new();
                 let mut zs = (0.0, 0.0);
                 let mut width: f64 = 2.5;
                 let mut fine = true;
                 for (i, (l, a, b, w)) in legs.iter().enumerate() {
-                    let v = pick(*l, *w);
-                    let q = v[n.min(v.len() - 1)];
+                    let q = at[i].0;
                     let leg = (b - a).abs();
-                    // (room for the bend from one line to the next, on both)
-                    let cut = |other: Option<&Leg>| other.map(|o| { let ol = (o.2 - o.1).abs(); 9.0f64.min(leg * 0.5).min(ol * 0.5).max(0.0) }).unwrap_or(0.0);
-                    let (c0, c1) = (if i > 0 { cut(legs.get(i - 1)) } else { 0.0 }, cut(legs.get(i + 1)));
+                    let c0 = if i > 0 { (bend(i - 1) + corners[i - 1].1).clamp(0.0, leg) } else { 0.0 };
+                    let c1 = if i + 1 < legs.len() { (bend(i) + corners[i].0).clamp(0.0, leg - c0) } else { 0.0 };
                     let part = stretch(&lines[*l].segs, a + w * c0, b - w * c1, q.x * w);
                     if i == 0 {
                         zs.0 = bands[*l].height(*a) + q.z;
@@ -253,17 +308,28 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
                     }
                     segs.extend(part);
                 }
-                if !fine || segs.is_empty() {
+                if !fine || segs.is_empty() || medians.iter().flatten().any(|m| m.crossed(&segs)) {
                     continue;
                 }
                 let turn: f64 = roads::signed_deg(segs.last().unwrap().end_heading() - segs[0].heading);
                 let total: f64 = segs.iter().map(|s| s.length).sum::<f64>().max(0.01);
                 let mut acc = 0.0;
-                for s in segs {
+                let recs = segs.into_iter().map(|s| {
                     let z0 = zs.0 + (zs.1 - zs.0) * acc / total - base;
                     acc += s.length;
-                    out.push(PathRec { seg: s, z0, z1: zs.0 + (zs.1 - zs.0) * acc / total - base, kind: 0, width, direction: 0, blinker: blinker_of(turn), light: None, from: Some(arm) });
+                    PathRec { seg: s, z0, z1: zs.0 + (zs.1 - zs.0) * acc / total - base, kind: 0, width, direction: 0, blinker: blinker_of(turn), light: None, from: Some(arm) }
+                }).collect::<Vec<_>>();
+                if at.iter().all(|q| q.1) {
+                    led.insert(n);
+                    out.extend(recs);
+                } else {
+                    spare.push((n, recs));
                 }
+            }
+        }
+        for (n, recs) in spare {
+            if !led.contains(&n) {
+                out.extend(recs);
             }
         }
     }
@@ -536,9 +602,10 @@ pub fn remember(path: &Path, at: DVec3, turn: f64, lines: &[Line]) {
 fn written(l: &Line, tag: &str) -> String {
     let segs: Vec<String> = l.segs.iter().map(|s| format!("{:.4},{:.4},{:.5},{:.4},{:.4}", s.start.x, s.start.y, s.heading, s.length, s.radius)).collect();
     // (only a road with a corner moved says so)
+    let median = if l.median { "|median" } else { "" };
     let p: Vec<String> = l.pulls.iter().flatten().map(|p| format!("{:.3},{:.3}", p.along, p.across)).collect();
-    let pulls = if l.pulls.iter().flatten().all(|p| p.is_none()) { String::new() } else { format!("|{}", p.join(",")) };
-    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}{pulls}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";"))
+    let pulls = if l.pulls.iter().flatten().all(|p| p.is_none()) { if l.median { "|".into() } else { String::new() } } else { format!("|{}", p.join(",")) };
+    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}{pulls}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";")) + median
 }
 
 fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
@@ -564,7 +631,7 @@ fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
             }
         }
         if flags.len() == 3 && z.len() == 2 && !segs.is_empty() {
-            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0], pulls });
+            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0], pulls, median: f.get(5) == Some(&"median") });
         }
     }
     out
@@ -597,8 +664,16 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
     std::fs::create_dir_all(dir.join("model"))?;
     std::fs::create_dir_all(&tex_dir)?;
     let (core, period, along) = roadway_texture(&geo, Some(&tex_dir), asphalt);
-    let mesh = surface(&bands, &geo, core, period, along);
-    let recs = ways_along(&local, &bands, &lanes, &open, 0.0);
+    let mut mesh = surface(&bands, &geo, core, period, along);
+    // (only a road that goes on at both ends has one to carry through)
+    let medians: Vec<Option<super::median::Median>> = local.iter().map(|l| {
+        let s = super::median::strip(&*assets.spline(&l.file).filter(|_| l.median && l.open == [true; 2])?, l.mirror)?;
+        super::median::Median::along(&l.segs, &s, l.z)
+    }).collect();
+    for m in medians.iter().flatten() {
+        m.lay(&mut mesh, &[]);
+    }
+    let recs = ways_along(&local, &bands, &lanes, &open, 0.0, &medians);
     let mut names = Vec::new();
     for t in &mesh.textures {
         let Some(p) = t else {

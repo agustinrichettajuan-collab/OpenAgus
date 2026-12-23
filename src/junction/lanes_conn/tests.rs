@@ -60,7 +60,7 @@ fn the_junctions_own_ways_chosen_by_hand_make_the_same_paths() {
     let m = road(false);
     let (geo, lanes) = crossroads(&m);
     let outs: Vec<f64> = geo.iter().map(|g| g.out).collect();
-    let links = auto_links(&lanes, &outs, false);
+    let links = auto_links(&lanes, &outs, false, None);
     // (each lane to the lanes beside it straight on, the right one right, the left one left)
     assert_eq!(links.len(), 4 * (2 + 1 + 1), "{links:?}");
     let ways = resolve(&lanes, &outs, &links);

@@ -123,6 +123,15 @@ pub(super) fn fit(opts: &Options, plate: &PlateFrame) -> (Options, Option<Vec<Wa
     (Options { lanes: Some(lanes), stopping: stop, ..opts.clone() }, Some(ways))
 }
 
+/// The ways chosen less those that cross a median running through, in the options as well.
+pub(super) fn keep_off(opts: &mut Options, chosen: &mut Vec<Way>, plate: &PlateFrame, m: &super::median::Median) {
+    let ends = |w: &Way| Some((*lanes_of(&plate.lanes, w.0, true).get(w.1)?, *lanes_of(&plate.lanes, w.2, false).get(w.3)?));
+    chosen.retain(|w| ends(w).is_some_and(|(a, b)| !m.crossed(&way_segs(a.pos.truncate(), a.flow, b.pos.truncate(), b.flow).unwrap_or_default())));
+    let outs: Vec<f64> = plate.arms.iter().map(|g| roads::norm_deg(g.out + plate.turn)).collect();
+    opts.lanes = Some(chosen.iter().map(|&(i, k, j, l)| Link { from: outs[i], lane_in: k, to: outs[j], lane_out: l }).collect());
+    opts.stopping = stopping(&plate.lanes, outs.len(), chosen).into_iter().map(|(i, k)| (outs[i], k)).collect();
+}
+
 /// The ways chosen as the paths are made from them (lane in, lane out, blinker, arm in): each
 /// signalled as the junction's own way between the same two arms is (a fork's branches as the
 /// fork signals them), else by the way it turns.
@@ -139,8 +148,11 @@ pub(super) fn chosen_ways<'a>(lanes: &'a [LaneEnd], arms: usize, ways: &[Way], f
 }
 
 /// The ways the junction makes by itself, as links between arms running out along `outs`.
-fn auto_links(lanes: &[LaneEnd], outs: &[f64], fork: bool) -> Vec<Link> {
-    auto_ways(lanes, outs.len(), fork)
+fn auto_links(lanes: &[LaneEnd], outs: &[f64], fork: bool, median: Option<&super::median::Median>) -> Vec<Link> {
+    let ways = auto_ways(lanes, outs.len(), fork);
+    median
+        .map(|m| m.keep(lanes, ways.clone()))
+        .unwrap_or(ways)
         .into_iter()
         .filter_map(|(a, b, _, i)| {
             let lane_in = lanes_of(lanes, i, true).iter().position(|x| std::ptr::eq(*x, a))?;
@@ -299,12 +311,14 @@ pub fn lane_view(doc: &Document, assets: &mut Assets, arms: &[Arm], opts: &Optio
     // ends, the turning lane one more lane coming in)
     let centre = (geo.iter().map(|g| g.end).sum::<DVec3>() / geo.len().max(1) as f64).truncate().extend(0.0);
     let mut frame = PlateFrame { order: (0..arms.len()).collect(), turn: 0.0, arms: geo, lanes };
-    super::turn_lane::approaches(doc, assets, arms, &mut frame, centre, &opts.turns);
+    let (approaches, _) = super::turn_lane::approaches(doc, assets, arms, &mut frame, centre, &opts.turns);
+    let taken: Vec<usize> = approaches.iter().map(|a| a.arm).collect();
+    let (median, _) = super::median::find(doc, assets, arms, &frame, opts.median.filter(|_| !opts.fork && !opts.mid_crossing), &taken);
     let PlateFrame { arms: geo, lanes, .. } = frame;
     let outs: Vec<f64> = geo.iter().map(|g| g.out).collect();
     let ends = |i: usize, incoming: bool| lanes_of(&lanes, i, incoming).iter().map(|l| (l.pos.truncate(), l.flow)).collect();
     let views = geo.iter().enumerate().map(|(i, g)| ArmView { out: g.out, end: g.end.truncate(), right_w: g.right_w, left_w: g.left_w, ins: ends(i, true), outs: ends(i, false), turning: turning[i] }).collect();
-    Some(LaneView { arms: views, auto: auto_links(&lanes, &outs, opts.fork) })
+    Some(LaneView { arms: views, auto: auto_links(&lanes, &outs, opts.fork, median.as_ref()) })
 }
 
 impl LaneView {

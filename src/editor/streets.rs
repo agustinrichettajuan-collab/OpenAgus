@@ -353,6 +353,7 @@ impl Editor {
     fn plate_collect(&mut self, assets: &mut Assets, ends: &[(TileKey, i64, bool)], ask: &PlateAsk, surface: Option<&mut Vec<[DVec2; 3]>>) -> Result<bool, String> {
         let (Some(content), asphalt) = (self.content_dir.clone(), self.asphalt.clone()) else { return Err("no content folder".into()) };
         let styles = self.road_styles.clone();
+        let medians = self.medians.clone();
         let (follow, adapt) = (self.follow_ground, self.auto_adapt);
         let Some(doc) = self.doc.as_ref() else { return Err("no map".into()) };
         // each end: where, which way it points out of its road, its half width
@@ -466,7 +467,7 @@ impl Editor {
                 }
             }
         }
-        let mut opts = style_options(doc, &styles, &arms, centre);
+        let mut opts = style_options(doc, assets, &medians, &styles, &arms, centre);
         // (the right of way asked for, each arm's sign by the way it now runs out, cut back)
         if let Some(p) = ask.priority.as_ref().filter(|p| p.len() == arms.len() && arms.len() == info.len()) {
             use crate::traffic_rules::ArmSign;

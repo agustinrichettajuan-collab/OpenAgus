@@ -4472,6 +4472,14 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Keep the median whole through new junctions	新路口保留完整的中央分隔帶
+The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties	中央分隔帶在旁街前不中斷地延續：沒有車輛會橫越它轉彎或直行。之後可在每個路口的屬性中更改
+The median runs on through the junction	中央分隔帶延續穿過路口
+Off: the median ends at the junction and traffic crosses. On: it goes on whole, and nobody turns or drives across it	關：中央分隔帶在路口中斷，車輛可以橫越。開：它完整延續，沒有車輛會橫越它轉彎或直行
+The road on the other side of the junction has no median for it to run on into	路口另一側的道路沒有可讓它延續的中央分隔帶
+None of the roads through this junction has a median	這個路口的道路都沒有中央分隔帶
+Two roads with a median meet here: choose in the junction's properties which one runs on	兩條有中央分隔帶的道路在此交會：請在路口的屬性中選擇延續哪一條
+Median through the junction: on or off	穿過路口的中央分隔帶：開或關
 Buildings of a zone…	區域內的建築物…
 The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	地圖在地球上還沒有位置。請先在真實地點視窗中找出位置，之後便可放置該處的建築物。
 Mark a zone	標示區域

@@ -250,6 +250,7 @@ impl Editor {
             align_reach: self.align_reach,
             auto_adapt: self.auto_adapt,
             auto_junction: self.auto_junctions,
+            keep_medians: self.medians.keep,
             auto_switch: self.auto_switches,
             auto_terrain: self.auto_terrain,
             surface: self.snap_surface,
@@ -268,6 +269,7 @@ impl Editor {
         self.align_to_road = s.auto_align;
         self.auto_adapt = s.auto_adapt;
         self.auto_junctions = s.auto_junction;
+        self.medians.keep = s.keep_medians;
         self.auto_switches = s.auto_switch;
         self.auto_terrain = s.auto_terrain;
         self.snap_surface = s.surface;

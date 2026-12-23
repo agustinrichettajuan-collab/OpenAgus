@@ -12,6 +12,14 @@ use crate::roads;
 use crate::theme::pal;
 use crate::ui::{check, prop_row};
 
+/// A turn or an island on an arm of the road whose median runs on: the median ends there again.
+fn cut_median(ed: &Editor, id: i64, out: f64, new: &mut Options) {
+    let roads = ed.medians.view.as_ref().filter(|v| v.0 == id).map(|v| &v.2[..]).unwrap_or_default();
+    if roads.iter().any(|r| r.on && (apart(r.outs.0, out) < 25.0 || apart(r.outs.1, out) < 25.0)) {
+        new.median = None;
+    }
+}
+
 /// The turning lanes, inside the junction's section: those asked for go into `new`, and `apply`
 /// is set when they change. `arms`: the junction's arms by their heading out.
 pub fn section(ui: &mut egui::Ui, ed: &Editor, id: i64, arms: &[f64], new: &mut Options, apply: &mut bool) {
@@ -37,6 +45,7 @@ pub fn section(ui: &mut egui::Ui, ed: &Editor, id: i64, arms: &[f64], new: &mut 
             new.turns.retain(|t| apart(t.out, *out) >= 20.0);
             if on {
                 new.turns.push(TurnLane::lane(*out));
+                cut_median(ed, id, *out, new);
             }
             *apply = true;
         }
@@ -85,6 +94,7 @@ pub fn section(ui: &mut egui::Ui, ed: &Editor, id: i64, arms: &[f64], new: &mut 
                     new.turns.retain(|t| apart(t.out, *out) >= 20.0);
                     if island {
                         new.turns.push(TurnLane::island(*out));
+                        cut_median(ed, id, *out, new);
                     }
                     *apply = true;
                 }

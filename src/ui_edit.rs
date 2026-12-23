@@ -277,6 +277,8 @@ fn auto_switches(ui: &mut egui::Ui, ed: &mut Editor) {
             ui.add_space(2.0);
         };
         row(ui, &mut ed.auto_junctions, tr("Auto-Junction", "Авто-перекрёсток"), tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
+        let median = tr("Keep the median whole through new junctions", "Не разрывать разделительную полосу на новых перекрёстках");
+        row(ui, &mut ed.medians.keep, median, tr("The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties", "Разделительная полоса идёт мимо боковых улиц без разрыва: поперёк неё никто не поворачивает и не едет. Любой перекрёсток можно потом изменить в его свойствах"));
         row(ui, &mut ed.auto_adapt, tr("Auto-Adapt", "Авто-переход"), tr("Where roads of different width meet, a plate tapers one into the other", "Где встречаются дороги разной ширины, между ними плавный переход"));
         row(ui, &mut ed.auto_switches, tr("Auto-Switch", "Авто-стрелки"), tr("Branching a track off another makes a switch there", "Ответвление пути от другого создаёт стрелку"));
         row(ui, &mut ed.auto_terrain, tr("Auto-Terrain", "Авто-рельеф"), tr("What you build follows the ground: roads, paths and tracks take its height (off: they run level from where they start)", "Новое подстраивается под рельеф: дороги, пути и рельсы берут его высоту (выкл.: идут ровно от точки начала)"));
@@ -1331,6 +1333,30 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
     });
 }
 
+/// Which roads through the junction have their median run on.
+fn median_rows(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
+    let Some(roads) = ed.medians.view.as_ref().filter(|v| v.0 == id && !v.2.is_empty()).map(|v| v.2.clone()) else { return };
+    let mut set = None;
+    for r in &roads {
+        let mut on = r.on;
+        let mut text = tr("The median runs on through the junction", "Разделительная полоса идёт через перекрёсток").to_string();
+        if roads.len() > 1 {
+            // (which one: by its road type and the way it runs)
+            let name = r.file.rsplit(['\\', '/']).next().unwrap_or(&r.file).trim_end_matches(".sli");
+            text = format!("{text}: {name} ({:.0}°–{:.0}°)", r.outs.0, r.outs.1);
+        }
+        let resp = ui.add_enabled_ui(r.whole, |ui| check(ui, &mut on, text)).inner;
+        if resp.changed() {
+            set = Some((r.clone(), on));
+        }
+        resp.on_hover_text(tr("Off: the median ends at the junction and traffic crosses. On: it goes on whole, and nobody turns or drives across it", "Выкл.: полоса обрывается у перекрёстка, и машины проезжают поперёк. Вкл.: она идёт без разрыва, и поперёк неё никто не поворачивает и не едет")).on_disabled_hover_text(crate::junction::median::one_sided());
+    }
+    if let Some((r, on)) = set {
+        ed.set_median(k, id, &r, on);
+    }
+    ui.add_space(4.0);
+}
+
 /// The lights, crossings and lanes through of one of openMapper's junctions (it is made again
 /// with them).
 pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
@@ -1353,6 +1379,7 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64)
     let mut new = opts.clone();
     let mut apply = false;
     egui::Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
+        median_rows(ui, ed, k, id);
         if check(ui, &mut new.lights, tr("Traffic lights", "Светофоры")).changed() {
             apply = true;
         }

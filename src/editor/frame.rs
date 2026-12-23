@@ -126,6 +126,7 @@ impl Editor {
         self.learn(assets);
         self.multi_learn(assets);
         self.lane_links_tick(assets);
+        self.medians_tick(assets);
         if let Some((k, id, length, radius)) = self.shape_request.take() {
             self.set_spline_shape(assets, k, id, length, radius);
         }
@@ -150,6 +151,7 @@ impl Editor {
             self.pending_rebuild.clear();
             self.pending_options.clear();
             self.pending_arms.clear();
+            self.medians.asked.clear();
         }
         // (numbers typed or Shift changed: the road drawn follows at once)
         if self.replan && self.acts_as() == Tool::Roads {

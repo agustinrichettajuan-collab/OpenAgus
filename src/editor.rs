@@ -740,6 +740,8 @@ pub struct Editor {
     pub auto_terrain: bool,
     /// Where a new road meets or crosses another one, cut both and put a junction there.
     pub auto_junctions: bool,
+    /// Medians that run on through junctions.
+    pub medians: medians::Medians,
     /// While Auto-Junction is run over the map's own roads: places (a grid of 16 m cells) where
     /// the map's author made a junction of their own (AI paths laid through it), left as they are.
     pub(crate) aj_keep: Option<std::collections::HashSet<(i64, i64)>>,
@@ -1042,6 +1044,7 @@ impl Default for Editor {
             follow_ground: true,
             keep_ground_under_roads: true,
             auto_junctions: true,
+            medians: Default::default(),
             aj_keep: None,
             aj_area: None,
             aj_left: None,
@@ -2014,6 +2017,7 @@ mod frame;
 mod grab;
 mod junctions;
 mod lane_links;
+pub mod medians;
 mod road_type_junctions;
 mod objects;
 mod picking;
@@ -2045,6 +2049,8 @@ pub use streets::*;
 mod road_links_tests;
 #[cfg(test)]
 mod line236_tests;
+#[cfg(test)]
+mod median_tests;
 #[cfg(test)]
 mod node_tests;
 #[cfg(test)]

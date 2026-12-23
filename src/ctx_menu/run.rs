@@ -207,6 +207,11 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
                 }
             }
         }
+        Do::MedianThrough(k, id) => {
+            if let Some(a) = r.assets.as_deref_mut() {
+                ed.toggle_median(a, *k, *id);
+            }
+        }
         Do::JunctionsAgain => {
             if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) {
                 let made = ed.remake_junctions(a, g.truncate(), 60.0);

@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.1 - 2026-12-23
+
+### Added
+- A median can run on whole through a junction, turned on and off for each junction (its properties, right-click menu): the strip goes through with its own surfaces, ways across it are left out, crossings open a gap. Joint junctions have it for each road through them. "Keep the median whole through new junctions" does it for new ones (off by default).
+
+### Fixed
+- Joint junctions: turns from wide roads were a straight line with a sharp corner; they are bends now, and only as many lanes turn as the road turned into has.
+
 ## 0.5.0 - 2026-12-23
 
 ### Added

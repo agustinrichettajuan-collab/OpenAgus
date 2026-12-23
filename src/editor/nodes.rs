@@ -384,6 +384,11 @@ impl Editor {
         let Some(o) = doc.object(k, id) else { return false };
         let Some((abs, _)) = plate_helpers(&content, assets, &o.file) else { return false };
         let mut lines = merged::read(&omsi_cfg::resolve_path(&content, &o.file), doc.object_world(k, o, abs), o.rot[0]);
+        for (i, on) in self.medians.asked.get(&id).into_iter().flatten() {
+            if let Some(l) = lines.get_mut(*i) {
+                l.median = *on;
+            }
+        }
         let selected = self.selection().contains(&Sel::Object(k, id));
         // (a road that could not follow stands a little way off: its line goes to it)
         let mut held: Vec<(i64, bool)> = lines.iter().flat_map(|l| [(l.open[0], l.segs[0].start), (l.open[1], l.segs[l.segs.len() - 1].end())]).filter(|e| e.0).filter_map(|e| selection::free_end_at(doc, e.1)).map(|e| (e.1, e.2)).collect();

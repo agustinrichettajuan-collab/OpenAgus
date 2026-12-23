@@ -150,6 +150,8 @@ pub enum Do {
     JunctionHere,
     /// The junctions round the click taken apart and made again, together.
     JunctionsAgain,
+    /// The median of the road through this junction run on, or cut there.
+    MedianThrough(TileKey, i64),
     BayHere,
     SplineEditor(String),
     CopyProfile(String),
@@ -219,7 +221,7 @@ impl Do {
             Do::CompleteTo => Icon::Complete,
             Do::PolygonFromSplines => Icon::Line,
             Do::AiPathsObject => Icon::Route,
-            Do::JunctionHere | Do::JunctionsAgain => Icon::Junction,
+            Do::JunctionHere | Do::JunctionsAgain | Do::MedianThrough(..) => Icon::Junction,
             Do::BayHere => Icon::Bus,
             Do::SplineEditor(_) => Icon::Profile,
             Do::LineUp => Icon::LineUp,
@@ -294,6 +296,7 @@ impl Do {
             Do::PolygonFromSplines => tr("From the selected splines", "По выделенным сплайнам").into(),
             Do::AiPathsObject => tr("AI paths object from the splines", "Объект путей ИИ из сплайнов").into(),
             Do::JunctionHere => tr("Make a junction here", "Сделать перекрёсток здесь").into(),
+            Do::MedianThrough(..) => tr("Median through the junction: on or off", "Разделительная полоса через перекрёсток: вкл. или выкл.").into(),
             Do::JunctionsAgain => tr("Make the junctions round here again", "Перестроить перекрёстки вокруг").into(),
             Do::BayHere => tr("Bus bay here", "Автобусный карман здесь").into(),
             Do::SplineEditor(_) => tr("Spline editor…", "Редактор сплайнов…").into(),
@@ -402,6 +405,7 @@ impl Do {
             Do::PolygonFromSplines => tr("A flat polygon object inside the selected splines (a square, a car park)", "Плоский многоугольник внутри выделенных сплайнов (площадь, парковка)"),
             Do::AiPathsObject => tr("The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor", "Полосы выделенных сплайнов (невидимых сплайнов ИИ или целых дорог) становятся путями [path] отдельного объекта (куба ИИ), сохраняются как самостоятельный .sco и открываются в редакторе перекрёстков"),
             Do::JunctionHere => tr("Where roads meet or cross within 25 m of the click, a junction is made, as Auto-Junction makes them", "Где дороги встречаются или пересекаются в 25 м от клика, делается перекрёсток, как это делает авто-перекрёсток"),
+            Do::MedianThrough(..) => tr("Off: the median ends at the junction and traffic crosses. On: it goes on whole, and nobody turns or drives across it", "Выкл.: полоса обрывается у перекрёстка, и машины проезжают поперёк. Вкл.: она идёт без разрыва, и поперёк неё никто не поворачивает и не едет"),
             Do::JunctionsAgain => tr("openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost", "Перекрёстки openMapper в 60 м от клика строятся заново все вместе; слишком близкие друг к другу становятся одним. Светофоры и другие настройки прежних теряются"),
             Do::BayHere => tr("A bus bay on the side of the road that was clicked, with the bay settings of the Roads tool", "Автобусный карман с той стороны дороги, где был клик, с настройками кармана инструмента «Дороги»"),
             Do::SplineEditor(_) => tr("Edit this spline's .sli: its cross-section, textures and paths", "Править .sli этого сплайна: сечение, текстуры и пути"),
@@ -613,6 +617,9 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             if matches!(sel, Sel::Object(..)) {
                 v.push(ok(Do::CrossingEditor));
                 if f.file.as_deref().is_some_and(crate::editor::is_own_junction) {
+                    if let Sel::Object(k, id) = sel {
+                        v.push(on(Do::MedianThrough(k, id), if f.assets { None } else { Some(tr("The models are not loaded yet", "Модели ещё не загружены")) }));
+                    }
                     v.push(on(Do::JunctionsAgain, if f.assets { None } else { Some(tr("The models are not loaded yet", "Модели ещё не загружены")) }));
                 }
             }

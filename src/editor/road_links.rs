@@ -227,6 +227,7 @@ impl Editor {
             }
             let angle = |a: f64, b: f64| (roads::norm_deg(a - b + 180.0) - 180.0).abs();
             let pairs: Vec<(usize, usize, f64)> = (0..ends.len()).flat_map(|a| (a + 1..ends.len()).map(move |b| (a, b))).map(|(a, b)| (a, b, angle(ends[a].back, ends[b].back))).collect();
+            let medians = self.medians.clone();
             let Some(doc) = self.doc.as_mut() else { break };
             let corner = ends.iter().filter_map(|e| doc.spline(e.key, e.id)).map(|s| styles.get(&s.file).corner).fold(1.0f64, f64::max).clamp(0.5, 3.0);
             let r = crate::junction::radius_of_corners(&ends.iter().map(|e| e.half).collect::<Vec<_>>(), &pairs) * corner;
@@ -241,7 +242,7 @@ impl Editor {
             if arms.len() < 3 {
                 continue;
             }
-            let opts = style_options(doc, &styles, &arms, centre);
+            let opts = style_options(doc, assets, &medians, &styles, &arms, centre);
             match crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), centre, &arms, &opts) {
                 Ok(_) => {
                     made += 1;

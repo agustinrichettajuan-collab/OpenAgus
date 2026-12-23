@@ -342,6 +342,7 @@ impl Editor {
         for p in &mut opts.pulls {
             p.out = roads::norm_deg(p.out + o.rot[0]);
         }
+        opts.median = opts.median.map(|h| roads::norm_deg(h + o.rot[0]));
         // (a turning lane asked for or given up: its road cut back for the plate's approach, or
         // carried on again)
         let had = crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)).turns;

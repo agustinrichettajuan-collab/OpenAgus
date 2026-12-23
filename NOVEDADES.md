@@ -3,6 +3,25 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.4.1 - 2026-12-23
+
+### Nuevo
+- **Mover los cruces a mano**, inspirado en el mod Node Controller de Cities: Skylines. Elegí un cruce hecho por el editor y aparecen los círculos:
+  - **Círculo grande de color:** mueve toda la calle tal como está. Con Ctrl va solo a lo largo y con Mayús solo de costado.
+  - **Círculos chicos amarillos:** cada uno mueve una sola esquina, hacia adentro, hacia atrás o hacia el costado. Con doble clic vuelve a su lugar.
+  - **Círculo negro:** gira la punta de la calle. Con Mayús va de a 10° y con Ctrl de a 1°.
+- **Vista previa mientras arrastrás:** ves los cordones como van a quedar. Si se ponen rojos, no hay lugar y el cruce no cambia. En los cruces unidos se ve solo la calle que movés.
+- Las esquinas que moviste se mantienen si rehacés, movés o girás ese cruce.
+
+### Arreglado
+- Los autos que doblan siguen derecho hasta la esquina antes de girar, en vez de pasar por arriba del cordón, cuando las calles terminan a distinta distancia.
+- Una calle que se une a otra en ángulo cerrado ya no deja un bulto del otro lado.
+- Un cruce unido que movés o girás mantiene su forma.
+
+### A tener en cuenta
+- Las esquinas movidas se pierden si usás "Rehacer los cruces de esta zona", o si dibujás otra calle encima de un cruce unido.
+- Los cruces hechos en el editor de cruces complejos siguen con los círculos azules de antes.
+
 ## 0.4.0 - 2026-12-23
 
 ### Nuevo

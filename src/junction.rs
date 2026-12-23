@@ -19,7 +19,9 @@ use crate::doc::{tile_of, tile_origin, Document, TileKey};
 use crate::roads::{self, Seg};
 
 mod lanes_conn;
+pub mod corners;
 pub mod merged;
+pub use corners::{Pull, Shift};
 mod signals;
 mod turn_lane;
 pub use lanes_conn::{lane_curve, lane_view, LaneView, Link};
@@ -178,11 +180,13 @@ pub struct Options {
     pub mid_crossing: bool,
     /// The arms with a turning lane before the junction, or a median ending as an island.
     pub turns: Vec<TurnLane>,
+    /// The corners moved by hand (see [`corners`]).
+    pub pulls: Vec<Pull>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new() }
+        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new() }
     }
 }
 
@@ -201,7 +205,7 @@ impl Options {
         let plan = self.plan.as_ref().map(|p| p.words()).unwrap_or_default();
         let piece = if self.mid_crossing { " piece=1" } else { "" };
         let turns = if self.turns.is_empty() { String::new() } else { turn_lane::words(&self.turns) };
-        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}", self.lights as i32, self.main_green, self.side_green, c.join(","))
+        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
     }
 
     /// The options written in a junction's `.sco` text (defaults when none are).
@@ -222,6 +226,7 @@ impl Options {
                 "plan" => o.plan = crate::signal_plan::Choice::read(v),
                 "piece" => o.mid_crossing = v == "1",
                 "turns" => o.turns = turn_lane::read(v),
+                "pulls" => o.pulls = corners::read(v),
                 _ => {}
             }
         }
@@ -405,6 +410,33 @@ fn corner_footways(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], centre: DVec
     out
 }
 
+/// A turn between two roads one of which ends further from the corner than the other (moved, or
+/// a corner of it drawn out): straight on from the further one, and round where the nearer one
+/// ends. Turned all the way from end to end, it ran over the kerb between them.
+fn turn_in(p: DVec2, hp: f64, q: DVec2, hq: f64) -> Option<Vec<Seg>> {
+    let (d, e) = (roads::dir(hp), roads::dir(hq));
+    let cross = d.perp_dot(e);
+    if cross.abs() < 0.17 {
+        return None;
+    }
+    // (p + d·u = q - e·v)
+    let (u, v) = ((q - p).perp_dot(e) / cross, d.perp_dot(q - p) / cross);
+    if u < 0.5 || v < 0.5 || (u - v).abs() < 1.0 {
+        return None;
+    }
+    let t = u.min(v);
+    let arc = roads::arc_to_any(p + d * (u - t), hp, q - e * (v - t)).filter(|s| s.radius.abs() >= 3.0 && s.length / s.radius.abs() < 2.8)?;
+    let mut out = Vec::new();
+    if u - t > 0.05 {
+        out.push(Seg { start: p, heading: roads::norm_deg(hp), length: u - t, radius: 0.0 });
+    }
+    out.push(arc);
+    if v - t > 0.05 {
+        out.push(Seg { start: q - e * (v - t), heading: roads::norm_deg(hq), length: v - t, radius: 0.0 });
+    }
+    Some(out)
+}
+
 /// The paths of one way through the junction, from lane end `a` to lane end `b`: a biarc
 /// (straight where none fits), its height evened out between them, the light on its first
 /// piece (where traffic waits).
@@ -412,7 +444,7 @@ fn way(a: &LaneEnd, b: &LaneEnd, centre: DVec3, blinker: i32, light: Option<usiz
     let c2 = centre.truncate();
     let pa = a.pos.truncate() - c2;
     let pb = b.pos.truncate() - c2;
-    let Some(segs) = roads::biarc(pa, a.flow, pb, b.flow).or_else(|| roads::straight(pa, pb).map(|s| vec![s])) else { return Vec::new() };
+    let Some(segs) = turn_in(pa, a.flow, pb, b.flow).or_else(|| roads::biarc(pa, a.flow, pb, b.flow)).or_else(|| roads::straight(pa, pb).map(|s| vec![s])) else { return Vec::new() };
     let total: f64 = segs.iter().map(|s| s.length).sum::<f64>().max(0.01);
     let mut acc = 0.0;
     let mut out = Vec::new();
@@ -551,6 +583,8 @@ struct ArmGeo {
     /// How high the roadway's surface lies over the spline's own height (m): the profile a
     /// lane runs on, where roads are drawn above the line they are laid along.
     road_z: f64,
+    /// Its corners moved by hand: the right one and the left one, as seen looking out.
+    pull: [Shift; 2],
 }
 
 fn arm_geometry(doc: &Document, assets: &mut Assets, a: &Arm) -> Option<ArmGeo> {
@@ -671,7 +705,7 @@ fn arm_geo_of(model: &SplineModel, mirrored: bool, at_end: bool, end: DVec3, out
             z
         })
         .unwrap_or(0.0);
-    ArmGeo { end, out, right_w, left_w, right, left, v0, vdir, road_tex, road_z }
+    ArmGeo { end, out, right_w, left_w, right, left, v0, vdir, road_tex, road_z, pull: Default::default() }
 }
 
 /// The kerb from one arm's left edge to the next arm's right edge.
@@ -824,7 +858,7 @@ fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, peri
         // the kerb from this arm's left kerb line round to the next arm's right one
         let from = l_pt;
         let to = b.end.truncate() + roads::right(b.out) * b.right_w;
-        let segs = kerb_round(from, a.out, to, b.out);
+        let segs = corners::kerb(from, a, to, b);
         let total: f64 = segs.iter().map(|s| s.length).sum();
         if total < 0.05 {
             continue;
@@ -1462,9 +1496,20 @@ pub fn corner_room(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64)
     corner_room_at_least(doc, assets, arms, most, 0.0)
 }
 
+/// As `corner_room`, the corners moved by hand (`pulls`) left as they are.
+pub fn corner_room_but(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64, pulls: &[Pull]) -> Vec<f64> {
+    corner_room_of(doc, assets, arms, most, 0.0, pulls)
+}
+
 /// As `corner_room`, every corner rounded off at least `least` m (a street corner's kerb).
 pub fn corner_room_at_least(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64, least: f64) -> Vec<f64> {
+    corner_room_of(doc, assets, arms, most, least, &[])
+}
+
+fn corner_room_of(doc: &Document, assets: &mut Assets, arms: &[Arm], most: f64, least: f64, pulls: &[Pull]) -> Vec<f64> {
     let geo: Vec<Option<ArmGeo>> = arms.iter().map(|a| arm_geometry(doc, assets, a)).collect();
+    let outs: Vec<f64> = geo.iter().map(|g| g.as_ref().map(|g| g.out).unwrap_or(f64::NAN)).collect();
+    let moved = corners::by_arm(&outs, pulls);
     let mut extra = vec![0.0f64; arms.len()];
     let mut order: Vec<usize> = (0..arms.len()).filter(|i| geo[*i].is_some()).collect();
     if order.len() < 3 {
@@ -1475,6 +1520,9 @@ pub fn corner_room_at_least(doc: &Document, assets: &mut Assets, arms: &[Arm], m
     let reach = |v: &[SideProfile]| v.iter().flat_map(|p| p.points.iter()).map(|q| q.0).fold(0.0, f64::max);
     for k in 0..order.len() {
         let (i, j) = (order[k], order[(k + 1) % order.len()]);
+        if moved[i][1].is_some() || moved[j][0].is_some() {
+            continue;
+        }
         let (a, b) = (geo[i].as_ref().unwrap(), geo[j].as_ref().unwrap());
         // (the kerb lines of the corner, as `kerb_round` carries them in)
         let (da, db) = (roads::dir(a.out), roads::dir(b.out));
@@ -2107,7 +2155,7 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     let files: Vec<String> = arms.iter().map(|a| doc.spline(a.key, a.id).map(|s| s.file.clone()).unwrap_or_default()).collect();
     // (arms named by their heading on the map keep it: crossings, signs set by hand, ways chosen,
     // turning lanes)
-    let mut plate = plate_frame(&geo, &files, &lanes, centre, !opts.crossings.is_empty() || !opts.signs.is_empty() || opts.lanes.is_some() || !opts.turns.is_empty());
+    let mut plate = plate_frame(&geo, &files, &lanes, centre, !opts.crossings.is_empty() || !opts.signs.is_empty() || opts.lanes.is_some() || !opts.turns.is_empty() || !opts.pulls.is_empty());
     // (the arms as their roads end: who goes first is theirs, not a turning lane's)
     let plain = plate.arms.clone();
     // (turning lanes and islands: the plate reaching out along those arms to where their roads end)
@@ -2115,6 +2163,7 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     // (ways chosen by hand: found again on the arms as they are now, and kept as found)
     let (mut fitted, chosen) = lanes_conn::fit(opts, &plate);
     fitted.turns = turns;
+    fitted.pulls = corners::set(&mut plate, &opts.pulls);
     let opts = &fitted;
     let plate_lights: Vec<Option<usize>> = if opts.lights && arms.len() >= 3 {
         let outs: Vec<f64> = plate.arms.iter().map(|g| g.out).collect();

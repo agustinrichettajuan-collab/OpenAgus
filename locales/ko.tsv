@@ -4477,6 +4477,13 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+There is no room for that: the kerbs or the lanes would run over each other	공간이 부족합니다. 연석이나 차로가 서로 겹치게 됩니다
+Turn a road at the junction	교차로에서 도로 돌리기
+Move a corner of the junction	교차로 모서리 옮기기
+The road is too short to be cut back for that corner	그 모서리에 맞게 줄이기에는 도로가 너무 짧습니다
+Drag: moves the whole road, as it is. Ctrl: along it only, Shift: sideways only	끌기: 도로 전체를 그대로 옮깁니다. Ctrl: 길이 방향만, Shift: 옆으로만
+Drag: turns the road's end. Shift: by 10°, Ctrl: by 1°	끌기: 도로 끝을 돌립니다. Shift: 10°씩, Ctrl: 1°씩
+Drag: moves this corner by itself. Double click: puts it back	끌기: 이 모서리만 옮깁니다. 두 번 클릭: 원래 자리로
 Bus bay here	여기에 버스 베이
 Copy its profile	프로필 복사
 Same east	동쪽 맞추기

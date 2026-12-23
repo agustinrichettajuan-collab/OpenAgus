@@ -2021,6 +2021,7 @@ pub mod preset_tool;
 pub mod multi_tool;
 mod ring;
 mod road_edits;
+pub(crate) mod nodes;
 mod replan;
 mod road_links;
 mod road_modes;
@@ -2044,6 +2045,8 @@ pub use streets::*;
 mod road_links_tests;
 #[cfg(test)]
 mod line236_tests;
+#[cfg(test)]
+mod node_tests;
 #[cfg(test)]
 mod road_modes_tests;
 #[cfg(test)]

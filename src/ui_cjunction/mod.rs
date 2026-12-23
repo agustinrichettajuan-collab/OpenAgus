@@ -107,6 +107,9 @@ pub struct ComplexJunctions {
     picking: Option<Pick>,
     start: Option<Start>,
     map_drag: Option<nodes::NodeDrag>,
+    /// The last click on a junction's corner handle (when, the junction, its road, its right
+    /// corner), for a double click.
+    corner_click: Option<(std::time::Instant, i64, usize, bool)>,
     /// Checks without a person: arms to give a new junction, and build it at once.
     script_arms: Option<Vec<f64>>,
     script_build: bool,
@@ -158,6 +161,7 @@ impl Default for ComplexJunctions {
             picking: None,
             start: None,
             map_drag: None,
+            corner_click: None,
             script_arms: None,
             script_build: false,
             sel: Selection::new(),

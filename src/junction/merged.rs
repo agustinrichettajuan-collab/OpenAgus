@@ -24,6 +24,9 @@ pub struct Line {
     pub arms: [Option<Arm>; 2],
     /// It had one there (as read from the file, where the roads themselves are not known).
     pub open: [bool; 2],
+    /// The corners moved by hand at its start and end: the right one and the left one, as seen
+    /// looking out from the junction.
+    pub pulls: [[Shift; 2]; 2],
 }
 
 struct Band {
@@ -35,6 +38,9 @@ struct Band {
     right: f64,
     geo: ArmGeo,
     open: [bool; 2],
+    pulls: [[Shift; 2]; 2],
+    /// Where it ends on another road: a point there, and the way to that road's far side.
+    behind: [Option<(DVec2, DVec2)>; 2],
 }
 
 impl Band {
@@ -58,10 +64,25 @@ impl Band {
             }
         }
         let (_, s, past, x) = best;
-        let edge = if x >= 0.0 { x - self.right } else { -x - self.left };
+        // (a road ending on another is gone beyond that road's middle: its end's corner would
+        // stick out on the far side)
+        let fade: f64 = self.behind.iter().flatten().map(|(q, n)| ROUND * ((p - *q).dot(*n) * 0.5).clamp(0.0, 1.0)).sum();
+        let edge = fade - self.widened(s, x >= 0.0) + if x >= 0.0 { x - self.right } else { -x - self.left };
         // (an open end is cut off square by the mesh; for the kerbs' shape the road goes on)
         let open = if s < self.len * 0.5 { self.open[0] } else { self.open[1] };
         (if past > 0.0 && (!open || past > 8.0) { edge.max(past) } else { edge }, s, x >= 0.0)
+    }
+
+    /// How much wider a corner moved by hand makes it on that side: out to where the corner was
+    /// put, and back again.
+    fn widened(&self, s: f64, right: bool) -> f64 {
+        let part = |d: f64, by: Shift| {
+            let l = by.along.max(1.0);
+            let t = if d < l { d / l } else { 2.0 - d / l }.clamp(0.0, 1.0);
+            by.across * t * t * (3.0 - 2.0 * t)
+        };
+        // (looking out from its start, the line's right is on the left)
+        part(s, self.pulls[0][usize::from(right)]) + part(self.len - s, self.pulls[1][usize::from(!right)])
     }
 
     fn height(&self, s: f64) -> f64 {
@@ -274,7 +295,8 @@ fn surface(bands: &[Band], arms: &[ArmGeo], core: Option<PathBuf>, period: f64, 
     let (fwd, side) = (roads::dir(along), roads::right(along));
     let reach = |v: &[SideProfile]| v.iter().flat_map(|p| p.points.iter()).map(|q| q.0).fold(0.0, f64::max);
     let most = bands.iter().map(|b| reach(&b.geo.left).max(reach(&b.geo.right))).fold(0.0, f64::max);
-    let wide = bands.iter().map(|b| b.left.max(b.right)).fold(0.0, f64::max) + most + 1.0;
+    let out = bands.iter().flat_map(|b| b.pulls.iter().flatten()).map(|p| p.across).fold(0.0, f64::max);
+    let wide = bands.iter().map(|b| b.left.max(b.right)).fold(0.0, f64::max) + most + out + 1.0;
     let (mut lo, mut hi) = (DVec2::splat(f64::MAX), DVec2::splat(f64::MIN));
     for p in bands.iter().flat_map(|b| &b.pts) {
         lo = lo.min(p.0 - DVec2::splat(wide));
@@ -454,7 +476,7 @@ fn band(assets: &mut Assets, l: &Line) -> Option<(Band, Vec<Lane>)> {
             lanes.push(Lane { way: -1.0, ..lane });
         }
     }
-    (pts.len() >= 2).then(|| (Band { pts, len: at, z: l.z, left: geo.left_w, right: geo.right_w, geo, open: l.open }, lanes))
+    (pts.len() >= 2).then(|| (Band { pts, len: at, z: l.z, left: geo.left_w, right: geo.right_w, geo, open: l.open, pulls: l.pulls, behind: [None; 2] }, lanes))
 }
 
 /// The roads a junction's file was made of, about its own middle; asked for at every move of the
@@ -513,7 +535,10 @@ pub fn remember(path: &Path, at: DVec3, turn: f64, lines: &[Line]) {
 
 fn written(l: &Line, tag: &str) -> String {
     let segs: Vec<String> = l.segs.iter().map(|s| format!("{:.4},{:.4},{:.5},{:.4},{:.4}", s.start.x, s.start.y, s.heading, s.length, s.radius)).collect();
-    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";"))
+    // (only a road with a corner moved says so)
+    let p: Vec<String> = l.pulls.iter().flatten().map(|p| format!("{:.3},{:.3}", p.along, p.across)).collect();
+    let pulls = if l.pulls.iter().flatten().all(|p| p.is_none()) { String::new() } else { format!("|{}", p.join(",")) };
+    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}{pulls}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";"))
 }
 
 fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
@@ -522,7 +547,7 @@ fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
     let mut out = Vec::new();
     for l in text.lines().filter_map(|l| l.trim().strip_prefix(tag)) {
         let f: Vec<&str> = l.trim().split('|').collect();
-        let [file, flags, z, segs] = f[..] else { continue };
+        let (Some([file, flags, z, segs]), pulled) = (f.get(..4).and_then(|f| <[&str; 4]>::try_from(f).ok()), f.get(4)) else { continue };
         let num = |s: &str| -> Vec<f64> { s.split(',').filter_map(|v| v.parse().ok()).collect() };
         let (flags, z) = (num(flags), num(z));
         let segs: Vec<Seg> = segs
@@ -532,8 +557,14 @@ fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
                 _ => None,
             })
             .collect();
+        let mut pulls = [[Shift::default(); 2]; 2];
+        for (i, v) in pulled.map(|p| num(p)).unwrap_or_default().chunks(2).take(4).enumerate() {
+            if let [along, across] = *v {
+                pulls[i / 2][i % 2] = Shift { along, across };
+            }
+        }
         if flags.len() == 3 && z.len() == 2 && !segs.is_empty() {
-            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0] });
+            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0], pulls });
         }
     }
     out
@@ -552,7 +583,12 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
         g.end -= centre;
     }
     let local: Vec<Line> = lines.iter().map(|l| Line { segs: l.segs.iter().map(|s| Seg { start: s.start - c2, ..*s }).collect(), z: (l.z.0 - centre.z, l.z.1 - centre.z), open: [l.arms[0].is_some(), l.arms[1].is_some()], ..l.clone() }).collect();
-    let (bands, lanes): (Vec<Band>, Vec<Vec<Lane>>) = local.iter().map(|l| band(assets, l)).collect::<Option<Vec<_>>>().ok_or_else(|| anyhow::anyhow!("a road type is not loaded"))?.into_iter().unzip();
+    let (mut bands, lanes): (Vec<Band>, Vec<Vec<Lane>>) = local.iter().map(|l| band(assets, l)).collect::<Option<Vec<_>>>().ok_or_else(|| anyhow::anyhow!("a road type is not loaded"))?.into_iter().unzip();
+    for i in 0..bands.len() {
+        for e in (0..2).filter(|e| !local[i].open[*e]) {
+            bands[i].behind[e] = far_side(&bands, i, e);
+        }
+    }
     let id = doc.new_id();
     let folder = folder_name(doc);
     let sco_root = std::fs::read_dir(content)?.flatten().map(|e| e.path()).find(|p| p.is_dir() && p.file_name().is_some_and(|f| f.to_string_lossy().eq_ignore_ascii_case("sceneryobjects"))).unwrap_or_else(|| content.join("Sceneryobjects"));
@@ -608,4 +644,28 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
     t.tile.objects.push(MapObject { file: format!("Sceneryobjects\\openMapper\\{folder}\\{name}.sco"), id, pos: [centre.x - org.x, centre.y - org.y, centre.z], rot: [0.0; 3], rules, ..Default::default() });
     t.touch_content();
     Ok(id)
+}
+
+/// A road ending on another of them: the point there, and the way across to the other's far side.
+fn far_side(bands: &[Band], i: usize, e: usize) -> Option<(DVec2, DVec2)> {
+    let pts = &bands[i].pts;
+    let (p, h) = if e == 0 { (pts[0].0, pts[0].1) } else { (pts[pts.len() - 1].0, pts[pts.len() - 1].1 + 180.0) };
+    let (d, way) = bands
+        .iter()
+        .enumerate()
+        .filter(|(j, _)| *j != i)
+        .flat_map(|(_, b)| b.pts.windows(2))
+        .map(|w| (roads::dist_to_segment(p, w[0].0, w[1].0), (w[1].0 - w[0].0).normalize_or_zero()))
+        .min_by(|a, b| a.0.total_cmp(&b.0))?;
+    let n = way.perp();
+    let off = roads::dir(h).dot(n);
+    (d < 3.0 && off.abs() > 0.05).then(|| (p, n * -off.signum()))
+}
+
+/// How far in from an open end of a line the next meeting of roads lies (m).
+pub fn free_run(assets: &mut Assets, lines: &[Line], line: usize, end: usize) -> Option<f64> {
+    let bands: Vec<Band> = lines.iter().map(|l| band(assets, l).map(|b| b.0)).collect::<Option<_>>()?;
+    let len = bands.get(line)?.len;
+    let d = |s: f64| if end == 0 { s } else { len - s };
+    Some(meetings(&bands).iter().flatten().filter(|m| m.0 == line).map(|m| d(m.1)).fold(len, f64::min))
 }

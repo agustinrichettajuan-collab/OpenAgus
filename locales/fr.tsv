@@ -4475,6 +4475,13 @@ Make a junction here	Créer un carrefour ici
 Make the junctions round here again	Refaire les carrefours de cette zone
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Les carrefours d'openMapper à moins de 60 m du clic sont refaits tous ensemble ; ceux trop proches les uns des autres n'en font plus qu'un. Les feux et autres réglages des anciens sont perdus
 Junctions made again	Carrefours refaits
+There is no room for that: the kerbs or the lanes would run over each other	Il n'y a pas la place : les bordures ou les voies se chevaucheraient
+Turn a road at the junction	Tourner une route au carrefour
+Move a corner of the junction	Déplacer un coin du carrefour
+The road is too short to be cut back for that corner	La route est trop courte pour être raccourcie pour ce coin
+Drag: moves the whole road, as it is. Ctrl: along it only, Shift: sideways only	Glisser : déplace toute la route telle quelle. Ctrl : seulement en long, Maj : seulement de côté
+Drag: turns the road's end. Shift: by 10°, Ctrl: by 1°	Glisser : tourne le bout de la route. Maj : par 10°, Ctrl : par 1°
+Drag: moves this corner by itself. Double click: puts it back	Glisser : déplace seulement ce coin. Double-clic : le remet en place
 Bus bay here	Arrêt de bus en encoche ici
 Copy its profile	Copier son profil
 Same east	Même est

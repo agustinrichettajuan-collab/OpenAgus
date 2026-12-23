@@ -621,7 +621,7 @@ impl Editor {
             }
             let arm = |s: Option<Side>| s.map(|s| crate::junction::Arm { key: s.0, id: s.1, at_end: s.2 });
             let arms = [arm(out[0]), arm(out[1])];
-            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms });
+            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms, pulls: Default::default() });
         }
         match merged::make(doc, assets, content, asphalt.as_deref(), &lines) {
             Ok(_) => {
@@ -837,6 +837,10 @@ impl Editor {
             }
             self.history.touch_global(doc);
         }
+        let k = self.doc.as_ref().and_then(|d| d.tiles.iter().find(|(_, t)| t.tile.objects.iter().any(|o| o.id == id)).map(|(k, _)| *k));
+        if k.is_some_and(|k| !self.pending_arms.contains_key(&id) && self.merged_again(assets, k, id)) {
+            return;
+        }
         if self.dissolve(assets, id) {
             let places: Vec<DVec2> = ends.iter().map(|e| (*e + at) * 0.5).chain([at]).chain(ends.iter().copied()).collect();
             self.join_together(assets, &places, 18.0);
@@ -954,7 +958,7 @@ pub(super) fn roads_through(doc: &Document, through: &[[(Option<Side>, f64); 2]]
         }
         let z = |s: Side| crate::roundabout::back_along(doc, s, 0.0).map(|p| p.0.z).unwrap_or(0.0);
         let h = a.or(b).map(|x| z(x.0)).unwrap_or(0.0);
-        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()] });
+        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()], pulls: Default::default() });
     };
     for [a, b] in through {
         one(a.0.map(|s| (s, a.1)), b.0.map(|s| (s, b.1)));

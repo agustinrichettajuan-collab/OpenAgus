@@ -4473,6 +4473,13 @@ Make a junction here	在此创建路口
 Make the junctions round here again	重建此处附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	点击处 60 m 范围内由 openMapper 创建的路口会一起重建；彼此太近的会合并为一个。旧路口的红绿灯和其他设置将丢失
 Junctions made again	已重建路口
+There is no room for that: the kerbs or the lanes would run over each other	空间不够：路缘或车道会互相重叠
+Turn a road at the junction	转动路口的道路
+Move a corner of the junction	移动路口的拐角
+The road is too short to be cut back for that corner	道路太短，无法为该拐角缩短
+Drag: moves the whole road, as it is. Ctrl: along it only, Shift: sideways only	拖动：整条道路原样移动。Ctrl：仅沿道路方向，Shift：仅向侧面
+Drag: turns the road's end. Shift: by 10°, Ctrl: by 1°	拖动：转动道路末端。Shift：每次 10°，Ctrl：每次 1°
+Drag: moves this corner by itself. Double click: puts it back	拖动：只移动这个拐角。双击：放回原位
 Bus bay here	此处建巴士港湾
 Copy its profile	复制其断面
 Same east	东向对齐

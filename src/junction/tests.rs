@@ -588,6 +588,7 @@ fn a_junction_mesh_reads_back_through_openomsi() {
         left_w: 3.5,
         right: vec![SideProfile { texture: None, points: vec![(0.0, 0.0, 0.0, 0.2), (0.0, 0.15, 0.1, 0.2), (2.0, 0.15, 0.5, 0.2)] }],
         left: vec![SideProfile { texture: None, points: vec![(0.0, 0.0, 0.0, 0.2), (0.0, 0.15, 0.1, 0.2), (2.0, 0.15, 0.5, 0.2)] }],
+        pull: Default::default(),
         v0: 0.0,
         vdir: 1.0,
         road_tex: None,

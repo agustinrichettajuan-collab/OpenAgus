@@ -4477,6 +4477,13 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+There is no room for that: the kerbs or the lanes would run over each other	ไม่มีที่พอ: ขอบทางหรือช่องทางจะทับกัน
+Turn a road at the junction	หมุนถนนที่ทางแยก
+Move a corner of the junction	ย้ายมุมของทางแยก
+The road is too short to be cut back for that corner	ถนนสั้นเกินกว่าจะตัดให้พอดีกับมุมนั้น
+Drag: moves the whole road, as it is. Ctrl: along it only, Shift: sideways only	ลาก: ย้ายถนนทั้งเส้นตามเดิม Ctrl: ตามแนวถนนเท่านั้น Shift: ด้านข้างเท่านั้น
+Drag: turns the road's end. Shift: by 10°, Ctrl: by 1°	ลาก: หมุนปลายถนน Shift: ครั้งละ 10° Ctrl: ครั้งละ 1°
+Drag: moves this corner by itself. Double click: puts it back	ลาก: ย้ายเฉพาะมุมนี้ ดับเบิลคลิก: คืนที่เดิม
 Bus bay here	ช่องจอดรถบัสที่นี่
 Copy its profile	คัดลอกโปรไฟล์
 Same east	ตะวันออกเท่ากัน

@@ -338,6 +338,10 @@ impl Editor {
             }
         }
         let mut opts = self.pending_options.remove(&id).unwrap_or_else(|| crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)));
+        // (the corners moved by hand are kept under their roads' headings, which turned with it)
+        for p in &mut opts.pulls {
+            p.out = roads::norm_deg(p.out + o.rot[0]);
+        }
         // (a turning lane asked for or given up: its road cut back for the plate's approach, or
         // carried on again)
         let had = crate::junction::Options::read(&omsi_cfg::resolve_path(&content, &o.file)).turns;
@@ -376,14 +380,19 @@ impl Editor {
         // (a few times over: an arm cut back can bring the kerb lines of its other corner to
         // meet inside the plate, where before they met beyond it)
         for _ in 0..(if arms.len() >= 3 { 4 } else { 0 }) {
-            let extra = crate::junction::corner_room(doc, assets, &arms, 30.0);
+            let extra = crate::junction::corner_room_but(doc, assets, &arms, 30.0, &opts.pulls);
+            let outs: Vec<f64> = arms.iter().map(|a| crate::junction::corners::mouth(doc, assets, a).map(|m| m.out).unwrap_or(f64::NAN)).collect();
             let mut cut = false;
-            for (a, e) in arms.iter_mut().zip(extra) {
+            for ((a, e), out) in arms.iter_mut().zip(extra).zip(outs) {
                 let e = e.min(reach_along(doc, a.key, a.id, a.at_end) - 3.0);
                 if e > 0.05 {
                     if let Some(x) = doc.trim(a.key, a.id, a.at_end, e) {
                         *a = crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 };
                         cut = true;
+                        // (its corners moved by hand stay where they are)
+                        for p in opts.pulls.iter_mut().filter(|p| e > 0.5 && roads::signed_deg(p.out - out).abs() < 0.5) {
+                            p.by.along += e;
+                        }
                     }
                 }
             }
@@ -505,33 +514,14 @@ impl Editor {
 }
 
 impl Editor {
+    /// The road ends of the selected junction drawn in the complex junction editor (see
+    /// `road_nodes` for openMapper's own).
     pub(crate) fn junction_nodes(&self) -> Vec<selection::Arm> {
         let Some(Sel::Object(k, id)) = self.selected else { return vec![] };
         let Some(doc) = self.doc.as_ref() else { return vec![] };
         let Some(o) = doc.object(k, id) else { return vec![] };
-        if !is_own_junction(&o.file) && !crate::cjunction::is_creator_object(&o.file) { return vec![] }
+        if !crate::cjunction::is_creator_object(&o.file) { return vec![] }
         let Some((abs, h)) = self.known_helpers.get(&o.file.to_lowercase()) else { return vec![] };
         selection::arms_of(doc, &selection::helper_points(doc, k, id, *abs, h))
-    }
-
-    pub(crate) fn move_plate_node(&mut self, assets: &mut Assets, id: i64, arm: selection::Arm, delta: DVec2) -> Result<(), String> {
-        let fail = tr("Could not reconnect the junction", "Не удалось соединить дороги с перекрёстком");
-        let doc = self.doc.as_ref().ok_or(fail)?;
-        let plan = selection::carry_plans(doc, &[arm], DVec2::ZERO, 0., delta, 0., &|_| false).pop().ok_or(fail)??;
-        let original = self.selected;
-        self.history.begin(tr("Move junction node", "Перемещение узла перекрёстка"));
-        self.apply_plan(&plan);
-        if let Some((key, sid, at_end)) = self.doc.as_ref().and_then(|d| selection::free_end_at(d, arm.pos.truncate()+delta)) {
-            self.pending_arms.entry(id).or_default().push(crate::junction::Arm {key, id:sid, at_end});
-            self.rebuild_junction(assets, id);
-            self.pending_arms.remove(&id);
-            if matches!(self.selected, Some(Sel::Object(_, new)) if new != id) {
-                self.history.commit();
-                return Ok(());
-            }
-        }
-        if let Some(doc) = self.doc.as_mut() { self.history.rollback(doc); }
-        self.select(original);
-        Err(fail.into())
     }
 }

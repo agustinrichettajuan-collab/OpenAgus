@@ -4,6 +4,23 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.4.1 - 2026-12-23
+
+### Added
+- Select one of openMapper's junctions to move its roads and corners on the map. The big circle
+  moves a road whole, its corners with it (Ctrl: along it only, Shift: sideways only). A small
+  circle moves one corner by itself, on into the junction, back or out to the side; a double click
+  puts it back. The black circle turns the road's end (Shift: by 10 degrees, Ctrl: by 1). The kerbs
+  are shown as they will lie while dragging, in red where there is no room. Corners stay where they
+  were put when the junction is built again, moved or turned.
+
+### Fixed
+- Turning lanes at a junction whose roads end at different distances go straight on to the corner
+  before they turn, instead of cutting over the kerb.
+- A road joining another at a sharp angle no longer leaves a bump on that road's far side.
+- A junction made of several roads that is moved or turned keeps its shape, and is not lost when
+  one of its roads cannot follow all the way.
+
 ## 0.4.0 - 2026-12-23
 
 ### Added

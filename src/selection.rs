@@ -540,18 +540,23 @@ pub fn helper_points(doc: &Document, k: TileKey, id: i64, abs: bool, helpers: &[
 
 /// The free spline end (not linked on) nearest `p` within 0.6 m: (tile, spline, at its end).
 pub fn free_end_at(doc: &Document, p: DVec2) -> Option<(TileKey, i64, bool)> {
+    free_end_within(doc, p, 0.6)
+}
+
+/// The same within `r` metres.
+pub fn free_end_within(doc: &Document, p: DVec2, r: f64) -> Option<(TileKey, i64, bool)> {
     let mut best: Option<(f64, (TileKey, i64, bool))> = None;
     for (k, t) in &doc.tiles {
         let org = tile_origin(*k);
         for s in t.tile.splines.iter().filter(|s| !s.deleted && (s.prev_id == 0 || s.next_id == 0)) {
             let start = DVec2::new(org.x + s.pos[0], org.y + s.pos[1]);
-            if (start - p).length() > s.length + 1.0 {
+            if (start - p).length() > s.length + r + 0.4 {
                 continue;
             }
             let c = omsi_geometry::SplineCurve::from_map(s, org);
             for (free, q, at_end) in [(s.prev_id == 0, c.point_at(0.0), false), (s.next_id == 0, c.end_point(), true)] {
                 let d = (q.truncate() - p).length();
-                if free && d < 0.6 && best.map(|b| d < b.0).unwrap_or(true) {
+                if free && d < r && best.map(|b| d < b.0).unwrap_or(true) {
                     best = Some((d, (*k, s.id, at_end)));
                 }
             }

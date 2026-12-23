@@ -4472,6 +4472,13 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+There is no room for that: the kerbs or the lanes would run over each other	位置不足：路緣或行車線會互相重疊
+Turn a road at the junction	轉動路口的道路
+Move a corner of the junction	移動路口的角位
+The road is too short to be cut back for that corner	道路太短，無法為該角位縮短
+Drag: moves the whole road, as it is. Ctrl: along it only, Shift: sideways only	拖動：整條道路原樣移動。Ctrl：只沿道路方向，Shift：只向側面
+Drag: turns the road's end. Shift: by 10°, Ctrl: by 1°	拖動：轉動道路末端。Shift：每次 10°，Ctrl：每次 1°
+Drag: moves this corner by itself. Double click: puts it back	拖動：只移動這個角位。按兩下：放回原位
 Bus bay here	此處建巴士灣
 Copy its profile	複製其斷面
 Same east	東向對齊

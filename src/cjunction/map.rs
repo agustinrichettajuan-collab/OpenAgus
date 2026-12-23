@@ -972,8 +972,8 @@ mod tests {
         let from = nodes[3].pos;
         let to = from + ((from.truncate() - c).normalize() * 3.0 + DVec2::X).extend(0.);
         let mut cj = crate::ui_cjunction::ComplexJunctions::default();
-        assert!(cj.begin_node(&ed, &cam, view, screen(from)));
-        assert!(cj.finish_node(&mut ed, &cam, view, screen(to), Some(&roots), Some(&mut assets)));
+        assert!(cj.begin_node(&ed, Some(&mut assets), &cam, view, screen(from)));
+        assert!(cj.finish_node(&mut ed, &cam, view, screen(to), Some(&roots), Some(&mut assets), (false, false)));
         let Some(crate::doc::Sel::Object(k2, id2)) = ed.selected else { panic!("lost selection") };
         let moved = Draft::open(ed.doc.as_ref().unwrap(), &roots, k2, id2).unwrap();
         assert!(moved.ends().iter().any(|p| p.distance(to) < 0.1), "{:?} -> {to:?}", moved.ends());

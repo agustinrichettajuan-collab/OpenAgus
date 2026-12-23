@@ -142,6 +142,11 @@ pub(super) fn plate_beside(doc: &Document, assets: &mut Assets, content: &Path, 
     if len >= back + SHORTEST_BETWEEN_JUNCTIONS {
         return None;
     }
+    plate_ending_at(doc, assets, content, far)
+}
+
+/// The one of openMapper's junctions that has an arm's edge at a point.
+pub(super) fn plate_ending_at(doc: &Document, assets: &mut Assets, content: &Path, far: DVec2) -> Option<(TileKey, i64)> {
     for (k, t) in &doc.tiles {
         for o in t.tile.objects.iter().filter(|o| is_own_junction(&o.file)) {
             if (tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]) - far).length() > 150.0 {

@@ -4450,7 +4450,7 @@ fn a_road_drawn_on_from_a_road_of_another_width_is_tapered() {
 }
 
 /// Two road types made here, the second with a pocket lane, in a scratch content folder.
-fn pocket_fixture(tag: &str) -> (Assets, std::path::PathBuf, String, String) {
+pub(super) fn pocket_fixture(tag: &str) -> (Assets, std::path::PathBuf, String, String) {
     let dir = std::env::temp_dir().join(format!("om-pocket-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();

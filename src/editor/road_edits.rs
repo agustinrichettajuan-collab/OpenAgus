@@ -1,6 +1,7 @@
 //! Roads: drawing, joining and shaping splines.
 
 use super::*;
+use super::road_links::{in_circle, reaches};
 
 impl Editor {
     // ---------------------------------------------------------------- roads
@@ -621,7 +622,12 @@ impl Editor {
             } else if self.auto_junctions && !self.drawing_paths() && self.joins(assets) {
                 let start_mid = start.mid.map(|m| (m, start.pos));
                 let end_mid = end.and_then(|e| e.mid.map(|m| (m, e.pos)));
+                let plates = self.own_plates();
+                self.fold_now = self.road_plate_start.is_none() && self.road_plate_end.is_none();
                 let n = self.make_junctions(assets, made, half as f64, start_mid, end_mid);
+                self.fold_now = false;
+                // (a street whose end now lies under a new plate, a little off its middle)
+                self.take_in_loose_ends(assets, Some((made, &plates)));
                 if n > 0 {
                     self.toast(format!("{} {n}", tr("Junctions made:", "Перекрёстков создано:")));
                 }
@@ -1225,7 +1231,7 @@ impl Editor {
         let adapt = self.auto_adapt;
         let styles = self.road_styles.clone();
         let mine_style = self.road_type.as_deref().map(|r| styles.get(r)).unwrap_or_default();
-        let Some(doc) = self.doc.as_mut() else { return 0 };
+        let Some(mut doc) = self.doc.as_mut() else { return 0 };
         let mut count = 0;
         // the new road's splines (their IDCodes change as they are cut)
         let mut mine: Vec<i64> = made.iter().map(|m| m.1).collect();
@@ -1263,7 +1269,12 @@ impl Editor {
                 let arms = self.pending_arms.entry(jid).or_default();
                 arms.extend(held);
                 arms.extend([other, mine_arm].into_iter().flatten().map(|x| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }));
-                self.pending_rebuild.push(jid);
+                if self.fold_now {
+                    self.rebuild_junction(assets, jid);
+                    doc = match self.doc.as_mut() { Some(d) => d, None => return count };
+                } else {
+                    self.pending_rebuild.push(jid);
+                }
                 count += 1;
                 continue;
             }
@@ -1334,7 +1345,12 @@ impl Editor {
                             log::debug!("crossing {} x {} at ({:.1}, {:.1}): z {z1:.2} / {z2:.2}, {a2:.1} of {:.1}", s1.id, s2.id, pt.x, pt.y, s2.length);
                             // (well above or below: a bridge, not a junction; and not at a
                             // spline's very end, where roads are only linked)
+                            // (round one place only: a meeting elsewhere along these roads is left)
+                            if !in_circle(self.aj_area, pt) {
+                                continue;
+                            }
                             if (z1 - z2).abs() > 2.5 {
+                                self.aj_left.get_or_insert(AjLeft::Bridge((z1 - z2).abs()));
                                 skip.push((s1.id, s2.id));
                                 continue;
                             }
@@ -1346,7 +1362,9 @@ impl Editor {
                             if let Some(keep) = &self.aj_keep {
                                 let cut = (roads::norm_deg(c1.heading_at(a1) - c2.heading_at(a2) + 180.0) - 180.0).abs();
                                 let cut = cut.min(180.0 - cut);
-                                if aj_kept(keep, pt) || cut < 30.0 {
+                                let kept = aj_kept(keep, pt);
+                                if kept || cut < 30.0 {
+                                    self.aj_left.get_or_insert(if kept { AjLeft::Authors } else { AjLeft::Sharp(cut) });
                                     skip.push((s1.id, s2.id));
                                     continue;
                                 }
@@ -1375,15 +1393,27 @@ impl Editor {
             let (p2, q2) = doc.cut_at(k2, id2, a2);
             // (each cut back as far as its corners ask, and clear of the other road's roadway)
             let back = crate::junction::cut_back(doc, assets, &[p1, q1, p2, q2], r);
-            // (the same where it crosses a road just beside a junction made before)
-            if let Some(n) = (2..4).filter(|_| !self.no_fold).find(|&n| [p1, q1, p2, q2][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
-                let sides = [p1, q1, p2, q2];
-                let x = sides[n].unwrap();
-                let (jk, jid) = plate_beside(doc, assets, &content, x, back[n]).unwrap();
-                log::debug!("crossing {id1} x {id2}: folded into the junction {jid} beside it, the road {} taken away to its far end", x.1);
+            // (the same where it crosses a road just beside a junction made before, or crosses two
+            // roads a little apart: streets that do not lie quite opposite each other. The piece
+            // of the new road between the two was trimmed away, both junctions were left with two
+            // arms and both were made into bends. Not on a ring: its junctions stay apart)
+            let straight = |doc: &Document, x: Option<(TileKey, i64, bool)>| x.and_then(|x| doc.spline(x.0, x.1)).is_some_and(|s| s.radius.abs() < 1e-6 || s.radius.abs() > 60.0);
+            let mine_folds = self.fold_now && straight(doc, p1.or(q1));
+            let sides = [p1, q1, p2, q2];
+            // (a side that is not there: the road ends at the very edge of a plate, where the
+            // other one crosses it)
+            let fold = [2, 3, 0, 1].into_iter().filter(|&n| !self.no_fold && (n >= 2 || mine_folds)).find_map(|n| match sides[n] {
+                Some(x) => plate_beside(doc, assets, &content, x, back[n]).map(|j| (n, j)),
+                None if self.fold_now => plate_ending_at(doc, assets, &content, centre.truncate()).map(|j| (n, j)),
+                None => None,
+            });
+            if let Some((n, (jk, jid))) = fold {
+                log::debug!("crossing {id1} x {id2}: folded into the junction {jid} beside it");
                 self.history.touch_tile(doc, jk);
                 let held = fold_into_plate(doc, assets, &content, jk, jid, centre);
-                let _ = doc.trim(x.0, x.1, x.2, chain_far_end(doc, x).map(|e| e.0).unwrap_or(0.0) + 1.0);
+                if let Some(x) = sides[n] {
+                    let _ = doc.trim(x.0, x.1, x.2, chain_far_end(doc, x).map(|e| e.0).unwrap_or(0.0) + 1.0);
+                }
                 let kept: Vec<(usize, (TileKey, i64, bool))> = (0..4).filter(|&m| m != n).filter_map(|m| sides[m].and_then(|y| doc.trim(y.0, y.1, y.2, back[m])).map(|y| (m, y))).collect();
                 for (_, a) in kept.iter().filter(|(m, _)| *m < 2) {
                     mine.push(a.1);
@@ -1392,7 +1422,12 @@ impl Editor {
                 let arms = self.pending_arms.entry(jid).or_default();
                 arms.extend(held);
                 arms.extend(kept.into_iter().map(|(_, x)| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }));
-                self.pending_rebuild.push(jid);
+                if self.fold_now {
+                    self.rebuild_junction(assets, jid);
+                    doc = match self.doc.as_mut() { Some(d) => d, None => return count };
+                } else {
+                    self.pending_rebuild.push(jid);
+                }
                 count += 1;
                 continue;
             }
@@ -1455,7 +1490,6 @@ impl Editor {
         for k in &keys {
             self.history.touch_tile(doc, *k);
         }
-        let inside = |p: DVec2| area.map(|(c, r)| (p - c).length() <= r).unwrap_or(true);
         // the author's own junctions: where AI paths (splines with lanes and nothing drawn) run,
         // the place is made already; every 16 m cell within 12 m of one is left as it is
         let mut keep: std::collections::HashSet<(i64, i64)> = Default::default();
@@ -1481,6 +1515,17 @@ impl Editor {
                 }
             }
         }
+        self.aj_keep = Some(keep);
+        self.aj_area = area;
+        self.aj_left = None;
+        self.fold_now = true;
+        // three or more roads that end at one place, none running on through it
+        let mut made = self.join_ends_at_places(assets, area);
+        // round one place: a road that stops a little short of the one it leads to goes on to it
+        if area.is_some() {
+            self.reach_roads_ahead(assets, area);
+        }
+        let Some(doc) = self.doc.as_ref() else { return (0, made) };
         // the roads: chains of linked road splines, each by one of its pieces (the pieces are
         // cut and renamed as the junctions are made: a chain is found again from any piece left)
         let mut seeds: Vec<Vec<(TileKey, i64)>> = Vec::new();
@@ -1491,7 +1536,7 @@ impl Editor {
                 let org = tile_origin(*k);
                 for s in t.tile.splines.iter().filter(|s| !s.deleted && s.length > 0.1) {
                     let Some(m) = assets.spline(&s.file) else { continue };
-                    if !m.joinable() || m.is_track() || !inside(DVec2::new(org.x + s.pos[0], org.y + s.pos[1])) {
+                    if !m.joinable() || m.is_track() || !reaches(s, org, area) {
                         continue;
                     }
                     links.insert(s.id, (s.prev_id, s.next_id, *k));
@@ -1519,9 +1564,8 @@ impl Editor {
                 seeds.push(chain);
             }
         }
-        let (mut roads_done, mut made) = (0, 0);
+        let mut roads_done = 0;
         let was = self.road_type.clone();
-        self.aj_keep = Some(keep);
         for seed in seeds {
             let Some(doc) = self.doc.as_ref() else { break };
             // (a piece of it still there, and its whole chain from there, in order)
@@ -1564,7 +1608,10 @@ impl Editor {
             roads_done += 1;
         }
         self.road_type = was;
+        made += self.take_in_loose_ends(assets, None);
         self.aj_keep = None;
+        self.aj_area = None;
+        self.fold_now = false;
         for id in self.orphaned_junctions(assets) {
             self.rebuild_junction(assets, id);
         }
@@ -1582,7 +1629,7 @@ impl Editor {
         let c = omsi_geometry::SplineCurve::from_map(sp, tile_origin(e.0));
         let p3 = if at_end { c.end_point() } else { c.point_at(0.0) };
         let p = p3.truncate();
-        if self.aj_keep.as_ref().map(|k| aj_kept(k, p)).unwrap_or(false) {
+        if self.aj_keep.as_ref().map(|k| aj_kept(k, p)).unwrap_or(false) || !in_circle(self.aj_area, p) {
             return None;
         }
         let out = if at_end { c.heading_at(sp.length) } else { roads::norm_deg(c.heading_at(0.0) + 180.0) };

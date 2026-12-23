@@ -200,7 +200,7 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) {
                 let (_, made) = ed.auto_junctions_on_map(a, Some((g.truncate(), 25.0)));
                 if made == 0 {
-                    ed.toast(tr("No roads meet or cross here", "Здесь дороги не встречаются и не пересекаются"));
+                    ed.toast(ed.junctions_left_text());
                 } else {
                     toast_n(ed, tr("Junctions made:", "Сделано перекрёстков:"), made);
                 }

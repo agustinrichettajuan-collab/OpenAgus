@@ -6,6 +6,17 @@ version from this file.
 
 ## Unreleased
 
+### Added
+- "Make a junction here" also joins three or more roads that end at one place, carries a road that
+  stops up to 12 m short on to the road it leads to, and says why where it makes no junction
+  (a bridge, too sharp an angle, the map's own junction).
+
+### Fixed
+- A road drawn across two streets a little offset from each other joins both in one junction:
+  the second street was left lying under the plate, or both junctions were made into bends.
+- "Make a junction here" finds long roads that pass the click, not only those whose spline
+  starts within 25 m of it, and leaves other meetings of the same roads alone.
+
 ## 0.3.15 - 2026-12-19
 
 ### Added

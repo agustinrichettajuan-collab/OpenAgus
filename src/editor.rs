@@ -728,6 +728,14 @@ pub struct Editor {
     /// While Auto-Junction is run over the map's own roads: places (a grid of 16 m cells) where
     /// the map's author made a junction of their own (AI paths laid through it), left as they are.
     pub(crate) aj_keep: Option<std::collections::HashSet<(i64, i64)>>,
+    /// While it is run round one place only: roads are joined where they meet within this
+    /// circle, not elsewhere along the same roads.
+    pub(super) aj_area: Option<(DVec2, f64)>,
+    /// Why the last such run left a meeting of roads as it is.
+    pub(super) aj_left: Option<AjLeft>,
+    /// A junction another one is folded into is made anew at once, so that a third road
+    /// meeting there finds it (off where a caller holds on to a junction's number).
+    pub(super) fold_now: bool,
     /// Roads of different width are joined by a taper (Auto-Adapt).
     pub auto_adapt: bool,
     /// Where a track branches off another, put a switch there (off: the tracks just meet).
@@ -1011,6 +1019,9 @@ impl Default for Editor {
             keep_ground_under_roads: true,
             auto_junctions: true,
             aj_keep: None,
+            aj_area: None,
+            aj_left: None,
+            fold_now: false,
             auto_adapt: true,
             auto_terrain: true,
             auto_switches: true,
@@ -1984,6 +1995,8 @@ pub mod preset_tool;
 pub mod multi_tool;
 mod ring;
 mod road_edits;
+mod road_links;
+pub(crate) use road_links::AjLeft;
 mod terrain;
 mod terrain_tools;
 mod tiles;
@@ -1998,6 +2011,8 @@ pub use design_build::DesignLooks;
 mod street_rings;
 pub use streets::*;
 
+#[cfg(test)]
+mod road_links_tests;
 #[cfg(test)]
 mod slip_tests;
 #[cfg(test)]

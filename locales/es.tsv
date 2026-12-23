@@ -6043,3 +6043,6 @@ The pictures are loaded, the terrain heights are not:	Las imágenes están carga
 junctions	cruces
 roundabouts	rotondas
 Design check:	Comprobación del diseño:
+One road passes {} m above the other: bring them to one height for a junction	Una calle pasa {} m por encima de la otra: ponlas a la misma altura para hacer un cruce
+The roads cross at only {}°: 30° or more is needed for a junction	Las calles se cruzan a solo {}°: para un cruce hacen falta 30° o más
+The map already has a junction of its own here	El mapa ya tiene un cruce propio aquí

@@ -557,6 +557,11 @@ impl App {
             self.prefs.snap = snap;
             self.prefs.save();
         }
+        let look = self.ed.medians.look.words();
+        if look != self.prefs.signal_look {
+            self.prefs.signal_look = look;
+            self.prefs.save();
+        }
         if self.ui.quick != self.prefs.quick {
             self.prefs.quick = self.ui.quick.clone();
             self.prefs.save();

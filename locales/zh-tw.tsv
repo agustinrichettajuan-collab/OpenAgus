@@ -4472,6 +4472,22 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+By the road: with an arm on wide ones	依道路而定：寬路用懸臂式
+Column with an arm over the road	懸臂伸到道路上方的燈柱
+Column by the kerb	路緣旁的燈柱
+OMSI's small ones	OMSI 的小型燈
+An object of mine	我的物件
+The signal head chosen in the Objects tool	在「物件」工具中選取的交通燈
+Black	黑色
+Grey	灰色
+Height on a column	在燈柱上的高度
+0: it stands on the ground by itself, with no column	0：不用燈柱，直接立在地面
+Choose a signal head in the Objects tool first, then come back here	請先在「物件」工具中選擇一個交通燈，再回到這裡
+Black board with a white edge behind the heads	燈後加白邊黑色背板
+Another head across the junction	在路口另一側再設一組燈
+The same at every junction of the map	地圖上所有路口都用這個
+Those with traffic lights are made again with these; one undo step	有交通燈的路口會以此重新建立；一步即可復原
+Junctions changed:	已更改的路口：
 Keep the median whole through new junctions	新路口保留完整的中央分隔帶
 The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties	中央分隔帶在旁街前不中斷地延續：沒有車輛會橫越它轉彎或直行。之後可在每個路口的屬性中更改
 The median runs on through the junction	中央分隔帶延續穿過路口

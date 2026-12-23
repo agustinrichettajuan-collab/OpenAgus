@@ -1333,6 +1333,90 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
     });
 }
 
+/// How the junction's traffic lights look; the last set are what new ones get.
+fn look_rows(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, id: i64, new: &mut crate::junction::Options, apply: &mut bool) {
+    use crate::signal_kit::{Kind, Shell};
+    let was = new.look.clone();
+    let l = &mut new.look;
+    let auto = tr("By the road: with an arm on wide ones", "По дороге: на широких с консолью");
+    let arm = tr("Column with an arm over the road", "Стойка с консолью над дорогой");
+    let post = tr("Column by the kerb", "Стойка у бордюра");
+    let omsi = tr("OMSI's small ones", "Маленькие из OMSI");
+    let own = tr("An object of mine", "Свой объект");
+    let shown = |k: &Kind| match k {
+        Kind::Auto => auto,
+        Kind::Arm => arm,
+        Kind::Post => post,
+        Kind::Omsi => omsi,
+        Kind::Own(..) => own,
+    };
+    let mut pick_own = false;
+    egui::Grid::new(("lights look", id)).num_columns(2).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {
+        prop_row(ui, tr("Model", "Модель"), |ui| {
+            egui::ComboBox::from_id_salt(("lights model", id)).selected_text(shown(&l.kind)).width(180.0).show_ui(ui, |ui| {
+                for k in [Kind::Auto, Kind::Arm, Kind::Post, Kind::Omsi] {
+                    if ui.selectable_label(l.kind == k, shown(&k)).clicked() {
+                        l.kind = k;
+                    }
+                }
+                let is = matches!(l.kind, Kind::Own(..));
+                pick_own = ui.selectable_label(is, own).on_hover_text(tr("The signal head chosen in the Objects tool", "Светофор, выбранный в инструменте «Объекты»")).clicked();
+            });
+        });
+        if l.kit() {
+            prop_row(ui, tr("Colour", "Цвет"), |ui| {
+                for s in Shell::ALL {
+                    let name = match s {
+                        Shell::Black => tr("Black", "Чёрный"),
+                        Shell::Yellow => tr("Yellow", "Жёлтый"),
+                        Shell::Grey => tr("Grey", "Серый"),
+                    };
+                    if ui.selectable_label(l.shell == s, name).clicked() {
+                        l.shell = s;
+                    }
+                }
+            });
+        }
+        if let Kind::Own(_, z) = &mut l.kind {
+            // (applied when the drag ends: the junction is made again for it)
+            let tid = egui::Id::new(("own light height", id));
+            let mut v: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || *z));
+            prop_row(ui, tr("Height on a column", "Высота на стойке"), |ui| {
+                let r = ui.add(egui::DragValue::new(&mut v).speed(0.05).range(0.0..=8.0).suffix(" m")).on_hover_text(tr("0: it stands on the ground by itself, with no column", "0: стоит на земле сам, без стойки"));
+                if (r.drag_stopped() || r.lost_focus()) && (v - *z).abs() > 0.004 {
+                    *z = v;
+                }
+            });
+            ui.data_mut(|d| d.insert_temp(tid, v));
+        }
+    });
+    if pick_own {
+        let file = ed.object_type.clone();
+        let head = file.as_ref().and_then(|f| lib.find(f)).is_some_and(|a| a.light_head);
+        match file {
+            Some(f) if head => l.kind = Kind::Own(f, 0.0),
+            _ => ed.error(tr("Choose a signal head in the Objects tool first, then come back here", "Сначала выберите светофор в инструменте «Объекты», затем вернитесь сюда")),
+        }
+    }
+    if l.kit() {
+        check(ui, &mut l.board, tr("Black board with a white edge behind the heads", "Чёрный экран с белой каймой за светофором"));
+    }
+    if l.kind != Kind::Omsi {
+        check(ui, &mut l.far, tr("Another head across the junction", "Ещё один светофор за перекрёстком"));
+    }
+    let look = l.clone();
+    if ui.small_button(tr("The same at every junction of the map", "Так же на всех перекрёстках карты")).on_hover_text(tr("Those with traffic lights are made again with these; one undo step", "Перекрёстки со светофорами строятся заново с такими; отменяется одним шагом")).clicked() {
+        let n = ed.looks_to_all(&look);
+        ed.toast(format!("{} {n}", tr("Junctions changed:", "Изменено перекрёстков:")));
+        return;
+    }
+    if look != was {
+        ed.medians.look = look;
+        *apply = true;
+    }
+    ui.add_space(4.0);
+}
+
 /// Which roads through the junction have their median run on.
 fn median_rows(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
     let Some(roads) = ed.medians.view.as_ref().filter(|v| v.0 == id && !v.2.is_empty()).map(|v| v.2.clone()) else { return };
@@ -1359,7 +1443,7 @@ fn median_rows(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
 
 /// The lights, crossings and lanes through of one of openMapper's junctions (it is made again
 /// with them).
-pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
+pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, k: TileKey, id: i64) {
     let Some(doc) = ed.doc.as_ref() else { return };
     let Some(o) = doc.object(k, id) else { return };
     if !crate::editor::is_own_junction(&o.file) {
@@ -1382,6 +1466,9 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64)
         median_rows(ui, ed, k, id);
         if check(ui, &mut new.lights, tr("Traffic lights", "Светофоры")).changed() {
             apply = true;
+        }
+        if new.lights && opts.lights {
+            look_rows(ui, ed, lib, id, &mut new, &mut apply);
         }
         // (a plan of its own has its own times: see the assistant below)
         if new.lights && new.plan.is_none() {
@@ -1426,6 +1513,9 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64)
         crate::ui_signal_wizard::section(ui, ed, id, &arms, &mut new, &mut apply);
     });
     let rebuild = ui.button(icons::labelled(Icon::Junction, tr("Build it again", "Построить заново"))).on_hover_text(tr("Makes the plate, its kerbs and lanes again for the roads as they are now", "Заново строит площадку, бордюры и полосы под дороги, как они сейчас")).clicked();
+    if new.lights && !opts.lights {
+        new.look = ed.medians.look.clone();
+    }
     if (apply && new != opts) || rebuild {
         ed.set_junction_options(id, new);
     }

@@ -6,7 +6,7 @@ use crate::junction::median::MedianRoad;
 
 /// An avenue of two lanes each way with a kerbed grass strip between, and the plain street of
 /// the fixture.
-fn avenue(dir: &std::path::Path, a: &mut Assets, median: f32, raised: bool) -> String {
+pub(super) fn avenue(dir: &std::path::Path, a: &mut Assets, median: f32, raised: bool) -> String {
     let tex = |n: &str, c: [u8; 3]| {
         let p = dir.join(n);
         image::RgbaImage::from_fn(16, 16, |x, y| { let k = if (x / 4 + y / 4) % 2 == 0 { 0 } else { 14 }; image::Rgba([c[0] + k, c[1] + k, c[2] + k, 255]) }).save(&p).unwrap();
@@ -18,7 +18,7 @@ fn avenue(dir: &std::path::Path, a: &mut Assets, median: f32, raised: bool) -> S
     rel
 }
 
-fn settle(ed: &mut Editor, a: &mut Assets) {
+pub(super) fn settle(ed: &mut Editor, a: &mut Assets) {
     for _ in 0..4 {
         a.poll();
         ed.tick(a, 0.0, false);
@@ -26,7 +26,7 @@ fn settle(ed: &mut Editor, a: &mut Assets) {
 }
 
 /// The only junction on the map.
-fn only(ed: &Editor) -> (TileKey, i64) {
+pub(super) fn only(ed: &Editor) -> (TileKey, i64) {
     let v = ed.own_plates();
     assert_eq!(v.len(), 1, "one junction: {v:?}");
     let id = *v.iter().next().unwrap();
@@ -73,7 +73,7 @@ fn grass(d: &std::path::Path, ed: &Editor, (k, id): (TileKey, i64)) -> bool {
     x.contains("grass")
 }
 
-fn drawn(tag: &str, median: f32, raised: bool, streets: &[(bool, [(f64, f64); 2])], keep: bool) -> (Editor, Assets, std::path::PathBuf) {
+pub(super) fn drawn(tag: &str, median: f32, raised: bool, streets: &[(bool, [(f64, f64); 2])], keep: bool) -> (Editor, Assets, std::path::PathBuf) {
     let (mut ed, mut a, d) = begin(tag);
     let (plain, av) = (ed.road_type.clone().unwrap(), avenue(&d, &mut a, median, raised));
     ed.medians.keep = keep;
@@ -85,13 +85,22 @@ fn drawn(tag: &str, median: f32, raised: bool, streets: &[(bool, [(f64, f64); 2]
     (ed, a, d)
 }
 
-const T: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 150.)])];
-const X: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 40.)])];
+pub(super) const T: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 150.)])];
+pub(super) const X: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 40.)])];
 /// Two streets, one from each side, too close together for a junction each: Oro and the next.
 const NEAR: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(130., 260.), (130., 150.)]), (false, [(152., 40.), (152., 150.)])];
 
 fn one(ed: &Editor, a: &mut Assets, at: (TileKey, i64)) -> MedianRoad {
-    let v = ed.median_roads(a, at.0, at.1);
+    // (the models are read on other threads: on a busy machine a while passes)
+    let mut v = ed.median_roads(a, at.0, at.1);
+    for _ in 0..500 {
+        if !v.is_empty() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        a.poll();
+        v = ed.median_roads(a, at.0, at.1);
+    }
     assert_eq!(v.len(), 1, "{v:?}");
     v[0].clone()
 }

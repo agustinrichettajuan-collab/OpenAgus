@@ -701,7 +701,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
     }
     match sel {
         Sel::Object(k, id) => {
-            crate::ui_edit::junction_section(ui, ed, k, id);
+            crate::ui_edit::junction_section(ui, ed, lib, k, id);
 
             crate::ui_edit::array_section(ui, ed, lib);
             crate::ui_edit::link_section(ui, ed, lib, k, id, obj_info.as_ref(), parent_lights.as_ref());

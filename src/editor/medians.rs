@@ -5,14 +5,19 @@
 use super::*;
 use crate::junction::median::{self, MedianRoad};
 use crate::junction::merged;
+use crate::signal_kit::Look;
 
-/// What is known of medians while junctions are made.
+/// What new junctions are made with: what is known of medians, and the look of their lights.
 #[derive(Debug, Clone, Default)]
 pub struct Medians {
     /// New junctions leave the median of the road through them whole.
     pub keep: bool,
     /// Where one ran on through junctions just taken apart (kept until the next tick).
     pub(super) were: Vec<(DVec2, f64)>,
+    /// How the lights of junctions given them look: as those last set.
+    pub look: Look,
+    /// How those of junctions just taken apart looked, and where (kept until the next tick).
+    pub(super) looks: Vec<(DVec2, Look)>,
     /// Those of joint junctions about to be made again: the road's place, on or off.
     pub(super) asked: std::collections::HashMap<i64, Vec<(usize, bool)>>,
     /// The roads of the junction selected, for its properties (with the file they were read for).
@@ -30,6 +35,11 @@ fn middle(l: &merged::Line) -> Vec<DVec2> {
 }
 
 impl Medians {
+    /// The look of the lights of a junction made here.
+    pub(super) fn look_at(&self, at: DVec2) -> Look {
+        self.looks.iter().filter(|l| (l.0 - at).length() < 15.0).min_by(|a, b| (a.0 - at).length().total_cmp(&(b.0 - at).length())).map_or(&self.look, |l| &l.1).clone()
+    }
+
     /// The roads of a joint junction about to be made: whose medians run on.
     pub(super) fn set(&self, assets: &mut Assets, lines: &mut [merged::Line]) {
         let has: Vec<usize> = (0..lines.len()).filter(|i| lines[*i].open == [true; 2] && assets.spline(&lines[*i].file).is_some_and(|m| median::has(&m))).collect();
@@ -112,6 +122,25 @@ impl Editor {
         self.set_junction_options(id, opts);
     }
 
+    /// Every junction of the map with lights given this look (one undo step, at the next tick).
+    /// How many.
+    pub fn looks_to_all(&mut self, look: &Look) -> usize {
+        self.medians.look = look.clone();
+        let ids = self.own_plates();
+        let all: Vec<(TileKey, i64)> = self.doc.iter().flat_map(|d| d.tiles.iter()).flat_map(|(k, t)| t.tile.objects.iter().map(|o| (*k, o.id))).filter(|o| ids.contains(&o.1)).collect();
+        let todo: Vec<(i64, crate::junction::Options)> = all.into_iter().map(|(k, id)| (id, self.junction_options_of(k, id))).filter(|(_, o)| o.lights && o.look != *look).collect();
+        if !todo.is_empty() {
+            self.history.begin(tr("Traffic lights", "Светофоры"));
+        }
+        for (id, mut o) in todo.iter().cloned() {
+            o.look = look.clone();
+            self.junction_options.insert(id, o.clone());
+            self.pending_options.insert(id, o);
+            self.pending_rebuild.push(id);
+        }
+        todo.len()
+    }
+
     /// The median of the road through this junction turned on or off, where only one could be;
     /// else the junction is selected, for its properties to say which.
     pub fn toggle_median(&mut self, assets: &mut Assets, k: TileKey, id: i64) {
@@ -131,6 +160,7 @@ impl Editor {
     /// What the properties show of the junction selected, read when it changes.
     pub(super) fn medians_tick(&mut self, assets: &mut Assets) {
         self.medians.were.clear();
+        self.medians.looks.clear();
         let Some(Sel::Object(k, id)) = self.selected else {
             self.medians.view = None;
             return;
@@ -148,6 +178,11 @@ impl Editor {
 
     /// Before a junction is taken apart: where medians run on through it.
     pub(super) fn note_medians(&mut self, assets: &mut Assets, k: TileKey, id: i64) {
+        let at = self.doc.as_ref().and_then(|d| d.object(k, id)).map(|o| tile_origin(k) + DVec2::new(o.pos[0], o.pos[1]));
+        let opts = self.junction_options_of(k, id);
+        if let Some(at) = at.filter(|_| opts.lights) {
+            self.medians.looks.push((at, opts.look));
+        }
         let Some(doc) = self.doc.as_ref() else { return };
         let mut found = Vec::new();
         for r in self.median_roads(assets, k, id).iter().filter(|r| r.on) {

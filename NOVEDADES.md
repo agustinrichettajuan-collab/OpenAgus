@@ -3,6 +3,24 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.2 - 2026-12-23
+
+### Nuevo
+- **Semáforos con modelo propio**, hechos para reemplazar a los chicos de OMSI: columna con brazo sobre la avenida, columna simple junto al cordón, flecha para el giro protegido y semáforo peatonal con las figuras.
+- **Se eligen en cada cruce.** Con los semáforos activados, en las propiedades del cruce aparecen:
+  - **Modelo:** según la calle (brazo si entran dos carriles o más, columna si entra uno), siempre con brazo, siempre columna, los de OMSI o un objeto tuyo.
+  - **Color:** negro, amarillo o gris, con o sin placa negra de borde blanco detrás.
+  - **Repetir el semáforo del otro lado del cruce.**
+- **"Usar este en todos los cruces del mapa"** cambia de una vez los que ya tenías. Se deshace en un paso.
+- Los cruces nuevos toman el último modelo que elegiste.
+
+### Arreglado
+- Los semáforos quedaban girados al revés, de espaldas al que llega. Ahora miran al tránsito, también los de OMSI. Los cruces ya hechos se corrigen al rehacerlos o al cambiarles el modelo.
+
+### A tener en cuenta
+- Los cruces que ya tenían semáforos conservan los de OMSI hasta que les cambies el modelo.
+- Para usar un objeto tuyo tiene que ser un semáforo de OMSI (con `[trafficlight]`): elegilo primero en la herramienta Objetos.
+
 ## 0.5.1 - 2026-12-23
 
 ### Nuevo

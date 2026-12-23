@@ -186,11 +186,13 @@ pub struct Options {
     /// The road whose median runs on through the junction, by the heading out of one of its two
     /// arms (see [`median`]).
     pub median: Option<f64>,
+    /// How its traffic lights look.
+    pub look: crate::signal_kit::Look,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None }
+        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None, look: Default::default() }
     }
 }
 
@@ -210,7 +212,8 @@ impl Options {
         let piece = if self.mid_crossing { " piece=1" } else { "" };
         let turns = if self.turns.is_empty() { String::new() } else { turn_lane::words(&self.turns) };
         let median = self.median.map(|h| format!(" median={h:.1}")).unwrap_or_default();
-        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
+        let look = if self.look == Default::default() { String::new() } else { format!(" heads={}", self.look.words()) };
+        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{look}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
     }
 
     /// The options written in a junction's `.sco` text (defaults when none are).
@@ -233,6 +236,7 @@ impl Options {
                 "turns" => o.turns = turn_lane::read(v),
                 "pulls" => o.pulls = corners::read(v),
                 "median" => o.median = v.parse().ok(),
+                "heads" => o.look = crate::signal_kit::Look::read(v),
                 _ => {}
             }
         }
@@ -2382,31 +2386,15 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     // the signal heads, on poles, bound to the junction's lights by [varparent]
     let left_hand = doc.global.left_hand_traffic;
     if let Some(p) = &plan {
-        signals::heads(doc, id, &plate, centre, p, &zebras, left_hand);
-        light_of = vec![None; arms.len()];
-    }
-    for (i, g) in geo.iter().enumerate() {
-        let Some(light) = light_of[i] else { continue };
-        if !lanes.iter().any(|l| l.arm == i && l.kind == 0 && l.incoming) {
-            continue;
-        }
-        // (traffic coming in keeps to the left of the way out where it keeps right)
-        let side = if left_hand { roads::right(g.out) * (g.right_w + 1.2) } else { -roads::right(g.out) * (g.left_w + 1.2) };
+        let on_map = |q: DVec2| centre.truncate() + crate::selection::turn_point(q, DVec2::ZERO, plate.turn);
+        signals::stand(doc, content, id, &opts.look, &signals::mouths_of(&plate, p), &plate.arms, &plate.lanes, &signals::walks_of(&plate, p, &zebras), &on_map, plate.turn, left_hand);
+    } else {
         // (at the mouth, in from the road's end by an approach)
-        let inward = approaches.iter().find(|a| plate.order.get(a.arm) == Some(&i)).map(|a| a.length).unwrap_or(0.0);
-        let p = g.end.truncate() + side - roads::dir(g.out) * (1.0 + inward);
-        let hk = tile_of(p);
-        if !doc.tiles.contains_key(&hk) {
-            continue;
-        }
-        let org = tile_origin(hk);
-        for (file, z, extra) in [(LIGHT_POLE, 0.0, Vec::new()), (LIGHT_HEAD, 2.55, vec![light.to_string()])] {
-            let oid = doc.new_id();
-            let t = doc.tiles.get_mut(&hk).unwrap();
-            let flag = extra.len() as i32;
-            t.tile.objects.push(MapObject { file: file.to_string(), id: oid, pos: [p.x - org.x, p.y - org.y, z], rot: [g.out, 0.0, 0.0], flag, extra, var_parent: Some(id), ..Default::default() });
-            t.touch_content();
-        }
+        let mouths: Vec<signals::Mouth> = geo.iter().enumerate().filter_map(|(i, g)| {
+            let light = light_of[i]?;
+            lanes.iter().any(|l| l.arm == i && l.kind == 0 && l.incoming).then(|| signals::Mouth { arm: i, geo: g, inward: approaches.iter().find(|a| plate.order.get(a.arm) == Some(&i)).map(|a| a.length).unwrap_or(0.0), lights: vec![(light, false)] })
+        }).collect();
+        signals::stand(doc, content, id, &opts.look, &mouths, &geo, &lanes, &[], &|q| q, 0.0, left_hand);
     }
     if let Some(surface) = surface {
         surface.extend(mesh.tris.iter().map(|(tri, _)| tri.map(|i| {

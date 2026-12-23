@@ -1044,7 +1044,7 @@ impl Default for Editor {
             follow_ground: true,
             keep_ground_under_roads: true,
             auto_junctions: true,
-            medians: Default::default(),
+            medians: medians::Medians { look: crate::signal_kit::Look::new_ones(), ..Default::default() },
             aj_keep: None,
             aj_area: None,
             aj_left: None,
@@ -2051,6 +2051,8 @@ mod road_links_tests;
 mod line236_tests;
 #[cfg(test)]
 mod median_tests;
+#[cfg(test)]
+mod light_tests;
 #[cfg(test)]
 mod node_tests;
 #[cfg(test)]

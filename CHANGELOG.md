@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.2 - 2026-12-23
+
+### Added
+- openMapper's own traffic lights for junctions: a column, a column with an arm over the road, arrow heads for protected turns, pedestrian heads; chosen for each junction (model, colour, backing board, a repeat across the junction, OMSI's heads or an object of one's own) or for the whole map at once.
+
+### Fixed
+- Signal heads of junctions were turned with their backs to the traffic coming in.
+
 ## 0.5.1 - 2026-12-23
 
 ### Added

@@ -166,6 +166,7 @@ mod ui_toolbox;
 mod ui_geo;
 mod ui_lidar;
 mod sample;
+mod signal_kit;
 mod signal_maker;
 mod ui_guide;
 mod ui_calendar;

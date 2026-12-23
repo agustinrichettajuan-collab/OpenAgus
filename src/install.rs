@@ -126,6 +126,9 @@ pub struct Prefs {
     /// The status bar's snapping switches, as they were left.
     #[serde(default)]
     pub snap: SnapBar,
+    /// How the lights of new junctions look (see `crate::signal_kit::Look`; empty: as they come).
+    #[serde(default)]
+    pub signal_look: String,
     /// The Objects tool's plant brush settings and chosen plant mix, as they were left.
     #[serde(default)]
     pub plant: PlantSettings,

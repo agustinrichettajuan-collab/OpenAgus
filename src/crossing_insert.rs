@@ -101,6 +101,7 @@ impl Editor {
             }
         }
         self.history.touch_global(doc);
+        let look = if lights { self.medians.look.clone() } else { Default::default() };
         let made = (|| {
             let (Some(a), Some(b)) = doc.cut_at(k, id, at) else { return None };
             let a = doc.trim(a.0, a.1, a.2, GAP / 2.0)?;
@@ -117,7 +118,7 @@ impl Editor {
             if (pa - pb).truncate().length() > GAP * 1.5 {
                 return None;
             }
-            let opts = piece_options(out_a, out_b, carriageway(&model), lights, left_hand);
+            let opts = crate::junction::Options { look: look.clone(), ..piece_options(out_a, out_b, carriageway(&model), lights, left_hand) };
             crate::junction::make_with(doc, assets, &content, asphalt.as_deref(), (pa + pb) * 0.5, &arms, &opts).map_err(|e| log::warn!("crossing: {e}")).ok()
         })();
         let Some(doc) = self.doc.as_mut() else { return None };

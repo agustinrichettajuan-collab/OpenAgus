@@ -113,6 +113,7 @@ fn a_crossing_goes_into_a_road_keeping_it_linked() {
 #[test]
 fn a_crossing_with_lights_and_taken_out_again() {
     let (mut ed, mut assets, content) = setup("crossing-insert-lights");
+    ed.medians.look = Default::default();
     ed.insert_crossing.lights = true;
     let piece = ed.insert_crossing_at(&mut assets, (0, 0), 3, 80.0).expect("put in");
     let (_, at, rot, text) = plate(&ed, &content).unwrap();

@@ -4475,6 +4475,21 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+Add a lane each way	Auf jeder Seite eine Spur hinzufügen
+Add a lane on the right	Rechts eine Spur hinzufügen
+Add a lane on the left	Links eine Spur hinzufügen
+Take a lane away each way	Auf jeder Seite eine Spur wegnehmen
+Take a lane away on the right	Rechts eine Spur wegnehmen
+Take a lane away on the left	Links eine Spur wegnehmen
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Von Kreuzung zu Kreuzung: die Straße wird breiter, Bordstein, Gehweg und was darauf steht rücken mit, und ihre Kreuzungen werden neu erstellt. Rechts und links in der Richtung, in der die Straße gezeichnet wurde
+Select a road first	Wählen Sie zuerst eine Straße aus
+The road with that lane could not be read	Die Straße mit dieser Spur konnte nicht gelesen werden
+Lanes of a road	Spuren einer Straße
+That is the only lane of its way	Das ist die einzige Spur dieser Richtung
+No more lanes fit on a road	Mehr Spuren passen nicht auf eine Straße
+Each side	Jede Seite
+On through the junctions, while the road is the same	Weiter über die Kreuzungen, solange die Straße dieselbe ist
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Aus: nur bis zur nächsten Kreuzung in jede Richtung. Ein: die ganze Allee, solange die Straße voraus vom selben Typ ist
 By the road: with an arm on wide ones	Je nach Straße: mit Ausleger an breiten
 Column with an arm over the road	Mast mit Ausleger über der Straße
 Column by the kerb	Mast am Bordstein

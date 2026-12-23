@@ -588,6 +588,9 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
                 }
             }
         }
+        if splines > 0 && !ed.editing_paths() {
+            lane_rows(ui, actions);
+        }
         if splines > 0 {
             ui.add_space(4.0);
             if ui.button(icons::labelled(Icon::Ground, tr("Lay them on the ground", "Положить их на землю"))).on_hover_text(lay_help()).clicked() {
@@ -1331,6 +1334,29 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
             });
         });
     });
+}
+
+/// A lane more or less on the selected roads.
+fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
+    use crate::ctx_menu::items::{lanes_help, lanes_name};
+    use crate::editor::lane_buttons::Which;
+    ui.add_space(4.0);
+    ui.label(RichText::new(tr("Lanes", "Полосы")).strong()).on_hover_text(lanes_help());
+    // (kept while the program runs)
+    let tid = egui::Id::new("lanes through junctions");
+    let mut through: bool = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || false));
+    egui::Grid::new("lane buttons").num_columns(3).spacing(Vec2::new(4.0, 4.0)).show(ui, |ui| {
+        for add in [true, false] {
+            for (which, name) in [(Which::Both, tr("Each side", "С обеих сторон")), (Which::Left, tr("Left", "Слева")), (Which::Right, tr("Right", "Справа"))] {
+                if ui.button(format!("{} {name}", if add { "+1" } else { "−1" })).on_hover_text(format!("{}\n{}", lanes_name(which, add), lanes_help())).clicked() {
+                    actions.push(crate::ui::Action::ChangeLanes(which, add, through));
+                }
+            }
+            ui.end_row();
+        }
+    });
+    check(ui, &mut through, tr("On through the junctions, while the road is the same", "И дальше через перекрёстки, пока дорога та же")).on_hover_text(tr("Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type", "Выкл.: только до ближайшего перекрёстка в каждую сторону. Вкл.: вся улица, пока впереди дорога того же типа"));
+    ui.data_mut(|d| d.insert_temp(tid, through));
 }
 
 /// How the junction's traffic lights look; the last set are what new ones get.

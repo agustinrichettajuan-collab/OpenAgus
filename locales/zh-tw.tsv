@@ -4472,6 +4472,21 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Add a lane each way	兩側各加一條行車線
+Add a lane on the right	右側加一條行車線
+Add a lane on the left	左側加一條行車線
+Take a lane away each way	兩側各減一條行車線
+Take a lane away on the right	右側減一條行車線
+Take a lane away on the left	左側減一條行車線
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	由路口至路口：道路加闊，路緣、行人路及其上的物件隨之移動，路口重新建立。左右以繪畫道路的方向為準
+Select a road first	請先選取一條道路
+The road with that lane could not be read	無法讀取有該行車線的道路
+Lanes of a road	道路的行車線
+That is the only lane of its way	這是該方向唯一的行車線
+No more lanes fit on a road	道路上放不下更多行車線
+Each side	兩側
+On through the junctions, while the road is the same	道路相同時一直延續穿過路口
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	關：每邊只到下一個路口。開：只要前方是同類道路，整條大道都會更改
 By the road: with an arm on wide ones	依道路而定：寬路用懸臂式
 Column with an arm over the road	懸臂伸到道路上方的燈柱
 Column by the kerb	路緣旁的燈柱

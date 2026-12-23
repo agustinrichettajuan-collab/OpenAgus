@@ -4477,6 +4477,21 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+Add a lane each way	양쪽에 차선 하나씩 추가
+Add a lane on the right	오른쪽에 차선 추가
+Add a lane on the left	왼쪽에 차선 추가
+Take a lane away each way	양쪽에서 차선 하나씩 빼기
+Take a lane away on the right	오른쪽 차선 빼기
+Take a lane away on the left	왼쪽 차선 빼기
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	교차로에서 교차로까지: 도로가 넓어지고 연석과 보도, 그 위에 있는 것이 옮겨지며 교차로가 다시 만들어집니다. 오른쪽과 왼쪽은 도로를 그린 방향 기준입니다
+Select a road first	먼저 도로를 선택하세요
+The road with that lane could not be read	그 차선이 있는 도로를 읽을 수 없습니다
+Lanes of a road	도로의 차선
+That is the only lane of its way	그 방향의 유일한 차선입니다
+No more lanes fit on a road	도로에 차선이 더 들어가지 않습니다
+Each side	양쪽
+On through the junctions, while the road is the same	같은 도로인 동안 교차로를 지나 계속
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	끔: 양쪽으로 다음 교차로까지만. 켬: 앞의 도로가 같은 종류인 동안 길 전체
 By the road: with an arm on wide ones	도로에 맞춤: 넓은 도로는 팔 달린 기둥
 Column with an arm over the road	도로 위로 팔이 뻗은 기둥
 Column by the kerb	연석 옆 기둥

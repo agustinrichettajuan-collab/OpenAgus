@@ -4477,6 +4477,21 @@ Make a junction here	Vytvořit zde křižovatku
 Make the junctions round here again	Znovu vytvořit křižovatky v okolí
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Křižovatky openMapper do 60 m od kliknutí se vytvoří znovu všechny najednou; ty příliš blízko u sebe se spojí v jednu. Semafory a další nastavení původních se ztratí
 Junctions made again	Křižovatky vytvořeny znovu
+Add a lane each way	Přidat pruh na každé straně
+Add a lane on the right	Přidat pruh vpravo
+Add a lane on the left	Přidat pruh vlevo
+Take a lane away each way	Odebrat pruh na každé straně
+Take a lane away on the right	Odebrat pruh vpravo
+Take a lane away on the left	Odebrat pruh vlevo
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Od křižovatky ke křižovatce: silnice se rozšíří, obrubník, chodník a to, co na něm stojí, se posunou a křižovatky se postaví znovu. Vpravo a vlevo podle směru, kterým byla silnice nakreslena
+Select a road first	Nejprve vyberte silnici
+The road with that lane could not be read	Silnici s tímto pruhem se nepodařilo načíst
+Lanes of a road	Pruhy silnice
+That is the only lane of its way	Je to jediný pruh tohoto směru
+No more lanes fit on a road	Víc pruhů se na silnici nevejde
+Each side	Na každé straně
+On through the junctions, while the road is the same	Dál přes křižovatky, dokud je silnice stejná
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Vypnuto: jen k nejbližší křižovatce na každou stranu. Zapnuto: celá třída, dokud je silnice vpředu stejného typu
 By the road: with an arm on wide ones	Podle silnice: na širokých s výložníkem
 Column with an arm over the road	Sloup s výložníkem nad silnicí
 Column by the kerb	Sloup u obrubníku

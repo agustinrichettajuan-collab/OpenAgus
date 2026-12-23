@@ -51,6 +51,7 @@ mod import3d;
 mod install;
 mod junction;
 mod join;
+mod lane_count;
 mod lanes;
 mod lanes_edit;
 mod makers;

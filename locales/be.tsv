@@ -4477,6 +4477,21 @@ Make a junction here	Зрабіць скрыжаванне тут
 Make the junctions round here again	Перабудаваць скрыжаванні вакол
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Скрыжаванні openMapper у межах 60 м ад пстрычкі будуюцца нанава ўсе разам; занадта блізкія адно да аднаго становяцца адным. Святлафоры і іншыя налады ранейшых губляюцца
 Junctions made again	Скрыжаванні пабудаваны нанава
+Add a lane each way	Дадаць паласу з кожнага боку
+Add a lane on the right	Дадаць паласу справа
+Add a lane on the left	Дадаць паласу злева
+Take a lane away each way	Прыбраць паласу з кожнага боку
+Take a lane away on the right	Прыбраць паласу справа
+Take a lane away on the left	Прыбраць паласу злева
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Ад скрыжавання да скрыжавання: дарога пашыраецца, бардзюр, тратуар і тое, што на ім стаіць, ссоўваюцца, а скрыжаванні будуюцца нанава. Права і лева паводле напрамку, у якім малявалася дарога
+Select a road first	Спачатку вылучыце дарогу
+The road with that lane could not be read	Дарогу з такой паласой не ўдалося прачытаць
+Lanes of a road	Палосы дарогі
+That is the only lane of its way	Гэта адзіная паласа ў гэтым напрамку
+No more lanes fit on a road	Больш палос на дарозе не змяшчаецца
+Each side	З кожнага боку
+On through the junctions, while the road is the same	Далей праз скрыжаванні, пакуль дарога тая ж
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Выкл.: толькі да бліжэйшага скрыжавання ў кожны бок. Укл.: уся вуліца, пакуль наперадзе дарога таго ж тыпу
 By the road: with an arm on wide ones	Паводле дарогі: на шырокіх з кансоллю
 Column with an arm over the road	Стойка з кансоллю над дарогай
 Column by the kerb	Стойка каля бардзюра

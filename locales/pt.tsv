@@ -4477,6 +4477,21 @@ Make a junction here	Criar um cruzamento aqui
 Make the junctions round here again	Refazer os cruzamentos desta área
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Os cruzamentos do openMapper a até 60 m do clique são refeitos todos juntos; os que estão próximos demais viram um só. Os semáforos e outras configurações dos anteriores são perdidos
 Junctions made again	Cruzamentos refeitos
+Add a lane each way	Adicionar uma faixa de cada lado
+Add a lane on the right	Adicionar uma faixa à direita
+Add a lane on the left	Adicionar uma faixa à esquerda
+Take a lane away each way	Remover uma faixa de cada lado
+Take a lane away on the right	Remover uma faixa à direita
+Take a lane away on the left	Remover uma faixa à esquerda
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	De cruzamento a cruzamento: a via se alarga, o meio-fio, a calçada e o que está sobre ela se deslocam, e os cruzamentos são refeitos. Direita e esquerda no sentido em que a via foi desenhada
+Select a road first	Selecione primeiro uma via
+The road with that lane could not be read	Não foi possível ler a via com essa faixa
+Lanes of a road	Faixas de uma via
+That is the only lane of its way	É a única faixa desse sentido
+No more lanes fit on a road	Não cabem mais faixas em uma via
+Each side	De cada lado
+On through the junctions, while the road is the same	Continuar pelos cruzamentos, enquanto a via for a mesma
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Desligado: só até o próximo cruzamento de cada lado. Ligado: a avenida inteira, enquanto a via à frente for do mesmo tipo
 By the road: with an arm on wide ones	Conforme a via: com braço nas largas
 Column with an arm over the road	Poste com braço sobre a via
 Column by the kerb	Poste junto ao meio-fio

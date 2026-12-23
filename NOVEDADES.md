@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.3 - 2026-12-23
+
+### Nuevo
+- **Agregar y quitar carriles con un botón.** Seleccioná una calle y usá "+1" o "−1" de cada lado, a la izquierda o a la derecha. Una calle de ida y vuelta pasa a avenida de dos carriles por mano. También está en el clic derecho, "Carriles".
+  - Funciona con cualquier tipo de calle: las de OMSI, las de addons y las tuyas, con boulevard o sin él.
+  - El cordón, la vereda y lo que hay sobre ella (postes, paradas, árboles) se corren con el nuevo ancho.
+  - Los cruces de las puntas se rehacen solos y conservan semáforos, sendas y demás opciones.
+  - Si la calle tiene líneas pintadas, aparece la línea cortada entre los dos carriles.
+- **"Seguir pasando los cruces, mientras la calle sea la misma"** cambia toda la avenida de una vez. Sin marcar, solo cambia hasta el próximo cruce para cada lado.
+- Si quitás los carriles que agregaste, la calle vuelve a ser la original. Cada cambio se deshace en un paso.
+
+### A tener en cuenta
+- Los edificios no se corren: si una vereda ensanchada llega a una casa, hay que moverla a mano.
+- Derecha e izquierda son las del sentido en que se dibujó la calle.
+- En cada mano queda siempre al menos un carril.
+
 ## 0.5.2 - 2026-12-23
 
 ### Nuevo

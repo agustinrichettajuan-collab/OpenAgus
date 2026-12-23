@@ -4477,6 +4477,21 @@ Make a junction here	Buat persimpangan di sini
 Make the junctions round here again	Buat ulang persimpangan di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan openMapper dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
 Junctions made again	Persimpangan dibuat ulang
+Add a lane each way	Tambah satu lajur di tiap sisi
+Add a lane on the right	Tambah lajur di kanan
+Add a lane on the left	Tambah lajur di kiri
+Take a lane away each way	Kurangi satu lajur di tiap sisi
+Take a lane away on the right	Kurangi lajur di kanan
+Take a lane away on the left	Kurangi lajur di kiri
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Dari persimpangan ke persimpangan: jalan melebar, tepi jalan, trotoar, dan yang berdiri di atasnya bergeser, dan persimpangannya dibuat ulang. Kanan dan kiri menurut arah jalan digambar
+Select a road first	Pilih dulu sebuah jalan
+The road with that lane could not be read	Jalan dengan lajur itu tidak bisa dibaca
+Lanes of a road	Lajur sebuah jalan
+That is the only lane of its way	Itu satu-satunya lajur di arah itu
+No more lanes fit on a road	Tidak muat lajur lagi di jalan
+Each side	Tiap sisi
+On through the junctions, while the road is the same	Terus melewati persimpangan, selama jalannya sama
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Mati: hanya sampai persimpangan berikutnya di tiap arah. Nyala: seluruh jalan, selama jalan di depan berjenis sama
 By the road: with an arm on wide ones	Menurut jalan: dengan lengan di jalan lebar
 Column with an arm over the road	Tiang dengan lengan di atas jalan
 Column by the kerb	Tiang di tepi jalan

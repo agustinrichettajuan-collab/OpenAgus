@@ -2016,6 +2016,7 @@ mod drawing;
 mod frame;
 mod grab;
 mod junctions;
+pub mod lane_buttons;
 mod lane_links;
 pub mod medians;
 mod road_type_junctions;
@@ -2051,6 +2052,8 @@ mod road_links_tests;
 mod line236_tests;
 #[cfg(test)]
 mod median_tests;
+#[cfg(test)]
+mod lane_tests;
 #[cfg(test)]
 mod light_tests;
 #[cfg(test)]

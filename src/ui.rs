@@ -140,6 +140,8 @@ pub enum Action {
     PbrForSpline(String),
     /// The selected roads' lanes made into AI paths of their own.
     DetachLanes,
+    /// The selected roads with a lane more or less (which side, more, on through junctions).
+    ChangeLanes(crate::editor::lane_buttons::Which, bool, bool),
     /// Objects and splines of the tiles chosen with the Tiles tool, written as one OBJ.
     ExportTiles,
     /// The Logic tool's AI paths drawn as rail lanes, from the openMapper spline made for it.

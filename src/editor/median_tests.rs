@@ -39,7 +39,7 @@ fn text(ed: &Editor, d: &std::path::Path, (k, id): (TileKey, i64)) -> String {
 }
 
 /// The ways cars take through it, on the map: joined up from their pieces.
-fn ways(ed: &Editor, d: &std::path::Path, at: (TileKey, i64)) -> Vec<Vec<DVec2>> {
+pub(super) fn ways(ed: &Editor, d: &std::path::Path, at: (TileKey, i64)) -> Vec<Vec<DVec2>> {
     let o = ed.doc.as_ref().unwrap().object(at.0, at.1).unwrap();
     let (mid, turn) = (tile_origin(at.0) + DVec2::new(o.pos[0], o.pos[1]), o.rot[0]);
     let text = text(ed, d, at);
@@ -88,7 +88,7 @@ pub(super) fn drawn(tag: &str, median: f32, raised: bool, streets: &[(bool, [(f6
 pub(super) const T: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 150.)])];
 pub(super) const X: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(150., 260.), (150., 40.)])];
 /// Two streets, one from each side, too close together for a junction each: Oro and the next.
-const NEAR: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(130., 260.), (130., 150.)]), (false, [(152., 40.), (152., 150.)])];
+pub(super) const NEAR: &[(bool, [(f64, f64); 2])] = &[(true, [(40., 150.), (260., 150.)]), (false, [(130., 260.), (130., 150.)]), (false, [(152., 40.), (152., 150.)])];
 
 fn one(ed: &Editor, a: &mut Assets, at: (TileKey, i64)) -> MedianRoad {
     // (the models are read on other threads: on a busy machine a while passes)

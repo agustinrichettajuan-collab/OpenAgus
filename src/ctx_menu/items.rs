@@ -140,6 +140,8 @@ pub enum Do {
     JoinNext,
     JoinPrev,
     Retype(String),
+    /// A lane more (or less) on the selected roads, on a side or both.
+    Lanes(crate::editor::lane_buttons::Which, bool),
     Straighten,
     EvenSlope,
     LayOnGround,
@@ -200,6 +202,7 @@ impl Do {
             Do::Lock => Icon::Lock,
             Do::UnlockAll => Icon::Unlock,
             Do::Replace(_) | Do::Retype(_) => Icon::Swap,
+            Do::Lanes(_, add) => if *add { Icon::Add } else { Icon::Delete },
             Do::LeanGround => Icon::Terrain,
             Do::LeanSurface => Icon::Layers,
             Do::Upright | Do::ResetRotation => Icon::Restart,
@@ -267,6 +270,7 @@ impl Do {
             Do::UnlockAll => tr("Unlock all", "Разблокировать всё").into(),
             Do::AlikeTile => tr("Same type on this tile", "Такие же на этом тайле").into(),
             Do::AlikeMap => tr("Same type on the map", "Такие же на всей карте").into(),
+            Do::Lanes(which, add) => lanes_name(*which, *add).into(),
             Do::Replace(rel) | Do::Retype(rel) | Do::PlaceHere(rel) => crate::ui::short(&name(rel), 40),
             Do::LeanGround => tr("Lean with the ground", "Наклонить по земле").into(),
             Do::LeanSurface => tr("Lean with the surface", "Наклон по поверхности").into(),
@@ -376,6 +380,7 @@ impl Do {
             Do::AlikeTile => tr("Every one of this type on the tile it stands on", "Все такие на тайле, где он стоит"),
             Do::AlikeMap => tr("Select every one of this type on the map", "Выбрать все такие на карте"),
             Do::Replace(_) => tr("This object takes this one's place, where it stands, turned so", "Этот объект встаёт на его место, так же повёрнутый"),
+            Do::Lanes(..) => lanes_help(),
             Do::Retype(_) => tr("The selected roads become this type", "Выделенные дороги становятся этим типом"),
             Do::LeanGround => crate::ui_edit::lean_help(),
             Do::LeanSurface => crate::ui_edit::lean_surface_help(),
@@ -460,6 +465,29 @@ pub enum Item {
     Sub(&'static str, Icon, &'static str, Vec<Item>),
     Panel(Panel),
     Sep,
+}
+
+/// What a lane button says.
+pub fn lanes_name(which: crate::editor::lane_buttons::Which, add: bool) -> &'static str {
+    use crate::editor::lane_buttons::Which::*;
+    match (which, add) {
+        (Both, true) => tr("Add a lane each way", "Добавить полосу с каждой стороны"),
+        (Right, true) => tr("Add a lane on the right", "Добавить полосу справа"),
+        (Left, true) => tr("Add a lane on the left", "Добавить полосу слева"),
+        (Both, false) => tr("Take a lane away each way", "Убрать полосу с каждой стороны"),
+        (Right, false) => tr("Take a lane away on the right", "Убрать полосу справа"),
+        (Left, false) => tr("Take a lane away on the left", "Убрать полосу слева"),
+    }
+}
+
+pub fn lanes_help() -> &'static str {
+    tr("From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn", "От перекрёстка до перекрёстка: дорога расширяется, бордюр, тротуар и то, что на нём стоит, сдвигаются, а перекрёстки строятся заново. Право и лево: по направлению, в котором рисовалась дорога")
+}
+
+fn lanes_sub() -> Item {
+    use crate::editor::lane_buttons::Which::*;
+    let ok = |d| Item::Do(d, None);
+    Item::Sub(tr("Lanes", "Полосы"), Icon::Road, lanes_help(), vec![ok(Do::Lanes(Both, true)), ok(Do::Lanes(Right, true)), ok(Do::Lanes(Left, true)), Item::Sep, ok(Do::Lanes(Both, false)), ok(Do::Lanes(Right, false)), ok(Do::Lanes(Left, false))])
 }
 
 /// What the entries depend on, read from the editor once when the menu is drawn.
@@ -648,6 +676,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             v.push(on(Do::SplitHere, unless(f.road_here, tr("Right-click on the road itself to cut it there", "Кликните правой кнопкой по самой дороге, чтобы разрезать её там"))));
             v.push(on(Do::JoinNext, unless(f.next, tr("Nothing is joined at its end", "К его концу ничего не присоединено"))));
             v.push(on(Do::JoinPrev, unless(f.prev, tr("Nothing runs on into its start", "В его начало ничего не входит"))));
+            v.push(lanes_sub());
             v.push(Item::Sub(tr("Road type", "Тип дороги"), Icon::Swap, tr("Another road type for the selected roads: search the catalogue", "Другой тип для выделенных дорог: поиск по каталогу"), vec![Item::Panel(Panel::Retype)]));
             v.push(Item::Sub(
                 tr("Shape", "Форма"),
@@ -687,6 +716,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             }
             if f.splines > 0 {
                 let mut roads = vec![ok(Do::Reverse), ok(Do::LayOnGround), on(Do::EvenSlope, unless(f.splines > 1, tr("Needs two or more roads in one chain", "Нужны две или больше дорог одной цепочкой"))), ok(Do::CompleteTo), ok(Do::PolygonFromSplines), ok(Do::AiPathsObject)];
+                roads.push(lanes_sub());
                 roads.push(Item::Sub(tr("Road type", "Тип дороги"), Icon::Swap, tr("Another road type for the selected roads: search the catalogue", "Другой тип для выделенных дорог: поиск по каталогу"), vec![Item::Panel(Panel::Retype)]));
                 v.push(Item::Sub(tr("Roads", "Дороги"), Icon::Road, tr("What can be done to the selected roads", "Что можно сделать с выделенными дорогами"), roads));
             }

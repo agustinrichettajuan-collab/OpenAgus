@@ -4475,6 +4475,21 @@ Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
+Add a lane each way	Додати смугу з кожного боку
+Add a lane on the right	Додати смугу праворуч
+Add a lane on the left	Додати смугу ліворуч
+Take a lane away each way	Прибрати смугу з кожного боку
+Take a lane away on the right	Прибрати смугу праворуч
+Take a lane away on the left	Прибрати смугу ліворуч
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Від перехрестя до перехрестя: дорога розширюється, бордюр, тротуар і те, що на ньому стоїть, зсуваються, а перехрестя будуються заново. Право і ліво за напрямком, у якому малювалася дорога
+Select a road first	Спочатку виділіть дорогу
+The road with that lane could not be read	Дорогу з такою смугою не вдалося прочитати
+Lanes of a road	Смуги дороги
+That is the only lane of its way	Це єдина смуга в цьому напрямку
+No more lanes fit on a road	Більше смуг на дорозі не вміщується
+Each side	З кожного боку
+On through the junctions, while the road is the same	Далі через перехрестя, поки дорога та сама
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Вимк.: лише до найближчого перехрестя в кожен бік. Увімк.: уся вулиця, поки попереду дорога того самого типу
 By the road: with an arm on wide ones	За дорогою: на широких з консоллю
 Column with an arm over the road	Стійка з консоллю над дорогою
 Column by the kerb	Стійка біля бордюру

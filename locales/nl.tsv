@@ -4478,6 +4478,21 @@ Make a junction here	Hier een kruispunt maken
 Make the junctions round here again	Kruispunten in deze omgeving opnieuw maken
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	De kruispunten van openMapper binnen 60 m van de klik worden allemaal samen opnieuw gemaakt; die te dicht bij elkaar liggen worden er één. Verkeerslichten en andere instellingen van de oude gaan verloren
 Junctions made again	Kruispunten opnieuw gemaakt
+Add a lane each way	Aan elke kant een rijstrook toevoegen
+Add a lane on the right	Rechts een rijstrook toevoegen
+Add a lane on the left	Links een rijstrook toevoegen
+Take a lane away each way	Aan elke kant een rijstrook weghalen
+Take a lane away on the right	Rechts een rijstrook weghalen
+Take a lane away on the left	Links een rijstrook weghalen
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Van kruispunt tot kruispunt: de weg wordt breder, de stoeprand, het voetpad en wat erop staat schuiven mee, en de kruispunten worden opnieuw gemaakt. Rechts en links in de richting waarin de weg is getekend
+Select a road first	Selecteer eerst een weg
+The road with that lane could not be read	De weg met die rijstrook kon niet gelezen worden
+Lanes of a road	Rijstroken van een weg
+That is the only lane of its way	Dat is de enige rijstrook van die richting
+No more lanes fit on a road	Er passen niet meer rijstroken op een weg
+Each side	Elke kant
+On through the junctions, while the road is the same	Verder over de kruispunten, zolang de weg dezelfde is
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Uit: alleen tot het volgende kruispunt aan elke kant. Aan: de hele laan, zolang de weg verderop van hetzelfde type is
 By the road: with an arm on wide ones	Naar de weg: met een arm op brede
 Column with an arm over the road	Mast met een arm boven de weg
 Column by the kerb	Mast bij de stoeprand

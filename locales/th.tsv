@@ -4477,6 +4477,21 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+Add a lane each way	เพิ่มเลนข้างละหนึ่งเลน
+Add a lane on the right	เพิ่มเลนทางขวา
+Add a lane on the left	เพิ่มเลนทางซ้าย
+Take a lane away each way	ลดเลนข้างละหนึ่งเลน
+Take a lane away on the right	ลดเลนทางขวา
+Take a lane away on the left	ลดเลนทางซ้าย
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	จากทางแยกถึงทางแยก: ถนนกว้างขึ้น ขอบทาง ทางเท้า และสิ่งที่อยู่บนนั้นเลื่อนตาม และทางแยกถูกสร้างใหม่ ขวาและซ้ายตามทิศที่วาดถนน
+Select a road first	เลือกถนนก่อน
+The road with that lane could not be read	อ่านถนนที่มีเลนนั้นไม่ได้
+Lanes of a road	เลนของถนน
+That is the only lane of its way	นี่เป็นเลนเดียวของทิศทางนั้น
+No more lanes fit on a road	ถนนใส่เลนเพิ่มไม่ได้แล้ว
+Each side	แต่ละข้าง
+On through the junctions, while the road is the same	ต่อผ่านทางแยกไป ตราบที่ยังเป็นถนนเดิม
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	ปิด: ถึงทางแยกถัดไปของแต่ละด้านเท่านั้น เปิด: ทั้งถนน ตราบที่ถนนข้างหน้าเป็นชนิดเดียวกัน
 By the road: with an arm on wide ones	ตามถนน: ถนนกว้างใช้แบบมีแขน
 Column with an arm over the road	เสาพร้อมแขนยื่นเหนือถนน
 Column by the kerb	เสาข้างขอบทาง

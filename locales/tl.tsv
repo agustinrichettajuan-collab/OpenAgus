@@ -4477,6 +4477,21 @@ Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
+Add a lane each way	Magdagdag ng lane sa bawat gilid
+Add a lane on the right	Magdagdag ng lane sa kanan
+Add a lane on the left	Magdagdag ng lane sa kaliwa
+Take a lane away each way	Magbawas ng lane sa bawat gilid
+Take a lane away on the right	Magbawas ng lane sa kanan
+Take a lane away on the left	Magbawas ng lane sa kaliwa
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	Mula junction hanggang junction: lumalapad ang kalsada, umuusog ang gilid, bangketa at mga nakatayo roon, at ginagawa muli ang mga junction. Ang kanan at kaliwa ay ayon sa direksyon ng pagguhit ng kalsada
+Select a road first	Pumili muna ng kalsada
+The road with that lane could not be read	Hindi mabasa ang kalsadang may ganoong lane
+Lanes of a road	Mga lane ng kalsada
+That is the only lane of its way	Iyon lang ang lane sa direksyong iyon
+No more lanes fit on a road	Wala nang kakasyang lane sa kalsada
+Each side	Bawat gilid
+On through the junctions, while the road is the same	Tuloy sa mga junction, hangga't pareho ang kalsada
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	Naka-off: hanggang sa susunod na junction lang sa bawat panig. Naka-on: ang buong kalsada, hangga't pareho ang uri ng kalsada sa unahan
 By the road: with an arm on wide ones	Ayon sa kalsada: may braso sa malalapad
 Column with an arm over the road	Posteng may braso sa ibabaw ng kalsada
 Column by the kerb	Poste sa tabi ng gilid ng kalsada

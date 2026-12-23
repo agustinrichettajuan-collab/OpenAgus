@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.3 - 2026-12-23
+
+### Added
+- A lane more or a lane less on a road with a button (its properties, right-click menu): on either side or both, for any road type; kerbs, footways and what stands on them move, the junctions at its ends are made again with their options kept; on through junctions if wanted.
+
 ## 0.5.2 - 2026-12-23
 
 ### Added

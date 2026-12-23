@@ -163,6 +163,7 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::Retype(rel) => ed.retype_splines(rel),
+        Do::Lanes(which, add) => r.actions.push(Action::ChangeLanes(*which, *add, false)),
         Do::Straighten => {
             if let Target::Spline(k, id) = t
                 && let Err(e) = ed.straighten(k, id)

@@ -221,7 +221,7 @@ impl Editor {
 
     /// The own plates near the places: (IDCode, middle, how far its roads end from it, a merged
     /// one's roads, how many roads it holds).
-    fn plates_near(&self, assets: &mut Assets, line: &[(DVec2, f64)], beyond: f64) -> Vec<(i64, DVec2, f64, Vec<merged::Line>, usize)> {
+    pub(super) fn plates_near(&self, assets: &mut Assets, line: &[(DVec2, f64)], beyond: f64) -> Vec<(i64, DVec2, f64, Vec<merged::Line>, usize)> {
         let (Some(doc), Some(content)) = (self.doc.as_ref(), self.content_dir.as_deref()) else { return Vec::new() };
         let off = |p: DVec2| line.windows(2).map(|w| roads::dist_to_segment(p, w[0].0, w[1].0)).fold(f64::MAX, f64::min).min(line.first().map(|q| (q.0 - p).length()).unwrap_or(f64::MAX));
         let mut out = Vec::new();
@@ -284,6 +284,16 @@ impl Editor {
                 // (a road taken away since: the piece that led to it goes too)
                 if (0..2).any(|e| l.open[e] && on[e].is_none()) && on.iter().all(|e| e.is_none()) {
                     continue;
+                }
+                // (a road given another type since - a lane more: the piece in here is of the type
+                // of the road it goes on into the same way)
+                let mut l = l;
+                let on_as = |e: usize| on[e].and_then(|s| doc.spline(s.0, s.1).filter(|_| s.2 == (e == 0)).map(|x| (x.file.clone(), x.mirror)));
+                if (0..2).all(|e| !l.open[e] || on[e].is_some()) {
+                    let is: Vec<(String, bool)> = (0..2).filter(|e| l.open[*e]).filter_map(on_as).collect();
+                    if !is.is_empty() && is.len() == l.open.iter().filter(|o| **o).count() && is.iter().all(|x| x == &is[0]) {
+                        (l.file, l.mirror) = is[0].clone();
+                    }
                 }
                 lay_line(doc, &l, on);
             }

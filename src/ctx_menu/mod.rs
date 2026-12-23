@@ -4,7 +4,7 @@
 //! one greyed out says why.
 
 mod draw;
-mod items;
+pub mod items;
 mod run;
 #[cfg(test)]
 mod tests;

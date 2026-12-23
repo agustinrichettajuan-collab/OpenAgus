@@ -4477,6 +4477,21 @@ Make a junction here	ここに交差点を作成
 Make the junctions round here again	この周辺の交差点を作り直す
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
 Junctions made again	交差点を作り直しました
+Add a lane each way	両側に車線を 1 本ずつ追加
+Add a lane on the right	右に車線を追加
+Add a lane on the left	左に車線を追加
+Take a lane away each way	両側から車線を 1 本ずつ減らす
+Take a lane away on the right	右の車線を減らす
+Take a lane away on the left	左の車線を減らす
+From junction to junction: the road widens, its kerb, footway and what stands on it move, and its junctions are made again. Right and left as the road was drawn	交差点から交差点まで: 道路が広がり、縁石と歩道、その上の物が動き、交差点が作り直されます。左右は道路を描いた向きで決まります
+Select a road first	先に道路を選択してください
+The road with that lane could not be read	その車線を持つ道路を読み込めませんでした
+Lanes of a road	道路の車線
+That is the only lane of its way	その向きの車線はこれだけです
+No more lanes fit on a road	道路にこれ以上車線は入りません
+Each side	両側
+On through the junctions, while the road is the same	道路が同じ間は交差点の先まで続ける
+Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type	オフ: 両方向とも次の交差点まで。オン: 先の道路が同じ種類である限り通り全体
 By the road: with an arm on wide ones	道路に合わせる: 広い道はアーム付き
 Column with an arm over the road	道路の上にアームが伸びる柱
 Column by the kerb	縁石脇の柱

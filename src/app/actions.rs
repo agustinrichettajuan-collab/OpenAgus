@@ -1763,6 +1763,13 @@ impl App {
                     self.ed.toast(format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")));
                 }
             }
+            Action::GreenWave(w) => {
+                if let Some(a) = self.assets.as_mut()
+                    && let Some(d) = self.ed.green_wave(a, w)
+                {
+                    self.ed.toast(format!("{} {} · {} {:.0} s · {} {:.0} s / {:.0} s", tr("Traffic lights timed:", "Светофоров согласовано:"), d.lights, tr("cycle", "цикл"), d.cycle, tr("green through all, along / against:", "зелёный насквозь, туда / обратно:"), d.bands[0], d.bands[1]));
+                }
+            }
             Action::DetachLanes => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     self.ed.detach_lanes(a, r);

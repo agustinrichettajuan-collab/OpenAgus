@@ -4477,6 +4477,32 @@ Make a junction here	Utwórz tu skrzyżowanie
 Make the junctions round here again	Utwórz ponownie skrzyżowania w okolicy
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Skrzyżowania openMapper w promieniu 60 m od kliknięcia są tworzone na nowo, wszystkie razem; te zbyt blisko siebie stają się jednym. Sygnalizacja i inne ustawienia poprzednich przepadają
 Junctions made again	Skrzyżowania utworzone ponownie
+Traffic lights timed:	Skoordynowane sygnalizacje:
+cycle	cykl
+green through all, along / against:	ciągłe zielone, tam / z powrotem:
+A green wave needs two junctions with traffic lights or more along this road	Zielona fala wymaga co najmniej dwóch skrzyżowań z sygnalizacją wzdłuż tej drogi
+Green wave	Zielona fala
+The lights along this road could not be read	Nie udało się odczytać sygnalizacji wzdłuż tej drogi
+As the road was drawn	Tak, jak narysowano drogę
+The other way	W przeciwną stronę
+Both ways, as good as it gets	W obie strony, na ile się da
+Time the traffic lights	Skoordynuj sygnalizację
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Wszystkie skrzyżowania z sygnalizacją wzdłuż tej drogi, prosto przez każde. Dostają wspólny cykl, tak długi jak najdłuższy, a każde zaczyna później o czas dojazdu do niego
+OpenStreetMap has no route of that line through this map	OpenStreetMap nie ma trasy tej linii przez tę mapę
+Bus line	Linia autobusowa
+Find its route	Znajdź jej trasę
+Its routes on OpenStreetMap that run through this map, each way	Jej trasy w OpenStreetMap biegnące przez tę mapę, w obie strony
+Compare it with the map's roads	Porównaj z drogami mapy
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Zielony: autobus przejedzie. Czerwony: brak drogi. Pomarańczowy: droga tylko w przeciwną stronę. Różowy krzyżyk: pasy się tam nie łączą
+Build the missing roads	Zbuduj brakujące drogi
+Of this type:	Tego typu:
+With a road	Z drogą
+No road	Brak drogi
+Against a one-way road	Pod prąd drogi jednokierunkowej
+Outside the map	Poza mapą
+Places where the lanes do not join:	Miejsca, gdzie pasy się nie łączą:
+The lanes do not join	Pasy się nie łączą
+Go to each	Przejdź do każdego
 There is no room for it here: too near the road's end or a junction	Nie ma tu miejsca: za blisko końca drogi lub skrzyżowania
 Close it with a kerb	Zamknij krawężnikiem
 A bulb to turn round in	Plac do zawracania

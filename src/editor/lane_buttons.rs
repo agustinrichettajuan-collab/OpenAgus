@@ -24,7 +24,7 @@ pub enum Which {
 
 impl Editor {
     /// The roads through one junction of openMapper's, as its arms.
-    pub(super) fn arms_of_plate(&self, assets: &mut Assets, id: i64) -> Vec<crate::junction::Arm> {
+    pub(crate) fn arms_of_plate(&self, assets: &mut Assets, id: i64) -> Vec<crate::junction::Arm> {
         let (Some(doc), Some(content)) = (self.doc.as_ref(), self.content_dir.as_deref()) else { return Vec::new() };
         let Some((k, o)) = doc.tiles.iter().find_map(|(k, t)| t.tile.objects.iter().find(|o| o.id == id).map(|o| (*k, o))) else { return Vec::new() };
         let Some((abs, helpers)) = plate_helpers(content, assets, &o.file) else { return Vec::new() };

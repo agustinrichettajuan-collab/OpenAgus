@@ -4475,6 +4475,32 @@ Make a junction here	Créer un carrefour ici
 Make the junctions round here again	Refaire les carrefours de cette zone
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Les carrefours d'openMapper à moins de 60 m du clic sont refaits tous ensemble ; ceux trop proches les uns des autres n'en font plus qu'un. Les feux et autres réglages des anciens sont perdus
 Junctions made again	Carrefours refaits
+Traffic lights timed:	Feux synchronisés :
+cycle	cycle
+green through all, along / against:	vert continu, aller / retour :
+A green wave needs two junctions with traffic lights or more along this road	Une onde verte demande au moins deux carrefours à feux le long de cette route
+Green wave	Onde verte
+The lights along this road could not be read	Les feux le long de cette route n'ont pas pu être lus
+As the road was drawn	Dans le sens où la route a été tracée
+The other way	Dans l'autre sens
+Both ways, as good as it gets	Dans les deux sens, au mieux
+Time the traffic lights	Synchroniser les feux
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Tous les carrefours à feux le long de cette route, tout droit à chacun. Ils prennent le même cycle, celui du plus long, et chacun commence plus tard du temps qu'il faut pour y arriver
+OpenStreetMap has no route of that line through this map	OpenStreetMap n'a pas de trajet de cette ligne à travers cette carte
+Bus line	Ligne de bus
+Find its route	Trouver son trajet
+Its routes on OpenStreetMap that run through this map, each way	Ses trajets dans OpenStreetMap qui traversent cette carte, dans chaque sens
+Compare it with the map's roads	Comparer avec les routes de la carte
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Vert : un bus passe. Rouge : pas de route. Orange : route seulement dans l'autre sens. Croix rose : les voies ne s'y rejoignent pas
+Build the missing roads	Construire les routes manquantes
+Of this type:	De ce type :
+With a road	Avec une route
+No road	Pas de route
+Against a one-way road	À contresens
+Outside the map	Hors de la carte
+Places where the lanes do not join:	Endroits où les voies ne se rejoignent pas :
+The lanes do not join	Les voies ne se rejoignent pas
+Go to each	Aller à chacun
 There is no room for it here: too near the road's end or a junction	Pas de place ici : trop près de la fin de la route ou d'un carrefour
 Close it with a kerb	La fermer avec une bordure
 A bulb to turn round in	Une raquette pour faire demi-tour

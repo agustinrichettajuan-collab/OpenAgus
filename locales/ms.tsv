@@ -4477,6 +4477,32 @@ Make a junction here	Buat simpang di sini
 Make the junctions round here again	Buat semula simpang di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Simpang openMapper dalam 60 m dari klik dibuat semula semuanya sekali gus; yang terlalu dekat antara satu sama lain menjadi satu. Lampu isyarat dan tetapan lain yang lama akan hilang
 Junctions made again	Simpang dibuat semula
+Traffic lights timed:	Lampu isyarat diselaraskan:
+cycle	kitaran
+green through all, along / against:	hijau berterusan, pergi / balik:
+A green wave needs two junctions with traffic lights or more along this road	Gelombang hijau memerlukan sekurang-kurangnya dua simpang berlampu di jalan ini
+Green wave	Gelombang hijau
+The lights along this road could not be read	Lampu di jalan ini tidak dapat dibaca
+As the road was drawn	Mengikut arah jalan dilukis
+The other way	Arah sebaliknya
+Both ways, as good as it gets	Dua hala, sebaik mungkin
+Time the traffic lights	Selaraskan lampu isyarat
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Semua simpang berlampu di jalan ini, terus melalui setiap satu. Semuanya mendapat kitaran yang sama, sepanjang yang terpanjang, dan setiap satu bermula lewat mengikut masa perjalanan ke situ
+OpenStreetMap has no route of that line through this map	OpenStreetMap tiada laluan bas itu melalui peta ini
+Bus line	Laluan bas
+Find its route	Cari laluannya
+Its routes on OpenStreetMap that run through this map, each way	Laluannya di OpenStreetMap yang melalui peta ini, setiap arah
+Compare it with the map's roads	Bandingkan dengan jalan di peta
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Hijau: bas boleh lalu. Merah: tiada jalan. Jingga: jalan hanya arah sebaliknya. Pangkah merah jambu: lorong di situ tidak bersambung
+Build the missing roads	Bina jalan yang tiada
+Of this type:	Daripada jenis ini:
+With a road	Ada jalan
+No road	Tiada jalan
+Against a one-way road	Melawan jalan sehala
+Outside the map	Di luar peta
+Places where the lanes do not join:	Tempat lorong tidak bersambung:
+The lanes do not join	Lorong tidak bersambung
+Go to each	Pergi ke setiap satu
 There is no room for it here: too near the road's end or a junction	Tiada ruang di sini: terlalu dekat dengan hujung jalan atau simpang
 Close it with a kerb	Tutup dengan bebendul
 A bulb to turn round in	Bulatan untuk berpusing

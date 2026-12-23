@@ -4477,6 +4477,32 @@ Make a junction here	Fes un creuament aquí
 Make the junctions round here again	Refés els creuaments d'aquesta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Els creuaments d'openMapper a menys de 60 m del clic es refan tots alhora; els que són massa a prop es converteixen en un de sol. Es perden els semàfors i altres ajustos dels anteriors
 Junctions made again	Creuaments refets
+Traffic lights timed:	Semàfors coordinats:
+cycle	cicle
+green through all, along / against:	verd seguit, anada / tornada:
+A green wave needs two junctions with traffic lights or more along this road	L'ona verda necessita almenys dos creuaments amb semàfors en aquesta carretera
+Green wave	Ona verda
+The lights along this road could not be read	No s'han pogut llegir els semàfors d'aquesta carretera
+As the road was drawn	Tal com es va dibuixar la carretera
+The other way	En sentit contrari
+Both ways, as good as it gets	En tots dos sentits, tan bé com es pugui
+Time the traffic lights	Coordina els semàfors
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Tots els creuaments amb semàfors d'aquesta carretera, seguint recte a cadascun. Queden amb el mateix cicle, tan llarg com el més llarg, i cadascun comença més tard segons el que es triga a arribar-hi
+OpenStreetMap has no route of that line through this map	OpenStreetMap no té cap recorregut d'aquesta línia que passi per aquest mapa
+Bus line	Línia d'autobús
+Find its route	Cerca el seu recorregut
+Its routes on OpenStreetMap that run through this map, each way	Els seus recorreguts a OpenStreetMap que passen per aquest mapa, d'anada i de tornada
+Compare it with the map's roads	Compara'l amb les carreteres del mapa
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Verd: l'autobús hi passa. Vermell: no hi ha carretera. Taronja: només hi ha carretera en sentit contrari. Creu rosa: allà els carrils no s'uneixen
+Build the missing roads	Construeix les carreteres que falten
+Of this type:	D'aquest tipus:
+With a road	Amb carretera
+No road	Sense carretera
+Against a one-way road	En contra direcció
+Outside the map	Fora del mapa
+Places where the lanes do not join:	Llocs on els carrils no s'uneixen:
+The lanes do not join	Els carrils no s'uneixen
+Go to each	Ves a cadascun
 There is no room for it here: too near the road's end or a junction	Aquí no hi ha lloc: és massa a prop del final de la carretera o d'un creuament
 Close it with a kerb	Tanca-la amb una vorada
 A bulb to turn round in	Una rotonda per girar cua

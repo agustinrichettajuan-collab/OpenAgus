@@ -4477,6 +4477,32 @@ Make a junction here	Осы жерде қиылыс жасау
 Make the junctions round here again	Осы маңдағы қиылыстарды қайта жасау
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Басқан жерден 60 м ішіндегі openMapper қиылыстары бәрі бірге қайта жасалады; бір-біріне тым жақындары біріктіріледі. Бұрынғыларының бағдаршамдары мен басқа параметрлері жоғалады
 Junctions made again	Қиылыстар қайта жасалды
+Traffic lights timed:	Үйлестірілген бағдаршамдар:
+cycle	цикл
+green through all, along / against:	үздіксіз жасыл, бару / қайту:
+A green wave needs two junctions with traffic lights or more along this road	Жасыл толқынға осы жолда бағдаршамы бар кемінде екі қиылыс керек
+Green wave	Жасыл толқын
+The lights along this road could not be read	Осы жолдағы бағдаршамдарды оқу мүмкін болмады
+As the road was drawn	Жол сызылған бағытта
+The other way	Кері бағытта
+Both ways, as good as it gets	Екі бағытта, мүмкіндігінше
+Time the traffic lights	Бағдаршамдарды үйлестіру
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Осы жолдағы бағдаршамы бар барлық қиылыстар, әрқайсысынан тура. Циклі ең ұзынына теңестіріледі, әрқайсысы оған жету уақытына кейін басталады
+OpenStreetMap has no route of that line through this map	OpenStreetMap-та осы карта арқылы өтетін ондай бағыт жоқ
+Bus line	Автобус бағыты
+Find its route	Бағытын табу
+Its routes on OpenStreetMap that run through this map, each way	Оның OpenStreetMap-тағы осы карта арқылы өтетін бағыттары, екі жаққа да
+Compare it with the map's roads	Картаның жолдарымен салыстыру
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Жасыл: автобус өтеді. Қызыл: жол жоқ. Қызғылт сары: жол тек кері бағытта. Қызғылт крест: онда жолақтар қосылмаған
+Build the missing roads	Жетіспейтін жолдарды салу
+Of this type:	Осы түрден:
+With a road	Жол бар
+No road	Жол жоқ
+Against a one-way road	Бір бағытты жолға қарсы
+Outside the map	Картадан тыс
+Places where the lanes do not join:	Жолақтар қосылмаған жерлер:
+The lanes do not join	Жолақтар қосылмаған
+Go to each	Әрқайсысына өту
 There is no room for it here: too near the road's end or a junction	Мұнда орын жоқ: жолдың шетіне немесе қиылысқа тым жақын
 Close it with a kerb	Жиектаспен жабу
 A bulb to turn round in	Бұрылуға арналған шеңбер

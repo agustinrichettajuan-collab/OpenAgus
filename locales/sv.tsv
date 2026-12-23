@@ -4477,6 +4477,32 @@ Make a junction here	Skapa en korsning här
 Make the junctions round here again	Gör om korsningarna här omkring
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMappers korsningar inom 60 m från klicket görs om alla tillsammans; de som ligger för nära varandra blir en. Trafikljus och andra inställningar i de gamla går förlorade
 Junctions made again	Korsningar gjorda på nytt
+Traffic lights timed:	Samordnade trafikljus:
+cycle	cykel
+green through all, along / against:	genomgående grönt, dit / tillbaka:
+A green wave needs two junctions with traffic lights or more along this road	En grön våg behöver minst två korsningar med trafikljus längs vägen
+Green wave	Grön våg
+The lights along this road could not be read	Trafikljusen längs vägen kunde inte läsas
+As the road was drawn	Som vägen ritades
+The other way	Åt andra hållet
+Both ways, as good as it gets	Åt båda hållen, så gott det går
+Time the traffic lights	Samordna trafikljusen
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Alla korsningar med trafikljus längs vägen, rakt fram genom var och en. De får samma cykel, lika lång som den längsta, och var och en börjar så mycket senare som det tar att köra dit
+OpenStreetMap has no route of that line through this map	OpenStreetMap har ingen rutt för den linjen genom den här kartan
+Bus line	Busslinje
+Find its route	Hitta dess rutt
+Its routes on OpenStreetMap that run through this map, each way	Dess rutter på OpenStreetMap som går genom kartan, åt båda hållen
+Compare it with the map's roads	Jämför med kartans vägar
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Grönt: en buss kan köra. Rött: ingen väg. Orange: bara väg åt andra hållet. Rosa kryss: körfälten hänger inte ihop där
+Build the missing roads	Bygg vägarna som saknas
+Of this type:	Av den här typen:
+With a road	Med väg
+No road	Ingen väg
+Against a one-way road	Mot enkelriktat
+Outside the map	Utanför kartan
+Places where the lanes do not join:	Ställen där körfälten inte hänger ihop:
+The lanes do not join	Körfälten hänger inte ihop
+Go to each	Gå till var och en
 There is no room for it here: too near the road's end or a junction	Ingen plats här: för nära vägens ände eller en korsning
 Close it with a kerb	Stäng med kantsten
 A bulb to turn round in	En vändplan

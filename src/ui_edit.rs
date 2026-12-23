@@ -590,6 +590,7 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
         }
         if splines > 0 && !ed.editing_paths() {
             lane_rows(ui, actions);
+            wave_rows(ui, actions);
         }
         if splines > 0 {
             ui.add_space(4.0);
@@ -1447,6 +1448,32 @@ fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
     });
     check(ui, &mut through, tr("On through the junctions, while the road is the same", "И дальше через перекрёстки, пока дорога та же")).on_hover_text(tr("Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type", "Выкл.: только до ближайшего перекрёстка в каждую сторону. Вкл.: вся улица, пока впереди дорога того же типа"));
     ui.data_mut(|d| d.insert_temp(tid, through));
+}
+
+/// A green wave along the selected road.
+fn wave_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
+    use crate::green_wave::{Wave, Way};
+    ui.add_space(4.0);
+    egui::CollapsingHeader::new(icons::heading(Icon::Traffic, tr("Green wave", "Зелёная волна"))).id_salt("green wave").default_open(false).show(ui, |ui| {
+        let tid = egui::Id::new("green wave set");
+        let mut w: Wave = ui.data_mut(|d| *d.get_temp_mut_or_default(tid));
+        egui::Grid::new("green wave grid").num_columns(2).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {
+            prop_row(ui, tr("Speed", "Скорость"), |ui| {
+                ui.add(egui::DragValue::new(&mut w.speed).speed(0.5).range(15.0..=90.0).suffix(" km/h"));
+            });
+            prop_row(ui, tr("Way", "Направление"), |ui| {
+                ui.vertical(|ui| {
+                    for (v, name) in [(Way::Along, tr("As the road was drawn", "Как рисовалась дорога")), (Way::Against, tr("The other way", "Обратно")), (Way::Both, tr("Both ways, as good as it gets", "В обе стороны, как получится"))] {
+                        ui.radio_value(&mut w.way, v, name);
+                    }
+                });
+            });
+        });
+        ui.data_mut(|d| d.insert_temp(tid, w));
+        if ui.button(icons::labelled(Icon::Check, tr("Time the traffic lights", "Согласовать светофоры"))).on_hover_text(tr("All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes", "Все перекрёстки со светофорами вдоль этой дороги, прямо через каждый. Цикл у них становится общим, по самому длинному, и каждый начинает позже на время езды до него")).clicked() {
+            actions.push(crate::ui::Action::GreenWave(w));
+        }
+    });
 }
 
 /// How the junction's traffic lights look; the last set are what new ones get.

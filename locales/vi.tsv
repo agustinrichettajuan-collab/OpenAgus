@@ -4477,6 +4477,32 @@ Make a junction here	Tạo nút giao tại đây
 Make the junctions round here again	Tạo lại các nút giao quanh đây
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của openMapper trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
 Junctions made again	Đã tạo lại các nút giao
+Traffic lights timed:	Đèn giao thông đã phối hợp:
+cycle	chu kỳ
+green through all, along / against:	xanh liên tục, đi / về:
+A green wave needs two junctions with traffic lights or more along this road	Làn sóng xanh cần ít nhất hai nút giao có đèn dọc con đường này
+Green wave	Làn sóng xanh
+The lights along this road could not be read	Không đọc được đèn dọc con đường này
+As the road was drawn	Theo chiều vẽ đường
+The other way	Chiều ngược lại
+Both ways, as good as it gets	Cả hai chiều, tốt nhất có thể
+Time the traffic lights	Phối hợp đèn giao thông
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Mọi nút giao có đèn dọc con đường này, đi thẳng qua từng nút. Chúng dùng chung một chu kỳ, dài bằng chu kỳ dài nhất, và mỗi nút bắt đầu trễ hơn đúng bằng thời gian chạy tới đó
+OpenStreetMap has no route of that line through this map	OpenStreetMap không có lộ trình của tuyến đó đi qua bản đồ này
+Bus line	Tuyến xe buýt
+Find its route	Tìm lộ trình
+Its routes on OpenStreetMap that run through this map, each way	Các lộ trình của tuyến trên OpenStreetMap đi qua bản đồ này, mỗi chiều
+Compare it with the map's roads	So sánh với đường trên bản đồ
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Xanh: xe buýt đi được. Đỏ: không có đường. Cam: chỉ có đường chiều ngược lại. Dấu chéo hồng: các làn ở đó không nối nhau
+Build the missing roads	Xây các đường còn thiếu
+Of this type:	Thuộc loại này:
+With a road	Có đường
+No road	Không có đường
+Against a one-way road	Ngược chiều đường một chiều
+Outside the map	Ngoài bản đồ
+Places where the lanes do not join:	Chỗ các làn không nối nhau:
+The lanes do not join	Các làn không nối nhau
+Go to each	Đến từng chỗ
 There is no room for it here: too near the road's end or a junction	Ở đây không đủ chỗ: quá gần cuối đường hoặc nút giao
 Close it with a kerb	Đóng lại bằng lề đường
 A bulb to turn round in	Vòng tròn để quay đầu

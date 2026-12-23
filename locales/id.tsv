@@ -4477,6 +4477,32 @@ Make a junction here	Buat persimpangan di sini
 Make the junctions round here again	Buat ulang persimpangan di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan openMapper dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
 Junctions made again	Persimpangan dibuat ulang
+Traffic lights timed:	Lampu diselaraskan:
+cycle	siklus
+green through all, along / against:	hijau terus, pergi / pulang:
+A green wave needs two junctions with traffic lights or more along this road	Gelombang hijau butuh setidaknya dua persimpangan berlampu di jalan ini
+Green wave	Gelombang hijau
+The lights along this road could not be read	Lampu di jalan ini tidak bisa dibaca
+As the road was drawn	Sesuai arah jalan digambar
+The other way	Arah sebaliknya
+Both ways, as good as it gets	Dua arah, sebaik mungkin
+Time the traffic lights	Selaraskan lampu
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Semua persimpangan berlampu di jalan ini, lurus melewati masing-masing. Semuanya mendapat siklus yang sama, sepanjang yang terpanjang, dan masing-masing mulai lebih lambat selama waktu tempuh ke sana
+OpenStreetMap has no route of that line through this map	OpenStreetMap tidak punya rute jalur itu melewati peta ini
+Bus line	Jalur bus
+Find its route	Cari rutenya
+Its routes on OpenStreetMap that run through this map, each way	Rutenya di OpenStreetMap yang melewati peta ini, tiap arah
+Compare it with the map's roads	Bandingkan dengan jalan di peta
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Hijau: bus bisa lewat. Merah: tidak ada jalan. Oranye: jalan hanya ke arah sebaliknya. Silang merah muda: lajur di sana tidak tersambung
+Build the missing roads	Bangun jalan yang kurang
+Of this type:	Dari jenis ini:
+With a road	Ada jalan
+No road	Tidak ada jalan
+Against a one-way road	Melawan jalan satu arah
+Outside the map	Di luar peta
+Places where the lanes do not join:	Tempat lajur tidak tersambung:
+The lanes do not join	Lajur tidak tersambung
+Go to each	Pergi ke masing-masing
 There is no room for it here: too near the road's end or a junction	Tidak ada tempat di sini: terlalu dekat ujung jalan atau persimpangan
 Close it with a kerb	Tutup dengan tepi jalan
 A bulb to turn round in	Lingkaran untuk putar balik

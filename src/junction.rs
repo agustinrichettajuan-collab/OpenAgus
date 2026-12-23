@@ -199,11 +199,14 @@ pub struct Options {
     pub dead_end: Option<f64>,
     /// A piece cut into a road whose roadway rises or sinks (see [`hump`]).
     pub hump: Option<hump::Hump>,
+    /// How late its light program begins, for a green wave along a road (s; see
+    /// [`crate::green_wave`]).
+    pub delay: f64,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None, look: Default::default(), chamfer: 0.0, dead_end: None, hump: None }
+        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None, look: Default::default(), chamfer: 0.0, dead_end: None, hump: None, delay: 0.0 }
     }
 }
 
@@ -223,11 +226,12 @@ impl Options {
         let piece = if self.mid_crossing { " piece=1" } else { "" };
         let turns = if self.turns.is_empty() { String::new() } else { turn_lane::words(&self.turns) };
         let median = self.median.map(|h| format!(" median={h:.1}")).unwrap_or_default();
+        let delay = if self.delay > 0.0 { format!(" delay={:.1}", self.delay) } else { String::new() };
         let hump = self.hump.map(|h| h.words()).unwrap_or_default();
         let end = self.dead_end.map(|r| format!(" end={r:.1}")).unwrap_or_default();
         let chamfer = if self.chamfer > 0.0 { format!(" chamfer={:.1}", self.chamfer) } else { String::new() };
         let look = if self.look == Default::default() { String::new() } else { format!(" heads={}", self.look.words()) };
-        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{look}{chamfer}{end}{hump}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
+        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{look}{chamfer}{end}{hump}{delay}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
     }
 
     /// The options written in a junction's `.sco` text (defaults when none are).
@@ -250,6 +254,7 @@ impl Options {
                 "turns" => o.turns = turn_lane::read(v),
                 "pulls" => o.pulls = corners::read(v),
                 "median" => o.median = v.parse().ok(),
+                "delay" => o.delay = v.parse().unwrap_or(0.0),
                 "hump" => o.hump = hump::Hump::read(v),
                 "end" => o.dead_end = v.parse().ok(),
                 "chamfer" => o.chamfer = v.parse().unwrap_or(0.0),
@@ -2379,9 +2384,9 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     let x_text = mesh_x(&mesh, &names);
     let mut body = String::new();
     if let Some(p) = &plan {
-        body.push_str(&p.program_text());
+        body.push_str(&crate::green_wave::later(&p.program_text(), if p.hold.is_none() { opts.delay } else { 0.0 }));
     } else if plate_lights.iter().any(|l| l.is_some()) {
-        body.push_str(&light_program(opts));
+        body.push_str(&crate::green_wave::later(&light_program(opts), opts.delay));
     }
     // where roads join it (the editors snap to these)
     for (n, (g, i)) in plate.arms.iter().zip(&plate.order).enumerate() {

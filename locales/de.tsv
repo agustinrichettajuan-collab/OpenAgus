@@ -4475,6 +4475,32 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+Traffic lights timed:	Abgestimmte Ampeln:
+cycle	Umlauf
+green through all, along / against:	durchgehendes Grün, hin / zurück:
+A green wave needs two junctions with traffic lights or more along this road	Eine grüne Welle braucht mindestens zwei Kreuzungen mit Ampeln entlang dieser Straße
+Green wave	Grüne Welle
+The lights along this road could not be read	Die Ampeln entlang dieser Straße konnten nicht gelesen werden
+As the road was drawn	Wie die Straße gezeichnet wurde
+The other way	In Gegenrichtung
+Both ways, as good as it gets	In beide Richtungen, so gut es geht
+Time the traffic lights	Ampeln abstimmen
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Alle Kreuzungen mit Ampeln entlang dieser Straße, geradeaus über jede. Sie bekommen denselben Umlauf, so lang wie der längste, und jede beginnt um die Fahrzeit bis zu ihr später
+OpenStreetMap has no route of that line through this map	OpenStreetMap hat keine Route dieser Linie durch diese Karte
+Bus line	Buslinie
+Find its route	Ihre Route suchen
+Its routes on OpenStreetMap that run through this map, each way	Ihre Routen in OpenStreetMap, die durch diese Karte führen, in beiden Richtungen
+Compare it with the map's roads	Mit den Straßen der Karte vergleichen
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Grün: ein Bus kommt durch. Rot: keine Straße. Orange: Straße nur in Gegenrichtung. Rosa Kreuz: dort sind die Spuren nicht verbunden
+Build the missing roads	Fehlende Straßen bauen
+Of this type:	Von diesem Typ:
+With a road	Mit Straße
+No road	Keine Straße
+Against a one-way road	Gegen die Einbahnstraße
+Outside the map	Außerhalb der Karte
+Places where the lanes do not join:	Stellen, an denen die Spuren nicht verbunden sind:
+The lanes do not join	Die Spuren sind nicht verbunden
+Go to each	Zu jeder gehen
 There is no room for it here: too near the road's end or a junction	Hier ist kein Platz: zu nah am Straßenende oder an einer Kreuzung
 Close it with a kerb	Mit einem Bordstein schließen
 A bulb to turn round in	Ein Wendekreis

@@ -4477,6 +4477,32 @@ Make a junction here	Criar um cruzamento aqui
 Make the junctions round here again	Refazer os cruzamentos desta área
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Os cruzamentos do openMapper a até 60 m do clique são refeitos todos juntos; os que estão próximos demais viram um só. Os semáforos e outras configurações dos anteriores são perdidos
 Junctions made again	Cruzamentos refeitos
+Traffic lights timed:	Semáforos coordenados:
+cycle	ciclo
+green through all, along / against:	verde contínuo, ida / volta:
+A green wave needs two junctions with traffic lights or more along this road	Uma onda verde precisa de pelo menos dois cruzamentos com semáforos nesta via
+Green wave	Onda verde
+The lights along this road could not be read	Não foi possível ler os semáforos desta via
+As the road was drawn	No sentido em que a via foi desenhada
+The other way	No sentido contrário
+Both ways, as good as it gets	Nos dois sentidos, o melhor possível
+Time the traffic lights	Coordenar os semáforos
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Todos os cruzamentos com semáforos nesta via, seguindo reto em cada um. Ficam com o mesmo ciclo, igual ao mais longo, e cada um começa mais tarde conforme o tempo que se leva para chegar
+OpenStreetMap has no route of that line through this map	O OpenStreetMap não tem um trajeto dessa linha por este mapa
+Bus line	Linha de ônibus
+Find its route	Buscar o trajeto
+Its routes on OpenStreetMap that run through this map, each way	Seus trajetos no OpenStreetMap que passam por este mapa, em cada sentido
+Compare it with the map's roads	Comparar com as vias do mapa
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Verde: o ônibus passa. Vermelho: não há via. Laranja: só há via no sentido contrário. Cruz rosa: as faixas não se ligam ali
+Build the missing roads	Construir as vias que faltam
+Of this type:	Deste tipo:
+With a road	Com via
+No road	Sem via
+Against a one-way road	Na contramão
+Outside the map	Fora do mapa
+Places where the lanes do not join:	Lugares onde as faixas não se ligam:
+The lanes do not join	As faixas não se ligam
+Go to each	Ir a cada um
 There is no room for it here: too near the road's end or a junction	Não há espaço aqui: perto demais do fim da via ou de um cruzamento
 Close it with a kerb	Fechar com meio-fio
 A bulb to turn round in	Um balão de retorno

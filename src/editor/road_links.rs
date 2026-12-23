@@ -399,7 +399,7 @@ impl Editor {
     }
 
     /// The junction plates of openMapper's on the map.
-    pub(super) fn own_plates(&self) -> std::collections::HashSet<i64> {
+    pub(crate) fn own_plates(&self) -> std::collections::HashSet<i64> {
         self.doc.iter().flat_map(|d| d.tiles.values()).flat_map(|t| t.tile.objects.iter()).filter(|o| is_own_junction(&o.file)).map(|o| o.id).collect()
     }
 

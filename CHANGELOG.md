@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.6 - 2026-12-23
+
+### Added
+- A green wave: the traffic lights along a road given one cycle and begun later by the drive to each, along it, against it or both ways.
+- A bus line's route found on OpenStreetMap by its number, and any route compared with the map's roads: where a bus can go, where there is no road, where it runs against a one-way road or the lanes do not join; the missing roads built at once.
+
 ## 0.5.5 - 2026-12-23
 
 ### Added

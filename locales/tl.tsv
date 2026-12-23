@@ -4477,6 +4477,32 @@ Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
+Traffic lights timed:	Mga traffic light na itinugma:
+cycle	cycle
+green through all, along / against:	tuloy-tuloy na berde, papunta / pabalik:
+A green wave needs two junctions with traffic lights or more along this road	Kailangan ng green wave ng dalawa o higit pang junction na may traffic light sa kalsadang ito
+Green wave	Green wave
+The lights along this road could not be read	Hindi mabasa ang mga ilaw sa kalsadang ito
+As the road was drawn	Ayon sa pagguhit ng kalsada
+The other way	Pabalik
+Both ways, as good as it gets	Magkabilang direksyon, hangga't kaya
+Time the traffic lights	Itugma ang mga traffic light
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Lahat ng junction na may ilaw sa kalsadang ito, diretso sa bawat isa. Magkakapareho sila ng cycle, kasinghaba ng pinakamahaba, at mas huli ang simula ng bawat isa ayon sa tagal ng biyahe papunta roon
+OpenStreetMap has no route of that line through this map	Walang ruta ng linyang iyon ang OpenStreetMap sa mapang ito
+Bus line	Linya ng bus
+Find its route	Hanapin ang ruta nito
+Its routes on OpenStreetMap that run through this map, each way	Ang mga ruta nito sa OpenStreetMap na dumadaan sa mapang ito, sa bawat direksyon
+Compare it with the map's roads	Ihambing sa mga kalsada ng mapa
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Berde: makakadaan ang bus. Pula: walang kalsada. Kahel: kalsadang pasalungat lang. Rosas na krus: hindi magkadugtong ang mga lane doon
+Build the missing roads	Itayo ang mga kulang na kalsada
+Of this type:	Sa uring ito:
+With a road	May kalsada
+No road	Walang kalsada
+Against a one-way road	Salungat sa one-way na kalsada
+Outside the map	Sa labas ng mapa
+Places where the lanes do not join:	Mga lugar na hindi magkadugtong ang mga lane:
+The lanes do not join	Hindi magkadugtong ang mga lane
+Go to each	Pumunta sa bawat isa
 There is no room for it here: too near the road's end or a junction	Walang lugar dito: masyadong malapit sa dulo ng kalsada o sa junction
 Close it with a kerb	Isara gamit ang gilid ng kalsada
 A bulb to turn round in	Bilog na maiikutan

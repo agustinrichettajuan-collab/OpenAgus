@@ -4477,6 +4477,32 @@ Make a junction here	Hacer un cruce aquí
 Make the junctions round here again	Rehacer los cruces de esta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Los cruces de openMapper a menos de 60 m del clic se hacen de nuevo todos juntos; los que están demasiado cerca se convierten en uno solo. Se pierden los semáforos y otros ajustes de los anteriores
 Junctions made again	Cruces rehechos
+Traffic lights timed:	Semáforos coordinados:
+cycle	ciclo
+green through all, along / against:	verde corrido, ida / vuelta:
+A green wave needs two junctions with traffic lights or more along this road	La onda verde necesita al menos dos cruces con semáforos sobre esta calle
+Green wave	Onda verde
+The lights along this road could not be read	No se pudieron leer los semáforos de esta calle
+As the road was drawn	En el sentido en que se dibujó la calle
+The other way	En sentido contrario
+Both ways, as good as it gets	En los dos sentidos, lo mejor posible
+Time the traffic lights	Coordinar los semáforos
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Todos los cruces con semáforos sobre esta calle, siguiendo derecho en cada uno. Quedan con el mismo ciclo, igual al más largo, y cada uno arranca más tarde según lo que se tarda en llegar
+OpenStreetMap has no route of that line through this map	OpenStreetMap no tiene un recorrido de esa línea que pase por este mapa
+Bus line	Línea
+Find its route	Buscar su recorrido
+Its routes on OpenStreetMap that run through this map, each way	Sus recorridos en OpenStreetMap que pasan por este mapa, de ida y de vuelta
+Compare it with the map's roads	Comparar con las calles del mapa
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Verde: el colectivo pasa. Rojo: no hay calle. Naranja: la calle va solo en sentido contrario. Cruz rosa: ahí los carriles no se unen
+Build the missing roads	Construir las calles que faltan
+Of this type:	De este tipo:
+With a road	Con calle
+No road	Sin calle
+Against a one-way road	A contramano
+Outside the map	Fuera del mapa
+Places where the lanes do not join:	Lugares donde los carriles no se unen:
+The lanes do not join	Los carriles no se unen
+Go to each	Ir a cada uno
 There is no room for it here: too near the road's end or a junction	Acá no hay lugar: está muy cerca del final de la calle o de un cruce
 Close it with a kerb	Cerrarla con cordón
 A bulb to turn round in	Rotondita para dar la vuelta

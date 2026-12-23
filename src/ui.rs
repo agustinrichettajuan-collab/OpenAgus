@@ -140,6 +140,8 @@ pub enum Action {
     PbrForSpline(String),
     /// The selected roads' lanes made into AI paths of their own.
     DetachLanes,
+    /// The lights along the selected road timed for a green wave.
+    GreenWave(crate::green_wave::Wave),
     /// A garage entrance at the kerb nearest this place (its width).
     DrivewayAt(glam::DVec2, f64),
     /// One before every garage gate of the buildings made here (these, or all on the map).

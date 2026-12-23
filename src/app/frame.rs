@@ -409,7 +409,7 @@ impl App {
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
                 self.gtfs.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
-                self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
+                self.trace.window(&ctx, &mut self.ed, &self.lib, self.geo.georef(), self.assets.as_mut());
                 // (within 12 m of a side with no tile beyond, or 2 m of a road's dead end: the
                 // game samples a lane's last point on the very edge of its road)
                 let at_edge = |p: DVec2| {
@@ -471,9 +471,13 @@ impl App {
         }
         self.geo.take_bridge(&mut self.ui.geo, &mut self.ed, &self.prefs);
         // a GPS track built into a road: its runs over the map's tiles, as a street of the type chosen
-        if let (Some((pts, rt)), Some(assets), Some(doc)) = (self.trace.build.take(), self.assets.as_mut(), self.ed.doc.as_ref()) {
+        if let (Some((lines, rt)), Some(assets), Some(doc)) = (self.trace.build.take(), self.assets.as_mut(), self.ed.doc.as_ref()) {
             let mut runs: Vec<Vec<DVec2>> = vec![Vec::new()];
-            for p in pts {
+            for p in lines.into_iter().flat_map(|l| l.into_iter().map(Some).chain([None])) {
+                let Some(p) = p else {
+                    runs.push(Vec::new());
+                    continue;
+                };
                 if doc.tiles.contains_key(&crate::doc::tile_of(p)) {
                     runs.last_mut().unwrap().push(p);
                 } else if !runs.last().unwrap().is_empty() {

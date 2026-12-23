@@ -4477,6 +4477,32 @@ Make a junction here	ここに交差点を作成
 Make the junctions round here again	この周辺の交差点を作り直す
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
 Junctions made again	交差点を作り直しました
+Traffic lights timed:	連動させた信号:
+cycle	周期
+green through all, along / against:	通しの青、行き / 帰り:
+A green wave needs two junctions with traffic lights or more along this road	グリーンウェーブには、この道路沿いに信号のある交差点が 2 つ以上必要です
+Green wave	グリーンウェーブ
+The lights along this road could not be read	この道路沿いの信号を読み込めませんでした
+As the road was drawn	道路を描いた向き
+The other way	反対向き
+Both ways, as good as it gets	両方向、できる範囲で
+Time the traffic lights	信号を連動させる
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	この道路沿いで、直進して通る信号付き交差点すべてが対象です。周期は最も長いものにそろい、それぞれそこまでの走行時間だけ遅れて始まります
+OpenStreetMap has no route of that line through this map	OpenStreetMap には、このマップを通るその系統の経路がありません
+Bus line	バス系統
+Find its route	経路を探す
+Its routes on OpenStreetMap that run through this map, each way	OpenStreetMap にある、このマップを通る経路(両方向)
+Compare it with the map's roads	マップの道路と比べる
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	緑: バスが通れます。赤: 道路がありません。オレンジ: 逆向きの道路しかありません。ピンクの×: そこで車線がつながっていません
+Build the missing roads	足りない道路を作る
+Of this type:	この種類で:
+With a road	道路あり
+No road	道路なし
+Against a one-way road	一方通行の逆走
+Outside the map	マップの外
+Places where the lanes do not join:	車線がつながっていない場所:
+The lanes do not join	車線がつながっていない
+Go to each	それぞれへ移動
 There is no room for it here: too near the road's end or a junction	ここには場所がありません。道路の端か交差点に近すぎます
 Close it with a kerb	縁石で閉じる
 A bulb to turn round in	転回用の円形スペース

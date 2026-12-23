@@ -557,6 +557,9 @@ pub struct Editor {
     heading_drag: Option<HeadingDrag>,
     /// GPS tracks shown to trace over (world metres; Map > GPS tracks to trace).
     pub trace_lines: Vec<Vec<DVec2>>,
+    /// Those looked over against the map's roads (see `crate::route_check`), drawn in its
+    /// colours instead.
+    pub route_reports: Vec<crate::route_check::Report>,
     /// The trolleybus wire in the view, and clicks picking in it (the Trolleybus wire window).
     pub wire: crate::trolley::WireView,
     /// The camera asked to go over this point (a window's "go there").
@@ -573,7 +576,7 @@ pub struct Editor {
     /// into it (the plate moved over the ring would cut it apart).
     no_fold: bool,
     /// New options for a junction being made again, and roads to add to it as arms.
-    pending_options: std::collections::HashMap<i64, crate::junction::Options>,
+    pub(crate) pending_options: std::collections::HashMap<i64, crate::junction::Options>,
     pending_arms: std::collections::HashMap<i64, Vec<crate::junction::Arm>>,
     /// A road being drawn from or into a junction plate (its IDCode, centre, radius).
     road_plate_start: Option<(i64, DVec3, f64)>,
@@ -951,6 +954,7 @@ impl Default for Editor {
             heading_shown: None,
             heading_drag: None,
             trace_lines: Vec::new(),
+            route_reports: Vec::new(),
             wire: Default::default(),
             look_request: None,
             level_request: false,

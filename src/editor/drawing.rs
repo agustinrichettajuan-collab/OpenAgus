@@ -324,6 +324,28 @@ impl Editor {
         if let (true, Some(wire)) = (self.wire.show, doc.traffic.trolley.as_ref()) {
             crate::trolley::draw(&mut x, cam, wire, &self.wire, w, dw);
         }
+        // a route looked over: green where a bus can go, red where there is no road, orange where
+        // it runs against a one-way, a cross where the lanes do not join
+        for r in &self.route_reports {
+            use crate::route_check::State;
+            let on = |p: DVec2| DVec3::new(p.x, p.y, doc.ground(p) + 0.5);
+            for p in &r.parts {
+                let color = match p.state {
+                    State::Fine => [0.25, 0.85, 0.35, 0.95],
+                    State::Missing => [0.95, 0.2, 0.18, 0.95],
+                    State::OneWay => [1.0, 0.6, 0.1, 0.95],
+                    State::Outside => [0.6, 0.6, 0.6, 0.6],
+                };
+                for s in p.line.windows(2) {
+                    line(&mut x.overlay, cam, on(s[0]), on(s[1]), w, color);
+                }
+            }
+            for c in &r.cuts {
+                for d in [DVec2::new(4.0, 4.0), DVec2::new(4.0, -4.0)] {
+                    line(&mut x.overlay, cam, on(*c - d) + DVec3::Z, on(*c + d) + DVec3::Z, w * 1.6, [1.0, 0.1, 0.6, 1.0]);
+                }
+            }
+        }
         // GPS tracks to trace, in magenta on the ground
         for t in &self.trace_lines {
             let on = |p: DVec2| DVec3::new(p.x, p.y, doc.ground(p) + 0.4);

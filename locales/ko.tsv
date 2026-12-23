@@ -4477,6 +4477,32 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+Traffic lights timed:	연동한 신호등:
+cycle	주기
+green through all, along / against:	이어지는 녹색, 가는 길 / 오는 길:
+A green wave needs two junctions with traffic lights or more along this road	녹색 물결에는 이 도로에 신호등 있는 교차로가 두 곳 이상 필요합니다
+Green wave	녹색 물결
+The lights along this road could not be read	이 도로의 신호등을 읽을 수 없습니다
+As the road was drawn	도로를 그린 방향
+The other way	반대 방향
+Both ways, as good as it gets	양방향, 되는 만큼
+Time the traffic lights	신호등 연동하기
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	이 도로에서 곧장 지나는 신호등 교차로 전부입니다. 주기는 가장 긴 것에 맞춰지고, 각각 거기까지 가는 시간만큼 늦게 시작합니다
+OpenStreetMap has no route of that line through this map	OpenStreetMap에 이 맵을 지나는 그 노선의 경로가 없습니다
+Bus line	버스 노선
+Find its route	경로 찾기
+Its routes on OpenStreetMap that run through this map, each way	이 맵을 지나는 OpenStreetMap의 노선 경로, 양방향
+Compare it with the map's roads	맵의 도로와 비교
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	녹색: 버스가 갈 수 있음. 빨강: 도로 없음. 주황: 반대 방향 도로만 있음. 분홍 십자: 그곳에서 차선이 이어지지 않음
+Build the missing roads	없는 도로 만들기
+Of this type:	이 종류로:
+With a road	도로 있음
+No road	도로 없음
+Against a one-way road	일방통행 역주행
+Outside the map	맵 바깥
+Places where the lanes do not join:	차선이 이어지지 않는 곳:
+The lanes do not join	차선이 이어지지 않음
+Go to each	각각으로 이동
 There is no room for it here: too near the road's end or a junction	여기에는 자리가 없습니다. 도로 끝이나 교차로에 너무 가깝습니다
 Close it with a kerb	연석으로 막기
 A bulb to turn round in	돌아 나올 원형 공간

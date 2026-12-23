@@ -4472,6 +4472,32 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Traffic lights timed:	已協調的交通燈：
+cycle	週期
+green through all, along / against:	連續綠燈，去程 / 回程：
+A green wave needs two junctions with traffic lights or more along this road	綠波需要這條道路上至少有兩個設有交通燈的路口
+Green wave	綠波
+The lights along this road could not be read	無法讀取這條道路上的交通燈
+As the road was drawn	依繪畫道路的方向
+The other way	相反方向
+Both ways, as good as it gets	雙向，盡量配合
+Time the traffic lights	協調交通燈
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	這條道路上所有設有交通燈的路口，每個都直行通過。它們會採用同一週期，與最長的相同，而每個路口會按駛到該處所需的時間延後開始
+OpenStreetMap has no route of that line through this map	OpenStreetMap 沒有該路線經過這張地圖的路徑
+Bus line	巴士路線
+Find its route	尋找路線
+Its routes on OpenStreetMap that run through this map, each way	它在 OpenStreetMap 上經過這張地圖的路線，來回兩個方向
+Compare it with the map's roads	與地圖上的道路比較
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	綠色：巴士可以通過。紅色：沒有道路。橙色：只有相反方向的道路。粉紅色交叉：該處的行車線沒有連接
+Build the missing roads	建造欠缺的道路
+Of this type:	使用這種類型：
+With a road	有道路
+No road	沒有道路
+Against a one-way road	逆行單程路
+Outside the map	地圖以外
+Places where the lanes do not join:	行車線沒有連接的地方：
+The lanes do not join	行車線沒有連接
+Go to each	前往每一處
 There is no room for it here: too near the road's end or a junction	這裡放不下：太接近道路盡頭或路口
 Close it with a kerb	用路緣封閉
 A bulb to turn round in	供車輛掉頭的圓形空間

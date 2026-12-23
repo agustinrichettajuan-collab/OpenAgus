@@ -4477,6 +4477,32 @@ Make a junction here	Vytvořit zde křižovatku
 Make the junctions round here again	Znovu vytvořit křižovatky v okolí
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Křižovatky openMapper do 60 m od kliknutí se vytvoří znovu všechny najednou; ty příliš blízko u sebe se spojí v jednu. Semafory a další nastavení původních se ztratí
 Junctions made again	Křižovatky vytvořeny znovu
+Traffic lights timed:	Sladěno semaforů:
+cycle	cyklus
+green through all, along / against:	průběžná zelená, tam / zpět:
+A green wave needs two junctions with traffic lights or more along this road	Zelená vlna potřebuje podél této silnice aspoň dvě křižovatky se semafory
+Green wave	Zelená vlna
+The lights along this road could not be read	Semafory podél této silnice se nepodařilo načíst
+As the road was drawn	Jak byla silnice nakreslena
+The other way	Opačným směrem
+Both ways, as good as it gets	V obou směrech, jak nejlépe to jde
+Time the traffic lights	Sladit semafory
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Všechny křižovatky se semafory podél této silnice, rovně přes každou. Dostanou společný cyklus podle nejdelšího a každá začíná o tolik později, kolik trvá jízda k ní
+OpenStreetMap has no route of that line through this map	OpenStreetMap nemá trasu této linky přes tuto mapu
+Bus line	Autobusová linka
+Find its route	Najít její trasu
+Its routes on OpenStreetMap that run through this map, each way	Její trasy v OpenStreetMap, které vedou přes tuto mapu, v obou směrech
+Compare it with the map's roads	Porovnat se silnicemi mapy
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Zelená: autobus projede. Červená: silnice chybí. Oranžová: silnice jen v opačném směru. Růžový kříž: pruhy se tam nespojují
+Build the missing roads	Postavit chybějící silnice
+Of this type:	Tohoto typu:
+With a road	Se silnicí
+No road	Bez silnice
+Against a one-way road	Proti jednosměrce
+Outside the map	Mimo mapu
+Places where the lanes do not join:	Místa, kde se pruhy nespojují:
+The lanes do not join	Pruhy se nespojují
+Go to each	Přejít ke každému
 There is no room for it here: too near the road's end or a junction	Tady není místo: příliš blízko konce silnice nebo křižovatky
 Close it with a kerb	Uzavřít obrubníkem
 A bulb to turn round in	Obratiště

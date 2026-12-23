@@ -300,7 +300,7 @@ impl Editor {
     /// One of openMapper's junctions made again in place for the roads now ending at its
     /// helper points: three or more, a new plate; two, a smooth joint between them; fewer,
     /// nothing. Inside an open history step.
-    pub(super) fn rebuild_junction(&mut self, assets: &mut Assets, id: i64) {
+    pub(crate) fn rebuild_junction(&mut self, assets: &mut Assets, id: i64) {
         let Some(content) = self.content_dir.clone() else { return };
         let asphalt = self.asphalt.clone();
         let adapt = self.auto_adapt;

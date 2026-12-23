@@ -4475,6 +4475,32 @@ Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
+Traffic lights timed:	Світлофорів узгоджено:
+cycle	цикл
+green through all, along / against:	зелений наскрізь, туди / назад:
+A green wave needs two junctions with traffic lights or more along this road	Зеленій хвилі треба щонайменше два перехрестя зі світлофорами вздовж цієї дороги
+Green wave	Зелена хвиля
+The lights along this road could not be read	Світлофори вздовж цієї дороги не вдалося прочитати
+As the road was drawn	Як малювалася дорога
+The other way	Назад
+Both ways, as good as it gets	В обидва боки, як вийде
+Time the traffic lights	Узгодити світлофори
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Усі перехрестя зі світлофорами вздовж цієї дороги, прямо через кожне. Цикл у них стає спільним, за найдовшим, і кожне починає пізніше на час їзди до нього
+OpenStreetMap has no route of that line through this map	В OpenStreetMap немає маршруту цієї лінії через цю карту
+Bus line	Автобусна лінія
+Find its route	Знайти маршрут
+Its routes on OpenStreetMap that run through this map, each way	Її маршрути в OpenStreetMap, що проходять через цю карту, в обидва боки
+Compare it with the map's roads	Порівняти з дорогами карти
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Зелений: автобус проїде. Червоний: дороги немає. Помаранчевий: дорога лише у зворотний бік. Рожевий хрест: смуги там не з'єднані
+Build the missing roads	Збудувати дороги, яких бракує
+Of this type:	Цього типу:
+With a road	З дорогою
+No road	Немає дороги
+Against a one-way road	Проти одностороннього руху
+Outside the map	Поза картою
+Places where the lanes do not join:	Місць, де смуги не з'єднані:
+The lanes do not join	Смуги не з'єднані
+Go to each	Перейти до кожного
 There is no room for it here: too near the road's end or a junction	Тут немає місця: надто близько до кінця дороги або перехрестя
 Close it with a kerb	Закрити бордюром
 A bulb to turn round in	Коло для розвороту

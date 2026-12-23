@@ -4477,6 +4477,32 @@ Make a junction here	Csomópont készítése itt
 Make the junctions round here again	A környék csomópontjainak újraépítése
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Az openMapper kattintástól 60 m-en belüli csomópontjai egyszerre újra elkészülnek; az egymáshoz túl közeliekből egy lesz. A régiek jelzőlámpái és egyéb beállításai elvesznek
 Junctions made again	Csomópontok újraépítve
+Traffic lights timed:	Összehangolt jelzőlámpák:
+cycle	ciklus
+green through all, along / against:	folyamatos zöld, oda / vissza:
+A green wave needs two junctions with traffic lights or more along this road	A zöldhullámhoz legalább két jelzőlámpás csomópont kell ezen az úton
+Green wave	Zöldhullám
+The lights along this road could not be read	Az út jelzőlámpáit nem sikerült beolvasni
+As the road was drawn	Ahogy az utat rajzolták
+The other way	Ellenkező irányban
+Both ways, as good as it gets	Mindkét irányban, amennyire lehet
+Time the traffic lights	Jelzőlámpák összehangolása
+All the junctions with lights along this road, straight ahead through each. They get one cycle, as long as the longest, and each begins as much later as the drive to it takes	Az út összes jelzőlámpás csomópontja, mindegyiken egyenesen át. Közös ciklust kapnak, a leghosszabb szerint, és mindegyik annyival később kezd, amennyi idő alatt oda lehet érni
+OpenStreetMap has no route of that line through this map	Az OpenStreetMapen nincs ennek a vonalnak e térképen áthaladó útvonala
+Bus line	Buszvonal
+Find its route	Útvonal keresése
+Its routes on OpenStreetMap that run through this map, each way	Az OpenStreetMapen lévő útvonalai, amelyek áthaladnak ezen a térképen, mindkét irányban
+Compare it with the map's roads	Összevetés a térkép útjaival
+Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there	Zöld: a busz átmegy. Piros: nincs út. Narancs: csak ellenkező irányú út van. Rózsaszín kereszt: ott a sávok nem csatlakoznak
+Build the missing roads	Hiányzó utak megépítése
+Of this type:	Ebből a típusból:
+With a road	Van út
+No road	Nincs út
+Against a one-way road	Egyirányú úttal szemben
+Outside the map	A térképen kívül
+Places where the lanes do not join:	Helyek, ahol a sávok nem csatlakoznak:
+The lanes do not join	A sávok nem csatlakoznak
+Go to each	Ugrás mindegyikhez
 There is no room for it here: too near the road's end or a junction	Itt nincs hely: túl közel van az út vége vagy egy csomópont
 Close it with a kerb	Lezárás szegéllyel
 A bulb to turn round in	Forduló

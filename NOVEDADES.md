@@ -3,6 +3,24 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.6 - 2026-12-23
+
+### Nuevo
+- **Onda verde.** Seleccioná una avenida y abrí "Onda verde" en sus propiedades: elegís la velocidad y el sentido, y coordina los semáforos de todos los cruces que siguen derecho.
+  - Los cruces quedan con el mismo ciclo y cada uno arranca más tarde según lo que se tarda en llegar.
+  - Puede ser de ida, de vuelta o en los dos sentidos. Al terminar te dice cuántos segundos de verde corrido quedaron para cada lado.
+- **Recorrido de una línea contra las calles del mapa.** En "Tracks GPS para calcar":
+  - Escribís el número de línea, por ejemplo 236, y "Buscar su recorrido" lo trae de OpenStreetMap, de ida y de vuelta. También sirve un archivo GPX, KML o GeoJSON.
+  - "Comparar con las calles del mapa" pinta el recorrido: verde donde el colectivo pasa, rojo donde falta la calle y naranja donde va a contramano. Una cruz rosa marca dónde los carriles no se unen.
+  - Te da los metros de cada cosa y una lista para ir a cada lugar con un clic.
+  - "Construir las calles que faltan" las hace todas con el tipo de calle elegido, en un solo paso para deshacer.
+
+### A tener en cuenta
+- Para buscar o comparar un recorrido, el mapa tiene que tener su lugar real puesto (Mapa, Lugar real).
+- En los dos sentidos la onda verde es un arreglo: siempre queda menos verde corrido que en un solo sentido.
+- La coordinación cuenta con que todos los semáforos empiecen a contar a la misma hora del juego. Falta comprobarlo dentro de OMSI.
+- Si después cambiás los tiempos de un cruce, volvé a coordinar la avenida.
+
 ## 0.5.5 - 2026-12-23
 
 ### Nuevo

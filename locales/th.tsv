@@ -4477,6 +4477,43 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+Buildings of a zone…	อาคารในพื้นที่…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	แผนที่นี้ยังไม่มีตำแหน่งบนโลก หาตำแหน่งในหน้าต่างสถานที่จริงก่อน แล้วจึงวางอาคารของที่นั่นได้
+Mark a zone	กำหนดพื้นที่
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	ลากสี่เหลี่ยมบนแผนที่ อาคารจะปรากฏเฉพาะข้างใน และเลื่อนมุมได้ภายหลัง
+shops with a roller shutter	ร้านที่มีประตูม้วน
+two-storey houses, where the height is not known	บ้านสองชั้น ในที่ที่ไม่รู้ความสูง
+Google's estimated heights	ความสูงที่ Google ประมาณ
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	ความสูงที่ Google ประมาณจากภาพดาวเทียม คลาดเคลื่อนหนึ่งถึงสองเมตร ครั้งแรกในแต่ละภูมิภาคจะดาวน์โหลดราวสิบเมกะไบต์
+leave out smaller ones	ข้ามหลังที่เล็กกว่า
+Look for buildings	ค้นหาอาคาร
+Too large: mark a zone of up to 1 km².	ใหญ่เกินไป: กำหนดพื้นที่ไม่เกิน 1 km²
+To be put	จะวาง
+Left out: something stands there already	ข้าม: มีบางอย่างอยู่แล้ว
+Left out: in a street	ข้าม: อยู่บนถนน
+Height measured	ความสูงที่วัดได้
+Height guessed	ความสูงที่คาดเดา
+Google's heights could not be had: usual heights are used.	ไม่สามารถรับความสูงจาก Google ได้ จึงใช้ความสูงทั่วไป
+Make the buildings (one undo step)	สร้างอาคาร (เลิกทำได้ในขั้นเดียว)
+The data has no buildings there.	ข้อมูลไม่มีอาคารในบริเวณนั้น
+The buildings could not be made:	สร้างอาคารไม่ได้:
+Buildings put:	วางอาคารแล้ว:
+This object has no walls to put photos on	วัตถุนี้ไม่มีผนังให้ติดรูป
+The photo could not be read:	อ่านรูปไม่ได้:
+Photos on its walls…	รูปถ่ายบนผนัง…
+Choose a wall (it is marked in orange on the map), then its photo.	เลือกผนัง (มีเส้นสีส้มบนแผนที่) แล้วเลือกรูปของผนังนั้น
+Choose a photo…	เลือกรูป…
+Or drop it onto the window. A photo taken straight from the front fits best.	หรือลากมาวางบนหน้าต่าง รูปที่ถ่ายตรงด้านหน้าจะพอดีที่สุด
+Take it off	เอาออก
+On the walls without one too	ติดบนผนังที่ยังไม่มีรูปด้วย
+No photo on this wall yet	ผนังนี้ยังไม่มีรูป
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	ลาก: เลื่อน · ขอบและมุม: ยืด (Shift คงสัดส่วน) · ล้อเมาส์: ขนาด
+From the left	จากด้านซ้าย
+Up from the ground	สูงจากพื้น
+Fill the wall	เต็มผนัง
+Keep its proportions	คงสัดส่วน
+Rest of the wall:	ส่วนที่เหลือของผนัง:
+A photo of your own on each wall of a building, stretched and moved until it fits	รูปของคุณเองบนผนังแต่ละด้านของอาคาร ยืดและเลื่อนจนพอดี
 There is no room for that: the kerbs or the lanes would run over each other	ไม่มีที่พอ: ขอบทางหรือช่องทางจะทับกัน
 Turn a road at the junction	หมุนถนนที่ทางแยก
 Move a corner of the junction	ย้ายมุมของทางแยก

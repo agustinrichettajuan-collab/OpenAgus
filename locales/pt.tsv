@@ -4477,6 +4477,43 @@ Make a junction here	Criar um cruzamento aqui
 Make the junctions round here again	Refazer os cruzamentos desta área
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Os cruzamentos do openMapper a até 60 m do clique são refeitos todos juntos; os que estão próximos demais viram um só. Os semáforos e outras configurações dos anteriores são perdidos
 Junctions made again	Cruzamentos refeitos
+Buildings of a zone…	Prédios de uma área…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	O mapa ainda não tem um lugar na Terra. Encontre-o primeiro na janela do lugar real; depois os prédios desse lugar podem ser colocados nele.
+Mark a zone	Marcar uma área
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Arraste um retângulo no mapa. Os prédios só aparecem dentro dele; os cantos podem ser movidos depois.
+shops with a roller shutter	lojas com porta de enrolar
+two-storey houses, where the height is not known	casas de dois andares, onde não se sabe a altura
+Google's estimated heights	Alturas estimadas pelo Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Alturas que o Google estimou por imagens de satélite, com um ou dois metros de erro. Na primeira vez em uma região são baixados cerca de dez megabytes.
+leave out smaller ones	descartar os menores que
+Look for buildings	Procurar prédios
+Too large: mark a zone of up to 1 km².	Grande demais: marque uma área de até 1 km².
+To be put	A colocar
+Left out: something stands there already	Descartados: já há algo ali
+Left out: in a street	Descartados: em uma rua
+Height measured	Altura medida
+Height guessed	Altura suposta
+Google's heights could not be had: usual heights are used.	Não foi possível obter as alturas do Google: são usadas alturas comuns.
+Make the buildings (one undo step)	Criar os prédios (desfaz em um só passo)
+The data has no buildings there.	Os dados não têm prédios ali.
+The buildings could not be made:	Não foi possível criar os prédios:
+Buildings put:	Prédios colocados:
+This object has no walls to put photos on	Este objeto não tem paredes para colocar fotos
+The photo could not be read:	Não foi possível ler a foto:
+Photos on its walls…	Fotos nas paredes…
+Choose a wall (it is marked in orange on the map), then its photo.	Escolha uma parede (marcada em laranja no mapa) e depois a foto.
+Choose a photo…	Escolher foto…
+Or drop it onto the window. A photo taken straight from the front fits best.	Ou solte-a na janela. Uma foto tirada bem de frente encaixa melhor.
+Take it off	Tirar
+On the walls without one too	Também nas paredes sem foto
+No photo on this wall yet	Esta parede ainda não tem foto
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Arrastar: mover · bordas e cantos: esticar (Shift mantém as proporções) · roda: tamanho
+From the left	A partir da esquerda
+Up from the ground	A partir do chão
+Fill the wall	Preencher a parede
+Keep its proportions	Manter as proporções
+Rest of the wall:	Resto da parede:
+A photo of your own on each wall of a building, stretched and moved until it fits	Uma foto sua em cada parede do prédio, esticada e movida até encaixar
 There is no room for that: the kerbs or the lanes would run over each other	Não há espaço para isso: os meios-fios ou as faixas ficariam uns sobre os outros
 Turn a road at the junction	Girar uma via no cruzamento
 Move a corner of the junction	Mover um canto do cruzamento

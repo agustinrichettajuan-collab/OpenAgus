@@ -85,10 +85,16 @@ pub fn default_items() -> Vec<Item> {
     v.extend(["Move handles", "Rotate handles", "Scale handles", "Snap vertex to vertex", "Snap edge to edge", "Ruler", "Knife: cut roads"].map(Item::command));
     v.push(Item::Separator);
     v.extend(["Tile grid", "Hide trees", "Assets"].map(Item::command));
+    v.push(Item::Separator);
+    v.push(Item::Command { id: ZONE.to_string(), text: true });
     v.push(Item::Spacer);
     v.push(Item::Command { id: TEST_DRIVE.to_string(), text: true });
     v
 }
+
+/// The buildings of a zone marked on the map: named on the bar, as nobody would look for it
+/// behind an icon.
+pub const ZONE: &str = "Buildings of a zone…";
 
 /// The command that is the bar's Test drive button (its label and icon change while a
 /// session runs, and its right-click offers where to start).

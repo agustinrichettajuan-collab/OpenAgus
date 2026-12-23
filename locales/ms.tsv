@@ -4477,6 +4477,43 @@ Make a junction here	Buat simpang di sini
 Make the junctions round here again	Buat semula simpang di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Simpang openMapper dalam 60 m dari klik dibuat semula semuanya sekali gus; yang terlalu dekat antara satu sama lain menjadi satu. Lampu isyarat dan tetapan lain yang lama akan hilang
 Junctions made again	Simpang dibuat semula
+Buildings of a zone…	Bangunan di satu kawasan…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Peta ini belum ada tempat di Bumi. Cari dahulu dalam tetingkap tempat sebenar; kemudian bangunan dari tempat itu boleh diletakkan.
+Mark a zone	Tandakan kawasan
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Seret segi empat pada peta. Bangunan hanya muncul di dalamnya; sudutnya boleh dialihkan kemudian.
+shops with a roller shutter	kedai dengan pintu gulung
+two-storey houses, where the height is not known	rumah dua tingkat, jika tingginya tidak diketahui
+Google's estimated heights	Ketinggian anggaran Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Ketinggian yang dianggarkan Google daripada imej satelit, tepat hingga satu dua meter. Kali pertama di sesuatu wilayah, kira-kira sepuluh megabait dimuat turun.
+leave out smaller ones	abaikan yang lebih kecil daripada
+Look for buildings	Cari bangunan
+Too large: mark a zone of up to 1 km².	Terlalu besar: tandakan kawasan hingga 1 km².
+To be put	Akan diletakkan
+Left out: something stands there already	Diabaikan: sudah ada sesuatu di situ
+Left out: in a street	Diabaikan: di atas jalan
+Height measured	Ketinggian diukur
+Height guessed	Ketinggian diagak
+Google's heights could not be had: usual heights are used.	Ketinggian Google tidak dapat diperoleh: ketinggian biasa digunakan.
+Make the buildings (one undo step)	Buat bangunan (satu langkah buat asal)
+The data has no buildings there.	Data tiada bangunan di situ.
+The buildings could not be made:	Bangunan tidak dapat dibuat:
+Buildings put:	Bangunan diletakkan:
+This object has no walls to put photos on	Objek ini tiada dinding untuk foto
+The photo could not be read:	Foto tidak dapat dibaca:
+Photos on its walls…	Foto pada dindingnya…
+Choose a wall (it is marked in orange on the map), then its photo.	Pilih dinding (ditandakan jingga pada peta), kemudian fotonya.
+Choose a photo…	Pilih foto…
+Or drop it onto the window. A photo taken straight from the front fits best.	Atau lepaskannya pada tetingkap. Foto yang diambil terus dari hadapan paling sesuai.
+Take it off	Tanggalkan
+On the walls without one too	Juga pada dinding tanpa foto
+No photo on this wall yet	Belum ada foto pada dinding ini
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Seret: alih · tepi dan sudut: regang (Shift mengekalkan perkadaran) · roda: saiz
+From the left	Dari kiri
+Up from the ground	Naik dari tanah
+Fill the wall	Penuhi dinding
+Keep its proportions	Kekalkan perkadaran
+Rest of the wall:	Baki dinding:
+A photo of your own on each wall of a building, stretched and moved until it fits	Foto anda sendiri pada setiap dinding bangunan, diregang dan dialih hingga padan
 There is no room for that: the kerbs or the lanes would run over each other	Tiada ruang untuk itu: bebendul atau lorong akan bertindih
 Turn a road at the junction	Putar jalan di simpang
 Move a corner of the junction	Alihkan sudut simpang

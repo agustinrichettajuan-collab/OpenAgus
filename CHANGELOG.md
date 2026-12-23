@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.0 - 2026-12-23
+
+### Added
+- Buildings of a zone (a button on the top bar, Map menu): a rectangle dragged out on the map, the footprints there from Overture Maps (OpenStreetMap, Google Open Buildings, Microsoft, Esri), heights measured, else Google's estimates (Open Buildings 2.5D), else usual ones, put down as one undo step. Nothing goes where the map has a building already; footprints reaching into a street are cut back to its line. The houses have the look of a suburb of Buenos Aires: flat roofs, party walls, garage gates, shops with roller shutters, lit at night, all sharing one texture.
+- Photos on a building's walls (right click, or its panel): a photo of one's own on each wall, moved and stretched in the window, mirrored, turned or repeated; the original is kept and comes back when a photo is taken off.
+
 ## 0.4.1 - 2026-12-23
 
 ### Added

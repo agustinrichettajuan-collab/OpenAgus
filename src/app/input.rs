@@ -7,7 +7,7 @@ impl App {
 
     pub(super) fn key(&mut self, code: Option<KeyCode>, logical: &Key, pressed: bool, el: &ActiveEventLoop) {
         let map = Keymap::of(&self.prefs.keys, Preset::of(&self.prefs.keys_set, self.prefs.omsi_controls));
-        if pressed && code == Some(KeyCode::Escape) && self.cj.cancel_node() {
+        if pressed && code == Some(KeyCode::Escape) && (self.cj.cancel_node() || self.zone.cancel()) {
             return;
         }
         if let Some(code) = code {
@@ -403,6 +403,40 @@ impl App {
 
     /// What a drag of the map holds: the point under the cursor, else where the cursor's ray
     /// meets the level of the point looked at.
+    /// The ground under the pointer, for the rectangle of a zone's buildings.
+    pub(super) fn zone_point(&self) -> Option<DVec3> {
+        let (o, d) = self.view_ray()?;
+        let doc = self.ed.doc.as_ref()?;
+        // (the ray met with the ground's own height, found in a few steps)
+        let mut z = self.cam.target.z;
+        let mut p = None;
+        for _ in 0..6 {
+            if d.z.abs() < 1e-3 || (z - o.z) / d.z <= 0.0 {
+                return None;
+            }
+            let q = o + d * ((z - o.z) / d.z);
+            z = doc.height_at(q.truncate()).map(|h| h as f64).unwrap_or(z);
+            p = Some(q);
+        }
+        p
+    }
+
+    /// The left button on the map while the zone's window is open: whether it is the zone's.
+    pub(super) fn zone_press(&mut self) -> bool {
+        if !self.zone.open {
+            return false;
+        }
+        let at = self.zone_point();
+        let v = self.view;
+        // (the view's own right, on the ground: the rectangle lies as the screen does)
+        let h = v.height() * 0.5;
+        let (a, b) = (self.cam.ray(0.0, h, v.width(), v.height()), self.cam.ray(v.width(), h, v.width(), v.height()));
+        let along = ((b.0 + b.1).truncate() - (a.0 + a.1).truncate()).normalize_or(glam::DVec2::X);
+        let (cam, mouse, ed) = (&self.cam, self.mouse.pos, &self.ed);
+        let ground = |p: glam::DVec2| ed.doc.as_ref().map(|d| d.ground(p)).unwrap_or(0.0);
+        self.zone.press(at, along, |p| crate::ui_zone::ZoneUi::near_corner(cam, v, mouse, ground, p))
+    }
+
     pub(super) fn grab_point(&self) -> Option<DVec3> {
         // (the cursor's own ray at the cursor point's level: several trackpad moves come
         // within one frame, before the cursor point is found again)

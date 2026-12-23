@@ -95,6 +95,7 @@ fn an_object_gets_object_entries_and_a_road_road_entries() {
     }
     assert!(has(&obj, &Do::Reveal("Sceneryobjects\\x.sco".into())));
     assert!(has(&obj, &Do::Looks("Sceneryobjects\\x.sco".into())));
+    assert!(has(&obj, &Do::WallPhotos(Sel::Object((0, 0), 1))));
     assert!(!obj.iter().any(|i| matches!(i.0, Do::ExportBuilding(..))), "only made buildings export as buildings");
     for d in [Do::Straighten, Do::JoinNext, Do::SplitHere, Do::Level(10), Do::AddTile, Do::LineUp] {
         assert!(!has(&obj, &d), "no {d:?} for an object");

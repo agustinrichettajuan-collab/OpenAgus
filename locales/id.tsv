@@ -4477,6 +4477,43 @@ Make a junction here	Buat persimpangan di sini
 Make the junctions round here again	Buat ulang persimpangan di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan openMapper dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
 Junctions made again	Persimpangan dibuat ulang
+Buildings of a zone…	Bangunan di suatu area…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Peta ini belum punya tempat di Bumi. Temukan dulu di jendela tempat nyata; setelah itu bangunan dari tempat itu bisa ditaruh.
+Mark a zone	Tandai area
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Seret persegi panjang di peta. Bangunan hanya muncul di dalamnya; sudutnya bisa digeser sesudahnya.
+shops with a roller shutter	toko dengan pintu gulung
+two-storey houses, where the height is not known	rumah dua lantai, jika tingginya tidak diketahui
+Google's estimated heights	Tinggi perkiraan Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Tinggi yang diperkirakan Google dari citra satelit, dengan ketelitian satu atau dua meter. Pertama kali di suatu wilayah, sekitar sepuluh megabita diunduh.
+leave out smaller ones	abaikan yang lebih kecil dari
+Look for buildings	Cari bangunan
+Too large: mark a zone of up to 1 km².	Terlalu besar: tandai area hingga 1 km².
+To be put	Akan ditaruh
+Left out: something stands there already	Diabaikan: sudah ada sesuatu di sana
+Left out: in a street	Diabaikan: di jalan
+Height measured	Tinggi terukur
+Height guessed	Tinggi dugaan
+Google's heights could not be had: usual heights are used.	Tinggi dari Google tidak bisa didapat: tinggi yang umum dipakai.
+Make the buildings (one undo step)	Buat bangunan (satu langkah urungkan)
+The data has no buildings there.	Data tidak memiliki bangunan di sana.
+The buildings could not be made:	Bangunan tidak bisa dibuat:
+Buildings put:	Bangunan ditaruh:
+This object has no walls to put photos on	Objek ini tidak punya dinding untuk foto
+The photo could not be read:	Foto tidak bisa dibaca:
+Photos on its walls…	Foto di dindingnya…
+Choose a wall (it is marked in orange on the map), then its photo.	Pilih dinding (ditandai oranye di peta), lalu fotonya.
+Choose a photo…	Pilih foto…
+Or drop it onto the window. A photo taken straight from the front fits best.	Atau lepaskan ke jendela. Foto yang diambil lurus dari depan paling pas.
+Take it off	Lepaskan
+On the walls without one too	Juga di dinding tanpa foto
+No photo on this wall yet	Belum ada foto di dinding ini
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Seret: pindahkan · tepi dan sudut: rentangkan (Shift menjaga proporsi) · roda: ukuran
+From the left	Dari kiri
+Up from the ground	Naik dari tanah
+Fill the wall	Penuhi dinding
+Keep its proportions	Jaga proporsi
+Rest of the wall:	Sisa dinding:
+A photo of your own on each wall of a building, stretched and moved until it fits	Foto Anda sendiri di setiap dinding bangunan, direntangkan dan digeser sampai pas
 There is no room for that: the kerbs or the lanes would run over each other	Tidak ada ruang untuk itu: tepi jalan atau lajur akan saling menimpa
 Turn a road at the junction	Putar jalan di persimpangan
 Move a corner of the junction	Pindahkan sudut persimpangan

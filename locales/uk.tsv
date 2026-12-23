@@ -4475,6 +4475,43 @@ Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
+Buildings of a zone…	Будівлі ділянки…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	У карти ще немає місця на Землі. Спершу знайдіть його у вікні реального місця, і тоді на карту можна буде поставити будівлі цього місця.
+Mark a zone	Виділити ділянку
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Протягніть прямокутник на карті. Будівлі з'являться лише всередині нього; потім можна посунути його кути.
+shops with a roller shutter	крамниць із ролетами
+two-storey houses, where the height is not known	двоповерхових будинків, де висота невідома
+Google's estimated heights	Висоти за оцінкою Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Висоти, які Google оцінив за супутниковими знімками, з точністю до метра-двох. Уперше в регіоні завантажується близько десяти мегабайт.
+leave out smaller ones	пропустити менші за
+Look for buildings	Знайти будівлі
+Too large: mark a zone of up to 1 km².	Завелика: виділіть ділянку до 1 км².
+To be put	Буде поставлено
+Left out: something stands there already	Пропущено: там уже щось стоїть
+Left out: in a street	Пропущено: на дорозі
+Height measured	Висота виміряна
+Height guessed	Висота ймовірна
+Google's heights could not be had: usual heights are used.	Висоти Google отримати не вдалося: узято звичайні висоти.
+Make the buildings (one undo step)	Побудувати будівлі (один крок скасування)
+The data has no buildings there.	У даних там немає будівель.
+The buildings could not be made:	Будівлі не вдалося побудувати:
+Buildings put:	Поставлено будівель:
+This object has no walls to put photos on	У цього об'єкта немає стін для фотографій
+The photo could not be read:	Фотографію не вдалося прочитати:
+Photos on its walls…	Фото на стінах…
+Choose a wall (it is marked in orange on the map), then its photo.	Виберіть стіну (на карті її позначено помаранчевим), потім її фото.
+Choose a photo…	Вибрати фото…
+Or drop it onto the window. A photo taken straight from the front fits best.	Або перетягніть його у вікно. Найкраще пасує фото, зняте просто спереду.
+Take it off	Прибрати
+On the walls without one too	І на стіни без фото
+No photo on this wall yet	На цій стіні ще немає фото
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Тягнути: рухати · краї й кути: розтягувати (Shift зберігає пропорції) · колесо: розмір
+From the left	Від лівого краю
+Up from the ground	Угору від землі
+Fill the wall	На всю стіну
+Keep its proportions	Зберегти пропорції
+Rest of the wall:	Решта стіни:
+A photo of your own on each wall of a building, stretched and moved until it fits	Своє фото на кожній стіні будівлі: розтягніть і посуньте, доки не підійде
 There is no room for that: the kerbs or the lanes would run over each other	Там немає місця: бордюри або смуги наїдуть одне на одне
 Turn a road at the junction	Поворот дороги біля перехрестя
 Move a corner of the junction	Переміщення кута перехрестя

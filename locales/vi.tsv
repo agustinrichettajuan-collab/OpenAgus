@@ -4477,6 +4477,43 @@ Make a junction here	Tạo nút giao tại đây
 Make the junctions round here again	Tạo lại các nút giao quanh đây
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của openMapper trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
 Junctions made again	Đã tạo lại các nút giao
+Buildings of a zone…	Tòa nhà trong một khu vực…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Bản đồ chưa có vị trí trên Trái Đất. Hãy tìm trong cửa sổ địa điểm thực trước; sau đó có thể đặt các tòa nhà của nơi đó.
+Mark a zone	Đánh dấu khu vực
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Kéo một hình chữ nhật trên bản đồ. Tòa nhà chỉ xuất hiện bên trong; sau đó có thể dời các góc.
+shops with a roller shutter	cửa hàng có cửa cuốn
+two-storey houses, where the height is not known	nhà hai tầng, nơi không biết chiều cao
+Google's estimated heights	Chiều cao do Google ước tính
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Chiều cao Google ước tính từ ảnh vệ tinh, sai số một hai mét. Lần đầu ở mỗi vùng sẽ tải khoảng mười megabyte.
+leave out smaller ones	bỏ qua nhà nhỏ hơn
+Look for buildings	Tìm tòa nhà
+Too large: mark a zone of up to 1 km².	Quá lớn: hãy đánh dấu khu vực tối đa 1 km².
+To be put	Sẽ đặt
+Left out: something stands there already	Bỏ qua: đã có thứ khác ở đó
+Left out: in a street	Bỏ qua: nằm trên đường
+Height measured	Chiều cao đã đo
+Height guessed	Chiều cao phỏng đoán
+Google's heights could not be had: usual heights are used.	Không lấy được chiều cao của Google: dùng chiều cao thông thường.
+Make the buildings (one undo step)	Tạo các tòa nhà (hoàn tác trong một bước)
+The data has no buildings there.	Dữ liệu không có tòa nhà ở đó.
+The buildings could not be made:	Không tạo được các tòa nhà:
+Buildings put:	Đã đặt tòa nhà:
+This object has no walls to put photos on	Đối tượng này không có tường để dán ảnh
+The photo could not be read:	Không đọc được ảnh:
+Photos on its walls…	Ảnh trên các bức tường…
+Choose a wall (it is marked in orange on the map), then its photo.	Chọn một bức tường (được đánh dấu màu cam trên bản đồ), rồi chọn ảnh.
+Choose a photo…	Chọn ảnh…
+Or drop it onto the window. A photo taken straight from the front fits best.	Hoặc thả ảnh vào cửa sổ. Ảnh chụp thẳng chính diện là hợp nhất.
+Take it off	Gỡ ảnh
+On the walls without one too	Cả trên các tường chưa có ảnh
+No photo on this wall yet	Tường này chưa có ảnh
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Kéo: di chuyển · cạnh và góc: kéo giãn (Shift giữ tỉ lệ) · con lăn: kích thước
+From the left	Từ bên trái
+Up from the ground	Từ mặt đất lên
+Fill the wall	Phủ kín tường
+Keep its proportions	Giữ tỉ lệ
+Rest of the wall:	Phần tường còn lại:
+A photo of your own on each wall of a building, stretched and moved until it fits	Ảnh của bạn trên từng bức tường của tòa nhà, kéo giãn và di chuyển cho đến khi vừa
 There is no room for that: the kerbs or the lanes would run over each other	Không đủ chỗ: lề đường hoặc làn đường sẽ chồng lên nhau
 Turn a road at the junction	Xoay đường tại nút giao
 Move a corner of the junction	Di chuyển góc của nút giao

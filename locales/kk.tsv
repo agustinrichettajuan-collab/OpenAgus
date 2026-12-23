@@ -4477,6 +4477,43 @@ Make a junction here	Осы жерде қиылыс жасау
 Make the junctions round here again	Осы маңдағы қиылыстарды қайта жасау
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Басқан жерден 60 м ішіндегі openMapper қиылыстары бәрі бірге қайта жасалады; бір-біріне тым жақындары біріктіріледі. Бұрынғыларының бағдаршамдары мен басқа параметрлері жоғалады
 Junctions made again	Қиылыстар қайта жасалды
+Buildings of a zone…	Аймақтың ғимараттары…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Картаның Жерде әлі орны жоқ. Алдымен оны нақты орын терезесінен табыңыз; содан кейін сол жердің ғимараттарын қоюға болады.
+Mark a zone	Аймақты белгілеу
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Картада тіктөртбұрыш сызыңыз. Ғимараттар тек соның ішінде пайда болады; кейін бұрыштарын жылжытуға болады.
+shops with a roller shutter	рольставнясы бар дүкендер
+two-storey houses, where the height is not known	биіктігі белгісіз жердегі екі қабатты үйлер
+Google's estimated heights	Google бағалаған биіктіктер
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Google жерсерік суреттерінен бағалаған биіктіктер, дәлдігі бір-екі метр. Өңірде алғаш рет он мегабайттай жүктеледі.
+leave out smaller ones	мынадан кішілерін қалдыру
+Look for buildings	Ғимараттарды іздеу
+Too large: mark a zone of up to 1 km².	Тым үлкен: 1 км²-ге дейінгі аймақты белгілеңіз.
+To be put	Қойылады
+Left out: something stands there already	Қалдырылды: онда бірдеңе тұр
+Left out: in a street	Қалдырылды: жолдың үстінде
+Height measured	Биіктігі өлшенген
+Height guessed	Биіктігі болжамды
+Google's heights could not be had: usual heights are used.	Google биіктіктерін алу мүмкін болмады: әдеттегі биіктіктер алынды.
+Make the buildings (one undo step)	Ғимараттарды салу (бір қадаммен болдырылмайды)
+The data has no buildings there.	Деректерде ол жерде ғимарат жоқ.
+The buildings could not be made:	Ғимараттарды салу мүмкін болмады:
+Buildings put:	Қойылған ғимараттар:
+This object has no walls to put photos on	Бұл нысанда фото қоятын қабырға жоқ
+The photo could not be read:	Фотоны оқу мүмкін болмады:
+Photos on its walls…	Қабырғалардағы фото…
+Choose a wall (it is marked in orange on the map), then its photo.	Қабырғаны таңдаңыз (картада қызғылт сары түспен белгіленген), содан кейін фотосын.
+Choose a photo…	Фото таңдау…
+Or drop it onto the window. A photo taken straight from the front fits best.	Немесе оны терезеге сүйреңіз. Тура алдынан түсірілген фото ең жақсы келеді.
+Take it off	Алып тастау
+On the walls without one too	Фотосы жоқ қабырғаларға да
+No photo on this wall yet	Бұл қабырғада әлі фото жоқ
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Сүйреу: жылжыту · шеттер мен бұрыштар: созу (Shift пропорцияны сақтайды) · дөңгелек: өлшем
+From the left	Сол жақтан
+Up from the ground	Жерден жоғары
+Fill the wall	Бүкіл қабырғаға
+Keep its proportions	Пропорцияны сақтау
+Rest of the wall:	Қабырғаның қалғаны:
+A photo of your own on each wall of a building, stretched and moved until it fits	Ғимараттың әр қабырғасына өз фотоңыз: сәйкес келгенше созып, жылжытыңыз
 There is no room for that: the kerbs or the lanes would run over each other	Оған орын жоқ: жиектастар немесе жолақтар бірінің үстіне бірі шығады
 Turn a road at the junction	Қиылыстағы жолды бұру
 Move a corner of the junction	Қиылыстың бұрышын жылжыту

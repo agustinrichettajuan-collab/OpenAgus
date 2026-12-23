@@ -3,6 +3,29 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.0 - 2026-12-23
+
+### Nuevo
+- **Edificios de una zona**, con botón propio en la barra de arriba. Marcás un rectángulo arrastrando sobre el mapa, buscás qué hay en ese lugar de verdad y los creás todos juntos. Se deshace en un solo paso.
+  - **No duplica:** se saltea todo lugar donde ya haya un edificio, tuyo o creado antes. Podés repetir la zona o marcar otra que se pise.
+  - **Respeta las calles:** si un edificio se mete un poco en la vereda, se recorta hasta la línea de la calle. Si queda en el medio de la calle, no se pone.
+  - **Más edificios:** los contornos salen de Overture Maps, que junta OpenStreetMap, Google Open Buildings, Microsoft y Esri.
+  - **Alturas:** usa la medida si existe, si no la que estimó Google desde satélite, y si no una habitual para ese tipo de edificio.
+  - **Aspecto de barrio:** casas bajas pegadas a la vereda, techo plano, medianeras, portones, rejas, tanque de agua y locales con persiana y cartel. De noche se prenden ventanas y carteles.
+  - Antes de crear nada ves cuántos se van a poner, cuántos se descartan y por qué, con el contorno de cada uno sobre el mapa.
+- **Fotos en las paredes.** Clic derecho sobre un edificio, "Fotos en sus paredes…": elegís una cara, cargás tu foto y la acomodás ahí mismo, sin otro programa.
+  - Arrastrás para moverla y tirás de los bordes o las esquinas para estirarla a lo ancho o a lo alto. Con la rueda la agrandás o la achicás.
+  - También podés escribir las medidas, girarla, espejarla, repetirla o copiarla a las demás caras. El edificio se actualiza solo en el mapa.
+  - El original queda guardado: podés cambiar o sacar cada foto cuando quieras.
+
+### A tener en cuenta
+- El mapa necesita tener su lugar real puesto (Mapa, Lugar real). Si no lo tiene, la ventana te lleva ahí.
+- La primera búsqueda en una región baja unos diez megabytes de alturas. Después quedan guardadas.
+- Las fachadas son dibujos con aire de barrio, no las reales de cada casa. Para una real, usá tu foto.
+- La foto va plana sobre la pared: conviene sacarla bien de frente.
+- Cada zona puede tener hasta 1 km².
+- Datos: © OpenStreetMap contributors, Overture Maps Foundation, Microsoft, Google Open Buildings, Esri.
+
 ## 0.4.1 - 2026-12-23
 
 ### Nuevo

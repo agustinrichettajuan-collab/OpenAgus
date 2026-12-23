@@ -4472,6 +4472,43 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Buildings of a zone…	區域內的建築物…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	地圖在地球上還沒有位置。請先在真實地點視窗中找出位置，之後便可放置該處的建築物。
+Mark a zone	標示區域
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	在地圖上拖動出一個長方形。建築物只會在裏面出現，之後仍可移動它的角位。
+shops with a roller shutter	有捲閘的店舖
+two-storey houses, where the height is not known	兩層高的房屋（不知高度時）
+Google's estimated heights	Google 估算的高度
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Google 根據衛星圖片估算的高度，誤差約一至兩米。每個地區首次使用時會下載約 10 MB。
+leave out smaller ones	略過小於此面積的
+Look for buildings	尋找建築物
+Too large: mark a zone of up to 1 km².	太大：請標示不超過 1 km² 的區域。
+To be put	將會放置
+Left out: something stands there already	略過：該處已有物件
+Left out: in a street	略過：位於道路上
+Height measured	已量度的高度
+Height guessed	推測的高度
+Google's heights could not be had: usual heights are used.	無法取得 Google 的高度：改用一般高度。
+Make the buildings (one undo step)	建立建築物（一步即可復原）
+The data has no buildings there.	資料中該處沒有建築物。
+The buildings could not be made:	無法建立建築物：
+Buildings put:	已放置建築物：
+This object has no walls to put photos on	此物件沒有可貼相片的牆
+The photo could not be read:	無法讀取相片：
+Photos on its walls…	牆上的相片…
+Choose a wall (it is marked in orange on the map), then its photo.	先選一面牆（地圖上以橙色標示），再選它的相片。
+Choose a photo…	選擇相片…
+Or drop it onto the window. A photo taken straight from the front fits best.	或把相片放到視窗上。正面拍攝的相片最合適。
+Take it off	移除
+On the walls without one too	沒有相片的牆也貼上
+No photo on this wall yet	這面牆還沒有相片
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	拖動：移動 · 邊緣和角位：拉伸（Shift 保持比例） · 滾輪：大小
+From the left	由左邊起
+Up from the ground	由地面起
+Fill the wall	鋪滿整面牆
+Keep its proportions	保持比例
+Rest of the wall:	牆的其餘部分：
+A photo of your own on each wall of a building, stretched and moved until it fits	在建築物每面牆貼上自己的相片，可拉伸和移動至合適為止
 There is no room for that: the kerbs or the lanes would run over each other	位置不足：路緣或行車線會互相重疊
 Turn a road at the junction	轉動路口的道路
 Move a corner of the junction	移動路口的角位

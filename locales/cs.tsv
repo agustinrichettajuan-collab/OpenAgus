@@ -4477,6 +4477,43 @@ Make a junction here	Vytvořit zde křižovatku
 Make the junctions round here again	Znovu vytvořit křižovatky v okolí
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Křižovatky openMapper do 60 m od kliknutí se vytvoří znovu všechny najednou; ty příliš blízko u sebe se spojí v jednu. Semafory a další nastavení původních se ztratí
 Junctions made again	Křižovatky vytvořeny znovu
+Buildings of a zone…	Budovy v oblasti…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Mapa zatím nemá místo na Zemi. Nejprve ho najděte v okně skutečného místa; pak na ni půjde umístit budovy z toho místa.
+Mark a zone	Označit oblast
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Táhněte na mapě obdélník. Budovy se objeví jen uvnitř; jeho rohy lze potom posunout.
+shops with a roller shutter	obchodů s roletou
+two-storey houses, where the height is not known	dvoupatrových domů, kde výška není známa
+Google's estimated heights	Výšky odhadnuté Googlem
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Výšky, které Google odhadl ze satelitních snímků, s přesností na metr až dva. Poprvé v dané oblasti se stáhne asi deset megabajtů.
+leave out smaller ones	vynechat menší než
+Look for buildings	Hledat budovy
+Too large: mark a zone of up to 1 km².	Příliš velké: označte oblast do 1 km².
+To be put	Bude umístěno
+Left out: something stands there already	Vynecháno: už tam něco stojí
+Left out: in a street	Vynecháno: v ulici
+Height measured	Výška změřená
+Height guessed	Výška odhadnutá podle druhu
+Google's heights could not be had: usual heights are used.	Výšky od Googlu se nepodařilo získat: použijí se obvyklé výšky.
+Make the buildings (one undo step)	Vytvořit budovy (jeden krok zpět)
+The data has no buildings there.	Data tam nemají žádné budovy.
+The buildings could not be made:	Budovy se nepodařilo vytvořit:
+Buildings put:	Umístěno budov:
+This object has no walls to put photos on	Tento objekt nemá stěny, na které by šly dát fotky
+The photo could not be read:	Fotku se nepodařilo načíst:
+Photos on its walls…	Fotky na stěnách…
+Choose a wall (it is marked in orange on the map), then its photo.	Vyberte stěnu (na mapě je označena oranžově), pak její fotku.
+Choose a photo…	Vybrat fotku…
+Or drop it onto the window. A photo taken straight from the front fits best.	Nebo ji přetáhněte do okna. Nejlépe sedí fotka pořízená přímo zepředu.
+Take it off	Odebrat
+On the walls without one too	I na stěny bez fotky
+No photo on this wall yet	Na této stěně zatím není fotka
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Tažení: posun · okraje a rohy: roztažení (Shift zachová poměr stran) · kolečko: velikost
+From the left	Zleva
+Up from the ground	Nahoru od země
+Fill the wall	Na celou stěnu
+Keep its proportions	Zachovat poměr stran
+Rest of the wall:	Zbytek stěny:
+A photo of your own on each wall of a building, stretched and moved until it fits	Vlastní fotka na každé stěně budovy, roztažená a posunutá tak, aby seděla
 There is no room for that: the kerbs or the lanes would run over each other	Na to není místo: obrubníky nebo pruhy by se překrývaly
 Turn a road at the junction	Otočit silnici u křižovatky
 Move a corner of the junction	Přesunout roh křižovatky

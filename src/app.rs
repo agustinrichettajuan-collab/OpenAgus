@@ -157,6 +157,10 @@ pub struct App {
     osm: crate::ui_osm::OsmUi,
     gtfs: crate::ui_gtfs::GtfsUi,
     mapgen: crate::ui_mapgen::MapgenUi,
+    /// Buildings for a rectangle marked on the map.
+    zone: crate::ui_zone::ZoneUi,
+    /// Photos on a building's walls.
+    facade: crate::ui_facade::FacadeUi,
     /// Map > GPS tracks to trace.
     trace: crate::ui_trace::TraceWindow,
     /// The import dialog of models, pictures and drawings.
@@ -287,6 +291,8 @@ impl App {
             osm: Default::default(),
             gtfs: Default::default(),
             mapgen: Default::default(),
+            zone: Default::default(),
+            facade: Default::default(),
             trace: Default::default(),
             importer: Default::default(),
             gamecheck: Default::default(),
@@ -618,6 +624,10 @@ impl ApplicationHandler for App {
                 if let Some(b) = &mut self.ed.select_box {
                     b[1] = p;
                 }
+                if self.zone.open {
+                    let at = self.zone_point();
+                    self.zone.moved(at);
+                }
                 // (a path's end of the crossing being edited, taken on the map: it follows)
                 if self.crossing.map_dragging().is_some() {
                     self.crossing_drag_end();
@@ -670,6 +680,8 @@ impl ApplicationHandler for App {
                             || (pressed && !over_ui && !self.keys.alt && !self.crossing.open && self.cj.begin_node(&self.ed, self.assets.as_mut(), &self.cam, self.view, self.mouse.pos))
                         {
                             // The handle owns this gesture, including release outside the map.
+                        } else if (!pressed && self.zone.release()) || (pressed && !over_ui && !self.keys.alt && self.zone_press()) {
+                            // (the rectangle the buildings go in, drawn or changed)
                         } else if pressed && !over_ui && self.crossing_pick_on_map() {
                             // (an end of the crossing's paths, taken on the map: the drag
                             // moves it, and no tool of the map does anything with the click)
@@ -923,7 +935,10 @@ impl ApplicationHandler for App {
                 let ext = p.extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default();
                 // (a GPS track: to trace; a picture dropped with the Tiles tool on: the clicked
                 // tile's own picture)
-                if self.retex.open && ["png", "jpg", "jpeg", "bmp", "tga", "dds", "tif", "tiff", "webp"].contains(&ext.as_str()) {
+                if self.facade.open && ["png", "jpg", "jpeg", "bmp", "tif", "tiff", "webp"].contains(&ext.as_str()) {
+                    // (a photo dropped while a building's walls are being dressed)
+                    self.facade.drop_file(p);
+                } else if self.retex.open && ["png", "jpg", "jpeg", "bmp", "tga", "dds", "tif", "tiff", "webp"].contains(&ext.as_str()) {
                     // (a picture dropped while the Textures window is open goes into it)
                     self.retex.drop_file(p);
                 } else if ["gpx", "kml", "geojson"].contains(&ext.as_str()) && self.ed.doc.is_some() {

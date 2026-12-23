@@ -4478,6 +4478,43 @@ Make a junction here	Hier een kruispunt maken
 Make the junctions round here again	Kruispunten in deze omgeving opnieuw maken
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	De kruispunten van openMapper binnen 60 m van de klik worden allemaal samen opnieuw gemaakt; die te dicht bij elkaar liggen worden er één. Verkeerslichten en andere instellingen van de oude gaan verloren
 Junctions made again	Kruispunten opnieuw gemaakt
+Buildings of a zone…	Gebouwen van een gebied…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	De kaart heeft nog geen plek op aarde. Zoek die eerst in het venster voor de echte plek; daarna kunnen de gebouwen van die plek erop.
+Mark a zone	Gebied markeren
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Sleep een rechthoek op de kaart. Gebouwen verschijnen alleen daarbinnen; de hoeken kunnen daarna nog verplaatst worden.
+shops with a roller shutter	winkels met een rolluik
+two-storey houses, where the height is not known	huizen met twee verdiepingen, waar de hoogte onbekend is
+Google's estimated heights	Door Google geschatte hoogten
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Hoogten die Google uit satellietbeelden schatte, op een à twee meter nauwkeurig. De eerste keer in een regio wordt zo'n tien megabyte gedownload.
+leave out smaller ones	kleinere weglaten dan
+Look for buildings	Gebouwen zoeken
+Too large: mark a zone of up to 1 km².	Te groot: markeer een gebied tot 1 km².
+To be put	Worden geplaatst
+Left out: something stands there already	Weggelaten: er staat al iets
+Left out: in a street	Weggelaten: op een straat
+Height measured	Hoogte gemeten
+Height guessed	Hoogte aangenomen
+Google's heights could not be had: usual heights are used.	De hoogten van Google waren niet te krijgen: gebruikelijke hoogten worden gebruikt.
+Make the buildings (one undo step)	Gebouwen maken (één stap ongedaan maken)
+The data has no buildings there.	De gegevens hebben daar geen gebouwen.
+The buildings could not be made:	De gebouwen konden niet gemaakt worden:
+Buildings put:	Gebouwen geplaatst:
+This object has no walls to put photos on	Dit object heeft geen muren voor foto's
+The photo could not be read:	De foto kon niet gelezen worden:
+Photos on its walls…	Foto's op de muren…
+Choose a wall (it is marked in orange on the map), then its photo.	Kies een muur (oranje gemarkeerd op de kaart), dan de foto.
+Choose a photo…	Foto kiezen…
+Or drop it onto the window. A photo taken straight from the front fits best.	Of sleep hem op het venster. Een foto recht van voren past het best.
+Take it off	Weghalen
+On the walls without one too	Ook op de muren zonder foto
+No photo on this wall yet	Nog geen foto op deze muur
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Slepen: verplaatsen · randen en hoeken: uitrekken (Shift behoudt de verhoudingen) · wiel: grootte
+From the left	Vanaf links
+Up from the ground	Omhoog vanaf de grond
+Fill the wall	Hele muur vullen
+Keep its proportions	Verhoudingen behouden
+Rest of the wall:	Rest van de muur:
+A photo of your own on each wall of a building, stretched and moved until it fits	Een eigen foto op elke muur van een gebouw, uitgerekt en verschoven tot hij past
 There is no room for that: the kerbs or the lanes would run over each other	Daar is geen plaats voor: de stoepranden of rijstroken zouden over elkaar lopen
 Turn a road at the junction	Een weg bij het kruispunt draaien
 Move a corner of the junction	Een hoek van het kruispunt verplaatsen

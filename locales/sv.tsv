@@ -4477,6 +4477,43 @@ Make a junction here	Skapa en korsning här
 Make the junctions round here again	Gör om korsningarna här omkring
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMappers korsningar inom 60 m från klicket görs om alla tillsammans; de som ligger för nära varandra blir en. Trafikljus och andra inställningar i de gamla går förlorade
 Junctions made again	Korsningar gjorda på nytt
+Buildings of a zone…	Byggnader i ett område…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Kartan har ännu ingen plats på jorden. Hitta den först i fönstret för den verkliga platsen; sedan kan platsens byggnader ställas ut.
+Mark a zone	Markera ett område
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Dra upp en rektangel på kartan. Byggnader dyker bara upp inuti; hörnen kan flyttas efteråt.
+shops with a roller shutter	butiker med rulljalusi
+two-storey houses, where the height is not known	tvåvåningshus, där höjden inte är känd
+Google's estimated heights	Googles uppskattade höjder
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Höjder som Google uppskattat från satellitbilder, på en eller två meter när. Första gången i en region laddas omkring tio megabyte ner.
+leave out smaller ones	utelämna mindre än
+Look for buildings	Sök byggnader
+Too large: mark a zone of up to 1 km².	För stort: markera ett område på högst 1 km².
+To be put	Ställs ut
+Left out: something stands there already	Utelämnade: något står redan där
+Left out: in a street	Utelämnade: på en gata
+Height measured	Uppmätt höjd
+Height guessed	Antagen höjd
+Google's heights could not be had: usual heights are used.	Googles höjder gick inte att få: vanliga höjder används.
+Make the buildings (one undo step)	Skapa byggnaderna (ett ångra-steg)
+The data has no buildings there.	Det finns inga byggnader där i datan.
+The buildings could not be made:	Byggnaderna kunde inte skapas:
+Buildings put:	Byggnader utställda:
+This object has no walls to put photos on	Det här objektet har inga väggar för foton
+The photo could not be read:	Fotot kunde inte läsas:
+Photos on its walls…	Foton på väggarna…
+Choose a wall (it is marked in orange on the map), then its photo.	Välj en vägg (markerad i orange på kartan) och sedan dess foto.
+Choose a photo…	Välj foto…
+Or drop it onto the window. A photo taken straight from the front fits best.	Eller släpp det på fönstret. Ett foto taget rakt framifrån passar bäst.
+Take it off	Ta bort det
+On the walls without one too	Även på väggarna utan foto
+No photo on this wall yet	Inget foto på den här väggen ännu
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Dra: flytta · kanter och hörn: sträck (Skift behåller proportionerna) · hjul: storlek
+From the left	Från vänster
+Up from the ground	Upp från marken
+Fill the wall	Fyll väggen
+Keep its proportions	Behåll proportionerna
+Rest of the wall:	Resten av väggen:
+A photo of your own on each wall of a building, stretched and moved until it fits	Ett eget foto på varje vägg av en byggnad, sträckt och flyttat tills det passar
 There is no room for that: the kerbs or the lanes would run over each other	Det finns inte plats: kantstenar eller körfält skulle hamna på varandra
 Turn a road at the junction	Vrid en väg vid korsningen
 Move a corner of the junction	Flytta ett hörn av korsningen

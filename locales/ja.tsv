@@ -4477,6 +4477,43 @@ Make a junction here	ここに交差点を作成
 Make the junctions round here again	この周辺の交差点を作り直す
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
 Junctions made again	交差点を作り直しました
+Buildings of a zone…	範囲内の建物…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	このマップにはまだ地球上の場所がありません。先に「実際の場所」ウィンドウで場所を探してください。その後、その場所の建物を置けます。
+Mark a zone	範囲を指定
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	マップ上で四角形をドラッグします。建物はその中だけに現れます。角は後から動かせます。
+shops with a roller shutter	シャッター付きの店
+two-storey houses, where the height is not known	二階建ての家(高さが不明な場合)
+Google's estimated heights	Google の推定した高さ
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Google が衛星画像から推定した高さで、誤差は 1~2 m です。地域ごとに初回は約 10 MB をダウンロードします。
+leave out smaller ones	これより小さいものを除く
+Look for buildings	建物を探す
+Too large: mark a zone of up to 1 km².	広すぎます。1 km² 以内で指定してください。
+To be put	置く数
+Left out: something stands there already	除外: すでに何かがある
+Left out: in a street	除外: 道路上
+Height measured	測定された高さ
+Height guessed	推測した高さ
+Google's heights could not be had: usual heights are used.	Google の高さを取得できませんでした。一般的な高さを使います。
+Make the buildings (one undo step)	建物を作る(1 回で元に戻せます)
+The data has no buildings there.	データにはそこに建物がありません。
+The buildings could not be made:	建物を作れませんでした:
+Buildings put:	置いた建物:
+This object has no walls to put photos on	このオブジェクトには写真を貼る壁がありません
+The photo could not be read:	写真を読み込めませんでした:
+Photos on its walls…	壁に写真を貼る…
+Choose a wall (it is marked in orange on the map), then its photo.	壁を選び(マップ上でオレンジ色に表示)、次に写真を選びます。
+Choose a photo…	写真を選ぶ…
+Or drop it onto the window. A photo taken straight from the front fits best.	またはウィンドウにドロップします。真正面から撮った写真が最もよく合います。
+Take it off	外す
+On the walls without one too	写真のない壁にも貼る
+No photo on this wall yet	この壁にはまだ写真がありません
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	ドラッグ: 移動 · 辺と角: 伸縮(Shift で比率を保持) · ホイール: 大きさ
+From the left	左から
+Up from the ground	地面から
+Fill the wall	壁いっぱいに
+Keep its proportions	比率を保つ
+Rest of the wall:	壁の残り:
+A photo of your own on each wall of a building, stretched and moved until it fits	建物の壁ごとに自分の写真を貼り、合うまで伸ばして動かせます
 There is no room for that: the kerbs or the lanes would run over each other	場所が足りません。縁石か車線が重なってしまいます
 Turn a road at the junction	交差点で道路の向きを変える
 Move a corner of the junction	交差点の角を動かす

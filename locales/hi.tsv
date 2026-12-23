@@ -4477,6 +4477,43 @@ Make a junction here	यहाँ जंक्शन बनाएँ
 Make the junctions round here again	आसपास के जंक्शन फिर से बनाएँ
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर openMapper के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
 Junctions made again	जंक्शन फिर से बनाए गए
+Buildings of a zone…	किसी क्षेत्र की इमारतें…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	नक्शे की पृथ्वी पर अभी कोई जगह नहीं है। पहले उसे वास्तविक स्थान की विंडो में खोजें; फिर उस जगह की इमारतें इस पर रखी जा सकेंगी।
+Mark a zone	क्षेत्र चुनें
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	नक्शे पर एक आयत खींचें। इमारतें केवल उसके अंदर आएँगी; बाद में उसके कोने खिसकाए जा सकते हैं।
+shops with a roller shutter	शटर वाली दुकानें
+two-storey houses, where the height is not known	दो मंज़िला घर, जहाँ ऊँचाई पता नहीं
+Google's estimated heights	Google की अनुमानित ऊँचाइयाँ
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Google ने उपग्रह चित्रों से जो ऊँचाइयाँ आँकी हैं, एक-दो मीटर तक सही। किसी इलाके में पहली बार लगभग दस मेगाबाइट डाउनलोड होते हैं।
+leave out smaller ones	इससे छोटी छोड़ दें
+Look for buildings	इमारतें खोजें
+Too large: mark a zone of up to 1 km².	बहुत बड़ा: 1 km² तक का क्षेत्र चुनें।
+To be put	रखी जाएँगी
+Left out: something stands there already	छोड़ी गईं: वहाँ पहले से कुछ है
+Left out: in a street	छोड़ी गईं: सड़क पर हैं
+Height measured	नापी हुई ऊँचाई
+Height guessed	अंदाज़े की ऊँचाई
+Google's heights could not be had: usual heights are used.	Google की ऊँचाइयाँ नहीं मिल सकीं: सामान्य ऊँचाइयाँ ली गई हैं।
+Make the buildings (one undo step)	इमारतें बनाएँ (एक ही बार में पूर्ववत)
+The data has no buildings there.	डेटा में वहाँ कोई इमारत नहीं है।
+The buildings could not be made:	इमारतें नहीं बनाई जा सकीं:
+Buildings put:	रखी गई इमारतें:
+This object has no walls to put photos on	इस वस्तु की कोई दीवार नहीं जिस पर फ़ोटो लगे
+The photo could not be read:	फ़ोटो पढ़ी नहीं जा सकी:
+Photos on its walls…	इसकी दीवारों पर फ़ोटो…
+Choose a wall (it is marked in orange on the map), then its photo.	एक दीवार चुनें (नक्शे पर नारंगी रंग से दिखती है), फिर उसकी फ़ोटो।
+Choose a photo…	फ़ोटो चुनें…
+Or drop it onto the window. A photo taken straight from the front fits best.	या उसे विंडो पर छोड़ें। बिल्कुल सामने से ली गई फ़ोटो सबसे अच्छी बैठती है।
+Take it off	हटाएँ
+On the walls without one too	बिना फ़ोटो वाली दीवारों पर भी
+No photo on this wall yet	इस दीवार पर अभी फ़ोटो नहीं है
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	खींचें: खिसकाएँ · किनारे और कोने: फैलाएँ (Shift अनुपात बनाए रखता है) · पहिया: आकार
+From the left	बाईं ओर से
+Up from the ground	ज़मीन से ऊपर
+Fill the wall	पूरी दीवार भरें
+Keep its proportions	अनुपात बनाए रखें
+Rest of the wall:	बाकी दीवार:
+A photo of your own on each wall of a building, stretched and moved until it fits	इमारत की हर दीवार पर आपकी अपनी फ़ोटो, जिसे सही बैठने तक फैलाया और खिसकाया जा सके
 There is no room for that: the kerbs or the lanes would run over each other	इसके लिए जगह नहीं है: किनारे या लेन एक-दूसरे पर चढ़ जाएँगे
 Turn a road at the junction	जंक्शन पर सड़क घुमाएँ
 Move a corner of the junction	जंक्शन का कोना खिसकाएँ

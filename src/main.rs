@@ -79,6 +79,12 @@ mod path_rules;
 mod traffic_rules;
 mod bay;
 mod building_gen;
+mod zone;
+mod facade;
+mod ui_facade;
+mod ui_zone;
+#[cfg(test)]
+mod ui_shot;
 mod pocket;
 mod fork;
 mod place;

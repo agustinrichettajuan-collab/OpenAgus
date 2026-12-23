@@ -4477,6 +4477,43 @@ Make a junction here	Utwórz tu skrzyżowanie
 Make the junctions round here again	Utwórz ponownie skrzyżowania w okolicy
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Skrzyżowania openMapper w promieniu 60 m od kliknięcia są tworzone na nowo, wszystkie razem; te zbyt blisko siebie stają się jednym. Sygnalizacja i inne ustawienia poprzednich przepadają
 Junctions made again	Skrzyżowania utworzone ponownie
+Buildings of a zone…	Budynki obszaru…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Mapa nie ma jeszcze miejsca na Ziemi. Najpierw znajdź je w oknie prawdziwego miejsca; potem można będzie postawić budynki z tego miejsca.
+Mark a zone	Zaznacz obszar
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Przeciągnij prostokąt na mapie. Budynki pojawią się tylko w środku; jego rogi można potem przesunąć.
+shops with a roller shutter	sklepów z roletą
+two-storey houses, where the height is not known	domów piętrowych, gdzie wysokość nie jest znana
+Google's estimated heights	Wysokości szacowane przez Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Wysokości oszacowane przez Google ze zdjęć satelitarnych, z dokładnością do metra lub dwóch. Za pierwszym razem w regionie pobiera się około dziesięciu megabajtów.
+leave out smaller ones	pomiń mniejsze niż
+Look for buildings	Szukaj budynków
+Too large: mark a zone of up to 1 km².	Za duży: zaznacz obszar do 1 km².
+To be put	Do postawienia
+Left out: something stands there already	Pominięte: coś już tam stoi
+Left out: in a street	Pominięte: na ulicy
+Height measured	Wysokość zmierzona
+Height guessed	Wysokość przypuszczalna
+Google's heights could not be had: usual heights are used.	Nie udało się pobrać wysokości Google: użyto zwykłych wysokości.
+Make the buildings (one undo step)	Utwórz budynki (jeden krok cofania)
+The data has no buildings there.	W danych nie ma tam budynków.
+The buildings could not be made:	Nie udało się utworzyć budynków:
+Buildings put:	Postawiono budynków:
+This object has no walls to put photos on	Ten obiekt nie ma ścian na zdjęcia
+The photo could not be read:	Nie udało się odczytać zdjęcia:
+Photos on its walls…	Zdjęcia na ścianach…
+Choose a wall (it is marked in orange on the map), then its photo.	Wybierz ścianę (na mapie zaznaczoną na pomarańczowo), potem jej zdjęcie.
+Choose a photo…	Wybierz zdjęcie…
+Or drop it onto the window. A photo taken straight from the front fits best.	Albo upuść je na okno. Najlepiej pasuje zdjęcie zrobione na wprost.
+Take it off	Zdejmij
+On the walls without one too	Także na ściany bez zdjęcia
+No photo on this wall yet	Na tej ścianie nie ma jeszcze zdjęcia
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Przeciąganie: przesuwanie · krawędzie i rogi: rozciąganie (Shift zachowuje proporcje) · kółko: rozmiar
+From the left	Od lewej
+Up from the ground	W górę od ziemi
+Fill the wall	Na całą ścianę
+Keep its proportions	Zachowaj proporcje
+Rest of the wall:	Reszta ściany:
+A photo of your own on each wall of a building, stretched and moved until it fits	Własne zdjęcie na każdej ścianie budynku, rozciągane i przesuwane, aż będzie pasować
 There is no room for that: the kerbs or the lanes would run over each other	Nie ma na to miejsca: krawężniki lub pasy nachodziłyby na siebie
 Turn a road at the junction	Obróć drogę przy skrzyżowaniu
 Move a corner of the junction	Przesuń narożnik skrzyżowania

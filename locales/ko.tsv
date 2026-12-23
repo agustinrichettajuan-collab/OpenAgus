@@ -4477,6 +4477,43 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+Buildings of a zone…	구역의 건물…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	이 맵에는 아직 지구상의 위치가 없습니다. 먼저 실제 장소 창에서 위치를 찾으면 그곳의 건물을 놓을 수 있습니다.
+Mark a zone	구역 표시
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	맵에서 사각형을 끌어 그리세요. 건물은 그 안에만 나타나며, 모서리는 나중에 옮길 수 있습니다.
+shops with a roller shutter	셔터가 있는 가게
+two-storey houses, where the height is not known	2층집(높이를 모르는 경우)
+Google's estimated heights	Google이 추정한 높이
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Google이 위성 사진으로 추정한 높이로, 오차는 1~2 m입니다. 지역마다 처음에는 약 10 MB를 내려받습니다.
+leave out smaller ones	이보다 작은 것은 제외
+Look for buildings	건물 찾기
+Too large: mark a zone of up to 1 km².	너무 큽니다. 1 km² 이하로 표시하세요.
+To be put	놓을 건물
+Left out: something stands there already	제외: 이미 무언가 있음
+Left out: in a street	제외: 도로 위
+Height measured	측정된 높이
+Height guessed	짐작한 높이
+Google's heights could not be had: usual heights are used.	Google 높이를 받을 수 없어 일반적인 높이를 씁니다.
+Make the buildings (one undo step)	건물 만들기(한 번에 실행 취소)
+The data has no buildings there.	데이터에 그곳의 건물이 없습니다.
+The buildings could not be made:	건물을 만들 수 없습니다:
+Buildings put:	놓은 건물:
+This object has no walls to put photos on	이 오브젝트에는 사진을 붙일 벽이 없습니다
+The photo could not be read:	사진을 읽을 수 없습니다:
+Photos on its walls…	벽에 사진 붙이기…
+Choose a wall (it is marked in orange on the map), then its photo.	벽을 고른 다음(맵에 주황색으로 표시됨) 사진을 고르세요.
+Choose a photo…	사진 고르기…
+Or drop it onto the window. A photo taken straight from the front fits best.	또는 창에 끌어다 놓으세요. 정면에서 똑바로 찍은 사진이 가장 잘 맞습니다.
+Take it off	떼기
+On the walls without one too	사진 없는 벽에도 붙이기
+No photo on this wall yet	이 벽에는 아직 사진이 없습니다
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	끌기: 옮기기 · 가장자리와 모서리: 늘리기(Shift: 비율 유지) · 휠: 크기
+From the left	왼쪽에서
+Up from the ground	바닥에서 위로
+Fill the wall	벽 전체 채우기
+Keep its proportions	비율 유지
+Rest of the wall:	벽의 나머지:
+A photo of your own on each wall of a building, stretched and moved until it fits	건물 벽마다 내 사진을 붙이고 맞을 때까지 늘리고 옮깁니다
 There is no room for that: the kerbs or the lanes would run over each other	공간이 부족합니다. 연석이나 차로가 서로 겹치게 됩니다
 Turn a road at the junction	교차로에서 도로 돌리기
 Move a corner of the junction	교차로 모서리 옮기기

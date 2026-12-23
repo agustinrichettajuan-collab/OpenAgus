@@ -305,6 +305,14 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                     if r.clicked() {
                         actions.push(Action::Retexture(Some(o.file.clone())));
                     }
+                    // a photo of its own on each of its walls
+                    if matches!(sel, Sel::Object(..)) {
+                        let r = wide(ui, egui::Button::new(icons::labelled(Icon::Building, tr("Photos on its walls…", "Фото на стенах…"))));
+                        help(st, &r, tr("A photo of your own on each wall of a building, stretched and moved until it fits", "Своё фото на каждой стене здания: растянуть и подвинуть, пока не подойдёт"));
+                        if r.clicked() {
+                            actions.push(Action::Facade(sel));
+                        }
+                    }
                     // a made building: out as OBJ, or its UV layout to paint a texture on
                     if crate::building_gen::is_generated(&o.file) {
                         let r = wide(ui, egui::Button::new(icons::labelled(Icon::Share, tr("Export OBJ…", "Экспорт OBJ…"))));

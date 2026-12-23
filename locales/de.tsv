@@ -4475,6 +4475,43 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+Buildings of a zone…	Gebäude eines Bereichs…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Die Karte hat noch keinen Ort auf der Erde. Suchen Sie ihn zuerst im Fenster für den echten Ort; dann lassen sich die Gebäude dieses Ortes daraufsetzen.
+Mark a zone	Bereich markieren
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Ziehen Sie auf der Karte ein Rechteck auf. Gebäude erscheinen nur darin; seine Ecken lassen sich danach verschieben.
+shops with a roller shutter	Läden mit Rollladen
+two-storey houses, where the height is not known	zweistöckige Häuser, wo die Höhe nicht bekannt ist
+Google's estimated heights	Von Google geschätzte Höhen
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Höhen, die Google aus Satellitenbildern geschätzt hat, auf ein bis zwei Meter genau. Beim ersten Mal in einer Region werden etwa zehn Megabyte geladen.
+leave out smaller ones	kleinere weglassen als
+Look for buildings	Gebäude suchen
+Too large: mark a zone of up to 1 km².	Zu groß: markieren Sie einen Bereich bis 1 km².
+To be put	Werden gesetzt
+Left out: something stands there already	Weggelassen: dort steht schon etwas
+Left out: in a street	Weggelassen: auf einer Straße
+Height measured	Höhe gemessen
+Height guessed	Höhe angenommen
+Google's heights could not be had: usual heights are used.	Googles Höhen waren nicht zu bekommen: es werden übliche Höhen verwendet.
+Make the buildings (one undo step)	Gebäude erstellen (ein Schritt zum Rückgängigmachen)
+The data has no buildings there.	Die Daten enthalten dort keine Gebäude.
+The buildings could not be made:	Die Gebäude konnten nicht erstellt werden:
+Buildings put:	Gebäude gesetzt:
+This object has no walls to put photos on	Dieses Objekt hat keine Wände für Fotos
+The photo could not be read:	Das Foto konnte nicht gelesen werden:
+Photos on its walls…	Fotos auf den Wänden…
+Choose a wall (it is marked in orange on the map), then its photo.	Wählen Sie eine Wand (auf der Karte orange markiert), dann ihr Foto.
+Choose a photo…	Foto wählen…
+Or drop it onto the window. A photo taken straight from the front fits best.	Oder ziehen Sie es auf das Fenster. Am besten passt ein gerade von vorn aufgenommenes Foto.
+Take it off	Entfernen
+On the walls without one too	Auch auf die Wände ohne Foto
+No photo on this wall yet	Auf dieser Wand ist noch kein Foto
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Ziehen: verschieben · Kanten und Ecken: strecken (Umschalt behält die Proportionen) · Rad: Größe
+From the left	Von links
+Up from the ground	Vom Boden aufwärts
+Fill the wall	Ganze Wand füllen
+Keep its proportions	Proportionen behalten
+Rest of the wall:	Rest der Wand:
+A photo of your own on each wall of a building, stretched and moved until it fits	Ein eigenes Foto auf jeder Wand eines Gebäudes, gestreckt und verschoben, bis es passt
 There is no room for that: the kerbs or the lanes would run over each other	Dafür ist kein Platz: Bordsteine oder Fahrspuren würden übereinander liegen
 Turn a road at the junction	Straße an der Kreuzung drehen
 Move a corner of the junction	Ecke der Kreuzung verschieben

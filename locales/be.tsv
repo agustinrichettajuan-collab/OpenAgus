@@ -4477,6 +4477,43 @@ Make a junction here	Зрабіць скрыжаванне тут
 Make the junctions round here again	Перабудаваць скрыжаванні вакол
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Скрыжаванні openMapper у межах 60 м ад пстрычкі будуюцца нанава ўсе разам; занадта блізкія адно да аднаго становяцца адным. Святлафоры і іншыя налады ранейшых губляюцца
 Junctions made again	Скрыжаванні пабудаваны нанава
+Buildings of a zone…	Будынкі ўчастка…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	У карты яшчэ няма месца на Зямлі. Спачатку знайдзіце яго ў акне рэальнага месца, і тады на карту можна будзе паставіць будынкі гэтага месца.
+Mark a zone	Вылучыць участак
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Працягніце прамавугольнік на карце. Будынкі з'явяцца толькі ўнутры яго; потым можна пасунуць яго вуглы.
+shops with a roller shutter	крам з рольстаўнямі
+two-storey houses, where the height is not known	двухпавярховых дамоў, дзе вышыня невядомая
+Google's estimated heights	Вышыні паводле ацэнкі Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Вышыні, якія Google ацаніў па спадарожнікавых здымках, з дакладнасцю да метра-двух. У першы раз у рэгіёне спампоўваецца каля дзесяці мегабайт.
+leave out smaller ones	прапусціць меншыя за
+Look for buildings	Знайсці будынкі
+Too large: mark a zone of up to 1 km².	Занадта вялікі: вылучыце ўчастак да 1 км².
+To be put	Будзе пастаўлена
+Left out: something stands there already	Прапушчана: там ужо нешта стаіць
+Left out: in a street	Прапушчана: на дарозе
+Height measured	Вышыня вымераная
+Height guessed	Вышыня меркаваная
+Google's heights could not be had: usual heights are used.	Вышыні Google атрымаць не ўдалося: узятыя звычайныя вышыні.
+Make the buildings (one undo step)	Пабудаваць будынкі (адзін крок адмены)
+The data has no buildings there.	У даных там няма будынкаў.
+The buildings could not be made:	Будынкі не ўдалося пабудаваць:
+Buildings put:	Пастаўлена будынкаў:
+This object has no walls to put photos on	У гэтага аб'екта няма сцен для фатаграфій
+The photo could not be read:	Фатаграфію не ўдалося прачытаць:
+Photos on its walls…	Фота на сценах…
+Choose a wall (it is marked in orange on the map), then its photo.	Выберыце сцяну (на карце яна пазначана аранжавым), затым яе фота.
+Choose a photo…	Выбраць фота…
+Or drop it onto the window. A photo taken straight from the front fits best.	Або перацягніце яго ў акно. Найлепш падыходзіць фота, знятае проста спераду.
+Take it off	Прыбраць
+On the walls without one too	І на сцены без фота
+No photo on this wall yet	На гэтай сцяне яшчэ няма фота
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Цягнуць: рухаць · краі і вуглы: расцягваць (Shift захоўвае прапорцыі) · кола: памер
+From the left	Ад левага краю
+Up from the ground	Уверх ад зямлі
+Fill the wall	На ўсю сцяну
+Keep its proportions	Захаваць прапорцыі
+Rest of the wall:	Астатняя сцяна:
+A photo of your own on each wall of a building, stretched and moved until it fits	Сваё фота на кожнай сцяне будынка: расцягнуць і пасунуць, пакуль не падыдзе
 There is no room for that: the kerbs or the lanes would run over each other	Там няма месца: бардзюры або палосы наедуць адно на адно
 Turn a road at the junction	Паварот дарогі каля скрыжавання
 Move a corner of the junction	Перамяшчэнне вугла скрыжавання

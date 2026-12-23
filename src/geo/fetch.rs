@@ -387,6 +387,45 @@ pub fn overpass(q: &str) -> Result<String, Error> {
     Ok(text)
 }
 
+/// A file of an open data set, or `range` (first byte, length) of it. A busy server is asked
+/// again twice; one that sends the whole file for a part of it is an error, not a download of
+/// hundreds of gigabytes.
+pub fn open_data(url: &str, range: Option<(u64, u64)>) -> Result<Vec<u8>, Error> {
+    static LONG: OnceLock<ureq::Agent> = OnceLock::new();
+    let agent = LONG.get_or_init(|| ureq::Agent::config_builder().user_agent(USER_AGENT).timeout_global(Some(Duration::from_secs(60))).http_status_as_error(false).build().into());
+    let mut last = String::new();
+    for again in 0..3 {
+        if again > 0 {
+            std::thread::sleep(Duration::from_millis(600 * again));
+        }
+        let _slot = Slot::take();
+        let mut req = agent.get(url);
+        if let Some((from, len)) = range {
+            req = req.header("Range", format!("bytes={from}-{}", from + len.max(1) - 1));
+        }
+        let mut r = match req.call().map_err(net_error) {
+            Ok(r) => r,
+            Err(e) => {
+                last = e;
+                continue;
+            }
+        };
+        let want = if range.is_some() { 206 } else { 200 };
+        let status = r.status().as_u16();
+        if status == want {
+            match r.body_mut().with_config().limit(64 << 20).read_to_vec().map_err(net_error) {
+                Ok(b) => return Ok(b),
+                Err(e) => last = e,
+            }
+        } else if matches!(status, 429 | 500 | 502 | 503 | 504) {
+            last = format!("HTTP {status}");
+        } else {
+            return Err(format!("HTTP {status}"));
+        }
+    }
+    Err(last)
+}
+
 /// Percent-encoding for a query parameter.
 fn encode(s: &str) -> String {
     s.bytes()

@@ -4477,6 +4477,43 @@ Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
+Buildings of a zone…	Mga gusali ng isang lugar…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	Wala pang lugar sa Mundo ang mapa. Hanapin muna ito sa window ng totoong lugar; saka mailalagay ang mga gusali roon.
+Mark a zone	Markahan ang lugar
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Mag-drag ng parihaba sa mapa. Sa loob lang lilitaw ang mga gusali; maililipat ang mga sulok pagkatapos.
+shops with a roller shutter	mga tindahang may roll-up na pinto
+two-storey houses, where the height is not known	mga bahay na dalawang palapag, kung hindi alam ang taas
+Google's estimated heights	Mga taas na tinantiya ng Google
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	Mga taas na tinantiya ng Google mula sa mga larawan ng satellite, tama sa isa o dalawang metro. Sa unang beses sa isang rehiyon, mga sampung megabyte ang ida-download.
+leave out smaller ones	laktawan ang mas maliit sa
+Look for buildings	Maghanap ng mga gusali
+Too large: mark a zone of up to 1 km².	Masyadong malaki: magmarka ng lugar na hanggang 1 km².
+To be put	Ilalagay
+Left out: something stands there already	Nilaktawan: may nakatayo na roon
+Left out: in a street	Nilaktawan: nasa kalsada
+Height measured	Nasukat ang taas
+Height guessed	Hinulaan ang taas
+Google's heights could not be had: usual heights are used.	Hindi nakuha ang mga taas ng Google: karaniwang taas ang ginamit.
+Make the buildings (one undo step)	Gawin ang mga gusali (isang hakbang sa pag-undo)
+The data has no buildings there.	Walang gusali roon sa datos.
+The buildings could not be made:	Hindi nagawa ang mga gusali:
+Buildings put:	Nailagay na gusali:
+This object has no walls to put photos on	Walang pader ang bagay na ito na malalagyan ng larawan
+The photo could not be read:	Hindi nabasa ang larawan:
+Photos on its walls…	Mga larawan sa mga pader…
+Choose a wall (it is marked in orange on the map), then its photo.	Pumili ng pader (may markang kahel sa mapa), saka ang larawan nito.
+Choose a photo…	Pumili ng larawan…
+Or drop it onto the window. A photo taken straight from the front fits best.	O i-drop ito sa window. Pinakabagay ang larawang kinunan nang tuwid sa harap.
+Take it off	Alisin
+On the walls without one too	Pati sa mga pader na walang larawan
+No photo on this wall yet	Wala pang larawan sa pader na ito
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Drag: ilipat · mga gilid at sulok: banatin (pinananatili ng Shift ang proporsiyon) · gulong: laki
+From the left	Mula sa kaliwa
+Up from the ground	Pataas mula sa lupa
+Fill the wall	Punuin ang pader
+Keep its proportions	Panatilihin ang proporsiyon
+Rest of the wall:	Natitirang bahagi ng pader:
+A photo of your own on each wall of a building, stretched and moved until it fits	Sarili mong larawan sa bawat pader ng gusali, binabanat at inililipat hanggang magkasya
 There is no room for that: the kerbs or the lanes would run over each other	Walang puwang para diyan: magpapatong ang mga gilid ng bangketa o mga lane
 Turn a road at the junction	Iikot ang kalsada sa junction
 Move a corner of the junction	Ilipat ang sulok ng junction

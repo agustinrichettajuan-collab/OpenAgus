@@ -4477,6 +4477,43 @@ Make a junction here	Csomópont készítése itt
 Make the junctions round here again	A környék csomópontjainak újraépítése
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Az openMapper kattintástól 60 m-en belüli csomópontjai egyszerre újra elkészülnek; az egymáshoz túl közeliekből egy lesz. A régiek jelzőlámpái és egyéb beállításai elvesznek
 Junctions made again	Csomópontok újraépítve
+Buildings of a zone…	Egy terület épületei…
+The map has no place on the Earth yet. Find it first in the real place window; then the buildings of that place can be put on it.	A térképnek még nincs helye a Földön. Előbb keresse meg a valós hely ablakában; utána rátehetők az ottani épületek.
+Mark a zone	Terület kijelölése
+Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.	Húzzon egy téglalapot a térképen. Az épületek csak azon belül jelennek meg; a sarkai később is mozgathatók.
+shops with a roller shutter	üzletek redőnnyel
+two-storey houses, where the height is not known	kétszintes házak, ahol a magasság nem ismert
+Google's estimated heights	A Google becsült magasságai
+Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.	A Google által műholdképekből becsült magasságok, egy-két méter pontossággal. Egy régióban először nagyjából tíz megabájt töltődik le.
+leave out smaller ones	kisebbek kihagyása, mint
+Look for buildings	Épületek keresése
+Too large: mark a zone of up to 1 km².	Túl nagy: legfeljebb 1 km²-es területet jelöljön ki.
+To be put	Lerakandó
+Left out: something stands there already	Kihagyva: már áll ott valami
+Left out: in a street	Kihagyva: úton van
+Height measured	Mért magasság
+Height guessed	Feltételezett magasság
+Google's heights could not be had: usual heights are used.	A Google magasságai nem érhetők el: a szokásos magasságok lesznek.
+Make the buildings (one undo step)	Épületek elkészítése (egy visszavonási lépés)
+The data has no buildings there.	Az adatokban nincs ott épület.
+The buildings could not be made:	Az épületek nem készíthetők el:
+Buildings put:	Lerakott épületek:
+This object has no walls to put photos on	Ennek az objektumnak nincs fala, amelyre fotó kerülhetne
+The photo could not be read:	A fotó nem olvasható:
+Photos on its walls…	Fotók a falain…
+Choose a wall (it is marked in orange on the map), then its photo.	Válasszon egy falat (a térképen narancssárga jelöli), majd a fotóját.
+Choose a photo…	Fotó választása…
+Or drop it onto the window. A photo taken straight from the front fits best.	Vagy húzza az ablakra. A pontosan szemből készült fotó illik a legjobban.
+Take it off	Levétel
+On the walls without one too	A fotó nélküli falakra is
+No photo on this wall yet	Ezen a falon még nincs fotó
+Drag: move · edges and corners: stretch (Shift keeps the proportions) · wheel: size	Húzás: mozgatás · szélek és sarkok: nyújtás (Shift tartja az arányt) · görgő: méret
+From the left	Balról
+Up from the ground	A földtől felfelé
+Fill the wall	Az egész falra
+Keep its proportions	Arányok megtartása
+Rest of the wall:	A fal többi része:
+A photo of your own on each wall of a building, stretched and moved until it fits	Saját fotó az épület minden falára, nyújtva és mozgatva, amíg illeszkedik
 There is no room for that: the kerbs or the lanes would run over each other	Nincs rá hely: a szegélyek vagy a sávok egymásra futnának
 Turn a road at the junction	Út elfordítása a csomópontnál
 Move a corner of the junction	A csomópont sarkának mozgatása

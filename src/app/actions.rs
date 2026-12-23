@@ -1516,6 +1516,14 @@ impl App {
                     None => {}
                 }
             }
+            Action::ZoneBuildings => self.zone.toggle(),
+            Action::Facade(sel) => {
+                if let Some(roots) = &self.roots {
+                    if let Err(e) = self.facade.open_for(&mut self.ed, roots, &self.lib, sel) {
+                        self.ed.error(e.to_string());
+                    }
+                }
+            }
             Action::Retexture(rel) => {
                 let rel = rel.or_else(|| {
                     let doc = self.ed.doc.as_ref()?;

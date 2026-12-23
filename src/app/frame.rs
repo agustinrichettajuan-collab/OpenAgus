@@ -239,6 +239,8 @@ impl App {
         let mut view: Option<(egui::Rect, bool)> = None;
         let gpu_name = g.gpu.adapter_name.clone();
         let mut recover_answer = None;
+        // (a building whose walls' photos changed: its files are new)
+        let mut dressed = None;
         let mut sync_answer = None;
         let mut restart_now = false;
         // (the selected object's PBR state for its properties: looked up when it changes)
@@ -358,6 +360,8 @@ impl App {
             crate::ui_contours::paint(&ctx, &self.ed, &self.cam, self.view);
             self.signals.paint(&ctx, &self.cam, self.view);
             crate::ui_edit::paint_box(&ctx, &self.ed);
+            self.zone.paint(&ctx, &self.ed, &self.cam, self.view);
+            self.facade.paint(&ctx, &self.ed, &self.cam, self.view);
             crate::ui_edit::paint_ruler(&ctx, &self.ed, &self.cam, self.view);
             crate::ruler_area::paint(&ctx, &self.ed, &self.cam, self.view);
             crate::ui_edit::paint_cut(&ctx, &self.ed, &self.cam, self.view);
@@ -396,6 +400,11 @@ impl App {
                 if std::mem::take(&mut self.mapgen.manual) {
                     self.osm.open = true;
                 }
+                if self.zone.window(&ctx, &self.ed, self.geo.georef()) {
+                    self.geo.open = true;
+                }
+                self.zone.tick(&ctx, &mut self.ed, self.assets.as_mut(), self.roots.as_ref(), self.geo.georef());
+                dressed = self.facade.window(&ctx, &self.ed, self.roots.as_ref());
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);
                 self.osm.window(&ctx, &mut self.ed, &self.lib, self.geo.georef());
@@ -456,6 +465,9 @@ impl App {
                 self.view = egui::Rect::NOTHING;
                 self.mouse.over_ui = true;
             }
+        }
+        if let Some(rel) = dressed {
+            self.forget_object(&rel);
         }
         self.geo.take_bridge(&mut self.ui.geo, &mut self.ed, &self.prefs);
         // a GPS track built into a road: its runs over the map's tiles, as a street of the type chosen

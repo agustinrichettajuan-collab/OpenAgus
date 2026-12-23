@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	画像は読み込まれ�
 junctions	交差点
 roundabouts	ラウンドアバウト
 Design check:	設計チェック:
+One road passes {} m above the other: bring them to one height for a junction	一方の道路がもう一方の {} m 上を通っています。交差点にするには同じ高さにしてください
+The roads cross at only {}°: 30° or more is needed for a junction	道路の交差角度が {}° しかありません。交差点には 30° 以上必要です
+The map already has a junction of its own here	ここにはマップ独自の交差点がすでにあります
+The bend is too tight for a road beside it	カーブがきつすぎて、横に道路を置けません
+The grid leaves the map: add tiles there first	グリッドがマップの外に出ています。先にそこへタイルを追加してください
+Build a grid of streets	街路グリッドを作成
+Drawing mode	描画モード
+Start, end: the bend makes itself, going on smoothly from a road's end	始点、終点：カーブは自動で作られ、道路の端から滑らかに続きます
+Start, end. From a road's end it goes straight on	始点、終点。道路の端からはまっすぐ続きます
+Simple curve	単純なカーブ
+Start, the corner it rounds, end	始点、丸める角、終点
+Complex curve	複雑なカーブ
+Start, two corners, end: an S or a changing bend	始点、2つの角、終点：S字や変化するカーブ
+City blocks	街区
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	角、一辺の終わり、奥行き：街区を囲む道路を交差点付きで作ります
+Click a road: it takes the chosen type, from junction to junction	道路をクリック：交差点から交差点まで選んだ種類に変わります
+Block:	街区：
+Parallel: a second road beside it	平行：横に2本目の道路
+A one-way road's twin runs the other way (a motorway's two carriageways)	一方通行の道路の対は逆向きになります（高速道路の上下線）
+Between them:	間隔：
+On the other side	反対側に
+Oval: click the centre, the far tip, then the side	楕円：中心、遠い端、側面の順にクリック
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	2つの直線と2つの半円からなる環状路で、向きは自由です。側面に沿う道路も切り詰めて接続します

@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Gambar sudah dimuat, ketin
 junctions	persimpangan
 roundabouts	bundaran
 Design check:	Pemeriksaan desain:
+One road passes {} m above the other: bring them to one height for a junction	Satu jalan melintas {} m di atas yang lain: samakan ketinggiannya untuk membuat persimpangan
+The roads cross at only {}°: 30° or more is needed for a junction	Jalan-jalan berpotongan hanya pada {}°: persimpangan memerlukan 30° atau lebih
+The map already has a junction of its own here	Peta sudah memiliki persimpangan sendiri di sini
+The bend is too tight for a road beside it	Tikungan terlalu tajam untuk jalan di sampingnya
+The grid leaves the map: add tiles there first	Kisi keluar dari peta: tambahkan ubin di sana terlebih dahulu
+Build a grid of streets	Bangun kisi jalan
+Drawing mode	Mode menggambar
+Start, end: the bend makes itself, going on smoothly from a road's end	Awal, akhir: tikungan terbentuk sendiri, berlanjut mulus dari ujung jalan
+Start, end. From a road's end it goes straight on	Awal, akhir. Dari ujung jalan, terus lurus
+Simple curve	Kurva sederhana
+Start, the corner it rounds, end	Awal, sudut yang dibulatkan, akhir
+Complex curve	Kurva kompleks
+Start, two corners, end: an S or a changing bend	Awal, dua sudut, akhir: bentuk S atau tikungan yang berubah
+City blocks	Blok kota
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Satu sudut, ujung satu sisi, kedalamannya: jalan mengelilingi blok beserta persimpangannya
+Click a road: it takes the chosen type, from junction to junction	Klik jalan: jalan itu mendapat jenis yang dipilih, dari persimpangan ke persimpangan
+Block:	Blok:
+Parallel: a second road beside it	Paralel: jalan kedua di sampingnya
+A one-way road's twin runs the other way (a motorway's two carriageways)	Pasangan jalan satu arah berjalan ke arah sebaliknya (dua jalur jalan tol)
+Between them:	Di antaranya:
+On the other side	Di sisi lain
+Oval: click the centre, the far tip, then the side	Oval: klik pusat, ujung jauh, lalu sisinya
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Cincin dari dua sisi lurus dan dua setengah lingkaran, ke arah mana pun. Jalan yang menyusuri sisinya juga dipotong dan disambungkan

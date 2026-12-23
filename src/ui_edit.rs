@@ -1154,10 +1154,57 @@ pub fn rows_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
     });
 }
 
+/// The ways the Roads tool draws, and the road beside.
+fn road_modes(ui: &mut egui::Ui, ed: &mut Editor) {
+    use crate::editor::RoadMode as M;
+    ui.label(RichText::new(tr("Drawing mode", "Режим рисования")).color(pal().text_dim));
+    let now = ed.drawing_mode();
+    ui.horizontal_wrapped(|ui| {
+        for (m, name, what) in [
+            (M::Auto, tr("Automatic", "Автоматически"), tr("Start, end: the bend makes itself, going on smoothly from a road's end", "Начало, конец: изгиб строится сам, плавно от конца дороги")),
+            (M::Straight, tr("Straight", "Прямая"), tr("Start, end. From a road's end it goes straight on", "Начало, конец. От конца дороги идёт прямо")),
+            (M::Curve, tr("Simple curve", "Простая кривая"), tr("Start, the corner it rounds, end", "Начало, угол поворота, конец")),
+            (M::Complex, tr("Complex curve", "Сложная кривая"), tr("Start, two corners, end: an S or a changing bend", "Начало, два угла, конец: S-образный или переменный изгиб")),
+            (M::Grid, tr("City blocks", "Кварталы"), tr("A corner, the end of one side, how far it goes: streets round blocks, with their junctions", "Угол, конец одной стороны, глубина: улицы вокруг кварталов с перекрёстками")),
+            (M::Replace, tr("Replace", "Замена"), tr("Click a road: it takes the chosen type, from junction to junction", "Клик по дороге: она получает выбранный тип, от перекрёстка до перекрёстка")),
+        ] {
+            if ui.selectable_label(now == m, name).on_hover_text(what).clicked() {
+                ed.set_road_mode(m);
+            }
+        }
+    });
+    if now == M::Grid {
+        ui.horizontal(|ui| {
+            ui.label(tr("Block:", "Квартал:"));
+            ui.add(egui::DragValue::new(&mut ed.grid_block[0]).range(20.0..=500.0).speed(1.0).suffix(" m"));
+            ui.label("×");
+            ui.add(egui::DragValue::new(&mut ed.grid_block[1]).range(20.0..=500.0).speed(1.0).suffix(" m"));
+        });
+    } else if now != M::Replace {
+        check(ui, &mut ed.parallel, tr("Parallel: a second road beside it", "Параллельно: вторая дорога рядом")).on_hover_text(tr("A one-way road's twin runs the other way (a motorway's two carriageways)", "Пара односторонней дороги идёт в обратную сторону (две проезжие части автомагистрали)"));
+        if ed.parallel {
+            ui.indent("parallel", |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(tr("Between them:", "Между ними:"));
+                    ui.add(egui::DragValue::new(&mut ed.parallel_gap).range(0.0..=100.0).speed(0.2).suffix(" m"));
+                });
+                check(ui, &mut ed.parallel_other_side, tr("On the other side", "С другой стороны"));
+            });
+        }
+    }
+    ui.separator();
+}
+
 /// The Roads tool's options for roads that keep their height.
 pub fn road_options(ui: &mut egui::Ui, ed: &mut Editor) {
+    road_modes(ui, ed);
     let r = check(ui, &mut ed.roundabout, tr("Roundabout: click the centre, then the ring", "Кольцо: клик в центр, потом по кольцу"));
     r.on_hover_text(tr("A one-way ring of the chosen road type (pick a one-way road); roads inside are cut back to it and joined with junctions", "Одностороннее кольцо выбранного типа дороги (выберите одностороннюю); дороги внутри обрезаются по кольцу и соединяются перекрёстками"));
+    if ed.roundabout {
+        ui.indent("ring-oval", |ui| {
+            check(ui, &mut ed.ring_oval, tr("Oval: click the centre, the far tip, then the side", "Овальное: клик в центр, в дальний край, потом сбоку")).on_hover_text(tr("A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too", "Кольцо из двух прямых и двух полукругов под любым углом. Дороги, идущие вдоль его стороны, тоже обрезаются и подводятся к нему"));
+        });
+    }
     let r = check(ui, &mut ed.keep_height, tr("Keep the height (bridge, embankment)", "Держать высоту (мост, насыпь)"));
     r.on_hover_text(tr("An even gradient from end to end, the ground left as it is; the rise to the end can be typed while drawing. Pillars: select the road and put them along it as objects.", "Ровный уклон от начала до конца, земля не меняется; подъём к концу можно ввести при рисовании. Опоры: выберите дорогу и расставьте их вдоль неё как объекты."));
     check(ui, &mut ed.snap_surface, tr("Snap to road edges and surfaces", "Привязка к краям дорог и поверхностям")).on_hover_text(tr("What is drawn beside a road starts on its edge; over an object it starts on the object's own face, at that height", "Что рисуется рядом с дорогой, начинается на её краю; над объектом - на его грани, на её высоте"));

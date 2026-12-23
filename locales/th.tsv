@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	โหลดภาพแ�
 junctions	ทางแยก
 roundabouts	วงเวียน
 Design check:	ตรวจสอบการออกแบบ:
+One road passes {} m above the other: bring them to one height for a junction	ถนนสายหนึ่งอยู่สูงกว่าอีกสาย {} ม.: ปรับให้สูงเท่ากันเพื่อสร้างทางแยก
+The roads cross at only {}°: 30° or more is needed for a junction	ถนนตัดกันเพียง {}°: ทางแยกต้องใช้ 30° ขึ้นไป
+The map already has a junction of its own here	แผนที่มีทางแยกของตัวเองตรงนี้อยู่แล้ว
+The bend is too tight for a road beside it	โค้งแคบเกินไปสำหรับถนนที่อยู่ข้างกัน
+The grid leaves the map: add tiles there first	ตารางเลยออกนอกแผนที่: เพิ่มไทล์ตรงนั้นก่อน
+Build a grid of streets	สร้างตารางถนน
+Drawing mode	โหมดวาด
+Start, end: the bend makes itself, going on smoothly from a road's end	จุดเริ่ม จุดสิ้นสุด: โค้งเกิดขึ้นเองและต่อจากปลายถนนอย่างราบรื่น
+Start, end. From a road's end it goes straight on	จุดเริ่ม จุดสิ้นสุด จากปลายถนนจะไปตรงต่อ
+Simple curve	โค้งอย่างง่าย
+Start, the corner it rounds, end	จุดเริ่ม มุมที่โค้งผ่าน จุดสิ้นสุด
+Complex curve	โค้งซับซ้อน
+Start, two corners, end: an S or a changing bend	จุดเริ่ม สองมุม จุดสิ้นสุด: รูปตัว S หรือโค้งที่เปลี่ยนไป
+City blocks	บล็อกเมือง
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	มุมหนึ่ง ปลายของด้านหนึ่ง ความลึก: ถนนรอบบล็อกพร้อมทางแยก
+Click a road: it takes the chosen type, from junction to junction	คลิกถนน: ถนนจะเป็นประเภทที่เลือก จากทางแยกถึงทางแยก
+Block:	บล็อก:
+Parallel: a second road beside it	ขนาน: ถนนสายที่สองข้างกัน
+A one-way road's twin runs the other way (a motorway's two carriageways)	ถนนคู่ของถนนทางเดียววิ่งสวนทิศ (ทางวิ่งสองฝั่งของทางด่วน)
+Between them:	ระยะระหว่างกัน:
+On the other side	อีกด้านหนึ่ง
+Oval: click the centre, the far tip, then the side	วงรี: คลิกศูนย์กลาง ปลายด้านไกล แล้วคลิกด้านข้าง
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	วงแหวนที่มีด้านตรงสองด้านและครึ่งวงกลมสองวง หันไปทางใดก็ได้ ถนนที่วิ่งเลียบด้านข้างจะถูกตัดและเชื่อมเข้าด้วย

@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Snímky jsou načteny, vý
 junctions	křižovatky
 roundabouts	kruhové objezdy
 Design check:	Kontrola návrhu:
+One road passes {} m above the other: bring them to one height for a junction	Jedna silnice vede {} m nad druhou: pro křižovatku je dejte do stejné výšky
+The roads cross at only {}°: 30° or more is needed for a junction	Silnice se kříží jen pod úhlem {}°: pro křižovatku je potřeba 30° nebo více
+The map already has a junction of its own here	Mapa zde už má vlastní křižovatku
+The bend is too tight for a road beside it	Zatáčka je příliš ostrá pro silnici vedle
+The grid leaves the map: add tiles there first	Mřížka přesahuje mapu: nejprve tam přidejte dlaždice
+Build a grid of streets	Postavit síť ulic
+Drawing mode	Režim kreslení
+Start, end: the bend makes itself, going on smoothly from a road's end	Začátek, konec: oblouk vznikne sám a plynule naváže na konec silnice
+Start, end. From a road's end it goes straight on	Začátek, konec. Od konce silnice pokračuje rovně
+Simple curve	Jednoduchý oblouk
+Start, the corner it rounds, end	Začátek, roh, který zaoblí, konec
+Complex curve	Složený oblouk
+Start, two corners, end: an S or a changing bend	Začátek, dva rohy, konec: tvar S nebo proměnlivá zatáčka
+City blocks	Bloky domů
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Roh, konec jedné strany, hloubka: ulice kolem bloků i s křižovatkami
+Click a road: it takes the chosen type, from junction to junction	Klikněte na silnici: dostane zvolený typ, od křižovatky ke křižovatce
+Block:	Blok:
+Parallel: a second road beside it	Souběžně: druhá silnice vedle
+A one-way road's twin runs the other way (a motorway's two carriageways)	Dvojče jednosměrné silnice vede opačným směrem (dva jízdní pásy dálnice)
+Between them:	Mezi nimi:
+On the other side	Na druhé straně
+Oval: click the centre, the far tip, then the side	Ovál: klikněte na střed, vzdálený konec a pak na bok
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Prstenec ze dvou rovných stran a dvou půlkruhů, v libovolném směru. Silnice vedoucí podél jeho strany se také zkrátí a připojí

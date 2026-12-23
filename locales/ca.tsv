@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Les imatges s'han carregat
 junctions	cruïlles
 roundabouts	rotondes
 Design check:	Comprovació del disseny:
+One road passes {} m above the other: bring them to one height for a junction	Una carretera passa {} m per sobre de l'altra: poseu-les a la mateixa alçada per fer una cruïlla
+The roads cross at only {}°: 30° or more is needed for a junction	Les carreteres es creuen a només {}°: per a una cruïlla calen 30° o més
+The map already has a junction of its own here	El mapa ja té una cruïlla pròpia aquí
+The bend is too tight for a road beside it	El revolt és massa tancat per posar-hi una carretera al costat
+The grid leaves the map: add tiles there first	La quadrícula surt del mapa: primer afegiu-hi tiles
+Build a grid of streets	Construir una quadrícula de carrers
+Drawing mode	Mode de dibuix
+Start, end: the bend makes itself, going on smoothly from a road's end	Inici, final: la corba es fa sola i continua suaument des de l'extrem d'una carretera
+Start, end. From a road's end it goes straight on	Inici, final. Des de l'extrem d'una carretera continua recte
+Simple curve	Corba simple
+Start, the corner it rounds, end	Inici, la cantonada que arrodoneix, final
+Complex curve	Corba complexa
+Start, two corners, end: an S or a changing bend	Inici, dues cantonades, final: una S o una corba variable
+City blocks	Illes de cases
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Una cantonada, el final d'un costat, la profunditat: carrers al voltant d'illes de cases, amb les seves cruïlles
+Click a road: it takes the chosen type, from junction to junction	Feu clic en una carretera: agafa el tipus triat, de cruïlla a cruïlla
+Block:	Illa:
+Parallel: a second road beside it	Paral·lela: una segona carretera al costat
+A one-way road's twin runs the other way (a motorway's two carriageways)	La parella d'una carretera de sentit únic va en sentit contrari (les dues calçades d'una autopista)
+Between them:	Entre elles:
+On the other side	A l'altre costat
+Oval: click the centre, the far tip, then the side	Ovalada: clic al centre, a la punta llunyana i després al costat
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Un anell de dos costats rectes i dos semicercles, en qualsevol direcció. Les carreteres que passen al llarg del costat també es retallen i s'hi uneixen

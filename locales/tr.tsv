@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Resimler yüklendi, arazi 
 junctions	kavşaklar
 roundabouts	dönel kavşaklar
 Design check:	Tasarım denetimi:
+One road passes {} m above the other: bring them to one height for a junction	Bir yol diğerinin {} m üzerinden geçiyor: kavşak için ikisini aynı yüksekliğe getirin
+The roads cross at only {}°: 30° or more is needed for a junction	Yollar yalnızca {}° açıyla kesişiyor: kavşak için 30° veya daha fazlası gerekir
+The map already has a junction of its own here	Haritanın burada zaten kendi kavşağı var
+The bend is too tight for a road beside it	Viraj, yanına bir yol için fazla keskin
+The grid leaves the map: add tiles there first	Izgara haritanın dışına çıkıyor: önce oraya karo ekleyin
+Build a grid of streets	Sokak ızgarası oluştur
+Drawing mode	Çizim modu
+Start, end: the bend makes itself, going on smoothly from a road's end	Başlangıç, bitiş: viraj kendiliğinden oluşur, bir yolun ucundan yumuşakça devam eder
+Start, end. From a road's end it goes straight on	Başlangıç, bitiş. Bir yolun ucundan düz devam eder
+Simple curve	Basit eğri
+Start, the corner it rounds, end	Başlangıç, yuvarladığı köşe, bitiş
+Complex curve	Karmaşık eğri
+Start, two corners, end: an S or a changing bend	Başlangıç, iki köşe, bitiş: S şekli veya değişen bir viraj
+City blocks	Yapı adaları
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Bir köşe, bir kenarın sonu, derinlik: yapı adalarının çevresinde kavşaklarıyla sokaklar
+Click a road: it takes the chosen type, from junction to junction	Bir yola tıklayın: kavşaktan kavşağa seçilen türü alır
+Block:	Ada:
+Parallel: a second road beside it	Paralel: yanında ikinci bir yol
+A one-way road's twin runs the other way (a motorway's two carriageways)	Tek yönlü yolun eşi ters yönde gider (otoyolun iki taşıt yolu)
+Between them:	Aralarında:
+On the other side	Diğer tarafta
+Oval: click the centre, the far tip, then the side	Oval: merkeze, uzak uca, sonra yan tarafa tıklayın
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	İki düz kenar ve iki yarım daireden oluşan, her yöne dönebilen bir halka. Kenarı boyunca giden yollar da kısaltılıp bağlanır

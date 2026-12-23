@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Na-load ang mga larawan, a
 junctions	mga junction
 roundabouts	mga rotonda
 Design check:	Pagsusuri ng disenyo:
+One road passes {} m above the other: bring them to one height for a junction	Dumadaan ang isang kalsada nang {} m sa itaas ng isa: ipantay ang taas nila para sa sangandaan
+The roads cross at only {}°: 30° or more is needed for a junction	Nagtatagpo ang mga kalsada sa {}° lang: kailangan ng 30° o higit pa para sa sangandaan
+The map already has a junction of its own here	May sarili nang sangandaan ang mapa rito
+The bend is too tight for a road beside it	Masyadong matalim ang kurba para sa kalsada sa tabi nito
+The grid leaves the map: add tiles there first	Lumalabas sa mapa ang grid: magdagdag muna ng mga tile doon
+Build a grid of streets	Gumawa ng grid ng mga kalye
+Drawing mode	Paraan ng pagguhit
+Start, end: the bend makes itself, going on smoothly from a road's end	Simula, dulo: kusang nabubuo ang kurba, tuloy-tuloy mula sa dulo ng kalsada
+Start, end. From a road's end it goes straight on	Simula, dulo. Mula sa dulo ng kalsada, diretso ito
+Simple curve	Simpleng kurba
+Start, the corner it rounds, end	Simula, ang kantong binibilog nito, dulo
+Complex curve	Komplikadong kurba
+Start, two corners, end: an S or a changing bend	Simula, dalawang kanto, dulo: hugis S o nagbabagong kurba
+City blocks	Mga bloke ng lungsod
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Isang kanto, ang dulo ng isang gilid, ang lalim: mga kalye sa paligid ng mga bloke, kasama ang mga sangandaan
+Click a road: it takes the chosen type, from junction to junction	I-click ang kalsada: makukuha nito ang napiling uri, mula sangandaan hanggang sangandaan
+Block:	Bloke:
+Parallel: a second road beside it	Kahilera: ikalawang kalsada sa tabi nito
+A one-way road's twin runs the other way (a motorway's two carriageways)	Pasalungat ang kapares ng one-way na kalsada (ang dalawang daanan ng expressway)
+Between them:	Sa pagitan nila:
+On the other side	Sa kabilang gilid
+Oval: click the centre, the far tip, then the side	Obalo: i-click ang gitna, ang malayong dulo, saka ang gilid
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Singsing na may dalawang tuwid na gilid at dalawang kalahating bilog, saanmang direksiyon. Pinuputol at ikinakabit din ang mga kalsadang dumaraan sa gilid nito

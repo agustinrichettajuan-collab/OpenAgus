@@ -6046,3 +6046,23 @@ Design check:	Comprobación del diseño:
 One road passes {} m above the other: bring them to one height for a junction	Una calle pasa {} m por encima de la otra: ponlas a la misma altura para hacer un cruce
 The roads cross at only {}°: 30° or more is needed for a junction	Las calles se cruzan a solo {}°: para un cruce hacen falta 30° o más
 The map already has a junction of its own here	El mapa ya tiene un cruce propio aquí
+Oval: click the centre, the far tip, then the side	Ovalada: clic en el centro, en la punta más lejana y luego en el costado
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Un anillo con dos lados rectos y dos medios círculos, en cualquier dirección. Las calles que pasan pegadas al costado también se recortan y se unen
+Drawing mode	Modo de dibujo
+Start, end: the bend makes itself, going on smoothly from a road's end	Inicio y fin: la curva se arma sola y sigue suave desde la punta de otra calle
+Start, end. From a road's end it goes straight on	Inicio y fin. Desde la punta de otra calle sigue derecho
+Simple curve	Curva simple
+Start, the corner it rounds, end	Inicio, esquina que redondea y fin
+Complex curve	Curva compleja
+Start, two corners, end: an S or a changing bend	Inicio, dos esquinas y fin: una S o una curva que cambia
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Una esquina, el final de un lado y la profundidad: calles alrededor de las manzanas, con sus cruces
+Click a road: it takes the chosen type, from junction to junction	Clic en una calle: toma el tipo elegido, de cruce a cruce
+Block:	Manzana:
+Parallel: a second road beside it	Paralela: una segunda calle al lado
+A one-way road's twin runs the other way (a motorway's two carriageways)	Si es de una mano, la segunda va en sentido contrario (como las dos calzadas de una autopista)
+Between them:	Separación:
+On the other side	Del otro lado
+The bend is too tight for a road beside it	La curva es muy cerrada para poner otra calle al lado
+The grid leaves the map: add tiles there first	La cuadrícula se sale del mapa: primero agrega tiles ahí
+Build a grid of streets	Construir cuadrícula de calles
+City blocks	Manzanas

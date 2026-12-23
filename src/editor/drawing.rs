@@ -437,13 +437,47 @@ impl Editor {
                     x.ghosts.push(Ghost { rel: p.rel.clone(), world: o, rot: [p.heading, 0.0, 0.0], tint: [0.35, 0.85, 0.45, 0.4] });
                 }
                 // a roundabout being laid out: its ring
-                if let (Some((c, r)), Some(rel)) = (self.ring_radius(), &self.road_type) {
-                    for sg in crate::roundabout::ring(c.truncate(), r, doc.global.left_hand_traffic) {
+                if let (Some((c, core, r)), Some(rel)) = (self.ring_shape(), &self.road_type) {
+                    for sg in core.ring(r, doc.global.left_hand_traffic) {
                         let mut s = piece_spline(rel, &sg, &[(c.z, 0.0), (c.z, 0.0)], 0, DVec2::ZERO);
                         s.pos[2] += 0.05;
                         x.ghost_splines.push((rel.clone(), s, [0.35, 0.85, 0.45, 0.3]));
                     }
                     disc(&mut x.overlay, cam, c, dw * 3.0, GREEN);
+                }
+                // a grid of streets, the road beside the one drawn, the road a click gives another type
+                if let Some(rel) = self.road_type.as_ref().filter(|_| !self.drawing_paths()) {
+                    let mut extra: Vec<Seg> = Vec::new();
+                    if self.drawing_mode() == RoadMode::Grid {
+                        if let Some((a, b)) = self.grid_plan() {
+                            extra.extend(a.into_iter().chain(b));
+                        }
+                    } else if self.parallel_on() && self.bends_left() == 0 {
+                        extra.extend(self.road_plan.as_ref().and_then(|p| self.parallel_plan(assets, &p.0)).into_iter().flatten());
+                    }
+                    for g in roads::split(&extra, 25.0) {
+                        let (za, zb) = (doc.ground(g.start), doc.ground(g.end()));
+                        let slope = (zb - za) / g.length.max(0.1) * 100.0;
+                        let mut s = piece_spline(rel, &g, &[(za, slope), (zb, slope)], 0, DVec2::ZERO);
+                        s.pos[2] += 0.05;
+                        x.ghost_splines.push((rel.clone(), s, [0.35, 0.85, 0.45, 0.3]));
+                    }
+                    if self.drawing_mode() == RoadMode::Replace {
+                        for sel in self.replace_target(assets) {
+                            let Sel::Spline(k, id) = sel else { continue };
+                            let Some(s) = doc.spline(k, id) else { continue };
+                            let org = tile_origin(k);
+                            let mut s = MapSpline { file: rel.clone(), ..s.clone() };
+                            s.pos[0] += org.x;
+                            s.pos[1] += org.y;
+                            s.pos[2] += 0.05;
+                            x.ghost_splines.push((rel.clone(), s, [0.35, 0.65, 0.95, 0.35]));
+                        }
+                    }
+                }
+                // the corners of a curve clicked so far
+                for b in &self.road_bends {
+                    disc(&mut x.overlay, cam, b.extend(doc.ground(*b)), dw * 3.0, GREEN);
                 }
                 if let Some(rel) = &self.road_type {
                     if let Some((segs, z0, z1, _)) = &self.road_plan {

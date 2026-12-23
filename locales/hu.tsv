@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	A képek betöltődtek, a 
 junctions	kereszteződések
 roundabouts	körforgalmak
 Design check:	Terv ellenőrzése:
+One road passes {} m above the other: bring them to one height for a junction	Az egyik út {} m-rel a másik felett halad: a kereszteződéshez hozza őket egy magasságba
+The roads cross at only {}°: 30° or more is needed for a junction	Az utak csak {}°-ban keresztezik egymást: a kereszteződéshez 30° vagy több kell
+The map already has a junction of its own here	A térképnek itt már van saját kereszteződése
+The bend is too tight for a road beside it	A kanyar túl szűk ahhoz, hogy mellé út kerüljön
+The grid leaves the map: add tiles there first	A rács kilóg a térképről: előbb adjon hozzá ott csempéket
+Build a grid of streets	Utcahálózat építése
+Drawing mode	Rajzolási mód
+Start, end: the bend makes itself, going on smoothly from a road's end	Kezdet, vég: az ív magától kialakul, simán folytatva egy út végét
+Start, end. From a road's end it goes straight on	Kezdet, vég. Egy út végétől egyenesen halad tovább
+Simple curve	Egyszerű ív
+Start, the corner it rounds, end	Kezdet, a lekerekített sarok, vég
+Complex curve	Összetett ív
+Start, two corners, end: an S or a changing bend	Kezdet, két sarok, vég: S alak vagy változó kanyar
+City blocks	Háztömbök
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Egy sarok, az egyik oldal vége, a mélység: utcák a háztömbök körül, kereszteződésekkel
+Click a road: it takes the chosen type, from junction to junction	Kattintson egy útra: a választott típust kapja, kereszteződéstől kereszteződésig
+Block:	Tömb:
+Parallel: a second road beside it	Párhuzamos: egy második út mellette
+A one-way road's twin runs the other way (a motorway's two carriageways)	Az egyirányú út párja ellenkező irányba halad (az autópálya két pályája)
+Between them:	Köztük:
+On the other side	A másik oldalon
+Oval: click the centre, the far tip, then the side	Ovális: kattintson a középpontra, a távoli végre, majd az oldalára
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Két egyenes oldalból és két félkörből álló gyűrű, bármely irányban. Az oldala mentén futó utak is levágódnak és csatlakoznak

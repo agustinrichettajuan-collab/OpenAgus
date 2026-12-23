@@ -6041,3 +6041,26 @@ The pictures are loaded, the terrain heights are not:	Знімки завант�
 junctions	перехрестя
 roundabouts	кільця
 Design check:	Перевірка проєкту:
+One road passes {} m above the other: bring them to one height for a junction	Одна дорога проходить на {} м вище за іншу: для перехрестя зведіть їх до однієї висоти
+The roads cross at only {}°: 30° or more is needed for a junction	Дороги перетинаються лише під кутом {}°: для перехрестя потрібно 30° або більше
+The map already has a junction of its own here	На карті тут уже є власне перехрестя
+The bend is too tight for a road beside it	Поворот надто крутий для дороги поруч
+The grid leaves the map: add tiles there first	Сітка виходить за межі карти: спершу додайте там тайли
+Build a grid of streets	Будівництво сітки вулиць
+Drawing mode	Режим малювання
+Start, end: the bend makes itself, going on smoothly from a road's end	Початок, кінець: вигин будується сам, плавно від кінця дороги
+Start, end. From a road's end it goes straight on	Початок, кінець. Від кінця дороги йде прямо
+Simple curve	Проста крива
+Start, the corner it rounds, end	Початок, кут, який вона заокруглює, кінець
+Complex curve	Складна крива
+Start, two corners, end: an S or a changing bend	Початок, два кути, кінець: S-подібна або змінна крива
+City blocks	Квартали
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Кут, кінець одного боку, глибина: вулиці навколо кварталів із перехрестями
+Click a road: it takes the chosen type, from junction to junction	Клацніть дорогу: вона отримає вибраний тип, від перехрестя до перехрестя
+Block:	Квартал:
+Parallel: a second road beside it	Паралельно: друга дорога поруч
+A one-way road's twin runs the other way (a motorway's two carriageways)	Пара односторонньої дороги йде у зворотний бік (дві проїзні частини автомагістралі)
+Between them:	Між ними:
+On the other side	З іншого боку
+Oval: click the centre, the far tip, then the side	Овальне: клацніть центр, дальній край, потім бік
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Кільце з двох прямих боків і двох півкіл у будь-якому напрямку. Дороги, що йдуть уздовж його боку, теж обрізаються і приєднуються

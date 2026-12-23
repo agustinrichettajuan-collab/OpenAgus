@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Gambar telah dimuatkan, ke
 junctions	persimpangan
 roundabouts	bulatan
 Design check:	Semakan reka bentuk:
+One road passes {} m above the other: bring them to one height for a junction	Satu jalan melintas {} m di atas yang lain: samakan ketinggiannya untuk membuat persimpangan
+The roads cross at only {}°: 30° or more is needed for a junction	Jalan-jalan bersilang pada {}° sahaja: persimpangan memerlukan 30° atau lebih
+The map already has a junction of its own here	Peta sudah mempunyai persimpangan sendiri di sini
+The bend is too tight for a road beside it	Selekoh terlalu tajam untuk jalan di sebelahnya
+The grid leaves the map: add tiles there first	Grid terkeluar dari peta: tambah jubin di sana dahulu
+Build a grid of streets	Bina grid jalan
+Drawing mode	Mod melukis
+Start, end: the bend makes itself, going on smoothly from a road's end	Mula, tamat: selekoh terbentuk sendiri, bersambung lancar dari hujung jalan
+Start, end. From a road's end it goes straight on	Mula, tamat. Dari hujung jalan, terus lurus
+Simple curve	Lengkung mudah
+Start, the corner it rounds, end	Mula, sudut yang dibulatkan, tamat
+Complex curve	Lengkung kompleks
+Start, two corners, end: an S or a changing bend	Mula, dua sudut, tamat: bentuk S atau selekoh yang berubah
+City blocks	Blok bandar
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Satu sudut, hujung satu sisi, kedalamannya: jalan mengelilingi blok dengan persimpangannya
+Click a road: it takes the chosen type, from junction to junction	Klik jalan: jalan itu mendapat jenis yang dipilih, dari persimpangan ke persimpangan
+Block:	Blok:
+Parallel: a second road beside it	Selari: jalan kedua di sebelahnya
+A one-way road's twin runs the other way (a motorway's two carriageways)	Pasangan jalan sehala menuju arah bertentangan (dua jalan kereta lebuh raya)
+Between them:	Di antaranya:
+On the other side	Di sebelah lain
+Oval: click the centre, the far tip, then the side	Bujur: klik pusat, hujung jauh, kemudian sisinya
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Gelang dengan dua sisi lurus dan dua separuh bulatan, ke mana-mana arah. Jalan yang menyusuri sisinya juga dipotong dan disambungkan

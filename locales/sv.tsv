@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Bilderna är inlästa, ter
 junctions	korsningar
 roundabouts	cirkulationsplatser
 Design check:	Designkontroll:
+One road passes {} m above the other: bring them to one height for a junction	Den ena vägen går {} m över den andra: lägg dem på samma höjd för en korsning
+The roads cross at only {}°: 30° or more is needed for a junction	Vägarna korsas i bara {}°: för en korsning krävs 30° eller mer
+The map already has a junction of its own here	Kartan har redan en egen korsning här
+The bend is too tight for a road beside it	Kurvan är för snäv för en väg bredvid
+The grid leaves the map: add tiles there first	Rutnätet går utanför kartan: lägg till rutor där först
+Build a grid of streets	Bygg ett rutnät av gator
+Drawing mode	Ritläge
+Start, end: the bend makes itself, going on smoothly from a road's end	Början, slut: kurvan bildas av sig själv och fortsätter mjukt från en vägs ände
+Start, end. From a road's end it goes straight on	Början, slut. Från en vägs ände går den rakt fram
+Simple curve	Enkel kurva
+Start, the corner it rounds, end	Början, hörnet den rundar, slut
+Complex curve	Komplex kurva
+Start, two corners, end: an S or a changing bend	Början, två hörn, slut: ett S eller en föränderlig kurva
+City blocks	Kvarter
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Ett hörn, slutet på en sida, djupet: gator runt kvarter med sina korsningar
+Click a road: it takes the chosen type, from junction to junction	Klicka på en väg: den får vald typ, från korsning till korsning
+Block:	Kvarter:
+Parallel: a second road beside it	Parallell: en andra väg bredvid
+A one-way road's twin runs the other way (a motorway's two carriageways)	En enkelriktad vägs tvilling går åt andra hållet (en motorvägs två körbanor)
+Between them:	Mellan dem:
+On the other side	På andra sidan
+Oval: click the centre, the far tip, then the side	Oval: klicka på mitten, den bortre spetsen och sedan sidan
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	En ring av två raka sidor och två halvcirklar, åt vilket håll som helst. Vägar som går längs sidan kortas också av och ansluts

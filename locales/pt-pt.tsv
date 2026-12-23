@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	As imagens foram carregada
 junctions	cruzamentos
 roundabouts	rotundas
 Design check:	Verificação do desenho:
+One road passes {} m above the other: bring them to one height for a junction	Uma estrada passa {} m acima da outra: coloque-as à mesma altura para fazer um cruzamento
+The roads cross at only {}°: 30° or more is needed for a junction	As estradas cruzam-se a apenas {}°: são precisos 30° ou mais para um cruzamento
+The map already has a junction of its own here	O mapa já tem um cruzamento próprio aqui
+The bend is too tight for a road beside it	A curva é demasiado apertada para uma estrada ao lado
+The grid leaves the map: add tiles there first	A grelha sai do mapa: adicione primeiro tiles aí
+Build a grid of streets	Construir uma grelha de ruas
+Drawing mode	Modo de desenho
+Start, end: the bend makes itself, going on smoothly from a road's end	Início, fim: a curva forma-se sozinha, continuando suavemente da ponta de uma estrada
+Start, end. From a road's end it goes straight on	Início, fim. Da ponta de uma estrada, segue a direito
+Simple curve	Curva simples
+Start, the corner it rounds, end	Início, a esquina que arredonda, fim
+Complex curve	Curva complexa
+Start, two corners, end: an S or a changing bend	Início, duas esquinas, fim: um S ou uma curva variável
+City blocks	Quarteirões
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Uma esquina, o fim de um lado, a profundidade: ruas à volta de quarteirões, com os seus cruzamentos
+Click a road: it takes the chosen type, from junction to junction	Clique numa estrada: recebe o tipo escolhido, de cruzamento a cruzamento
+Block:	Quarteirão:
+Parallel: a second road beside it	Paralela: uma segunda estrada ao lado
+A one-way road's twin runs the other way (a motorway's two carriageways)	O par de uma estrada de sentido único segue no sentido contrário (as duas faixas de rodagem de uma autoestrada)
+Between them:	Entre elas:
+On the other side	Do outro lado
+Oval: click the centre, the far tip, then the side	Oval: clique no centro, na ponta distante e depois no lado
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Um anel com dois lados retos e dois semicírculos, em qualquer direção. As estradas que passam ao longo do lado também são cortadas e ligadas

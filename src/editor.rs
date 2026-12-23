@@ -612,6 +612,8 @@ pub struct Editor {
     /// The Roads tool builds roundabouts: a click on the centre, then on the ring (or a
     /// drag out to it).
     pub roundabout: bool,
+    /// It builds them oval: clicks on the centre, the far tip and the side.
+    pub ring_oval: bool,
     /// The Roads tool's bus bay tool: over a road it shows the bay on the cursor's side, a
     /// click lays it there, until it is switched off (`editor/bay_tool.rs`).
     pub bus_pocket: bool,
@@ -645,6 +647,19 @@ pub struct Editor {
     bay_types: std::collections::HashMap<String, Result<bay_tool::BayTypes, String>>,
     bay_mark: Option<String>,
     ring_centre: Option<DVec3>,
+    /// The way the Roads tool draws, the corners clicked so far, a grid's and its blocks (m:
+    /// along its first side, across).
+    pub road_mode: RoadMode,
+    road_bends: Vec<DVec2>,
+    grid_pts: Vec<DVec2>,
+    pub grid_block: [f64; 2],
+    /// A second road beside each one drawn: this far from it (m, edge to edge), on the side
+    /// oncoming traffic has or the other.
+    pub parallel: bool,
+    pub parallel_gap: f64,
+    pub parallel_other_side: bool,
+    /// An oval ring's far tip, once clicked.
+    ring_tip: Option<DVec2>,
     /// Roads keep their height (bridges, embankments): an even gradient from end to end,
     /// the ground left as it is.
     pub keep_height: bool,
@@ -964,6 +979,15 @@ impl Default for Editor {
             path_count: 0,
             replan: false,
             roundabout: false,
+            ring_oval: false,
+            ring_tip: None,
+            road_mode: RoadMode::Auto,
+            road_bends: Vec::new(),
+            grid_pts: Vec::new(),
+            grid_block: [100.0, 100.0],
+            parallel: false,
+            parallel_gap: road_modes::PARALLEL_GAP,
+            parallel_other_side: false,
             bus_pocket: false,
             fork_tool: false,
             fork: Default::default(),
@@ -1718,6 +1742,8 @@ impl Editor {
         }
         self.road_start = None;
         self.road_plan = None;
+        self.road_bends.clear();
+        self.grid_pts.clear();
         self.multi.stop();
         self.parking_start = None;
         self.drag = Drag::None;
@@ -1996,6 +2022,8 @@ pub mod multi_tool;
 mod ring;
 mod road_edits;
 mod road_links;
+mod road_modes;
+pub use road_modes::RoadMode;
 pub(crate) use road_links::AjLeft;
 mod terrain;
 mod terrain_tools;
@@ -2013,6 +2041,8 @@ pub use streets::*;
 
 #[cfg(test)]
 mod road_links_tests;
+#[cfg(test)]
+mod road_modes_tests;
 #[cfg(test)]
 mod slip_tests;
 #[cfg(test)]

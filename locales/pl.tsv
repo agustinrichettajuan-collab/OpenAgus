@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Zdjęcia są wczytane, wys
 junctions	skrzyżowania
 roundabouts	ronda
 Design check:	Sprawdzenie projektu:
+One road passes {} m above the other: bring them to one height for a junction	Jedna droga biegnie {} m nad drugą: wyrównaj ich wysokość, aby zrobić skrzyżowanie
+The roads cross at only {}°: 30° or more is needed for a junction	Drogi przecinają się pod kątem tylko {}°: skrzyżowanie wymaga 30° lub więcej
+The map already has a junction of its own here	Mapa ma tu już własne skrzyżowanie
+The bend is too tight for a road beside it	Zakręt jest zbyt ciasny na drogę obok
+The grid leaves the map: add tiles there first	Siatka wychodzi poza mapę: najpierw dodaj tam kafle
+Build a grid of streets	Budowa siatki ulic
+Drawing mode	Tryb rysowania
+Start, end: the bend makes itself, going on smoothly from a road's end	Początek, koniec: łuk tworzy się sam, płynnie od końca drogi
+Start, end. From a road's end it goes straight on	Początek, koniec. Od końca drogi biegnie dalej prosto
+Simple curve	Prosty łuk
+Start, the corner it rounds, end	Początek, zaokrąglany narożnik, koniec
+Complex curve	Złożony łuk
+Start, two corners, end: an S or a changing bend	Początek, dwa narożniki, koniec: kształt S lub zmienny zakręt
+City blocks	Kwartały
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Narożnik, koniec jednego boku, głębokość: ulice wokół kwartałów wraz ze skrzyżowaniami
+Click a road: it takes the chosen type, from junction to junction	Kliknij drogę: otrzyma wybrany typ, od skrzyżowania do skrzyżowania
+Block:	Kwartał:
+Parallel: a second road beside it	Równolegle: druga droga obok
+A one-way road's twin runs the other way (a motorway's two carriageways)	Bliźniacza droga jednokierunkowa biegnie w przeciwną stronę (dwie jezdnie autostrady)
+Between them:	Między nimi:
+On the other side	Po drugiej stronie
+Oval: click the centre, the far tip, then the side	Owal: kliknij środek, daleki koniec, a potem bok
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Pierścień z dwóch prostych boków i dwóch półokręgów, w dowolnym kierunku. Drogi biegnące wzdłuż jego boku też są przycinane i dołączane

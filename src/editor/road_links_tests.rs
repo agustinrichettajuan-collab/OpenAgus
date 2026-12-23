@@ -186,3 +186,53 @@ fn a_road_drawn_over_offset_streets_joins_both() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
+/// An oval roundabout with the roads of a real one (Moron, Buenos Aires): two streets run by
+/// its sides, others come in at a slant. The ring stays whole and every road joins it.
+#[test]
+fn an_oval_roundabout_takes_in_the_roads_beside_it() {
+    let line = |a: (f64, f64), b: (f64, f64)| {
+        let d = DVec2::new(b.0 - a.0, b.1 - a.1);
+        (150.0 + a.0, 150.0 + a.1, roads::heading_of(d), d.length())
+    };
+    // the street down the west side, the one down the east, one from the north east, one from the south west
+    let roads = [line((-30.0, 130.0), (-32.0, -130.0)), line((-42.0, 135.0), (66.0, -120.0)), line((90.0, 130.0), (22.0, 50.0)), line((-52.0, -125.0), (-14.0, -48.0))];
+    let (mut ed, mut a, d) = laid("oval", &roads, &[]);
+    ed.set_tool(Tool::Roads);
+    ed.road_type = Some(ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile.splines[0].file.clone());
+    (ed.roundabout, ed.ring_oval) = (true, true);
+    for p in [(150.0, 150.0), (150.0, 184.0), (177.0, 155.0)] {
+        ed.cursor = Some(DVec3::new(p.0, p.1, 0.0));
+        ed.ring_click(&mut a);
+    }
+    settle(&mut ed, &mut a);
+    let n = tally(&ed, &mut a, AT);
+    println!("{n:?} {:?}", ed.toasts.iter().map(|t| &t.text).collect::<Vec<_>>());
+    if let Ok(out) = std::env::var("RING_DUMP") {
+        std::fs::create_dir_all(&out).unwrap();
+        let mut txt = String::new();
+        let doc = ed.doc.as_ref().unwrap();
+        for o in &doc.tiles[&(0, 0)].tile.objects {
+            let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
+            let x = f.with_file_name("model").join(f.file_name().unwrap()).with_extension("x");
+            std::fs::copy(&f, format!("{out}/{}.sco", o.id)).unwrap();
+            std::fs::copy(&x, format!("{out}/{}.x", o.id)).unwrap();
+            txt += &format!("O {} {} {} {}\n", o.id, o.pos[0], o.pos[1], o.rot[0]);
+        }
+        for s in doc.tiles[&(0, 0)].tile.splines.iter().filter(|s| !s.deleted) {
+            txt += &format!("S {} {} {} {} {}\n", s.pos[0], s.pos[1], s.heading, s.length, s.radius);
+        }
+        std::fs::write(format!("{out}/map.txt"), txt).unwrap();
+    }
+    let _ = std::fs::remove_dir_all(d);
+    // (the roads brought in keep clear of each other near the ring)
+    let doc = ed.doc.as_ref().unwrap();
+    let curves: Vec<_> = doc.tiles[&(0, 0)].tile.splines.iter().filter(|s| !s.deleted).map(|s| (s, crate::junction::polyline(&omsi_geometry::SplineCurve::from_map(s, DVec2::ZERO)))).collect();
+    for (i, a) in curves.iter().enumerate() {
+        for b in &curves[i + 1..] {
+            let linked = a.0.next_id == b.0.id || a.0.prev_id == b.0.id;
+            assert!(linked || crate::junction::crossings(&a.1, &b.1).iter().all(|x| (x.0 - AT).length() > 75.0), "{} crosses {}", a.0.id, b.0.id);
+        }
+    }
+    assert_eq!((n.0, n.1), (6, 18), "each road joins the ring: {n:?}");
+}

@@ -26,30 +26,79 @@ impl Editor {
     /// onto a ring at any angle) comes in along a shorter straight, bending as tight as 6 m,
     /// rather than being left short of the ring.
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn ring_entries(&mut self, assets: &mut Assets, c: DVec2, r: f64, z: f64, ring_half: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)], loose: bool) -> usize {
+    pub(super) fn ring_entries(&mut self, assets: &mut Assets, core: crate::roundabout::Core, r: f64, z: f64, ring_half: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)], loose: bool) -> usize {
         let styles = self.road_styles.clone();
         let Some(doc) = self.doc.as_ref() else { return 0 };
         // (the ends: those cut, then free ends just outside the ring facing it)
         let reach = r + crate::junction::radius(&[ring_half]) * 2.0 + 30.0;
         let content = self.content_dir.clone();
-        let ends = ends_facing(doc, assets, content.as_deref(), c, r - 0.5, reach, ring, cut);
+        let ends = ends_facing(doc, assets, content.as_deref(), core, r - 0.5, reach, ring, cut);
         // where each comes in: the radius through where it meets the circle (where it was cut,
         // or where the road carried on would reach it), and how much of the ring its junction
         // takes either side (as much as of the straight it comes in along, and a metre)
         let mut plans: Vec<Entry> = Vec::new();
+        let mut sources: Vec<(usize, f64)> = Vec::new();
+        // (how far off square to an oval its roads may come in: the more, the less they bend, but
+        // the more of the ring each junction takes; as much as leaves some ring between them)
+        let reach_of = |half: f64, corner: f64, slant: f64| {
+            crate::junction::radius_of_corners(&[half, ring_half, ring_half], &[(0, 1, 90.0 - slant), (0, 2, 90.0 + slant), (1, 2, 180.0)]) * corner
+        };
+        let mut slant = 0.0;
+        if core.is_oval() {
+            let sizes: Vec<(f64, f64)> = ends
+                .iter()
+                .filter_map(|e| {
+                    let file = self.doc.as_ref()?.spline(e.0, e.1)?.file.clone();
+                    Some((assets.spline(&file)?.half_width as f64, styles.get(&file).corner.max(styles.get(self.road_type.as_deref().unwrap_or("")).corner).clamp(0.5, 3.0)))
+                })
+                .collect();
+            let round = std::f64::consts::TAU * core.even_radius(r);
+            slant = [40.0, 35.0, 30.0, 25.0, 20.0, 15.0, 10.0, 5.0].into_iter().find(|s| sizes.iter().map(|z| 2.0 * (reach_of(z.0, z.1, *s) + 3.0)).sum::<f64>() < round).unwrap_or(0.0);
+            log::debug!("oval ring: {} roads in {round:.0} m, up to {slant}° off square", sizes.len());
+        }
         for end in ends {
             let Some(doc) = self.doc.as_ref() else { break };
             let Some((file, half)) = doc.spline(end.0, end.1).and_then(|s| Some((s.file.clone(), assets.spline(&s.file)?.half_width as f64))) else { continue };
             let corner = styles.get(&file).corner.max(styles.get(self.road_type.as_deref().unwrap_or("")).corner).clamp(0.5, 3.0);
-            let straight = crate::junction::radius(&[half, ring_half]) * corner + 3.0;
+            let straight = if core.is_oval() { reach_of(half, corner, slant) } else { crate::junction::radius(&[half, ring_half]) * corner } + 3.0;
             let Some((tip, on)) = crate::roundabout::back_along(doc, end, 0.0) else { continue };
-            let towards = {
+            // (round an oval the roads often run by its side, not at its middle: such a road comes
+            // in where it need move over least to meet the ring at no sharper than the slant)
+            let by = (0..=14).filter(|_| core.is_oval()).filter_map(|i| crate::roundabout::back_along(doc, end, i as f64 * 5.0)).find(|(p, _)| core.dist(p.truncate()) >= r + straight + 5.0).and_then(|(p, h)| {
+                // (near where it comes from: further round it would cross the next road)
+                let from = core.turn(p.truncate(), r);
+                sources.push((plans.len(), from));
+                let across = |i: i32| {
+                    let (q, u) = core.place(from + i as f64 * 2.0, r);
+                    let at = q + u * r;
+                    let off = roads::signed_deg(roads::heading_of(-u) - h).abs();
+                    (off <= slant.max(2.0) && (at - p.truncate()).dot(roads::dir(h)) > 0.0).then(|| ((at - p.truncate()).dot(roads::right(h)).abs(), at))
+                };
+                (-12..=12).filter_map(across).min_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1)
+            });
+            let c = core.near(tip.truncate());
+            let towards = by.unwrap_or_else(|| {
                 let (p, d) = (tip.truncate() - c, roads::dir(on));
                 let b = p.dot(d);
                 let disc = b * b - (p.length_squared() - r * r);
                 if (p.length() - r).abs() < 1.0 || disc < 0.0 { tip.truncate() } else { tip.truncate() + d * (-b - disc.sqrt()).max(0.0) }
+            });
+            plans.push(Entry { end, file, half, straight, angle: core.turn(towards, r) });
+        }
+        // (the roads round an oval keep the order they come from: moved out of it, two would cross)
+        if sources.len() == plans.len() && !plans.is_empty() {
+            let order = |at: &dyn Fn(usize) -> f64| {
+                let mut o: Vec<usize> = (0..plans.len()).collect();
+                o.sort_by(|a, b| at(*a).total_cmp(&at(*b)));
+                let first = o.iter().position(|i| *i == 0).unwrap_or(0);
+                o.rotate_left(first);
+                o
             };
-            plans.push(Entry { end, file, half, straight, angle: roads::heading_of(towards - c) });
+            if order(&|i| roads::norm_deg(plans[i].angle)) != order(&|i| roads::norm_deg(sources[i].1)) {
+                for (i, from) in &sources {
+                    plans[*i].angle = *from;
+                }
+            }
         }
         // (entries too close for a piece of ring to be left between their junctions moved apart:
         // the second junction cut the ring between them away, and the ring was joined to the road.
@@ -61,13 +110,47 @@ impl Editor {
             Some(doc) => plans.iter().map(|p| chain_far_end(doc, p.end).map(|e| e.0).unwrap_or(f64::MAX) < p.straight * 2.0 + 10.0).collect(),
             None => vec![false; plans.len()],
         };
-        let angles = crate::roundabout::spread_held(&plans.iter().map(|p| p.angle).collect::<Vec<_>>(), &plans.iter().map(|p| p.straight + 1.0).collect::<Vec<_>>(), &held, r);
+        let angles = crate::roundabout::spread_held(&plans.iter().map(|p| p.angle).collect::<Vec<_>>(), &plans.iter().map(|p| p.straight + 1.0).collect::<Vec<_>>(), &held, core.even_radius(r));
         log::debug!("ring: entries {:?} at {:?}, held {held:?}, spread to {:?}", plans.iter().map(|p| p.end.1).collect::<Vec<_>>(), plans.iter().map(|p| p.angle.round()).collect::<Vec<_>>(), angles.iter().map(|a| a.round()).collect::<Vec<_>>());
         let mut done = 0;
         for (Entry { end, file, half, straight, .. }, angle) in plans.into_iter().zip(angles) {
-            let towards = c + roads::dir(angle) * r;
+            let (c, u) = core.place(angle, r);
+            let towards = c + u * r;
             let Some(doc) = self.doc.as_ref() else { break };
             let Some((tip, _)) = crate::roundabout::back_along(doc, end, 0.0) else { continue };
+            // (in to an oval at a slant, bending as little as it can)
+            if core.is_oval() {
+                let slanted = [30.0, 20.0, crate::roundabout::ENTRY_RADIUS].into_iter().find_map(|tightest| {
+                    (0..=18).map(|i| i as f64 * 5.0).find_map(|back| {
+                        let (p, h) = crate::roundabout::back_along(doc, end, back)?;
+                        let p = p.truncate();
+                        let inward = roads::heading_of(-u);
+                        let into = inward + roads::signed_deg(h - inward).clamp(-slant, slant);
+                        let outer = towards - roads::dir(into) * straight;
+                        if (outer - p).dot(roads::dir(h)) < 1.0 {
+                            return None;
+                        }
+                        let segs = roads::biarc(p, h, outer, into)?;
+                        let clear = segs.iter().all(|s| (0..=8).all(|i| core.dist(s.point(s.length * i as f64 / 8.0)) > r + ring_half * 0.5));
+                        if !clear || roads::total_length(&segs) > (outer - p).length() * 1.2 || segs.iter().any(|s| s.radius != 0.0 && s.radius.abs() < tightest) {
+                            return None;
+                        }
+                        Some((back, segs, roads::straight(outer, towards + roads::dir(into))?))
+                    })
+                });
+                if let Some((back, mut segs, last)) = slanted {
+                    segs.push(last);
+                    let Some(doc) = self.doc.as_mut() else { break };
+                    let kept = if back > 0.0 { doc.trim(end.0, end.1, end.2, back) } else { Some(end) };
+                    let Some(kept) = kept else { continue };
+                    let Some((p, _)) = crate::roundabout::back_along(doc, kept, 0.0).filter(|p| (p.0.truncate() - segs[0].start).length() < 0.05) else { continue };
+                    let start = Anchor { pos: p, heading: segs[0].heading, spline: Some(kept), mid: None };
+                    if self.lay_road(assets, &file, &roads::split(&segs, 50.0), p.z, z, start, None, half).is_some() {
+                        done += 1;
+                    }
+                    continue;
+                }
+            }
             // (cut back as far as it must for a bend no tighter than an entry may have)
             let try_with = |doc: &Document, straight: f64, tightest: f64| -> Option<f64> {
                 let fits = |back: f64| -> bool {
@@ -149,7 +232,8 @@ impl Editor {
 /// roads, not the ring's own pieces (`ring`), between `from` and `reach` of its centre and
 /// facing it.
 #[allow(clippy::too_many_arguments)]
-pub(super) fn ends_facing(doc: &Document, assets: &mut Assets, content: Option<&std::path::Path>, c: DVec2, from: f64, reach: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)]) -> Vec<(TileKey, i64, bool)> {
+pub(super) fn ends_facing(doc: &Document, assets: &mut Assets, content: Option<&std::path::Path>, c: impl Into<crate::roundabout::Core>, from: f64, reach: f64, ring: &[(TileKey, i64)], cut: &[(TileKey, i64, bool)]) -> Vec<(TileKey, i64, bool)> {
+    let c: crate::roundabout::Core = c.into();
     let mut ends: Vec<(TileKey, i64, bool)> = cut.to_vec();
     // (not a road's end at a junction's plate just outside: it is that junction's arm, though
     // nothing links it, and goes on into the plate, not into the ring)
@@ -157,7 +241,7 @@ pub(super) fn ends_facing(doc: &Document, assets: &mut Assets, content: Option<&
     if let Some(content) = content {
         for (k, t) in &doc.tiles {
             for o in t.tile.objects.iter().filter(|o| is_own_junction(&o.file)) {
-                if (tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]) - c).length() > reach + 40.0 {
+                if c.dist(tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1])) > reach + 40.0 {
                     continue;
                 }
                 let Some((abs, helpers)) = plate_helpers(content, assets, &o.file) else { continue };
@@ -174,7 +258,7 @@ pub(super) fn ends_facing(doc: &Document, assets: &mut Assets, content: Option<&
             let cv = omsi_geometry::SplineCurve::from_map(s, org);
             for (at_end, free) in [(false, s.prev_id == 0), (true, s.next_id == 0)] {
                 let (p, on) = if at_end { (cv.end_point(), cv.heading_at(s.length)) } else { (cv.point_at(0.0), cv.heading_at(0.0) + 180.0) };
-                let d = p.truncate() - c;
+                let d = p.truncate() - c.near(p.truncate());
                 let facing = roads::signed_deg(roads::heading_of(-d) - on).abs() < 50.0;
                 let at_plate = plated.iter().any(|q| (*q - p.truncate()).length() < 1.5);
                 if free && facing && !at_plate && d.length() > from && d.length() < reach && !ends.contains(&(*k, s.id, at_end)) {

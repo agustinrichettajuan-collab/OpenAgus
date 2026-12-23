@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Суреттер жүкт�
 junctions	қиылыстар
 roundabouts	айналма жолдар
 Design check:	Жобаны тексеру:
+One road passes {} m above the other: bring them to one height for a junction	Бір жол екіншісінен {} м биік өтеді: қиылыс үшін оларды бір биіктікке келтіріңіз
+The roads cross at only {}°: 30° or more is needed for a junction	Жолдар небәрі {}° бұрышпен қиылысады: қиылыс үшін 30° немесе одан көп керек
+The map already has a junction of its own here	Картада мұнда өз қиылысы бар
+The bend is too tight for a road beside it	Бұрылыс қатарлас жол үшін тым тік
+The grid leaves the map: add tiles there first	Тор картадан шығып кетеді: алдымен сол жерге тайлдар қосыңыз
+Build a grid of streets	Көшелер торын салу
+Drawing mode	Сызу режимі
+Start, end: the bend makes itself, going on smoothly from a road's end	Басы, соңы: иілім өздігінен жасалып, жолдың ұшынан тегіс жалғасады
+Start, end. From a road's end it goes straight on	Басы, соңы. Жолдың ұшынан тура жалғасады
+Simple curve	Қарапайым қисық
+Start, the corner it rounds, end	Басы, дөңгелектенетін бұрыш, соңы
+Complex curve	Күрделі қисық
+Start, two corners, end: an S or a changing bend	Басы, екі бұрыш, соңы: S пішіні немесе өзгермелі иілім
+City blocks	Орамдар
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Бұрыш, бір жағының соңы, тереңдігі: орамдарды айналған көшелер қиылыстарымен
+Click a road: it takes the chosen type, from junction to junction	Жолды шертіңіз: ол қиылыстан қиылысқа дейін таңдалған түрді алады
+Block:	Орам:
+Parallel: a second road beside it	Қатарлас: жанында екінші жол
+A one-way road's twin runs the other way (a motorway's two carriageways)	Бір бағытты жолдың жұбы кері бағытта жүреді (автомагистральдің екі жүріс бөлігі)
+Between them:	Арасы:
+On the other side	Екінші жағында
+Oval: click the centre, the far tip, then the side	Сопақ: ортасын, алыс ұшын, содан кейін бүйірін шертіңіз
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Екі түзу қабырға мен екі жарты шеңберден тұратын, кез келген бағыттағы шеңбер жол. Бүйірімен өтетін жолдар да қиылып, оған қосылады

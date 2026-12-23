@@ -6044,3 +6044,26 @@ The pictures are loaded, the terrain heights are not:	De afbeeldingen zijn gelad
 junctions	kruispunten
 roundabouts	rotondes
 Design check:	Ontwerpcontrole:
+One road passes {} m above the other: bring them to one height for a junction	De ene weg loopt {} m boven de andere: breng ze op dezelfde hoogte voor een kruispunt
+The roads cross at only {}°: 30° or more is needed for a junction	De wegen kruisen onder slechts {}°: voor een kruispunt is 30° of meer nodig
+The map already has a junction of its own here	De kaart heeft hier al een eigen kruispunt
+The bend is too tight for a road beside it	De bocht is te krap voor een weg ernaast
+The grid leaves the map: add tiles there first	Het raster loopt van de kaart af: voeg daar eerst tegels toe
+Build a grid of streets	Stratenraster bouwen
+Drawing mode	Tekenmodus
+Start, end: the bend makes itself, going on smoothly from a road's end	Begin, einde: de bocht ontstaat vanzelf en sluit vloeiend aan op het einde van een weg
+Start, end. From a road's end it goes straight on	Begin, einde. Vanaf het einde van een weg gaat hij rechtdoor
+Simple curve	Eenvoudige bocht
+Start, the corner it rounds, end	Begin, de hoek die hij afrondt, einde
+Complex curve	Complexe bocht
+Start, two corners, end: an S or a changing bend	Begin, twee hoeken, einde: een S of een veranderende bocht
+City blocks	Huizenblokken
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Een hoek, het einde van één zijde, de diepte: straten rond huizenblokken, met hun kruispunten
+Click a road: it takes the chosen type, from junction to junction	Klik op een weg: hij krijgt het gekozen type, van kruispunt tot kruispunt
+Block:	Blok:
+Parallel: a second road beside it	Parallel: een tweede weg ernaast
+A one-way road's twin runs the other way (a motorway's two carriageways)	De tegenhanger van een eenrichtingsweg loopt de andere kant op (de twee rijbanen van een snelweg)
+Between them:	Ertussen:
+On the other side	Aan de andere kant
+Oval: click the centre, the far tip, then the side	Ovaal: klik op het midden, het verre uiteinde en dan de zijkant
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Een ring van twee rechte zijden en twee halve cirkels, in elke richting. Wegen die langs de zijkant lopen, worden ook ingekort en aangesloten

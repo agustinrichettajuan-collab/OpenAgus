@@ -72,7 +72,7 @@ impl Editor {
         }
         // the roads brought in square to the ring, at its height, and joined to it where they
         // cross its line
-        let n = self.ring_entries(assets, c, r, z, half, &made, arms, true);
+        let n = self.ring_entries(assets, c.into(), r, z, half, &made, arms, true);
         self.no_fold = true;
         let joined = self.make_junctions(assets, &made, half, None, None);
         self.no_fold = false;

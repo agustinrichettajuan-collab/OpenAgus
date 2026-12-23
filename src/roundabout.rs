@@ -13,6 +13,115 @@ use crate::roads::{self, Seg};
 /// The smallest ring radius (m).
 pub const MIN_RADIUS: f64 = 12.0;
 
+/// What a ring runs round, always as far from it: a point (a circle), or a line (an oval of
+/// two straight sides and two half circles).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Core {
+    a: DVec2,
+    b: DVec2,
+}
+
+impl From<DVec2> for Core {
+    fn from(c: DVec2) -> Core {
+        Core { a: c, b: c }
+    }
+}
+
+impl Core {
+    /// A line `long` metres about `c` along a heading (none: the point).
+    pub fn oval(c: DVec2, heading: f64, long: f64) -> Core {
+        if long < 0.5 {
+            return c.into();
+        }
+        let d = roads::dir(heading) * long * 0.5;
+        Core { a: c - d, b: c + d }
+    }
+
+    pub fn is_oval(&self) -> bool {
+        self.a != self.b
+    }
+
+    /// The point of it nearest `p`: where the ring's radius through `p` starts.
+    pub fn near(&self, p: DVec2) -> DVec2 {
+        let d = self.b - self.a;
+        if self.is_oval() { self.a + d * ((p - self.a).dot(d) / d.length_squared()).clamp(0.0, 1.0) } else { self.a }
+    }
+
+    pub fn dist(&self, p: DVec2) -> f64 {
+        (p - self.near(p)).length()
+    }
+
+    /// The radius of the circle as long round as the ring.
+    pub fn even_radius(&self, r: f64) -> f64 {
+        r + (self.b - self.a).length() / std::f64::consts::PI
+    }
+
+    /// How far round the ring the place nearest `p` lies, clockwise, in 360ths of its length
+    /// (a circle: the heading from its centre).
+    pub fn turn(&self, p: DVec2, r: f64) -> f64 {
+        if !self.is_oval() {
+            return roads::heading_of(p - self.a);
+        }
+        let long = (self.b - self.a).length();
+        let (h, half) = (roads::heading_of(self.b - self.a), std::f64::consts::PI * r);
+        let (d, q) = (roads::dir(h), self.near(p));
+        let round = |from: f64| roads::norm_deg(roads::heading_of(p - q) - from).to_radians() * r;
+        let (over, short) = ((p - self.b).dot(d) > 0.0, (p - self.a).dot(d) < 0.0);
+        let s = if over {
+            2.0 * long + half + round(h - 90.0)
+        } else if short {
+            long + round(h + 90.0)
+        } else if (p - q).dot(roads::right(h)) >= 0.0 {
+            (self.b - q).length()
+        } else {
+            long + half + (q - self.a).length()
+        };
+        roads::norm_deg(s / (2.0 * (long + half)) * 360.0)
+    }
+
+    /// The place `turn` round the ring: the point of the core its radius starts at, and the
+    /// way out.
+    pub fn place(&self, turn: f64, r: f64) -> (DVec2, DVec2) {
+        if !self.is_oval() {
+            return (self.a, roads::dir(turn));
+        }
+        let long = (self.b - self.a).length();
+        let (h, half) = (roads::heading_of(self.b - self.a), std::f64::consts::PI * r);
+        let (d, s) = (roads::dir(h), roads::norm_deg(turn) / 360.0 * 2.0 * (long + half));
+        if s < long {
+            (self.b - d * s, roads::right(h))
+        } else if s < long + half {
+            (self.a, roads::dir(h + 90.0 + ((s - long) / r).to_degrees()))
+        } else if s < 2.0 * long + half {
+            (self.a + d * (s - long - half), -roads::right(h))
+        } else {
+            (self.b, roads::dir(h - 90.0 + ((s - 2.0 * long - half) / r).to_degrees()))
+        }
+    }
+
+    /// The ring `r` metres round it, closed, in pieces of 30 m or so.
+    pub fn ring(&self, r: f64, clockwise: bool) -> Vec<Seg> {
+        if !self.is_oval() {
+            return ring(self.a, r, clockwise);
+        }
+        let r = r.max(MIN_RADIUS);
+        let (long, side) = ((self.b - self.a).length(), if clockwise { 1.0 } else { -1.0 });
+        let h = roads::heading_of(self.b - self.a);
+        let half = std::f64::consts::PI * r;
+        let mut out: Vec<Seg> = Vec::new();
+        let mut at = (self.b + roads::right(h) * r * side, roads::norm_deg(h + 180.0));
+        for (len, radius) in [(long, 0.0), (half, r * side), (long, 0.0), (half, r * side)] {
+            let n = (len / 30.0).ceil().max(if radius == 0.0 { 1.0 } else { 2.0 });
+            for _ in 0..n as usize {
+                let s = Seg { start: at.0, heading: at.1, length: len / n, radius };
+                at = (s.end(), roads::norm_deg(s.end_heading()));
+                out.push(s);
+            }
+        }
+        out
+    }
+}
+
 /// The ring's arcs, about 30 m each, from its east point. `clockwise` for left-hand traffic
 /// (or a road type whose lanes run backwards).
 pub fn ring(centre: DVec2, r: f64, clockwise: bool) -> Vec<Seg> {
@@ -87,13 +196,14 @@ pub fn spread_held(angles: &[f64], room: &[f64], held: &[bool], r: f64) -> Vec<f
     let total = (0..n).map(|i| 2.0 * room[i] / r).sum::<f64>().to_degrees();
     let scale = if total >= 360.0 { 359.0 / total } else { 1.0 };
     let need = |i: usize, j: usize| ((room[i] + room[j]) * scale / r).to_degrees();
-    for _ in 0..500 {
-        let mut order: Vec<usize> = (0..n).collect();
-        order.sort_by(|x, y| a[*x].total_cmp(&a[*y]));
+    // (in the order they come round, kept to: one pushed past the next would cross its road)
+    let mut order: Vec<usize> = (0..n).collect();
+    order.sort_by(|x, y| a[*x].total_cmp(&a[*y]));
+    for _ in 0..2000 {
         let mut moved = false;
         for k in 0..n {
             let (i, j) = (order[k], order[(k + 1) % n]);
-            let gap = (a[j] - a[i]).rem_euclid(360.0);
+            let gap = a[j] - a[i] + if k + 1 == n { 360.0 } else { 0.0 };
             let short = need(i, j) - gap;
             if short > 1e-6 {
                 // (a little over, so a cluster settles; two held ones stay as they are)
@@ -103,8 +213,8 @@ pub fn spread_held(angles: &[f64], room: &[f64], held: &[bool], r: f64) -> Vec<f
                     (false, true) => (1.0, 0.0),
                     (true, true) => continue,
                 };
-                a[i] = roads::norm_deg(a[i] - (short + 2e-4) * wi);
-                a[j] = roads::norm_deg(a[j] + (short + 2e-4) * wj);
+                a[i] -= (short + 2e-4) * wi;
+                a[j] += (short + 2e-4) * wj;
                 moved = true;
             }
         }
@@ -112,7 +222,7 @@ pub fn spread_held(angles: &[f64], room: &[f64], held: &[bool], r: f64) -> Vec<f
             break;
         }
     }
-    a
+    a.into_iter().map(roads::norm_deg).collect()
 }
 
 /// The height the ring is laid at: the mean of the heights `at` which the roads meet it, so
@@ -140,7 +250,8 @@ pub fn back_along(doc: &Document, end: (TileKey, i64, bool), back: f64) -> Optio
 }
 
 /// The heights of the given splines where they cross the circle of radius `r` round `c`.
-pub fn heights_at(doc: &Document, splines: &[(TileKey, i64)], c: DVec2, r: f64) -> Vec<f64> {
+pub fn heights_at(doc: &Document, splines: &[(TileKey, i64)], c: impl Into<Core>, r: f64) -> Vec<f64> {
+    let c: Core = c.into();
     splines
         .iter()
         .flat_map(|&(k, id)| {
@@ -151,10 +262,10 @@ pub fn heights_at(doc: &Document, splines: &[(TileKey, i64)], c: DVec2, r: f64) 
 }
 
 /// Where along a spline its distance from `c` crosses `r` (sampled every metre, refined).
-fn crossings_of_circle(doc: &Document, k: TileKey, id: i64, c: DVec2, r: f64) -> Vec<f64> {
+fn crossings_of_circle(doc: &Document, k: TileKey, id: i64, c: Core, r: f64) -> Vec<f64> {
     let Some(s) = doc.spline(k, id) else { return Vec::new() };
     let curve = omsi_geometry::SplineCurve::from_map(s, tile_origin(k));
-    let f = |t: f64| (curve.point_at(t).truncate() - c).length() - r;
+    let f = |t: f64| c.dist(curve.point_at(t).truncate()) - r;
     let n = s.length.ceil().max(2.0) as usize;
     let mut out = Vec::new();
     for i in 0..n {
@@ -178,7 +289,8 @@ fn crossings_of_circle(doc: &Document, k: TileKey, id: i64, c: DVec2, r: f64) ->
 /// Take away what of the given splines lies inside the circle of radius `r` round `c`:
 /// cut where they cross it, the inner parts deleted. Returns how many pieces went, and the
 /// ends now on the circle (tile, spline, its end rather than its start).
-pub fn clear_inside(doc: &mut Document, splines: &[(TileKey, i64)], c: DVec2, r: f64) -> (usize, Vec<(TileKey, i64, bool)>) {
+pub fn clear_inside(doc: &mut Document, splines: &[(TileKey, i64)], c: impl Into<Core>, r: f64) -> (usize, Vec<(TileKey, i64, bool)>) {
+    let c: Core = c.into();
     let mut gone = 0;
     let mut kept = Vec::new();
     for &(k, id) in splines {
@@ -194,7 +306,7 @@ pub fn clear_inside(doc: &mut Document, splines: &[(TileKey, i64)], c: DVec2, r:
         for p in pieces {
             let inside = doc.spline(k, p).map(|s| {
                 let cv = omsi_geometry::SplineCurve::from_map(s, tile_origin(k));
-                (cv.point_at(s.length * 0.5).truncate() - c).length() < r
+                c.dist(cv.point_at(s.length * 0.5).truncate()) < r
             });
             if inside == Some(true) {
                 doc.delete_spline(k, p);
@@ -207,7 +319,7 @@ pub fn clear_inside(doc: &mut Document, splines: &[(TileKey, i64)], c: DVec2, r:
     let on_circle = |doc: &Document, k: TileKey, id: i64, at_end: bool| {
         doc.spline(k, id).is_some_and(|s| {
             let cv = omsi_geometry::SplineCurve::from_map(s, tile_origin(k));
-            ((if at_end { cv.end_point() } else { cv.point_at(0.0) }).truncate() - c).length() < r + 0.05
+            c.dist((if at_end { cv.end_point() } else { cv.point_at(0.0) }).truncate()) < r + 0.05
         })
     };
     let ends = kept.into_iter().flat_map(|(k, id)| [(k, id, false), (k, id, true)]).filter(|&(k, id, e)| on_circle(doc, k, id, e)).collect();
@@ -216,8 +328,9 @@ pub fn clear_inside(doc: &mut Document, splines: &[(TileKey, i64)], c: DVec2, r:
 
 /// Take away openMapper's junctions inside the circle (they went with the roads they
 /// joined), their signal heads with them. Returns how many junctions went.
-pub fn remove_junctions_inside(doc: &mut Document, c: DVec2, r: f64) -> usize {
-    let gone: Vec<(TileKey, i64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| crate::editor::is_own_junction(&o.file) && (tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]) - c).length() < r).map(move |o| (*k, o.id))).collect();
+pub fn remove_junctions_inside(doc: &mut Document, c: impl Into<Core>, r: f64) -> usize {
+    let c: Core = c.into();
+    let gone: Vec<(TileKey, i64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| crate::editor::is_own_junction(&o.file) && c.dist(tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1])) < r).map(move |o| (*k, o.id))).collect();
     for &(k, id) in &gone {
         for (ck, cid) in crate::junction::children(doc, id) {
             doc.delete_object(ck, cid);
@@ -230,6 +343,29 @@ pub fn remove_junctions_inside(doc: &mut Document, c: DVec2, r: f64) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_oval_closes_and_its_places_are_found_again() {
+        let c = DVec2::new(150.0, 150.0);
+        for h in [0.0, 35.0, 200.0] {
+            let core = Core::oval(c, h, 18.0);
+            for cw in [false, true] {
+                let segs = core.ring(24.0, cw);
+                joined(&segs);
+                assert!((segs.last().unwrap().end() - segs[0].start).length() < 1e-6, "closed");
+                assert!((roads::total_length(&segs) - std::f64::consts::TAU * core.even_radius(24.0)).abs() < 1e-6);
+                for s in &segs {
+                    assert!((core.dist(s.start) - 24.0).abs() < 1e-6 && (core.dist(s.end()) - 24.0).abs() < 1e-6);
+                    assert!(s.radius == 0.0 || (s.radius > 0.0) == cw, "a right turn all round is clockwise");
+                }
+            }
+            for i in 0..72 {
+                let t = i as f64 * 5.0 + 0.3;
+                let (q, u) = core.place(t, 24.0);
+                assert!(roads::signed_deg(core.turn(q + u * 40.0, 24.0) - t).abs() < 1e-6, "{h} {t}");
+            }
+        }
+    }
     use crate::selection::tests::{add_spline, flat_map};
 
     #[test]
@@ -321,6 +457,13 @@ mod tests {
     }
 
     /// A road held where it is (too short to bend round): the other makes all the room.
+    #[test]
+    fn spread_entries_keep_their_order() {
+        let a = spread(&[267.0, 119.0, 280.0, 66.0, 302.0, 115.0], &[17.0; 6], 35.0);
+        let from = |i: usize| (a[i] - a[3]).rem_euclid(360.0);
+        assert!([3, 5, 1, 0, 2, 4].windows(2).all(|w| from(w[1]) - from(w[0]) > 55.0), "{a:?}");
+    }
+
     #[test]
     fn a_held_entry_stays_and_the_other_moves() {
         let r = 22.0;

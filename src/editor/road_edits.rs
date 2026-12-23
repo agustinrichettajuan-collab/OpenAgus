@@ -402,7 +402,25 @@ impl Editor {
         if self.multi.on && !self.drawing_paths() {
             return self.plan_multi(assets);
         }
+        if matches!(self.drawing_mode(), RoadMode::Grid | RoadMode::Replace) {
+            self.road_snap = None;
+            return;
+        }
         let Some(c) = self.cursor else { return };
+        // (a corner of a curve still to be clicked: the road shown up to the cursor)
+        if let Some((start, fixed)) = self.road_start.filter(|_| self.bends_left() > 0) {
+            self.road_snap = None;
+            self.road_plate_end = None;
+            let mut pts = vec![start.pos.truncate()];
+            pts.extend(&self.road_bends);
+            pts.push(self.bend_at(&start, fixed, c.truncate()));
+            if let Some(segs) = road_modes::through(&pts) {
+                let end = pts.last().unwrap();
+                let z1 = if self.keep_height || !self.auto_terrain { start.pos.z } else { self.doc.as_ref().map(|d| d.ground(*end)).unwrap_or(c.z) };
+                self.road_plan = Some((segs, start.pos.z, z1, None));
+            }
+            return;
+        }
         // (an end pulls the cursor only from close by: aimed at a road a little way from its
         // end, the road is joined there, not bent round to the end)
         if self.drawing_paths() && self.road_start.is_none() {
@@ -447,7 +465,7 @@ impl Editor {
             }
         };
         // a straight from a free start: its heading to whole steps
-        if !fixed && snap.is_none() && surface.is_none() && self.snap_angle {
+        if !fixed && snap.is_none() && surface.is_none() && self.snap_angle && self.road_bends.is_empty() {
             let d = target - start.pos.truncate();
             target = start.pos.truncate() + roads::dir(snap_deg(roads::heading_of(d), self.angle_step)) * d.length();
         }
@@ -533,7 +551,11 @@ impl Editor {
             return;
         }
         // (a cursor on the plane far beyond the map, looking at the horizon: no road there)
-        let Some(segs) = roads::plan(&start, fixed, target, end_anchor.as_ref()).filter(|s| roads::total_length(s) <= crate::draw::MAX_LENGTH) else { return };
+        let by_mode = self.plan_by_mode(&start, fixed, target, end_anchor.as_ref());
+        let Some(segs) = by_mode.unwrap_or_else(|| roads::plan(&start, fixed, target, end_anchor.as_ref())).filter(|s| roads::total_length(s) <= crate::draw::MAX_LENGTH) else { return };
+        // (a road that does not reach the end aimed at, or meets it at an angle, is not linked to it)
+        let reached = segs.last().is_some_and(|s| snap.is_none_or(|a| a.mid.is_some() || self.drawing_mode() == RoadMode::Auto || ((s.end() - a.pos.truncate()).length() < 0.05 && roads::signed_deg(s.end_heading() + 180.0 - a.heading).abs() < 2.0)));
+        let snap = snap.filter(|_| reached);
         let z1 = match snap {
             _ if self.road_plate_end.is_some() => self.road_plate_end.unwrap().1.z,
             Some(a) => a.pos.z,
@@ -552,6 +574,7 @@ impl Editor {
         };
         let Some(c) = self.cursor else { return };
         if self.road_start.is_none() {
+            self.road_bends.clear();
             // a road started from another one goes on with its type
             if self.inherit_type && !self.drawing_paths() {
                 if let (Some(_), Some(f)) = (self.road_snap, self.road_snap_file.clone()) {
@@ -579,6 +602,14 @@ impl Editor {
                     let pos = self.road_plate_start.map(|p| p.1).unwrap_or(DVec3::new(q.x, q.y, z));
                     self.road_start = Some((Anchor { pos, ..Default::default() }, false));
                 }
+            }
+            return;
+        }
+        if self.bends_left() > 0 {
+            let (start, fixed) = self.road_start.unwrap();
+            let b = self.bend_at(&start, fixed, c.truncate());
+            if (b - self.road_bends.last().copied().unwrap_or(start.pos.truncate())).length() >= 1.0 {
+                self.road_bends.push(b);
             }
             return;
         }
@@ -654,8 +685,12 @@ impl Editor {
                     }
                 }
             }
+            if self.parallel_on() {
+                self.lay_parallel(assets, &rel, &segs, (z0, z1), half as f64);
+            }
             self.finish_step();
         }
+        self.road_bends.clear();
         let made = if end.is_none() { last } else { made.and_then(|m| m.last().copied()) };
         let _ = lib;
         match (made, end) {

@@ -133,6 +133,18 @@ impl Editor {
         (r * std::f64::consts::TAU <= crate::draw::MAX_LENGTH).then_some((c, r.max(crate::roundabout::MIN_RADIUS)))
     }
 
+    /// The ring for the cursor now: its height's place, what it runs round and how far off.
+    pub(super) fn ring_shape(&self) -> Option<(DVec3, crate::roundabout::Core, f64)> {
+        let (c, r) = self.ring_radius()?;
+        let Some(tip) = self.ring_tip.filter(|_| self.ring_oval) else { return Some((c, c.truncate().into(), r)) };
+        let (to, cursor) = (tip - c.truncate(), self.cursor?.truncate() - c.truncate());
+        let far = to.length().max(crate::roundabout::MIN_RADIUS);
+        let h = roads::heading_of(to);
+        // (as wide as the cursor is off the long way)
+        let r = cursor.dot(roads::right(h)).abs().clamp(crate::roundabout::MIN_RADIUS, far);
+        Some((c, crate::roundabout::Core::oval(c.truncate(), h, 2.0 * (far - r)), r))
+    }
+
     /// The ring goes the way traffic goes round: anticlockwise where it keeps right, unless
     /// the road type's lanes run backwards.
     pub(super) fn ring_clockwise(&self, assets: &mut Assets, rel: &str) -> bool {
@@ -148,16 +160,27 @@ impl Editor {
         let Some(c) = self.cursor else { return };
         if self.ring_centre.is_none() {
             self.ring_centre = Some(c);
+            self.ring_tip = None;
             return;
         }
-        let Some((centre, r)) = self.ring_radius() else { return };
+        let Some((centre, core, r)) = self.ring_shape() else { return };
+        if self.ring_oval && self.ring_tip.is_none() {
+            self.ring_tip = Some(c.truncate());
+            return;
+        }
         self.ring_centre = None;
-        self.build_roundabout(assets, centre, r);
+        self.ring_tip = None;
+        self.build_ring(assets, centre, core, r);
     }
 
     /// Build a roundabout of the chosen road type: the ring, the roads inside it cut back
     /// to its edge, junctions where they meet it.
     pub fn build_roundabout(&mut self, assets: &mut Assets, centre: DVec3, r: f64) {
+        self.build_ring(assets, centre, centre.truncate().into(), r);
+    }
+
+    /// The same round a point or, for an oval one, a line.
+    pub(crate) fn build_ring(&mut self, assets: &mut Assets, centre: DVec3, core: crate::roundabout::Core, r: f64) {
         let Some(rel) = self.road_type.clone() else {
             self.toast(tr("Pick a road type in the catalogue first", "Сначала выберите тип дороги в каталоге"));
             return;
@@ -169,7 +192,11 @@ impl Editor {
         };
         let half = model.half_width as f64;
         let clockwise = self.ring_clockwise(assets, &rel);
-        let segs = crate::roundabout::ring(centre.truncate(), r, clockwise);
+        let segs = core.ring(r, clockwise);
+        // (a metre inside the ring's centre line, so each road still crosses it there; an oval's
+        // roads clear of its outer edge, as one that runs along its side never crosses it)
+        let clear = if core.is_oval() { r + half + 2.0 } else { r - 1.0 };
+        let within = clear.max(r);
         let Some(doc) = self.doc.as_ref() else { return };
         // (the roads one sees that come into the circle: they are cut back to it)
         let mut inside: Vec<(TileKey, i64)> = Vec::new();
@@ -181,13 +208,13 @@ impl Editor {
                 }
                 let c = omsi_geometry::SplineCurve::from_map(s, org);
                 let n = (s.length / 2.0).ceil().max(2.0) as usize;
-                if (0..=n).any(|i| (c.point_at(s.length * i as f64 / n as f64).truncate() - centre.truncate()).length() < r) {
+                if (0..=n).any(|i| core.dist(c.point_at(s.length * i as f64 / n as f64).truncate()) < within) {
                     inside.push((*k, s.id));
                 }
             }
         }
         // (level, at the height the roads meet it)
-        let z = crate::roundabout::ring_height(&crate::roundabout::heights_at(doc, &inside, centre.truncate(), r), doc.ground(centre.truncate()));
+        let z = crate::roundabout::ring_height(&crate::roundabout::heights_at(doc, &inside, core, within), doc.ground(centre.truncate()));
         let Some(made) = self.build_road(assets, &rel, &segs, z, z, Anchor::default(), None, half) else { return };
         let Some(doc) = self.doc.as_mut() else { return };
         // the ring closes on itself
@@ -198,15 +225,14 @@ impl Editor {
         if let Some(s) = doc.tiles.get_mut(&last.0).and_then(|t| t.tile.splines.iter_mut().find(|s| s.id == last.1)) {
             s.next_id = first.1;
         }
-        // (cut a metre inside the ring's centre line, so each road still crosses it there)
-        let (_, cut) = crate::roundabout::clear_inside(doc, &inside, centre.truncate(), r - 1.0);
+        let (_, cut) = crate::roundabout::clear_inside(doc, &inside, core, clear);
         // openMapper's junctions inside go with the roads they joined
-        crate::roundabout::remove_junctions_inside(doc, centre.truncate(), r - 1.0);
+        crate::roundabout::remove_junctions_inside(doc, core, clear);
         for k in made.iter().map(|m| m.0).collect::<Vec<_>>() {
             doc.tiles.get_mut(&k).map(|t| t.touch_content());
         }
         // the roads brought in square to the ring, at its height
-        self.ring_entries(assets, centre.truncate(), r, z, half, &made, &cut, false);
+        self.ring_entries(assets, core, r, z, half, &made, &cut, false);
         let n = if self.auto_junctions { self.make_junctions(assets, &made, half, None, None) } else { 0 };
         self.history.commit();
         self.toast(format!("{} {n}", tr("Roundabout built; roads joined to it:", "Кольцо построено; дорог присоединено:")));

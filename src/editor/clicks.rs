@@ -251,6 +251,8 @@ impl Editor {
             Tool::Roads if self.bus_pocket && !self.drawing_paths() => self.bay_click(assets, lib),
             Tool::Roads if self.fork_tool && !self.drawing_paths() => self.fork_click(assets),
             Tool::Roads if self.roundabout && !self.drawing_paths() => self.ring_click(assets),
+            Tool::Roads if self.drawing_mode() == RoadMode::Grid => self.grid_click(assets),
+            Tool::Roads if self.drawing_mode() == RoadMode::Replace => self.replace_click(assets),
             Tool::Roads => self.road_click(assets, lib),
             Tool::Objects if self.tool == Tool::Logic && self.logic == LogicMode::Parking && self.parking_row => self.parking_click(assets, lib),
             Tool::Objects if self.tool == Tool::Objects && self.poly_draw => {
@@ -467,6 +469,14 @@ impl Editor {
                 self.ring_centre = None;
             }
             Tool::Roads if self.multi.drawing() => self.multi.stop(),
+            // (one step back at a time: the last corner, then the road's start)
+            Tool::Roads if !self.grid_pts.is_empty() => {
+                self.grid_pts.pop();
+            }
+            Tool::Roads if self.road_start.is_some() && !self.road_bends.is_empty() => {
+                self.road_bends.pop();
+                self.road_plan = None;
+            }
             Tool::Roads if self.road_start.is_some() => {
                 self.road_start = None;
                 self.road_plan = None;

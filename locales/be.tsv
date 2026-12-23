@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Здымкі загруж�
 junctions	скрыжаванні
 roundabouts	кальцы
 Design check:	Праверка праекта:
+One road passes {} m above the other: bring them to one height for a junction	Адна дарога праходзіць на {} м вышэй за другую: для скрыжавання звядзіце іх да адной вышыні
+The roads cross at only {}°: 30° or more is needed for a junction	Дарогі перасякаюцца толькі пад вуглом {}°: для скрыжавання трэба 30° або больш
+The map already has a junction of its own here	На карце тут ужо ёсць сваё скрыжаванне
+The bend is too tight for a road beside it	Паварот занадта круты для дарогі побач
+The grid leaves the map: add tiles there first	Сетка выходзіць за межы карты: спачатку дадайце там тайлы
+Build a grid of streets	Будаўніцтва сеткі вуліц
+Drawing mode	Рэжым малявання
+Start, end: the bend makes itself, going on smoothly from a road's end	Пачатак, канец: выгін будуецца сам, плаўна ад канца дарогі
+Start, end. From a road's end it goes straight on	Пачатак, канец. Ад канца дарогі ідзе прама
+Simple curve	Простая крывая
+Start, the corner it rounds, end	Пачатак, вугал, які яна закругляе, канец
+Complex curve	Складаная крывая
+Start, two corners, end: an S or a changing bend	Пачатак, два вуглы, канец: S-падобная або зменлівая крывая
+City blocks	Кварталы
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Вугал, канец аднаго боку, глыбіня: вуліцы вакол кварталаў са скрыжаваннямі
+Click a road: it takes the chosen type, from junction to junction	Пстрыкніце дарогу: яна атрымае выбраны тып, ад скрыжавання да скрыжавання
+Block:	Квартал:
+Parallel: a second road beside it	Паралельна: другая дарога побач
+A one-way road's twin runs the other way (a motorway's two carriageways)	Пара аднабаковай дарогі ідзе ў адваротны бок (дзве праезныя часткі аўтамагістралі)
+Between them:	Паміж імі:
+On the other side	З другога боку
+Oval: click the centre, the far tip, then the side	Авальнае: пстрыкніце цэнтр, далёкі край, потым бок
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Кальцо з двух прамых бакоў і двух паўкругаў у любым напрамку. Дарогі, што ідуць уздоўж яго боку, таксама абразаюцца і далучаюцца

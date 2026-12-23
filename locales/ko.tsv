@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	이미지는 불러왔지�
 junctions	교차로
 roundabouts	회전교차로
 Design check:	설계 검사:
+One road passes {} m above the other: bring them to one height for a junction	한 도로가 다른 도로보다 {} m 위로 지나갑니다. 교차로를 만들려면 높이를 맞추세요
+The roads cross at only {}°: 30° or more is needed for a junction	도로가 {}°로만 교차합니다. 교차로에는 30° 이상이 필요합니다
+The map already has a junction of its own here	이곳에는 이미 지도 자체의 교차로가 있습니다
+The bend is too tight for a road beside it	커브가 너무 급해 옆에 도로를 놓을 수 없습니다
+The grid leaves the map: add tiles there first	격자가 지도를 벗어납니다. 먼저 그곳에 타일을 추가하세요
+Build a grid of streets	도로 격자 만들기
+Drawing mode	그리기 모드
+Start, end: the bend makes itself, going on smoothly from a road's end	시작, 끝: 커브가 자동으로 만들어지며 도로 끝에서 매끄럽게 이어집니다
+Start, end. From a road's end it goes straight on	시작, 끝. 도로 끝에서는 곧게 이어집니다
+Simple curve	단순 곡선
+Start, the corner it rounds, end	시작, 둥글게 할 모서리, 끝
+Complex curve	복합 곡선
+Start, two corners, end: an S or a changing bend	시작, 모서리 두 개, 끝: S자 또는 변하는 커브
+City blocks	도시 블록
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	모서리, 한 변의 끝, 깊이: 블록을 둘러싼 도로와 교차로
+Click a road: it takes the chosen type, from junction to junction	도로를 클릭하면 교차로에서 교차로까지 선택한 유형으로 바뀝니다
+Block:	블록:
+Parallel: a second road beside it	평행: 옆에 두 번째 도로
+A one-way road's twin runs the other way (a motorway's two carriageways)	일방통행 도로의 짝은 반대 방향으로 갑니다(고속도로의 양방향 차도)
+Between them:	사이 간격:
+On the other side	반대쪽에
+Oval: click the centre, the far tip, then the side	타원형: 중심, 먼 끝, 옆면 순으로 클릭
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	두 직선 변과 두 반원으로 된 고리이며 방향은 자유롭습니다. 옆을 따라 지나는 도로도 잘라서 연결합니다

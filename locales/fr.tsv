@@ -6041,3 +6041,26 @@ The pictures are loaded, the terrain heights are not:	Les images sont chargées,
 junctions	carrefours
 roundabouts	ronds-points
 Design check:	Vérification du tracé :
+One road passes {} m above the other: bring them to one height for a junction	Une route passe {} m au-dessus de l'autre : mettez-les à la même hauteur pour faire un carrefour
+The roads cross at only {}°: 30° or more is needed for a junction	Les routes se croisent à seulement {}° : il faut 30° ou plus pour un carrefour
+The map already has a junction of its own here	La carte a déjà son propre carrefour ici
+The bend is too tight for a road beside it	Le virage est trop serré pour une route à côté
+The grid leaves the map: add tiles there first	La grille sort de la carte : ajoutez-y d'abord des tuiles
+Build a grid of streets	Construire une grille de rues
+Drawing mode	Mode de tracé
+Start, end: the bend makes itself, going on smoothly from a road's end	Début, fin : la courbe se fait seule, en continuité depuis l'extrémité d'une route
+Start, end. From a road's end it goes straight on	Début, fin. Depuis l'extrémité d'une route, elle continue tout droit
+Simple curve	Courbe simple
+Start, the corner it rounds, end	Début, l'angle qu'elle arrondit, fin
+Complex curve	Courbe complexe
+Start, two corners, end: an S or a changing bend	Début, deux angles, fin : un S ou un virage variable
+City blocks	Pâtés de maisons
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Un angle, la fin d'un côté, la profondeur : des rues autour des pâtés de maisons, avec leurs carrefours
+Click a road: it takes the chosen type, from junction to junction	Cliquez sur une route : elle prend le type choisi, d'un carrefour à l'autre
+Block:	Pâté :
+Parallel: a second road beside it	Parallèle : une deuxième route à côté
+A one-way road's twin runs the other way (a motorway's two carriageways)	La jumelle d'une route à sens unique va dans l'autre sens (les deux chaussées d'une autoroute)
+Between them:	Entre elles :
+On the other side	De l'autre côté
+Oval: click the centre, the far tip, then the side	Ovale : cliquez le centre, l'extrémité éloignée, puis le côté
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Un anneau de deux côtés droits et deux demi-cercles, dans n'importe quelle orientation. Les routes qui longent son côté sont aussi raccourcies et raccordées

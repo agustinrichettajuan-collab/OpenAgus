@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	Đã tải ảnh, chưa t�
 junctions	giao lộ
 roundabouts	bùng binh
 Design check:	Kiểm tra thiết kế:
+One road passes {} m above the other: bring them to one height for a junction	Một đường chạy cao hơn đường kia {} m: hãy đưa chúng về cùng độ cao để tạo giao lộ
+The roads cross at only {}°: 30° or more is needed for a junction	Các đường chỉ cắt nhau ở góc {}°: giao lộ cần 30° trở lên
+The map already has a junction of its own here	Bản đồ đã có giao lộ riêng ở đây
+The bend is too tight for a road beside it	Khúc cua quá gắt để đặt một đường bên cạnh
+The grid leaves the map: add tiles there first	Lưới vượt ra ngoài bản đồ: hãy thêm ô ở đó trước
+Build a grid of streets	Xây lưới đường phố
+Drawing mode	Chế độ vẽ
+Start, end: the bend makes itself, going on smoothly from a road's end	Điểm đầu, điểm cuối: đường cong tự hình thành, nối tiếp êm từ đầu mút của đường
+Start, end. From a road's end it goes straight on	Điểm đầu, điểm cuối. Từ đầu mút của đường, nó đi thẳng tiếp
+Simple curve	Đường cong đơn giản
+Start, the corner it rounds, end	Điểm đầu, góc được bo tròn, điểm cuối
+Complex curve	Đường cong phức tạp
+Start, two corners, end: an S or a changing bend	Điểm đầu, hai góc, điểm cuối: hình chữ S hoặc khúc cua thay đổi
+City blocks	Khu phố
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	Một góc, điểm cuối của một cạnh, chiều sâu: đường quanh các khu phố cùng giao lộ của chúng
+Click a road: it takes the chosen type, from junction to junction	Nhấp vào một đường: nó nhận loại đã chọn, từ giao lộ đến giao lộ
+Block:	Khu:
+Parallel: a second road beside it	Song song: đường thứ hai bên cạnh
+A one-way road's twin runs the other way (a motorway's two carriageways)	Đường song đôi của đường một chiều chạy ngược lại (hai phần đường của cao tốc)
+Between them:	Khoảng giữa:
+On the other side	Ở phía bên kia
+Oval: click the centre, the far tip, then the side	Hình bầu dục: nhấp vào tâm, đầu xa, rồi cạnh bên
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	Vòng gồm hai cạnh thẳng và hai nửa hình tròn, theo hướng bất kỳ. Các đường chạy dọc cạnh của nó cũng được cắt ngắn và nối vào

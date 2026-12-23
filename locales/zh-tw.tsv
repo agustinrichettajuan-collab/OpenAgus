@@ -6036,3 +6036,26 @@ The pictures are loaded, the terrain heights are not:	圖片已載入，地形�
 junctions	路口
 roundabouts	環島
 Design check:	設計檢查：
+One road passes {} m above the other: bring them to one height for a junction	一條道路比另一條高 {} 公尺：要建路口，請將它們調到同一高度
+The roads cross at only {}°: 30° or more is needed for a junction	道路僅以 {}° 相交：路口需要 30° 或以上
+The map already has a junction of its own here	地圖在此處已有自己的路口
+The bend is too tight for a road beside it	彎道太急，旁邊無法再放一條道路
+The grid leaves the map: add tiles there first	網格超出地圖：請先在那裡新增圖塊
+Build a grid of streets	建造街道網格
+Drawing mode	繪製模式
+Start, end: the bend makes itself, going on smoothly from a road's end	起點、終點：彎道自動產生，並從道路端點平順延續
+Start, end. From a road's end it goes straight on	起點、終點。從道路端點起一直直行
+Simple curve	簡單曲線
+Start, the corner it rounds, end	起點、要繞過的轉角、終點
+Complex curve	複雜曲線
+Start, two corners, end: an S or a changing bend	起點、兩個轉角、終點：S 形或變化的彎道
+City blocks	街區
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	一個角、一條邊的終點、縱深：圍繞街區的街道及其路口
+Click a road: it takes the chosen type, from junction to junction	點擊一條道路：從路口到路口改為所選類型
+Block:	街區：
+Parallel: a second road beside it	平行：旁邊再建一條道路
+A one-way road's twin runs the other way (a motorway's two carriageways)	單行道的另一條方向相反（高速公路的兩側行車道）
+Between them:	兩者間距：
+On the other side	在另一側
+Oval: click the centre, the far tip, then the side	橢圓形：依序點擊中心、遠端和側面
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	由兩條直邊和兩個半圓組成的環路，方向任意。沿其側面經過的道路也會被截短並接入

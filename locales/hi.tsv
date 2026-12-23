@@ -6043,3 +6043,26 @@ The pictures are loaded, the terrain heights are not:	तस्वीरें �
 junctions	चौराहे
 roundabouts	गोल चक्कर
 Design check:	डिज़ाइन जाँच:
+One road passes {} m above the other: bring them to one height for a junction	एक सड़क दूसरी से {} मी ऊपर से गुज़रती है: चौराहे के लिए दोनों को एक ही ऊँचाई पर लाएँ
+The roads cross at only {}°: 30° or more is needed for a junction	सड़कें केवल {}° पर मिलती हैं: चौराहे के लिए 30° या अधिक चाहिए
+The map already has a junction of its own here	यहाँ नक्शे का अपना चौराहा पहले से है
+The bend is too tight for a road beside it	मोड़ इतना तीखा है कि बगल में सड़क नहीं बन सकती
+The grid leaves the map: add tiles there first	ग्रिड नक्शे से बाहर जाता है: पहले वहाँ टाइलें जोड़ें
+Build a grid of streets	सड़कों का ग्रिड बनाएँ
+Drawing mode	ड्रॉइंग मोड
+Start, end: the bend makes itself, going on smoothly from a road's end	शुरुआत, अंत: मोड़ अपने आप बनता है और सड़क के सिरे से सहज रूप से आगे बढ़ता है
+Start, end. From a road's end it goes straight on	शुरुआत, अंत। सड़क के सिरे से सीधी आगे जाती है
+Simple curve	सरल वक्र
+Start, the corner it rounds, end	शुरुआत, गोल किया जाने वाला कोना, अंत
+Complex curve	जटिल वक्र
+Start, two corners, end: an S or a changing bend	शुरुआत, दो कोने, अंत: S आकार या बदलता मोड़
+City blocks	शहर के ब्लॉक
+A corner, the end of one side, how far it goes: streets round blocks, with their junctions	एक कोना, एक किनारे का अंत, गहराई: ब्लॉकों के चारों ओर सड़कें, चौराहों सहित
+Click a road: it takes the chosen type, from junction to junction	सड़क पर क्लिक करें: वह चौराहे से चौराहे तक चुना हुआ प्रकार ले लेती है
+Block:	ब्लॉक:
+Parallel: a second road beside it	समानांतर: बगल में दूसरी सड़क
+A one-way road's twin runs the other way (a motorway's two carriageways)	एकतरफ़ा सड़क की जोड़ी उलटी दिशा में जाती है (राजमार्ग के दो मार्ग)
+Between them:	उनके बीच:
+On the other side	दूसरी ओर
+Oval: click the centre, the far tip, then the side	अंडाकार: केंद्र, दूर का सिरा, फिर किनारा क्लिक करें
+A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too	दो सीधे किनारों और दो अर्धवृत्तों वाला घेरा, किसी भी दिशा में। इसके किनारे से गुज़रने वाली सड़कें भी काटकर जोड़ी जाती हैं

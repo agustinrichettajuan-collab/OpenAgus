@@ -10,6 +10,8 @@ version from this file.
 - "Make a junction here" also joins three or more roads that end at one place, carries a road that
   stops up to 12 m short on to the road it leads to, and says why where it makes no junction
   (a bridge, too sharp an angle, the map's own junction).
+- Oval roundabouts (Roads tool > Roundabout > Oval): click the centre, the far tip and the side.
+  Roads that run along its side are cut back and brought in to the ring.
 
 ### Fixed
 - A road drawn across two streets a little offset from each other joins both in one junction:

@@ -4475,6 +4475,20 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+Cut the street corners off	Straßenecken abschrägen
+As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties	Wie in argentinischen Städten (Ochava): der Gehweg verläuft gerade über die Ecke und ist dort breiter. Jede Kreuzung lässt sich danach in ihren Eigenschaften ändern
+The same corners at every junction of the map	Dieselben Ecken an allen Kreuzungen der Karte
+Street corners	Straßenecken
+Garage entrance	Garageneinfahrt
+Garage entrance here	Garageneinfahrt hier
+Garage entrance before its gate	Garageneinfahrt vor seinem Tor
+A ramp over the kerb and a strip of concrete across the footway, as wide as a garage gate	Eine Rampe über den Bordstein und ein Betonstreifen über den Gehweg, so breit wie ein Garagentor
+Right-click on the road itself, on the side the garage is on	Klicken Sie mit rechts auf die Straße selbst, auf der Seite der Garage
+No kerb with a footway here	Hier ist kein Bordstein mit Gehweg
+There is one here already	Hier ist schon eine
+Garage entrances put:	Garageneinfahrten gesetzt:
+Garage entrances before the gates	Garageneinfahrten vor den Toren
+Before every garage gate of the buildings made here that has a kerb in front, all over the map. Where there is one already none is put	Vor jedem Garagentor der hier erstellten Gebäude, das einen Bordstein davor hat, auf der ganzen Karte. Wo schon eine ist, kommt keine weitere hin
 Add a lane each way	Auf jeder Seite eine Spur hinzufügen
 Add a lane on the right	Rechts eine Spur hinzufügen
 Add a lane on the left	Links eine Spur hinzufügen

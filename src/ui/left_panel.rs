@@ -388,6 +388,17 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         ui.label(RichText::new(tr("Hold Ctrl while drawing to join nothing. Cables, fences and footpaths never join roads or junctions.", "Удерживайте Ctrl при рисовании, чтобы ничего не присоединять. Кабели, заборы и тропы никогда не присоединяются к дорогам и перекрёсткам.")).small().color(pal().text_dim));
         check(ui, &mut ed.auto_junctions, tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
         ui.add_enabled_ui(ed.auto_junctions, |ui| {
+            ui.indent("chamfers", |ui| {
+                let mut on = ed.medians.chamfer > 0.0;
+                ui.horizontal_wrapped(|ui| {
+                    if check(ui, &mut on, tr("Cut the street corners off", "Срезать углы улиц")).on_hover_text(tr("As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties", "Как в аргентинских городах (очава): тротуар идёт поперёк угла напрямую и там шире. Любой перекрёсток можно потом изменить в его свойствах")).changed() {
+                        ed.medians.chamfer = if on { 5.0 } else { 0.0 };
+                    }
+                    if on {
+                        ui.add(egui::DragValue::new(&mut ed.medians.chamfer).speed(0.1).range(crate::junction::chamfer::LEGS).suffix(" m"));
+                    }
+                });
+            });
             ui.indent("keep medians", |ui| check(ui, &mut ed.medians.keep, tr("Keep the median whole through new junctions", "Не разрывать разделительную полосу на новых перекрёстках")).on_hover_text(tr("The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties", "Разделительная полоса идёт мимо боковых улиц без разрыва: поперёк неё никто не поворачивает и не едет. Любой перекрёсток можно потом изменить в его свойствах")));
         });
         if ui.button(icons::labelled(Icon::Junction, tr("Complex junction editor…", "Редактор сложных перекрёстков…"))).on_hover_text(tr("A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined", "Перекрёсток по мерке там, где сходятся дороги: въезды, скруглённые углы, зебры и стоп-линии, все полосы соединены")).clicked() {

@@ -152,6 +152,7 @@ impl Editor {
             self.pending_options.clear();
             self.pending_arms.clear();
             self.medians.asked.clear();
+            self.medians.asked_chamfer.clear();
         }
         // (numbers typed or Shift changed: the road drawn follows at once)
         if self.replan && self.acts_as() == Tool::Roads {

@@ -137,7 +137,7 @@ fn the_arrows_show_the_ways_each_lane_leads() {
     let (geo, lanes) = crossroads(&m);
     let outs: Vec<f64> = geo.iter().map(|g| g.out).collect();
     let ways = resolve(&lanes, &outs, &turning_lanes());
-    let mesh = junction_mesh(&geo, DVec3::ZERO, None, 8.0, 0.0);
+    let mesh = junction_mesh(&geo, DVec3::ZERO, None, 8.0, 0.0, 0.0);
     let paint: Vec<Option<ArmPaint>> = (0..4).map(|_| Some(ArmPaint { lines: Vec::new(), rgb: [232, 232, 224] })).collect();
     let arrows = arrows(&mesh, &geo, &lanes, &paint, &[], &ways);
     assert_eq!(arrows.iter().map(|a| (a.arm, a.lane, a.turns)).collect::<Vec<_>>(), vec![(2, 0, turns_of(&lanes, &ways, 2, 0)), (2, 1, turns_of(&lanes, &ways, 2, 1))]);

@@ -384,6 +384,9 @@ impl Editor {
         let Some(o) = doc.object(k, id) else { return false };
         let Some((abs, _)) = plate_helpers(&content, assets, &o.file) else { return false };
         let mut lines = merged::read(&omsi_cfg::resolve_path(&content, &o.file), doc.object_world(k, o, abs), o.rot[0]);
+        if let Some(leg) = self.medians.asked_chamfer.get(&id) {
+            lines.iter_mut().for_each(|l| l.chamfer = *leg);
+        }
         for (i, on) in self.medians.asked.get(&id).into_iter().flatten() {
             if let Some(l) = lines.get_mut(*i) {
                 l.median = *on;

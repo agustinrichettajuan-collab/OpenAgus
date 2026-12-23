@@ -1336,6 +1336,37 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
     });
 }
 
+/// The street corners cut off or rounded, and how far.
+fn chamfer_row(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
+    let now = ed.chamfer_of(k, id);
+    let mut on = now > 0.0;
+    // (the length as it is dragged: the junction is made again when it is let go)
+    let tid = egui::Id::new(("chamfer", id, (now * 10.0) as i64));
+    let mut leg: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || if now > 0.0 { now } else { 5.0 }));
+    let mut set = None;
+    ui.horizontal_wrapped(|ui| {
+        if check(ui, &mut on, tr("Cut the street corners off", "Срезать углы улиц")).on_hover_text(tr("As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties", "Как в аргентинских городах (очава): тротуар идёт поперёк угла напрямую и там шире. Любой перекрёсток можно потом изменить в его свойствах")).changed() {
+            set = Some(if on { leg } else { 0.0 });
+        }
+        if now > 0.0 {
+            let r = ui.add(egui::DragValue::new(&mut leg).speed(0.1).range(crate::junction::chamfer::LEGS).suffix(" m"));
+            if (r.drag_stopped() || r.lost_focus()) && (leg - now).abs() > 0.05 {
+                set = Some(leg);
+            }
+        }
+    });
+    ui.data_mut(|d| d.insert_temp(tid, leg));
+    if let Some(v) = set {
+        ed.set_chamfer(Some((k, id)), v);
+    }
+    if ui.small_button(tr("The same corners at every junction of the map", "Такие же углы на всех перекрёстках карты")).clicked() {
+        let n = ed.set_chamfer(None, now);
+        ed.medians.chamfer = now;
+        ed.toast(format!("{} {n}", tr("Junctions changed:", "Изменено перекрёстков:")));
+    }
+    ui.add_space(4.0);
+}
+
 /// A lane more or less on the selected roads.
 fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
     use crate::ctx_menu::items::{lanes_help, lanes_name};
@@ -1490,6 +1521,9 @@ pub fn junction_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, k: Ti
     let mut apply = false;
     egui::Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
         median_rows(ui, ed, k, id);
+        if !opts.fork && !opts.mid_crossing && arms.len() > 2 {
+            chamfer_row(ui, ed, k, id);
+        }
         if check(ui, &mut new.lights, tr("Traffic lights", "Светофоры")).changed() {
             apply = true;
         }

@@ -2049,11 +2049,13 @@ pub use streets::*;
 #[cfg(test)]
 mod road_links_tests;
 #[cfg(test)]
-mod line236_tests;
+pub mod line236_tests;
 #[cfg(test)]
 mod median_tests;
 #[cfg(test)]
 mod lane_tests;
+#[cfg(test)]
+mod chamfer_tests;
 #[cfg(test)]
 mod light_tests;
 #[cfg(test)]

@@ -636,7 +636,7 @@ impl Editor {
             }
             let arm = |s: Option<Side>| s.map(|s| crate::junction::Arm { key: s.0, id: s.1, at_end: s.2 });
             let arms = [arm(out[0]), arm(out[1])];
-            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms, pulls: Default::default(), median: false });
+            lines.push(merged::Line { file: sp.file.clone(), mirror, segs, z, open: [arms[0].is_some(), arms[1].is_some()], arms, pulls: Default::default(), median: false, chamfer: 0.0 });
         }
         medians.set(assets, &mut lines);
         match merged::make(doc, assets, content, asphalt.as_deref(), &lines) {
@@ -974,7 +974,7 @@ pub(super) fn roads_through(doc: &Document, through: &[[(Option<Side>, f64); 2]]
         }
         let z = |s: Side| crate::roundabout::back_along(doc, s, 0.0).map(|p| p.0.z).unwrap_or(0.0);
         let h = a.or(b).map(|x| z(x.0)).unwrap_or(0.0);
-        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()], pulls: Default::default(), median: false });
+        out.push(merged::Line { file, mirror, segs, z: (h, h), arms: [None; 2], open: [a.is_some(), b.is_some()], pulls: Default::default(), median: false, chamfer: 0.0 });
     };
     for [a, b] in through {
         one(a.0.map(|s| (s, a.1)), b.0.map(|s| (s, b.1)));

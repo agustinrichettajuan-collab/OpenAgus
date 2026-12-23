@@ -312,6 +312,22 @@ fn wall(s: &mut Sheet, i: usize, w: f64) {
     s.rect(0.0, if i == 0 || i == 6 { 0.75 } else { 0.6 }, w, 0.03, shade(WALLS[i], 0.72));
 }
 
+/// The garage gate painted in the cell a place on the sheet (0..1) lies in: the cell, the
+/// gate's left edge and width and the cell's own width (m). None: a cell with no gate.
+pub fn gate_of(uv: glam::Vec2) -> Option<(Cell, f64, f64, f64)> {
+    let inside = |c: Cell| { let (o, s) = c.uv(); uv.x >= o[0] && uv.y >= o[1] && uv.x <= o[0] + s[0] && uv.y <= o[1] + s[1] };
+    if let Some(i) = (0..COLOURS).find(|i| inside(Cell::front(*i, true))) {
+        let (x, w) = match i % 4 {
+            0 => (4.9, 2.5),
+            1 => (0.5, 2.6),
+            2 => return None,
+            _ => (5.2, 2.4),
+        };
+        return Some((Cell::front(i, true), x, w, 8.0));
+    }
+    (0..2).find(|n| inside(Cell::shed(*n))).map(|n| if n == 0 { (Cell::shed(0), 1.9, 4.2, 8.0) } else { (Cell::shed(1), 2.0, 4.0, 8.0) })
+}
+
 const DOORS: [Rgb; COLOURS] = [[108, 66, 40], [86, 48, 34], [52, 54, 58], [240, 238, 232], [116, 74, 44], [60, 44, 36], [40, 78, 58], [92, 56, 36]];
 const GATES: [Rgb; COLOURS] = [[94, 58, 38], [232, 230, 222], [70, 74, 78], [92, 56, 40], [36, 38, 42], [240, 238, 230], [44, 84, 62], [58, 74, 96]];
 

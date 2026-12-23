@@ -163,6 +163,12 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::Retype(rel) => ed.retype_splines(rel),
+        Do::DrivewayHere => {
+            if let Some(g) = at {
+                r.actions.push(Action::DrivewayAt(g.truncate(), 3.0));
+            }
+        }
+        Do::DrivewayAtGate(id) => r.actions.push(Action::DrivewaysAtGates(Some(vec![*id]))),
         Do::Lanes(which, add) => r.actions.push(Action::ChangeLanes(*which, *add, false)),
         Do::Straighten => {
             if let Target::Spline(k, id) = t

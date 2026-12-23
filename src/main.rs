@@ -21,6 +21,7 @@ mod collab;
 mod descriptions;
 mod doc;
 mod drive;
+mod driveway;
 mod draw;
 mod export;
 mod gamecheck;

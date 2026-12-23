@@ -55,6 +55,9 @@ pub(super) fn style_options(doc: &Document, assets: &mut Assets, medians: &super
     if st.iter().any(|s| s.crossings) {
         o.crossings = arm_ends_world(doc, arms).iter().map(|e| roads::heading_of(e.truncate() - centre.truncate())).collect();
     }
+    if arms.len() > 2 {
+        o.chamfer = medians.chamfer_at(centre.truncate());
+    }
     if o.lights {
         o.look = medians.look_at(centre.truncate());
     }

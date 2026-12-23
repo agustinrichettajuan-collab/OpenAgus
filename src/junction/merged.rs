@@ -29,6 +29,9 @@ pub struct Line {
     pub pulls: [[Shift; 2]; 2],
     /// Its median runs on through the junction (see [`median`](super::median)).
     pub median: bool,
+    /// The junction's street corners cut off (see [`chamfer`](super::chamfer)): alike in all its
+    /// roads.
+    pub chamfer: f64,
 }
 
 struct Band {
@@ -172,6 +175,48 @@ fn meetings(bands: &[Band]) -> Vec<Meeting> {
                         let m = if k < l { [(k, s), (l, t)] } else { [(l, t), (k, s)] };
                         add(&mut out, m);
                     }
+                }
+            }
+        }
+    }
+    out
+}
+
+/// The street corners between the lines where they meet, cut off with legs of `leg`.
+fn corner_cuts(bands: &[Band], leg: f64) -> Vec<super::chamfer::Cut> {
+    let mut out: Vec<super::chamfer::Cut> = Vec::new();
+    if leg <= 0.0 {
+        return out;
+    }
+    let reach = |v: &[SideProfile]| v.iter().flat_map(|p| p.points.iter()).map(|q| q.0).fold(0.0, f64::max);
+    for m in meetings(bands) {
+        // (the ways out of the meeting: a point on it, the heading, how far the plots begin to
+        // its right and to its left as seen going out)
+        let mut arms: Vec<(DVec2, f64, f64, f64)> = Vec::new();
+        for (l, s) in m {
+            let b = &bands[l];
+            let (r, f) = (b.right + reach(&b.geo.right), b.left + reach(&b.geo.left));
+            if reach(&b.geo.right).min(reach(&b.geo.left)) < 0.8 {
+                continue;
+            }
+            for (ahead, on) in [(true, b.len - s > 4.0), (false, s > 4.0)] {
+                if on {
+                    let t = if ahead { (s + 6.0).min(b.len) } else { (s - 6.0).max(0.0) };
+                    let i = b.pts.iter().enumerate().min_by(|x, y| (x.1.2 - t).abs().total_cmp(&(y.1.2 - t).abs())).map(|x| x.0).unwrap_or(0);
+                    let (p, h, _) = b.pts[i];
+                    arms.push(if ahead { (p, h, r, f) } else { (p, h + 180.0, f, r) });
+                }
+            }
+        }
+        for i in 0..arms.len() {
+            // (the next way out turning left from this one)
+            let next = (0..arms.len()).filter(|j| *j != i).map(|j| (j, (arms[i].1 - arms[j].1).rem_euclid(360.0))).min_by(|a, b| a.1.total_cmp(&b.1));
+            let Some((j, _)) = next.filter(|n| n.1 < 140.0) else { continue };
+            let (a, b) = (arms[i], arms[j]);
+            let edge = |x: (DVec2, f64, f64, f64), side: f64| (x.0 + roads::right(x.1) * side, roads::dir(x.1));
+            if let Some(k) = super::chamfer::Cut::between(edge(a, -a.3), edge(b, b.2), leg) {
+                if !out.iter().any(|o| (o.at - k.at).length() < 1.0) {
+                    out.push(k);
                 }
             }
         }
@@ -355,7 +400,7 @@ fn cut(poly: &[(DVec2, f64)], most: f64, over: bool) -> Vec<(DVec2, f64)> {
 }
 
 /// The surface: the roadways run together, the kerbs where they end, the footways beyond.
-fn surface(bands: &[Band], arms: &[ArmGeo], core: Option<PathBuf>, period: f64, along: f64) -> Mesh {
+fn surface(bands: &[Band], arms: &[ArmGeo], core: Option<PathBuf>, period: f64, along: f64, cuts: &[super::chamfer::Cut]) -> Mesh {
     let mut mesh = Mesh::default();
     let mat = mesh.material(core);
     let (fwd, side) = (roads::dir(along), roads::right(along));
@@ -428,7 +473,9 @@ fn surface(bands: &[Band], arms: &[ArmGeo], core: Option<PathBuf>, period: f64, 
         while i < nx - 1 {
             let c = [spot(i, j), spot(i + 1, j), spot(i + 1, j + 1), spot(i, j + 1)];
             let least = c.iter().map(|s| s.d).fold(f64::MAX, f64::min);
-            if least > most + 0.01 {
+            let mid = at(i, j) + DVec2::splat(CELL * 0.5);
+            let cut_here = cuts.iter().find(|k| { let (a, b) = k.along(mid); let r = CELL * 1.5; a > -r && b > -r && a + b < k.leg + r });
+            if least > most + 0.01 && cut_here.is_none() {
                 i += 1;
                 continue;
             }
@@ -459,6 +506,25 @@ fn surface(bands: &[Band], arms: &[ArmGeo], core: Option<PathBuf>, period: f64, 
             // (`geo` looks out from the line's start: its right is the line's right)
             let sides = if right { &band.geo.right } else { &band.geo.left };
             for t in [[0, 1, 2], [0, 2, 3]] {
+                // the corner cut off: the paving on out to the cut, past its own edge
+                // (and past the road's end, beside the road that goes on there)
+                if let Some(k) = cut_here && let Some((prof, end)) = sides.iter().filter_map(|p| p.points.iter().enumerate().max_by(|a, b| a.1.0.total_cmp(&b.1.0)).map(|e| (p, e.0))).max_by(|a, b| a.0.points[a.1].0.total_cmp(&b.0.points[b.1].0)) && prof.points.len() > 1 {
+                    let (x, z, u, vs) = prof.points[end];
+                    let (x2, _, u2, _) = prof.points[if end == 0 { 1 } else { end - 1 }];
+                    let mut out: Vec<DVec2> = cut(&t.map(|n| (q[n].0, if ends.iter().any(|(e, out, w)| { let v = q[n].0 - *e; v.dot(*out) > -0.01 && v.dot(*out) < k.leg + 2.0 && v.perp_dot(*out).abs() < w + k.leg }) { x + 1.0 } else { q[n].1.d })), x, true).iter().map(|p| p.0).collect();
+                    for side in 0..3 {
+                        let f = |p: DVec2| { let (a, b) = k.along(p); match side { 0 => a, 1 => b, _ => k.leg - a - b } };
+                        let v: Vec<(DVec2, f64)> = out.iter().map(|p| (*p, f(*p))).collect();
+                        out = cut(&v, 0.0, true).iter().map(|p| p.0).collect();
+                    }
+                    let m = mesh.material(prof.texture.clone());
+                    let h = roads::dir(station_heading(band, own.s));
+                    let far = |p: DVec2| { let d = { let (u, v) = (((p.x - q[0].0.x) / CELL).clamp(0.0, 1.0), ((p.y - q[0].0.y) / CELL).clamp(0.0, 1.0)); (q[0].1.d * (1.0 - u) + q[1].1.d * u) * (1.0 - v) + (q[3].1.d * (1.0 - u) + q[2].1.d * u) * v }; ((d - x) / (x - x2).abs().max(0.1)).clamp(0.0, 1.0) };
+                    for n in 1..out.len().max(2) - 1 {
+                        let g = [out[0], out[n], out[n + 1]];
+                        mesh.tri(g.map(|p| p.extend(zed(p) - band.geo.road_z + z)), g.map(|p| [u + (u2 - u) * far(p), band.geo.v0 + band.geo.vdir * vs * (own.s + (p - q[0].0).dot(h))]), DVec3::Z, m);
+                    }
+                }
                 let poly = trim(t.map(|k| (q[k].0, q[k].1.d)).to_vec());
                 if poly.len() < 3 {
                     continue;
@@ -602,10 +668,10 @@ pub fn remember(path: &Path, at: DVec3, turn: f64, lines: &[Line]) {
 fn written(l: &Line, tag: &str) -> String {
     let segs: Vec<String> = l.segs.iter().map(|s| format!("{:.4},{:.4},{:.5},{:.4},{:.4}", s.start.x, s.start.y, s.heading, s.length, s.radius)).collect();
     // (only a road with a corner moved says so)
-    let median = if l.median { "|median" } else { "" };
+    let more = format!("{}{}", if l.median { "|median" } else { "" }, if l.chamfer > 0.0 { format!("|chamfer={:.1}", l.chamfer) } else { String::new() });
     let p: Vec<String> = l.pulls.iter().flatten().map(|p| format!("{:.3},{:.3}", p.along, p.across)).collect();
-    let pulls = if l.pulls.iter().flatten().all(|p| p.is_none()) { if l.median { "|".into() } else { String::new() } } else { format!("|{}", p.join(",")) };
-    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}{pulls}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";")) + median
+    let pulls = if l.pulls.iter().flatten().all(|p| p.is_none()) { if more.is_empty() { String::new() } else { "|".into() } } else { format!("|{}", p.join(",")) };
+    format!("{tag} {}|{},{},{}|{:.4},{:.4}|{}{pulls}", l.file, l.mirror as i32, l.open[0] as i32, l.open[1] as i32, l.z.0, l.z.1, segs.join(";")) + &more
 }
 
 fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
@@ -631,7 +697,7 @@ fn read_tagged(path: &Path, at: DVec3, turn: f64, tag: &str) -> Vec<Line> {
             }
         }
         if flags.len() == 3 && z.len() == 2 && !segs.is_empty() {
-            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0], pulls, median: f.get(5) == Some(&"median") });
+            out.push(Line { file: file.to_string(), mirror: flags[0] == 1.0, segs, z: (z[0] + at.z, z[1] + at.z), arms: [None; 2], open: [flags[1] == 1.0, flags[2] == 1.0], pulls, median: f.iter().skip(5).any(|w| *w == "median"), chamfer: f.iter().skip(5).find_map(|w| w.strip_prefix("chamfer=")).and_then(|v| v.parse().ok()).unwrap_or(0.0) });
         }
     }
     out
@@ -664,7 +730,7 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
     std::fs::create_dir_all(dir.join("model"))?;
     std::fs::create_dir_all(&tex_dir)?;
     let (core, period, along) = roadway_texture(&geo, Some(&tex_dir), asphalt);
-    let mut mesh = surface(&bands, &geo, core, period, along);
+    let mut mesh = surface(&bands, &geo, core, period, along, &corner_cuts(&bands, lines.iter().map(|l| l.chamfer).fold(0.0, f64::max)));
     // (only a road that goes on at both ends has one to carry through)
     let medians: Vec<Option<super::median::Median>> = local.iter().map(|l| {
         let s = super::median::strip(&*assets.spline(&l.file).filter(|_| l.median && l.open == [true; 2])?, l.mirror)?;

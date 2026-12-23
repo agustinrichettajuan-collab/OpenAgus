@@ -53,6 +53,7 @@ pub struct ZoneUi {
     /// Asked for: look the zone up; make what was found (the app has the assets).
     look: bool,
     make: bool,
+    gates: bool,
 }
 
 impl ZoneUi {
@@ -276,6 +277,9 @@ impl ZoneUi {
                     self.make = true;
                 }
             }
+            if ui.button(crate::icons::labelled(crate::icons::Icon::Road, tr("Garage entrances before the gates", "Въезды перед гаражными воротами"))).on_hover_text(tr("Before every garage gate of the buildings made here that has a kerb in front, all over the map. Where there is one already none is put", "Перед каждыми гаражными воротами построенных здесь зданий, перед которыми есть бордюр, по всей карте. Где уже есть, не ставится")).clicked() {
+                self.gates = true;
+            }
             if let Some((s, bad)) = &self.status {
                 if *bad {
                     ui.colored_label(pal().error, s);
@@ -317,6 +321,10 @@ impl ZoneUi {
     pub fn tick(&mut self, ctx: &egui::Context, ed: &mut Editor, assets: Option<&mut Assets>, roots: Option<&Roots>, place: Option<Georef>) {
         let (Some(assets), Some(roots)) = (assets, roots) else { return };
         let map = ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
+        if std::mem::take(&mut self.gates) {
+            let n = ed.driveways_at_gates(assets, roots, None);
+            self.status = Some((format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")), false));
+        }
         if std::mem::take(&mut self.look) {
             self.status = None;
             self.job = Some(Job::Read(0, Next::Look));

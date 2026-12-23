@@ -140,6 +140,10 @@ pub enum Action {
     PbrForSpline(String),
     /// The selected roads' lanes made into AI paths of their own.
     DetachLanes,
+    /// A garage entrance at the kerb nearest this place (its width).
+    DrivewayAt(glam::DVec2, f64),
+    /// One before every garage gate of the buildings made here (these, or all on the map).
+    DrivewaysAtGates(Option<Vec<i64>>),
     /// The selected roads with a lane more or less (which side, more, on through junctions).
     ChangeLanes(crate::editor::lane_buttons::Which, bool, bool),
     /// Objects and splines of the tiles chosen with the Tiles tool, written as one OBJ.

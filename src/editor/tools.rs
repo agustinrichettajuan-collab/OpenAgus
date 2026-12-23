@@ -251,6 +251,7 @@ impl Editor {
             auto_adapt: self.auto_adapt,
             auto_junction: self.auto_junctions,
             keep_medians: self.medians.keep,
+            chamfer: self.medians.chamfer,
             auto_switch: self.auto_switches,
             auto_terrain: self.auto_terrain,
             surface: self.snap_surface,
@@ -270,6 +271,7 @@ impl Editor {
         self.auto_adapt = s.auto_adapt;
         self.auto_junctions = s.auto_junction;
         self.medians.keep = s.keep_medians;
+        self.medians.chamfer = s.chamfer;
         self.auto_switches = s.auto_switch;
         self.auto_terrain = s.auto_terrain;
         self.snap_surface = s.surface;

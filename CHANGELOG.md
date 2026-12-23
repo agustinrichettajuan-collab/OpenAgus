@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.4 - 2026-12-23
+
+### Added
+- Street corners cut off straight (the ochava of Argentine towns): for each junction, for all of the map, or for new ones.
+- Garage entrances: a ramp over the kerb and concrete across the footway, by a click on a road or before every garage gate of the buildings openMapper made.
+
 ## 0.5.3 - 2026-12-23
 
 ### Added

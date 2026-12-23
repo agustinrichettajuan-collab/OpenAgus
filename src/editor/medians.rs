@@ -14,6 +14,10 @@ pub struct Medians {
     pub keep: bool,
     /// Where one ran on through junctions just taken apart (kept until the next tick).
     pub(super) were: Vec<(DVec2, f64)>,
+    /// Street corners cut off, and how far (m; 0: rounded).
+    pub chamfer: f64,
+    pub(super) chamfers: Vec<(DVec2, f64)>,
+    pub(super) asked_chamfer: std::collections::HashMap<i64, f64>,
     /// How the lights of junctions given them look: as those last set.
     pub look: Look,
     /// How those of junctions just taken apart looked, and where (kept until the next tick).
@@ -35,6 +39,11 @@ fn middle(l: &merged::Line) -> Vec<DVec2> {
 }
 
 impl Medians {
+    /// How far its corners are cut off, of a junction made here.
+    pub(super) fn chamfer_at(&self, at: DVec2) -> f64 {
+        self.chamfers.iter().filter(|l| (l.0 - at).length() < 25.0).min_by(|a, b| (a.0 - at).length().total_cmp(&(b.0 - at).length())).map_or(self.chamfer, |l| l.1)
+    }
+
     /// The look of the lights of a junction made here.
     pub(super) fn look_at(&self, at: DVec2) -> Look {
         self.looks.iter().filter(|l| (l.0 - at).length() < 15.0).min_by(|a, b| (a.0 - at).length().total_cmp(&(b.0 - at).length())).map_or(&self.look, |l| &l.1).clone()
@@ -42,6 +51,10 @@ impl Medians {
 
     /// The roads of a joint junction about to be made: whose medians run on.
     pub(super) fn set(&self, assets: &mut Assets, lines: &mut [merged::Line]) {
+        if let Some(p) = lines.first().map(middle).and_then(|m| m.get(m.len() / 2).copied()) {
+            let leg = self.chamfer_at(p);
+            lines.iter_mut().for_each(|l| l.chamfer = leg);
+        }
         let has: Vec<usize> = (0..lines.len()).filter(|i| lines[*i].open == [true; 2] && assets.spline(&lines[*i].file).is_some_and(|m| median::has(&m))).collect();
         for &i in &has {
             lines[i].median = median::was_there(&middle(&lines[i]), &self.were);
@@ -122,6 +135,41 @@ impl Editor {
         self.set_junction_options(id, opts);
     }
 
+    /// How far a junction's street corners are cut off (m; 0: rounded).
+    pub fn chamfer_of(&mut self, k: TileKey, id: i64) -> f64 {
+        let joint = self.doc.as_ref().and_then(|d| d.object(k, id).map(|o| (o.file.clone(), d.object_world(k, o, true), o.rot[0]))).zip(self.content_dir.as_deref()).map(|((f, at, turn), c)| merged::read(&omsi_cfg::resolve_path(c, &f), at, turn)).unwrap_or_default();
+        if joint.is_empty() { self.junction_options_of(k, id).chamfer } else { joint.iter().map(|l| l.chamfer).fold(0.0, f64::max) }
+    }
+
+    /// Junctions' street corners cut off (0: rounded again); one undo step, at the next tick.
+    /// `all`: every junction of the map. How many change.
+    pub fn set_chamfer(&mut self, at: Option<(TileKey, i64)>, leg: f64) -> usize {
+        let ids = self.own_plates();
+        let which: Vec<(TileKey, i64)> = match at {
+            Some(a) => vec![a],
+            None => self.doc.iter().flat_map(|d| d.tiles.iter()).flat_map(|(k, t)| t.tile.objects.iter().map(|o| (*k, o.id))).filter(|o| ids.contains(&o.1)).collect(),
+        };
+        let mut todo = Vec::new();
+        for (k, id) in which {
+            let mut o = self.junction_options_of(k, id);
+            if (self.chamfer_of(k, id) - leg).abs() < 0.05 || o.fork || o.mid_crossing {
+                continue;
+            }
+            o.chamfer = leg;
+            todo.push((k, id, o));
+        }
+        if !todo.is_empty() {
+            self.history.begin(tr("Street corners", "Углы улиц"));
+        }
+        for (_, id, o) in &todo {
+            self.junction_options.insert(*id, o.clone());
+            self.pending_options.insert(*id, o.clone());
+            self.medians.asked_chamfer.insert(*id, leg);
+            self.pending_rebuild.push(*id);
+        }
+        todo.len()
+    }
+
     /// Every junction of the map with lights given this look (one undo step, at the next tick).
     /// How many.
     pub fn looks_to_all(&mut self, look: &Look) -> usize {
@@ -161,6 +209,7 @@ impl Editor {
     pub(super) fn medians_tick(&mut self, assets: &mut Assets) {
         self.medians.were.clear();
         self.medians.looks.clear();
+        self.medians.chamfers.clear();
         let Some(Sel::Object(k, id)) = self.selected else {
             self.medians.view = None;
             return;
@@ -180,6 +229,10 @@ impl Editor {
     pub(super) fn note_medians(&mut self, assets: &mut Assets, k: TileKey, id: i64) {
         let at = self.doc.as_ref().and_then(|d| d.object(k, id)).map(|o| tile_origin(k) + DVec2::new(o.pos[0], o.pos[1]));
         let opts = self.junction_options_of(k, id);
+        let leg = self.chamfer_of(k, id);
+        if let Some(at) = at {
+            self.medians.chamfers.push((at, leg));
+        }
         if let Some(at) = at.filter(|_| opts.lights) {
             self.medians.looks.push((at, opts.look));
         }

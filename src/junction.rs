@@ -19,6 +19,7 @@ use crate::doc::{tile_of, tile_origin, Document, TileKey};
 use crate::roads::{self, Seg};
 
 mod lanes_conn;
+pub mod chamfer;
 pub mod median;
 pub mod corners;
 pub mod merged;
@@ -188,11 +189,14 @@ pub struct Options {
     pub median: Option<f64>,
     /// How its traffic lights look.
     pub look: crate::signal_kit::Look,
+    /// Its street corners cut off straight, the footway wider for it: the cut's length along
+    /// each road (m; 0: none, see [`chamfer`]).
+    pub chamfer: f64,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None, look: Default::default() }
+        Options { lights: false, main_green: 30.0, side_green: 20.0, crossings: Vec::new(), fork: false, signs: Vec::new(), lanes: None, stopping: Vec::new(), plan: None, mid_crossing: false, turns: Vec::new(), pulls: Vec::new(), median: None, look: Default::default(), chamfer: 0.0 }
     }
 }
 
@@ -212,8 +216,9 @@ impl Options {
         let piece = if self.mid_crossing { " piece=1" } else { "" };
         let turns = if self.turns.is_empty() { String::new() } else { turn_lane::words(&self.turns) };
         let median = self.median.map(|h| format!(" median={h:.1}")).unwrap_or_default();
+        let chamfer = if self.chamfer > 0.0 { format!(" chamfer={:.1}", self.chamfer) } else { String::new() };
         let look = if self.look == Default::default() { String::new() } else { format!(" heads={}", self.look.words()) };
-        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{look}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
+        format!("{OPTIONS_TAG} lights={} main={:.0} side={:.0} crossings={} helpers=omsi{fork}{signs}{lanes}{plan}{piece}{turns}{median}{look}{chamfer}{}", self.lights as i32, self.main_green, self.side_green, c.join(","), corners::words(&self.pulls))
     }
 
     /// The options written in a junction's `.sco` text (defaults when none are).
@@ -236,6 +241,7 @@ impl Options {
                 "turns" => o.turns = turn_lane::read(v),
                 "pulls" => o.pulls = corners::read(v),
                 "median" => o.median = v.parse().ok(),
+                "chamfer" => o.chamfer = v.parse().unwrap_or(0.0),
                 "heads" => o.look = crate::signal_kit::Look::read(v),
                 _ => {}
             }
@@ -851,7 +857,7 @@ impl Mesh {
 /// of the roads, swept along a smooth curve from one arm's kerb line to the next's.
 /// `along`: the heading the roadway's texture runs (the widest road's), so its slabs and
 /// patches lie as the road's do, not slanted across it.
-fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, period: f64, along: f64) -> Mesh {
+fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, period: f64, along: f64, cut_off: f64) -> Mesh {
     let mut mesh = Mesh::default();
     let core = mesh.material(core_tex);
     let rel = |p: DVec3| p - centre;
@@ -920,7 +926,9 @@ fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, peri
         } else {
             sides.iter().map(|p| (p, &p.points, p.points.clone())).collect()
         };
-        for (prof, p_from, p_to) in strips {
+        // (the strip that lies farthest out: its edge is where the plots begin)
+        let farthest = (cut_off > 0.0 && arms.len() > 2).then(|| strips.iter().enumerate().map(|(n, x)| (n, x.1.iter().map(|q| q.0).fold(0.0, f64::max))).max_by(|x, y| x.1.total_cmp(&y.1))).flatten().filter(|f| f.1 > 0.8).map(|f| f.0);
+        for (strip_no, (prof, p_from, p_to)) in strips.into_iter().enumerate() {
             let p_to = &p_to;
             let mat = mesh.material(prof.texture.clone());
             let n = p_from.len().max(p_to.len());
@@ -969,6 +977,22 @@ fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, peri
                     let (uc, ud) = ([u0, v(s1, vs0)], [u1, v(s1, vs1)]);
                     mesh.tri([pa, pb, pc], [ua, ub, uc], nrm, mat);
                     mesh.tri([pb, pd, pc], [ub, ud, uc], nrm, mat);
+                }
+            }
+            if farthest == Some(strip_no) && p_from.len() > 1 && p_to.len() > 1 {
+                let far = |w: &[(f64, f64, f64, f64)]| w.iter().enumerate().max_by(|a, b| a.1.0.total_cmp(&b.1.0)).map(|x| x.0).unwrap_or(0);
+                let k = far(&at(0.0));
+                let next = if k == 0 { 1 } else { k - 1 };
+                let edge: Vec<(DVec3, f64, f64)> = st.iter().map(|&(p, h, s)| {
+                    let (d, z, u, vs) = at(s / total)[k];
+                    let xy = p + roads::right(h) * d;
+                    (rel(DVec3::new(xy.x, xy.y, a.end.z + (b.end.z - a.end.z) * (s / total) + z)), u, if back { v0 - vdir * vs * (total - s) } else { v0 + vdir * vs * s })
+                }).collect();
+                let w = at(0.0);
+                let (ra, rb) = (a.left_w + w[k].0, b.right_w + at(1.0)[k].0);
+                let on = |g: &ArmGeo, side: f64| ((g.end - centre).truncate() + roads::right(g.out) * side, roads::dir(g.out));
+                if let Some(cut) = chamfer::Cut::between(on(a, -ra), on(b, rb), cut_off) {
+                    chamfer::fill(&mut mesh, &cut, &edge, (w[next].2, (w[k].0 - w[next].0).abs()), vdir * w[k].3, mat);
                 }
             }
         }
@@ -2221,7 +2245,7 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     // roads, cut so that no patch comes along in rows), else the installation's own junction
     // asphalt, laid along the main road through it
     let (core_tex, period, along) = roadway_texture(&plate.arms, Some(&tex_dir), asphalt);
-    let mut mesh = junction_mesh(&plate.arms, DVec3::ZERO, core_tex, period, along);
+    let mut mesh = junction_mesh(&plate.arms, DVec3::ZERO, core_tex, period, along, if opts.fork || opts.mid_crossing { 0.0 } else { opts.chamfer });
     let mut recs = match &plan {
         Some(p) => signals::paths(p, ways),
         None => paths_of(DVec3::ZERO, &plate_lights, ways),
@@ -2465,7 +2489,7 @@ pub fn layout_plate(assets: &mut Assets, arms: &[PlateArm], tex_dir: Option<&Pat
     let centre = DVec3::new(mid.x, mid.y, 0.0);
     let mut recs = paths(&lanes, centre, &vec![None; arms.len()], false);
     let (core_tex, period, along) = roadway_texture(&geo, tex_dir, asphalt);
-    let mut mesh = junction_mesh(&geo, centre, core_tex, period.max(1.0), along);
+    let mut mesh = junction_mesh(&geo, centre, core_tex, period.max(1.0), along, 0.0);
     recs.extend(corner_footways(&mesh, &geo, &lanes, centre));
     // the roads' markings carried on to it (where its textures are written); stop lines where
     // three roads or more meet, not on a joint between two

@@ -1752,6 +1752,17 @@ impl App {
                     }
                 }
             }
+            Action::DrivewayAt(p, wide) => {
+                if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
+                    self.ed.driveway_at(a, r, p, wide);
+                }
+            }
+            Action::DrivewaysAtGates(only) => {
+                if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
+                    let n = self.ed.driveways_at_gates(a, r, only.as_deref());
+                    self.ed.toast(format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")));
+                }
+            }
             Action::DetachLanes => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     self.ed.detach_lanes(a, r);

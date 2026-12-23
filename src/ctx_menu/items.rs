@@ -142,6 +142,10 @@ pub enum Do {
     Retype(String),
     /// A lane more (or less) on the selected roads, on a side or both.
     Lanes(crate::editor::lane_buttons::Which, bool),
+    /// A garage entrance at the kerb by the click.
+    DrivewayHere,
+    /// One before the garage gate of this building.
+    DrivewayAtGate(i64),
     Straighten,
     EvenSlope,
     LayOnGround,
@@ -202,6 +206,7 @@ impl Do {
             Do::Lock => Icon::Lock,
             Do::UnlockAll => Icon::Unlock,
             Do::Replace(_) | Do::Retype(_) => Icon::Swap,
+            Do::DrivewayHere | Do::DrivewayAtGate(_) => Icon::Road,
             Do::Lanes(_, add) => if *add { Icon::Add } else { Icon::Delete },
             Do::LeanGround => Icon::Terrain,
             Do::LeanSurface => Icon::Layers,
@@ -270,6 +275,8 @@ impl Do {
             Do::UnlockAll => tr("Unlock all", "Разблокировать всё").into(),
             Do::AlikeTile => tr("Same type on this tile", "Такие же на этом тайле").into(),
             Do::AlikeMap => tr("Same type on the map", "Такие же на всей карте").into(),
+            Do::DrivewayHere => tr("Garage entrance here", "Въезд в гараж здесь").into(),
+            Do::DrivewayAtGate(_) => tr("Garage entrance before its gate", "Въезд в гараж перед его воротами").into(),
             Do::Lanes(which, add) => lanes_name(*which, *add).into(),
             Do::Replace(rel) | Do::Retype(rel) | Do::PlaceHere(rel) => crate::ui::short(&name(rel), 40),
             Do::LeanGround => tr("Lean with the ground", "Наклонить по земле").into(),
@@ -380,6 +387,7 @@ impl Do {
             Do::AlikeTile => tr("Every one of this type on the tile it stands on", "Все такие на тайле, где он стоит"),
             Do::AlikeMap => tr("Select every one of this type on the map", "Выбрать все такие на карте"),
             Do::Replace(_) => tr("This object takes this one's place, where it stands, turned so", "Этот объект встаёт на его место, так же повёрнутый"),
+            Do::DrivewayHere | Do::DrivewayAtGate(_) => tr("A ramp over the kerb and a strip of concrete across the footway, as wide as a garage gate", "Пандус через бордюр и бетонная полоса поперёк тротуара, шириной с гаражные ворота"),
             Do::Lanes(..) => lanes_help(),
             Do::Retype(_) => tr("The selected roads become this type", "Выделенные дороги становятся этим типом"),
             Do::LeanGround => crate::ui_edit::lean_help(),
@@ -655,6 +663,9 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 if matches!(sel, Sel::Object(..)) {
                     v.push(ok(Do::Looks(file.clone())));
                     v.push(ok(Do::WallPhotos(sel)));
+                    if let Sel::Object(_, id) = sel {
+                        v.push(Item::Do(Do::DrivewayAtGate(id), None));
+                    }
                 }
                 if crate::building_gen::is_generated(file) {
                     v.push(ok(Do::ExportBuilding(file.clone(), false)));
@@ -677,6 +688,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
             v.push(on(Do::JoinNext, unless(f.next, tr("Nothing is joined at its end", "К его концу ничего не присоединено"))));
             v.push(on(Do::JoinPrev, unless(f.prev, tr("Nothing runs on into its start", "В его начало ничего не входит"))));
             v.push(lanes_sub());
+            v.push(on(Do::DrivewayHere, unless(f.road_here, tr("Right-click on the road itself, on the side the garage is on", "Кликните правой кнопкой по самой дороге, с той стороны, где гараж"))));
             v.push(Item::Sub(tr("Road type", "Тип дороги"), Icon::Swap, tr("Another road type for the selected roads: search the catalogue", "Другой тип для выделенных дорог: поиск по каталогу"), vec![Item::Panel(Panel::Retype)]));
             v.push(Item::Sub(
                 tr("Shape", "Форма"),

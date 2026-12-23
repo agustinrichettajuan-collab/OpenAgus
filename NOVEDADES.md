@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.4 - 2026-12-23
+
+### Nuevo
+- **Ochavas.** La vereda corta la esquina en diagonal, como en las ciudades de acá, y el cordón sigue redondeado.
+  - Se activan en cada cruce, en sus propiedades, con la medida que quieras (5 m para empezar).
+  - "Las mismas esquinas en todos los cruces del mapa" las pone de una vez en los que ya tenías.
+  - En el panel de carreteras, "Ochavas en las esquinas" hace que los cruces nuevos ya salgan así. Viene desactivado.
+- **Entradas de garaje:** una rampa sobre el cordón y una franja de cemento en la vereda.
+  - Clic derecho sobre la calle, del lado del garaje: "Entrada de garaje acá".
+  - En la ventana de edificios de una zona, "Entradas de garaje frente a los portones" las pone frente a cada portón de los edificios que hizo el editor. No repite las que ya están.
+  - También clic derecho sobre un edificio: "Entrada de garaje frente a su portón".
+
+### A tener en cuenta
+- Los edificios de esquina no se recortan con la ochava: si uno la tapa, hay que moverlo.
+- La entrada de garaje es un objeto apoyado sobre el cordón. Si después movés o ensanchás la calle, fijate que siga en su lugar.
+
 ## 0.5.3 - 2026-12-23
 
 ### Nuevo

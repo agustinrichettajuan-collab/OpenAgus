@@ -119,7 +119,7 @@ pub(super) fn world(net: &[Line], scale: f64) -> Vec<Vec<DVec2>> {
     out
 }
 
-pub(super) fn begin(tag: &str) -> (Editor, Assets, std::path::PathBuf) {
+pub(crate) fn begin(tag: &str) -> (Editor, Assets, std::path::PathBuf) {
     let (mut assets, dir, plain, _) = pocket_fixture(tag);
     let mut doc = crate::selection::tests::flat_map(1);
     let tile = doc.tiles[&(0, 0)].clone();
@@ -139,7 +139,7 @@ pub(super) fn begin(tag: &str) -> (Editor, Assets, std::path::PathBuf) {
 }
 
 /// The street as the Roads tool lays it: its pieces through the points, joined as a click does.
-pub(super) fn draw(ed: &mut Editor, a: &mut Assets, pts: &[DVec2]) {
+pub(crate) fn draw(ed: &mut Editor, a: &mut Assets, pts: &[DVec2]) {
     let rel = ed.road_type.clone().unwrap();
     let half = a.spline(&rel).unwrap().half_width as f64;
     let segs = crate::osm::segments(pts, crate::osm::Class::Street);

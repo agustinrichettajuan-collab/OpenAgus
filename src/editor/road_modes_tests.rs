@@ -172,3 +172,68 @@ fn a_parallel_road_is_drawn_with_the_first_and_goes_on_with_it() {
     assert!(roads_of(&ed).is_empty());
     let _ = std::fs::remove_dir_all(d);
 }
+
+/// Two streets drawn into a ring a little apart: each has a junction of its own and the ring
+/// goes on round between them. Made one, the junction cut across the island.
+#[test]
+fn streets_close_together_on_a_ring_keep_the_ring() {
+    let c = DVec2::new(150.0, 150.0);
+    let core = crate::roundabout::Core::oval(c, 0.0, 14.0);
+    let mut seen = Vec::new();
+    for (i, (from, to)) in [((-60.0, -115.0), (-17.0, -110.0)), ((-75.0, -100.0), (-30.0, -115.0)), ((-40.0, -110.0), (0.0, -110.0))].into_iter().enumerate() {
+        for apart in [20.0, 24.0, 28.0, 34.0] {
+            let (mut ed, mut a, d, plain, _) = begin("ringclose", RoadMode::Auto);
+            ed.build_ring(&mut a, c.extend(0.0), core, 26.0);
+            click(&mut ed, &mut a, &[]);
+            // (the places on the ring: `apart` metres round it, about its south west)
+            let round = std::f64::consts::TAU * core.even_radius(26.0);
+            let on = |s: f64| { let (q, u) = core.place(core.turn(c + DVec2::new(-20.0, -40.0), 26.0) + s / round * 360.0, 26.0); q + u * 26.0 };
+            let (p1, p2) = (on(apart * 0.5), on(-apart * 0.5));
+            ed.road_type = Some(plain);
+            ed.set_road_mode(RoadMode::Straight);
+            click(&mut ed, &mut a, &[(c.x + from.0, c.y + from.1), (p1.x, p1.y)]);
+            click(&mut ed, &mut a, &[(c.x + to.0, c.y + to.1), (p2.x, p2.y)]);
+            let r = roads_of(&ed);
+            // the most a plate reaches in over the island
+            let mut inside: f64 = 0.0;
+            for (k, t) in &ed.doc.as_ref().unwrap().tiles {
+                for o in t.tile.objects.iter().filter(|o| is_own_junction(&o.file)) {
+                    let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
+                    let x = std::fs::read_to_string(f.with_file_name("model").join(f.file_name().unwrap()).with_extension("x")).unwrap();
+                    let body = &x[x.find("Mesh {").unwrap() + 6..];
+                    let n: usize = body.trim_start().split(';').next().unwrap().trim().parse().unwrap();
+                    let m = object_matrix(DVec3::ZERO, o.rot);
+                    for l in body.trim_start().lines().skip(1).take(n) {
+                        let v: Vec<f32> = l.trim().trim_end_matches([',', ';']).split(';').filter_map(|v| v.trim().parse().ok()).collect();
+                        let q = m.transform_point3(Vec3::new(v[0], v[2], v[1])).as_dvec3().truncate() + tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]);
+                        inside = inside.max(26.0 - core.dist(q));
+                    }
+                }
+            }
+            println!("ring {i} {apart}: {} plates, {} ends, {inside:.1} m in", plates(&ed), ends(&r).len());
+            seen.push((i, apart, plates(&ed), ends(&r).len(), inside));
+            if let Ok(out) = std::env::var("RING_DUMP") {
+                let out = format!("{out}/{i}_{apart}");
+                std::fs::create_dir_all(&out).unwrap();
+                let mut txt = String::new();
+                for (k, t) in &ed.doc.as_ref().unwrap().tiles {
+                    let g = tile_origin(*k);
+                    for o in &t.tile.objects {
+                        let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
+                        std::fs::copy(&f, format!("{out}/{}.sco", o.id)).unwrap();
+                        std::fs::copy(f.with_file_name("model").join(f.file_name().unwrap()).with_extension("x"), format!("{out}/{}.x", o.id)).unwrap();
+                        txt += &format!("O {} {} {} {}\n", o.id, o.pos[0] + g.x, o.pos[1] + g.y, o.rot[0]);
+                    }
+                    for s in t.tile.splines.iter().filter(|s| !s.deleted) {
+                        txt += &format!("S {} {} {} {} {}\n", s.pos[0] + g.x, s.pos[1] + g.y, s.heading, s.length, s.radius);
+                    }
+                }
+                std::fs::write(format!("{out}/map.txt"), txt).unwrap();
+            }
+            let _ = std::fs::remove_dir_all(d);
+        }
+    }
+    for (i, apart, n, e, inside) in seen {
+        assert!(n == 2 && e == 8 && inside < 8.0, "{i}, {apart} m apart: {n} plates, {e} ends, {inside:.1} m in");
+    }
+}

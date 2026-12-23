@@ -145,6 +145,109 @@ pub(super) fn plate_beside(doc: &Document, assets: &mut Assets, content: &Path, 
     plate_ending_at(doc, assets, content, far)
 }
 
+/// Room for the junction at `x` on a road that bends round to one made before (a ring, a tight
+/// curve): cut back only so far that a metre of the bend stays between them, where that is no
+/// less than `clear`, what the other roads' roadways need; the one made before gives back what
+/// it has to spare. Made one, the two would cut straight across the inside of the bend. Gives
+/// back the cut, and where the older one's arm ends now when it moved. None: the road between is
+/// straight, long enough or too short.
+pub(super) fn squeezed(doc: &mut Document, assets: &mut Assets, content: &Path, x: (TileKey, i64, bool), back: f64, clear: f64) -> Option<(f64, Option<(i64, DVec2)>)> {
+    let (k, id) = plate_beside(doc, assets, content, x, back)?;
+    let (len, middle) = chain_far_end(doc, x)?;
+    let (near, far) = (crate::roundabout::back_along(doc, x, 0.0)?.1, crate::roundabout::back_along(doc, x, (len - 0.01).max(0.0))?.1);
+    let centre = {
+        let o = doc.object(k, id)?;
+        tile_origin(k) + DVec2::new(o.pos[0], o.pos[1])
+    };
+    // (the bend is the whole way from one junction's middle to the other's)
+    if roads::signed_deg(far - near).abs() < 8.0 && roads::signed_deg(roads::heading_of(middle - centre) - far).abs() < 8.0 {
+        return None;
+    }
+    // what is wanted: the junction's own room where there is that much, a little over what it
+    // must have where not
+    let want = back.min(clear + 2.0) + 1.0;
+    let moved = if len < want { lend(doc, assets, content, (k, id), x, middle, centre, want - len) } else { None };
+    let len = len + moved.map(|m| m.0).unwrap_or(0.0);
+    let b = back.min(len - 1.0);
+    if b >= clear {
+        return Some((b, moved.map(|m| (id, m.1))));
+    }
+    // (not room for two after all: as it was)
+    if let Some((e, _)) = moved {
+        stretch_far_end(doc, x, -e);
+    }
+    None
+}
+
+/// The far end of the road running on from `x` moved out along its own arc (in: less than
+/// nothing). Where it ends then.
+fn stretch_far_end(doc: &mut Document, x: (TileKey, i64, bool), e: f64) -> Option<DVec2> {
+    let mut cur = x;
+    for _ in 0..16 {
+        let s = doc.spline(cur.0, cur.1)?;
+        let next = if cur.2 { s.prev_id } else { s.next_id };
+        match doc.find_spline(next) {
+            Some((nk, n)) => cur = (nk, n.id, n.next_id == cur.1),
+            None => break,
+        }
+    }
+    let org = tile_origin(cur.0);
+    let t = doc.tiles.get_mut(&cur.0)?;
+    let s = t.tile.splines.iter_mut().find(|s| s.id == cur.1)?;
+    if s.length + e < 0.5 {
+        return None;
+    }
+    if cur.2 {
+        // (it runs from there: its start moves)
+        let p = DVec2::new(s.pos[0], s.pos[1]);
+        let g = if e >= 0.0 { roads::reverse(&Seg { start: p, heading: roads::norm_deg(s.heading + 180.0), length: e, radius: -s.radius }) } else { let q = Seg { start: p, heading: s.heading, length: -e, radius: s.radius }; Seg { start: q.end(), heading: roads::norm_deg(q.end_heading()), ..q } };
+        s.pos[0] = g.start.x;
+        s.pos[1] = g.start.y;
+        s.pos[2] -= s.grad_start / 100.0 * e;
+        s.heading = g.heading;
+        s.delta_h = s.delta_h.map(|h| h + s.grad_start / 100.0 * e);
+    } else {
+        s.delta_h = s.delta_h.map(|h| h + s.grad_end / 100.0 * e);
+    }
+    s.length += e;
+    let c = omsi_geometry::SplineCurve::from_map(s, org);
+    let end = if cur.2 { c.point_at(0.0) } else { c.end_point() }.truncate();
+    t.touch_content();
+    Some(end)
+}
+
+/// Up to `ask` metres of road given back by the junction `plate` on its arm at `at`: as much as
+/// leaves that arm clear of the junction's other roads. How much, and where the arm ends then.
+#[allow(clippy::too_many_arguments)]
+fn lend(doc: &mut Document, assets: &mut Assets, content: &Path, plate: (TileKey, i64), x: (TileKey, i64, bool), at: DVec2, centre: DVec2, ask: f64) -> Option<(f64, DVec2)> {
+    let file = doc.object(plate.0, plate.1)?.file.clone();
+    let (abs, helpers) = plate_helpers(content, assets, &file)?;
+    let pts = selection::helper_points(doc, plate.0, plate.1, abs, &helpers);
+    let half = |doc: &Document, assets: &mut Assets, p: DVec2| selection::free_end_at(doc, p).and_then(|(k, id, _)| assets.spline(&doc.spline(k, id)?.file)).map(|m| m.half_width as f64);
+    let mine = half(doc, assets, at)?;
+    let way = (at - centre).normalize_or_zero();
+    let mut need = 0.0f64;
+    for (p, _) in &pts {
+        let p = p.truncate();
+        if (p - at).length() < 1.5 {
+            continue;
+        }
+        let other = half(doc, assets, p)?;
+        let cos = way.dot((p - centre).normalize_or_zero()).clamp(-1.0, 1.0);
+        // (not the road that runs straight on through)
+        if cos < -0.85 {
+            continue;
+        }
+        let sin = (1.0 - cos * cos).sqrt().max(0.2);
+        need = need.max((other + mine * cos) / sin + 1.0);
+    }
+    let e = ask.min((at - centre).length() - need);
+    if e < 0.2 {
+        return None;
+    }
+    stretch_far_end(doc, x, e).map(|p| (e, p))
+}
+
 /// The one of openMapper's junctions that has an arm's edge at a point.
 pub(super) fn plate_ending_at(doc: &Document, assets: &mut Assets, content: &Path, far: DVec2) -> Option<(TileKey, i64)> {
     for (k, t) in &doc.tiles {

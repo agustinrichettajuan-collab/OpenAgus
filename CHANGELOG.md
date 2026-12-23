@@ -20,6 +20,8 @@ version from this file.
 ### Fixed
 - A road drawn across two streets a little offset from each other joins both in one junction:
   the second street was left lying under the plate, or both junctions were made into bends.
+- Two streets that meet a ring or a tight bend close together each keep a junction of their own,
+  the older one giving up room it does not need: made one, it cut across the inside of the bend.
 - "Make a junction here" finds long roads that pass the click, not only those whose spline
   starts within 25 m of it, and leaves other meetings of the same roads alone.
 

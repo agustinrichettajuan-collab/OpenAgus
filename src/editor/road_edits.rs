@@ -1286,10 +1286,20 @@ impl Editor {
             let (p, q) = doc.cut_at(k, id, at);
             // (each cut back as far as its corners ask, and clear of the other roads' roadways:
             // the road run in stops at the kerb of a wide one whatever the corner style)
-            let back = crate::junction::cut_back(doc, assets, &[p, q, Some((nk, nid, at_end))], r);
+            let mut back = crate::junction::cut_back(doc, assets, &[p, q, Some((nk, nid, at_end))], r);
+            // (round a bend to a junction made before: both keep their place, this one tighter)
+            let clear = crate::junction::cut_back(doc, assets, &[p, q, Some((nk, nid, at_end))], 0.0);
+            let mut round = [false; 2];
+            let mut given: Vec<(i64, DVec2)> = Vec::new();
+            for (n, x) in [p, q].into_iter().enumerate() {
+                if let Some(b) = x.filter(|_| !self.no_fold).and_then(|x| squeezed(doc, assets, &content, x, back[n], clear[n])) {
+                    (back[n], round[n]) = (b.0, true);
+                    given.extend(b.1);
+                }
+            }
             // (a side of the road too short to be left between this junction and one made
             // before: the road run in joins that one, an arm off its middle)
-            if let Some(n) = (0..2).filter(|_| !self.no_fold).find(|&n| [p, q][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
+            if let Some(n) = (0..2).filter(|&n| !self.no_fold && !round[n]).find(|&n| [p, q][n].is_some_and(|x| plate_beside(doc, assets, &content, x, back[n]).is_some())) {
                 let x = [p, q][n].unwrap();
                 let (jk, jid) = plate_beside(doc, assets, &content, x, back[n]).unwrap();
                 log::debug!("T junction at {at:.1} on {id}: folded into the junction {jid} beside it, the road {} taken away to its far end", x.1);
@@ -1314,6 +1324,12 @@ impl Editor {
                 continue;
             }
             let arms = [p.and_then(|p| doc.trim(p.0, p.1, p.2, back[0])), q.and_then(|q| doc.trim(q.0, q.1, q.2, back[1])), doc.trim(nk, nid, at_end, back[2])];
+            // (the junction beside it that gave road back: made again for its arms at the end)
+            for (id, p) in given {
+                if let Some((key, id2, at_end)) = selection::free_end_at(doc, p) {
+                    self.pending_arms.entry(id).or_default().push(crate::junction::Arm { key, id: id2, at_end });
+                }
+            }
             log::debug!("T junction at {at:.1} on {id} (r {r:.1}, cut back {back:.1?}): arms {:?}", arms);
             for x in arms.iter().flatten() {
                 if let Some(sp) = doc.spline(x.0, x.1) {
@@ -1427,7 +1443,16 @@ impl Editor {
             }
             let (p2, q2) = doc.cut_at(k2, id2, a2);
             // (each cut back as far as its corners ask, and clear of the other road's roadway)
-            let back = crate::junction::cut_back(doc, assets, &[p1, q1, p2, q2], r);
+            let mut back = crate::junction::cut_back(doc, assets, &[p1, q1, p2, q2], r);
+            let clear = crate::junction::cut_back(doc, assets, &[p1, q1, p2, q2], 0.0);
+            let mut round = [false; 4];
+            let mut given: Vec<(i64, DVec2)> = Vec::new();
+            for (n, x) in [p1, q1, p2, q2].into_iter().enumerate() {
+                if let Some(b) = x.filter(|_| !self.no_fold).and_then(|x| squeezed(doc, assets, &content, x, back[n], clear[n])) {
+                    (back[n], round[n]) = (b.0, true);
+                    given.extend(b.1);
+                }
+            }
             // (the same where it crosses a road just beside a junction made before, or crosses two
             // roads a little apart: streets that do not lie quite opposite each other. The piece
             // of the new road between the two was trimmed away, both junctions were left with two
@@ -1437,7 +1462,7 @@ impl Editor {
             let sides = [p1, q1, p2, q2];
             // (a side that is not there: the road ends at the very edge of a plate, where the
             // other one crosses it)
-            let fold = [2, 3, 0, 1].into_iter().filter(|&n| !self.no_fold && (n >= 2 || mine_folds)).find_map(|n| match sides[n] {
+            let fold = [2, 3, 0, 1].into_iter().filter(|&n| !self.no_fold && !round[n] && (n >= 2 || mine_folds)).find_map(|n| match sides[n] {
                 Some(x) => plate_beside(doc, assets, &content, x, back[n]).map(|j| (n, j)),
                 None if self.fold_now => plate_ending_at(doc, assets, &content, centre.truncate()).map(|j| (n, j)),
                 None => None,
@@ -1468,7 +1493,6 @@ impl Editor {
             }
             // (on a ring, a road between it and a junction just outside is cut back no further
             // than to a metre of it: taken away, that junction lost the road to the ring)
-            let mut back = back;
             if self.no_fold {
                 for (b, x) in back.iter_mut().zip([p1, q1, p2, q2]).skip(2) {
                     // (the metre a road runs on past the ring's line is cut away as ever)
@@ -1478,6 +1502,12 @@ impl Editor {
                 }
             }
             let arms = [p1.and_then(|x| doc.trim(x.0, x.1, x.2, back[0])), q1.and_then(|x| doc.trim(x.0, x.1, x.2, back[1])), p2.and_then(|x| doc.trim(x.0, x.1, x.2, back[2])), q2.and_then(|x| doc.trim(x.0, x.1, x.2, back[3]))];
+            // (the junction beside it that gave road back: made again for its arms at the end)
+            for (id, p) in given {
+                if let Some((key, id2, at_end)) = selection::free_end_at(doc, p) {
+                    self.pending_arms.entry(id).or_default().push(crate::junction::Arm { key, id: id2, at_end });
+                }
+            }
             for a in arms.iter().take(2).flatten() {
                 mine.push(a.1);
             }

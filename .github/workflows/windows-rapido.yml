@@ -1,0 +1,40 @@
+name: Windows rapido
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "crates/**"
+      - "locales/**"
+      - "assets/**"
+      - "Cargo.*"
+      - ".github/workflows/windows-rapido.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-rapido
+  cancel-in-progress: true
+
+env:
+  CARGO_PROFILE_RELEASE_LTO: "off"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+      - run: pwsh -File tools/package-windows.ps1 -Target x86_64-pc-windows-msvc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openMapper-windows
+          path: target/package/*.zip
+          if-no-files-found: error

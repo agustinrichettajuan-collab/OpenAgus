@@ -414,7 +414,7 @@ fn a_zones_buildings_keep_off_the_streets_and_each_other() {
 
     let site = Site::read(ed.doc.as_ref().unwrap(), &mut a, lo, hi);
     assert!(site.has_roads());
-    let first = lay_out(ground(&lots), site.clone(), &Options::default());
+    let first = lay_out(ground(&lots), site.clone(), &Options { to_street: false, ..Default::default() });
     assert!(first.lots.len() * 10 > lots.len() * 5, "{} of {} find a place", first.lots.len(), lots.len());
     assert_eq!(first.taken, 0, "the map has no building yet");
     let fronts = first.lots.iter().filter(|l| l.house.sides.contains(&zone::look::Side::Front)).count();
@@ -436,7 +436,7 @@ fn a_zones_buildings_keep_off_the_streets_and_each_other() {
 
     // the same zone once more, the map read anew: nothing to put, whichever way it is tried
     let site = Site::read(ed.doc.as_ref().unwrap(), &mut a, lo, hi);
-    let second = lay_out(ground(&lots), site.clone(), &Options::default());
+    let second = lay_out(ground(&lots), site.clone(), &Options { to_street: false, ..Default::default() });
     let doubled = second.lots.iter().filter(|l| { let r = l.rings(); zone::site::samples(&r, 200).iter().filter(|p| first.lots.iter().any(|f| poly::inside_shape(&f.rings(), **p))).count() > 24 }).count();
     assert_eq!(doubled, 0, "no building on another");
     assert!(second.taken >= first.lots.len());
@@ -471,5 +471,123 @@ fn a_zones_buildings_keep_off_the_streets_and_each_other() {
     // one step takes them all back
     ed.undo();
     assert_eq!(count(&ed), 0);
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// Buildings as satellite pictures give them (crooked, at any distance, some behind others)
+/// on the streets of Rafael Castillo: made as they are and then brought up to the street, and
+/// made up against it at once. (`LOOK_OUT=dir`: pictures of the three.)
+#[test]
+fn crooked_buildings_are_brought_up_to_the_street() {
+    use crate::zone::plan::{lay_out, Ground, Options, Zone};
+    use crate::zone::{self, site::Site};
+    let streets = world(CASTILLO, 0.95);
+    let (mut ed, mut a, d) = begin("lineup");
+    for s in &streets {
+        draw(&mut ed, &mut a, s);
+    }
+    for _ in 0..5 { a.poll(); ed.tick(&mut a, 0.0, false); }
+    let half = a.spline(ed.road_type.as_ref().unwrap()).unwrap().half_width as f64;
+    let mut lots = Vec::new();
+    let mut n = 0u64;
+    let any = |n: u64, salt: u64| crate::mapgen::buildings::chance(n as i64, 7, salt);
+    for s in &streets {
+        for w in s.windows(2) {
+            let u = (w[1] - w[0]).normalize();
+            let long = (w[1] - w[0]).length();
+            for side in [1.0, -1.0] {
+                let v = u.perp() * side;
+                let mut x = 9.0;
+                while x < long - 9.0 {
+                    n += 1;
+                    let (wide, deep) = (7.0 + any(n, 1) * 6.0, 9.0 + any(n, 2) * 9.0);
+                    let c = w[0] + u * (x + wide * 0.5) + v * (half + deep * 0.5 + any(n, 3) * 7.0);
+                    let t = DVec2::from_angle((any(n, 4) - 0.5) * 0.6);
+                    let at = |p: f64, q: f64| c + t.rotate(u * (p * wide * 0.5) + v * (q * deep * 0.5));
+                    let mut r = vec![at(-1.0, -1.0), at(1.0, -1.0), at(1.0, 1.0), at(-1.0, 1.0)];
+                    if side < 0.0 { r.reverse(); }
+                    lots.push(r);
+                    x += wide + 0.4 + any(n, 5) * 1.2;
+                }
+            }
+        }
+    }
+    let ground = |r: &Vec<Vec<DVec2>>| r.iter().enumerate().map(|(i, r)| Ground { rings: vec![r.clone()], seed: i as u64 + 1, height: None, estimate: None, floors: None, class: String::new(), subtype: String::new() }).collect::<Vec<_>>();
+    let (lo, hi) = (DVec2::ZERO, DVec2::new(1200.0, 950.0));
+    let z = Zone::new(lo, hi, DVec2::X);
+    let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
+    let made = |ed: &Editor| ed.doc.as_ref().unwrap().tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().map(move |o| (*k, o.clone()))).filter(|o| crate::building_gen::is_generated(&o.1.file)).collect::<Vec<_>>();
+    let site = Site::read(ed.doc.as_ref().unwrap(), &mut a, lo, hi);
+    // how many of the buildings on the map stand with their front on a street's line, and how
+    // many lie on another or in a street
+    let count = |ed: &Editor, a: &mut Assets| {
+        let mut p = Vec::new();
+        for (k, o) in made(ed) {
+            while a.object(&o.file).is_none() { a.poll(); std::thread::sleep(std::time::Duration::from_millis(1)); }
+            let at = crate::doc::tile_origin(k) + DVec2::new(o.pos[0], o.pos[1]);
+            p.push(zone::align::Piece::of_model(&a.object(&o.file).unwrap(), at, o.rot).unwrap());
+        }
+        let line = p.iter().filter(|p| site.street_of(p, p.middle(), 45.0, None).is_some_and(|s| s.gap.abs() < 0.1)).count();
+        let bad = (0..p.len()).filter(|i| { let s = p[*i].samples(60); s.iter().filter(|q| site.paved(**q) || p.iter().enumerate().any(|(j, o)| j != *i && o.holds(**q))).count() * 100 > s.len() * 15 }).count();
+        if std::env::var("LOOK_OUT").is_ok() {
+            for i in (0..p.len()).filter(|i| { let s = p[*i].samples(60); s.iter().filter(|q| p.iter().enumerate().any(|(j, o)| j != *i && o.holds(**q))).count() * 100 > s.len() * 15 }).take(6) { println!("SHOW on another at {}", p[i].middle()); }
+        }
+        (p.len(), line, bad)
+    };
+    let shot = |ed: &mut Editor, a: &mut Assets, name: &str| if let Ok(out) = std::env::var("LOOK_OUT") {
+        let c = streets.iter().flatten().copied().sum::<DVec2>() / streets.iter().map(|s| s.len()).sum::<usize>() as f64;
+        super::look_tests::look(ed, a, &d, &format!("{out}/{name}.png"), c.extend(0.0), 170.0, 25.0, 48.0, 13.0);
+    };
+
+    let as_is = lay_out(ground(&lots), site.clone(), &Options { to_street: false, ..Default::default() });
+    let files = zone::make_all(&roots, "Line236", &as_is.lots, &Default::default()).unwrap();
+    zone::put(&mut ed, &mut site.clone(), &as_is.lots, &files);
+    let before = count(&ed, &mut a);
+    shot(&mut ed, &mut a, "houses_1_before");
+    // (garage entrances before their gates: they go with the houses)
+    let entrances = |ed: &Editor| ed.doc.as_ref().unwrap().tiles.values().flat_map(|t| &t.tile.objects).filter(|o| o.file.contains("Driveways")).count();
+    let gates = ed.driveways_at_gates(&mut a, &roots, None);
+    let was = made(&ed);
+    let steps = ed.history.count();
+    let t = std::time::Instant::now();
+    let moved = zone::to_streets(&mut ed, &mut a, &roots, &z, 12.0);
+    let took = t.elapsed();
+    let after = count(&ed, &mut a);
+    println!("SHOW entrances {gates}, then {}", entrances(&ed));
+    assert!(gates > 50 && entrances(&ed) * 10 > gates * 8, "{gates} {}", entrances(&ed));
+    shot(&mut ed, &mut a, "houses_2_brought");
+    println!("SHOW {} lots; as they are {before:?}; brought up {after:?}, {moved} moved in {took:?}", lots.len());
+    assert_eq!(after.0, before.0, "none added, none lost");
+    assert!(before.1 * 3 < before.0 && after.1 * 100 > after.0 * 88, "{before:?} {after:?}");
+    assert!(after.2 * 200 <= after.0, "{after:?}");
+    // again: next to nothing to do; one undo for each
+    assert_eq!(ed.history.count(), steps + 1);
+    let again = zone::to_streets(&mut ed, &mut a, &roots, &z, 12.0);
+    let settled = count(&ed, &mut a);
+    println!("SHOW again {again} {settled:?}");
+    assert!(again * 10 <= moved, "{again} of {moved}");
+    if again > 0 { ed.undo(); }
+    ed.undo();
+    let back = made(&ed);
+    assert!(back.len() == was.len() && back.iter().all(|b| was.iter().any(|w| w.1.id == b.1.id && w.1.pos == b.1.pos && w.1.rot == b.1.rot)));
+
+    assert_eq!(entrances(&ed), gates);
+
+    // made against the street at once
+    ed.undo();
+    ed.undo();
+    assert!(made(&ed).is_empty());
+    let new = lay_out(ground(&lots), site.clone(), &Options::default());
+    let files = zone::make_all(&roots, "Line236", &new.lots, &Default::default()).unwrap();
+    zone::put(&mut ed, &mut site.clone(), &new.lots, &files);
+    let once = count(&ed, &mut a);
+    shot(&mut ed, &mut a, "houses_3_new");
+    println!("SHOW made so {once:?}, taken {} road {}", new.taken, new.road);
+    assert!(once.0 * 100 > before.0 * 96 && once.1 * 100 > once.0 * 88 && once.2 * 100 <= once.0 * 2, "{once:?}");
+    // the zone asked for again puts none twice
+    let site = Site::read(ed.doc.as_ref().unwrap(), &mut a, lo, hi);
+    let second = lay_out(ground(&lots), site, &Options::default());
+    println!("SHOW second {} {} {}", second.lots.len(), second.taken, second.road);
+    assert!(second.lots.len() * 100 <= new.lots.len() * 3, "{} put again", second.lots.len());
     let _ = std::fs::remove_dir_all(d);
 }

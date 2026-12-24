@@ -63,3 +63,55 @@ fn the_clock_starts_stopped_at_the_normal_speed() {
     assert!(!st.time_flows);
     assert_eq!(st.time_speed, 1.0);
 }
+
+/// A tool's options over its list, `tall` points of them in a panel `h` high: the height left
+/// for the list, after some frames with these events.
+fn list_under(ctx: &egui::Context, tall: f32, h: f32, frames: Vec<Vec<egui::Event>>) -> f32 {
+    let mut left = 0.0;
+    for events in frames {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(300.0, h))), events, ..Default::default() };
+        let _ = ctx.run_ui(input, |ui| {
+            left_panel::options_above(ui, "test options", |ui| ui.allocate_space(egui::vec2(100.0, tall)));
+            left = ui.available_height();
+        });
+    }
+    left
+}
+
+#[test]
+fn many_options_leave_room_for_the_list() {
+    let ctx = egui::Context::default();
+    let still = || vec![vec![], vec![], vec![]];
+    // more of them than the window is high: the list still has its part, in a short one too
+    let tall = list_under(&ctx, 2500.0, 900.0, still());
+    assert!((300.0..450.0).contains(&tall), "{tall}");
+    assert!(list_under(&ctx, 2500.0, 420.0, still()) > 100.0);
+    // a few: the list has all the rest
+    assert!(list_under(&ctx, 60.0, 900.0, still()) > 800.0);
+    // the grip dragged up, and kept so
+    list_under(&ctx, 2500.0, 900.0, still());
+    let y = 900.0 - tall - 8.0;
+    let at = |y: f32| egui::pos2(150.0, y);
+    let press = |y: f32, pressed: bool| egui::Event::PointerButton { pos: at(y), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    let dragged = list_under(&ctx, 2500.0, 900.0, vec![vec![egui::Event::PointerMoved(at(y))], vec![press(y, true)], vec![egui::Event::PointerMoved(at(y - 100.0))], vec![egui::Event::PointerMoved(at(y - 150.0))], vec![press(y - 150.0, false)], vec![], vec![]]);
+    assert!((dragged - tall - 150.0).abs() < 12.0, "{tall} {dragged}");
+}
+
+/// The Roads tool's panel with several of its tools open, to look at (`LOOK_OUT=dir`).
+#[test]
+fn roads_panel_to_look_at() {
+    let Ok(out) = std::env::var("LOOK_OUT") else { return };
+    crate::i18n::set(crate::i18n::from_code("es"));
+    for (name, h) in [("roads_panel", 960), ("roads_panel_short", 620)] {
+        let (mut st, mut ed, lib) = (UiState::default(), Editor::default(), Library::default());
+        ed.set_tool(Tool::Roads);
+        ed.poles.on = true;
+        crate::editor::look_tests::look_ui(&format!("{out}/{name}.png"), 328, h, |ctx| {
+            egui::Area::new(egui::Id::new("panel")).fixed_pos(egui::Pos2::ZERO).show(ctx, |ui| {
+                ui.set_width(328.0);
+                ui.set_height(h as f32);
+                left_panel::tool_panel(ui, &mut st, &mut ed, &lib, &HashMap::new(), &mut Vec::new(), &HashMap::new(), &mut Vec::new(), &mut Vec::new());
+            });
+        });
+    }
+}

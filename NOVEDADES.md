@@ -3,6 +3,25 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.2 - 2026-12-24
+
+### Nuevo
+- **Edificios pegados a la calle** (Edificios de una zona): con la casilla **Pegados a la calle**, cada edificio se endereza con su calle, su frente va sobre la línea de la vereda y los vecinos quedan pared con pared. Viene marcada; si la sacás, aparecen como antes.
+  - **hasta 12 m**: el que está más lejos de la calle que eso se queda en su lugar, como una escuela o una fábrica en su terreno. Podés cambiar la distancia.
+  - El que está detrás de otro solo se endereza.
+- **Pegar a la calle los que ya están**: un botón en la misma ventana para los edificios que ya pusiste. Marcás la zona y lo apretás.
+  - Mueve solo los edificios que hizo el editor. No agrega ni saca ninguno, y los demás objetos no se tocan.
+  - Si ya tenían entradas de garaje, las vuelve a poner frente a cada portón.
+  - Se deshace en un solo paso.
+
+### Mejorado
+- **El panel de Carreteras se desplaza**: las opciones tienen su propia barra, y la lista de tipos de calle queda siempre a la vista debajo.
+  - Arrastrá la línea que las separa para darle más lugar a una o a otra. Con doble clic vuelve a como estaba.
+  - El panel de Objetos funciona igual.
+
+### A tener en cuenta
+- En esquinas muy cerradas, donde no entran todos, algunos edificios se quedan donde estaban.
+
 ## 0.7.1 - 2026-12-24
 
 ### Nuevo

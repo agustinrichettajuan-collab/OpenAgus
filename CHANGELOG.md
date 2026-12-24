@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.2 - 2026-12-24
+
+### Added
+- Buildings of a zone: up against the street. Each is turned square to its street, its front put on the footway's line, and those side by side wall to wall; one further from the street than the distance set stays. A button does the same to the buildings already made, their garage entrances with them, in one undo step.
+
+### Changed
+- The options of the Roads and Objects tools scroll, the list under them always in sight, with a grip between the two to share out the height.
+
 ## 0.7.1 - 2026-12-24
 
 ### Added

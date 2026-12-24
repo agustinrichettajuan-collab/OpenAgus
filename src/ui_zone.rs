@@ -34,6 +34,7 @@ enum Job {
 enum Next {
     Look,
     Put(Vec<Lot>, Vec<Option<String>>),
+    LineUp,
 }
 
 #[derive(Default)]
@@ -54,6 +55,8 @@ pub struct ZoneUi {
     look: bool,
     make: bool,
     gates: bool,
+    /// The buildings there already brought up to their streets.
+    line_up: bool,
 }
 
 impl ZoneUi {
@@ -212,6 +215,13 @@ impl ZoneUi {
                     ui.add(egui::DragValue::new(&mut o.smallest).range(5.0..=200.0).speed(0.5).max_decimals(0).suffix(" m²"));
                 });
                 ui.horizontal(|ui| {
+                    crate::ui::check(ui, &mut o.to_street, tr("Up against the street", "Up against the street")).on_hover_text(tr("Each building is turned square to its street, its front put on the footway's line, and those side by side wall to wall. One behind another is only turned", "Each building is turned square to its street, its front put on the footway's line, and those side by side wall to wall. One behind another is only turned"));
+                    ui.add_enabled_ui(o.to_street, |ui| {
+                        ui.label(tr("up to", "up to"));
+                        ui.add(egui::DragValue::new(&mut o.reach).range(2.0..=30.0).speed(0.2).max_decimals(0).suffix(" m")).on_hover_text(tr("One further than this from the street stays where it is, as a school or a factory in its grounds", "One further than this from the street stays where it is, as a school or a factory in its grounds"));
+                    });
+                });
+                ui.horizontal(|ui| {
                     ui.label(tr("Variation ", "Вариант "));
                     ui.add(egui::DragValue::new(&mut o.seed));
                 });
@@ -277,6 +287,9 @@ impl ZoneUi {
                     self.make = true;
                 }
             }
+            if ui.add_enabled(self.zone.is_some(), egui::Button::new(icons::labelled(Icon::Building, tr("Bring those already here up to the street", "Bring those already here up to the street")))).on_hover_text(tr("The buildings openMapper made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step", "The buildings openMapper made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step")).clicked() {
+                self.line_up = true;
+            }
             if ui.button(crate::icons::labelled(crate::icons::Icon::Road, tr("Garage entrances before the gates", "Въезды перед гаражными воротами"))).on_hover_text(tr("Before every garage gate of the buildings made here that has a kerb in front, all over the map. Where there is one already none is put", "Перед каждыми гаражными воротами построенных здесь зданий, перед которыми есть бордюр, по всей карте. Где уже есть, не ставится")).clicked() {
                 self.gates = true;
             }
@@ -325,6 +338,11 @@ impl ZoneUi {
             let n = ed.driveways_at_gates(assets, roots, None);
             self.status = Some((format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")), false));
         }
+        if std::mem::take(&mut self.line_up) {
+            self.status = None;
+            self.found = None;
+            self.job = Some(Job::Read(0, Next::LineUp));
+        }
         if std::mem::take(&mut self.look) {
             self.status = None;
             self.job = Some(Job::Read(0, Next::Look));
@@ -362,7 +380,8 @@ impl ZoneUi {
                     }
                 }
             }
-            Some(Job::Read(left, _)) => {
+            Some(Job::Read(left, next)) => {
+                let line_up = matches!(next, Next::LineUp);
                 let (Some(z), Some(doc)) = (self.zone, ed.doc.as_ref()) else {
                     self.job = None;
                     return;
@@ -370,12 +389,18 @@ impl ZoneUi {
                 let (lo, hi) = z.bounds();
                 assets.poll();
                 *left = Site::unread(doc, assets, lo, hi);
-                if *left == 0 {
+                if *left == 0 && line_up {
+                    self.job = None;
+                    let n = zone::to_streets(ed, assets, roots, &z, self.opt.reach);
+                    let text = if n == 0 { tr("No building of the zone had to be moved", "No building of the zone had to be moved").to_string() } else { format!("{} {n}", tr("Buildings brought up to the street:", "Buildings brought up to the street:")) };
+                    self.status = Some((text.clone(), false));
+                    ed.toast(text);
+                } else if *left == 0 {
                     let mut site = Site::read(doc, assets, lo, hi);
                     if let Some(Job::Read(_, next)) = self.job.take() {
                         match (next, place) {
                             (Next::Look, Some(g)) => self.begin(ctx, g, z, site),
-                            (Next::Look, None) => {}
+                            (Next::Look, None) | (Next::LineUp, _) => {}
                             (Next::Put(lots, files), _) => {
                                 let n = zone::put(ed, &mut site, &lots, &files);
                                 let text = format!("{} {n}", tr("Buildings put:", "Зданий поставлено:"));
@@ -428,6 +453,17 @@ mod tests {
         z.release();
         assert_eq!(z.zone.unwrap().size, DVec2::new(50.0, 80.0));
         assert_eq!(z.zone.unwrap().at, DVec2::new(10.0, 10.0));
+    }
+
+    /// The window, to look at (`LOOK_OUT=dir`).
+    #[test]
+    fn window_to_look_at() {
+        let Ok(out) = std::env::var("LOOK_OUT") else { return };
+        crate::i18n::set(crate::i18n::from_code("es"));
+        let (mut z, ed) = (ZoneUi::sample(), Editor::default());
+        crate::editor::look_tests::look_ui(&format!("{out}/zone.png"), 460, 620, |ctx| {
+            z.window(ctx, &ed, Some(Georef::Local { at: DVec2::ZERO, lat: -34.6, lon: -58.6, rot: 0.0 }));
+        });
     }
 
     #[test]

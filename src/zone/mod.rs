@@ -2,6 +2,7 @@
 //! (`overture`), their heights (`heights`), what stands or runs there already left alone
 //! (`site`), and houses as a town of the Buenos Aires suburbs has them (`look`).
 
+pub mod align;
 pub mod heights;
 mod mvt;
 pub mod overture;
@@ -10,9 +11,12 @@ pub mod site;
 pub mod look;
 pub mod plan;
 
+use std::collections::HashSet;
+
 use glam::DVec2;
 use omsi_map::MapObject;
 
+use crate::assets::Assets;
 use crate::doc::{tile_of, tile_origin};
 use crate::editor::Editor;
 use crate::i18n::tr;
@@ -78,6 +82,67 @@ pub fn put(ed: &mut Editor, site: &mut site::Site, lots: &[Lot], files: &[Option
         ed.history.commit();
     }
     n
+}
+
+/// The buildings openMapper made that stand in the zone (their ids).
+fn made_in(ed: &Editor, z: &plan::Zone) -> HashSet<i64> {
+    let Some(doc) = ed.doc.as_ref() else { return HashSet::new() };
+    doc.tiles.iter().flat_map(|(k, t)| { let org = tile_origin(*k); t.tile.objects.iter().filter(move |o| z.holds(org + DVec2::new(o.pos[0], o.pos[1])) && crate::building_gen::is_generated(&o.file)) }).map(|o| o.id).collect()
+}
+
+/// The buildings in the zone that openMapper made turned square to their streets and brought
+/// up to them, one undo step; their garage entrances put anew. How many were moved.
+pub fn to_streets(ed: &mut Editor, assets: &mut Assets, roots: &Roots, z: &plan::Zone, reach: f64) -> usize {
+    let mine = made_in(ed, z);
+    let Some(doc) = ed.doc.as_ref().filter(|_| !mine.is_empty()) else { return 0 };
+    let (lo, hi) = z.bounds();
+    let site = site::Site::read_without(doc, assets, lo, hi, &mine);
+    let mut which = Vec::new();
+    let mut pieces = Vec::new();
+    for (k, t) in &doc.tiles {
+        for o in t.tile.objects.iter().filter(|o| mine.contains(&o.id)) {
+            let at = tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]);
+            if let Some(p) = assets.object(&o.file).and_then(|m| align::Piece::of_model(&m, at, o.rot)) {
+                which.push((*k, o.id, at));
+                pieces.push(p);
+            }
+        }
+    }
+    let to = align::to_streets(&site, &pieces, reach, false);
+    let moves: Vec<_> = which.into_iter().zip(to).filter_map(|(w, p)| Some((w, p.to?))).filter(|((_, _, at), m)| doc.tiles.contains_key(&tile_of(m.of(*at)))).collect();
+    if moves.is_empty() {
+        return 0;
+    }
+    let ids: Vec<i64> = moves.iter().map(|m| m.0.1).collect();
+    let name = tr("Buildings brought up to the street", "Buildings brought up to the street");
+    let mark = ed.history.mark();
+    let entrances = ed.take_driveways_of(roots, &ids);
+    ed.history.begin(name);
+    let Some(doc) = ed.doc.as_mut() else { return 0 };
+    for ((k, id, at), m) in &moves {
+        let p = m.of(*at);
+        let into = tile_of(p);
+        for k in [*k, into] {
+            ed.history.touch_tile(doc, k);
+        }
+        let Some(t) = doc.tiles.get_mut(k) else { continue };
+        let Some(i) = t.tile.objects.iter().position(|o| o.id == *id) else { continue };
+        let mut o = t.tile.objects.remove(i);
+        t.touch_content();
+        let q = p - tile_origin(into);
+        (o.pos[0], o.pos[1]) = (q.x, q.y);
+        o.rot[0] = (o.rot[0] - m.turn.to_degrees()).rem_euclid(360.0);
+        if let Some(t) = doc.tiles.get_mut(&into) {
+            t.tile.objects.push(o);
+            t.touch_content();
+        }
+    }
+    ed.history.commit();
+    if entrances > 0 {
+        ed.driveways_at_gates(assets, roots, Some(&ids));
+    }
+    ed.history.merge_since(mark, name);
+    ids.len()
 }
 
 #[cfg(test)]

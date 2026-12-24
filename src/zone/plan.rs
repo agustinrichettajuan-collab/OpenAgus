@@ -9,6 +9,7 @@ use glam::DVec2;
 
 use super::look::{House, Kind, Side};
 use super::overture::Footprint;
+use super::align::{self, Piece};
 use super::site::{samples, Out, Site};
 use crate::building_gen::poly;
 use crate::geo::Georef;
@@ -67,11 +68,15 @@ pub struct Options {
     /// Buildings smaller than this are left out (m²).
     pub smallest: f64,
     pub seed: u64,
+    /// Turned square to their street and brought up to its line, if they stand no further
+    /// from it than this (m).
+    pub to_street: bool,
+    pub reach: f64,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Options { shops: 12, two_floors: 25, heights: true, smallest: 15.0, seed: 1 }
+        Options { shops: 12, two_floors: 25, heights: true, smallest: 15.0, seed: 1, to_street: true, reach: 12.0 }
     }
 }
 
@@ -209,6 +214,7 @@ const SIGHT: f64 = 16.0;
 pub fn lay_out(ground: Vec<Ground>, mut site: Site, opt: &Options) -> Found {
     let mut out = Found::default();
     let before = site.clone();
+    let ground = if opt.to_street && before.has_roads() { lined_up(ground, &before, opt, &mut out) } else { ground };
     let mut kept: Vec<(Ground, Vec<Vec<DVec2>>)> = Vec::new();
     for g in ground {
         if poly::area(&g.rings[0]).abs() < opt.smallest {
@@ -285,6 +291,41 @@ pub fn lay_out(ground: Vec<Ground>, mut site: Site, opt: &Options) -> Found {
     out
 }
 
+/// The footprints brought up to their streets, but for those that would not be put anyway.
+fn lined_up(ground: Vec<Ground>, site: &Site, opt: &Options, out: &mut Found) -> Vec<Ground> {
+    let mut seen = site.clone();
+    let mut keep = Vec::new();
+    for g in ground {
+        if poly::area(&g.rings[0]).abs() < opt.smallest {
+            out.small += 1;
+        } else if seen.mostly_taken(&g.rings) {
+            // (one building outlined twice in the data must not become two side by side)
+            out.taken += usize::from(site.mostly_taken(&g.rings));
+        } else if site.paved(poly::centroid(&g.rings[0])) {
+            out.road += 1;
+        } else {
+            seen.add_building(&g.rings);
+            keep.push(g);
+        }
+    }
+    let pieces: Vec<Piece> = keep.iter().map(|g| Piece::of_rings(&g.rings)).collect();
+    let moves = align::to_streets(site, &pieces, opt.reach, true);
+    keep.into_iter()
+        .zip(moves)
+        .filter_map(|(mut g, m)| {
+            if let Some(m) = m.to {
+                g.rings = g.rings.iter().map(|r| r.iter().map(|p| m.of(*p)).collect()).collect();
+            }
+            // (brought up to where the map has it already)
+            if m.met || site.mostly_taken(&g.rings) {
+                out.taken += 1;
+                return None;
+            }
+            Some(g)
+        })
+        .collect()
+}
+
 /// Whether a building has something close on every side: one at the back of a plot.
 fn crowded(looks: &[(Side, f64, f64)]) -> bool {
     looks.iter().all(|l| l.1 < SIGHT - 0.5 || l.2 < 2.5)
@@ -343,7 +384,7 @@ mod tests {
 
     #[test]
     fn a_row_of_houses_faces_the_street_with_blind_walls_between() {
-        let f = lay_out(block(), Site::street(6.0), &Options::default());
+        let f = lay_out(block(), Site::street(6.0), &Options { to_street: false, ..Default::default() });
         assert_eq!((f.lots.len(), f.taken, f.road, f.guessed), (11, 0, 0, 11));
         for l in &f.lots[1..9] {
             let mut round = l.house.sides.clone();
@@ -373,7 +414,7 @@ mod tests {
         v[13].estimate = Some(6.1);
         v[24].class = "warehouse".into();
         v[24].height = Some(6.5);
-        let f = lay_out(v, Site::street(6.0), &Options { shops: 25, ..Default::default() });
+        let f = lay_out(v, Site::street(6.0), &Options { shops: 25, to_street: false, ..Default::default() });
         assert_eq!(f.lots.len(), 28);
         let Ok(dir) = std::env::var("BARRIO_OUT") else { return };
         let mut out: Vec<u8> = Vec::new();
@@ -393,17 +434,17 @@ mod tests {
     /// nothing twice.
     #[test]
     fn the_same_zone_again_adds_nothing() {
-        let first = lay_out(block(), Site::street(6.0), &Options::default());
+        let first = lay_out(block(), Site::street(6.0), &Options { to_street: false, ..Default::default() });
         let mut site = Site::street(6.0);
         for l in &first.lots {
             site.add_building(&l.rings());
         }
-        let again = lay_out(block(), site.clone(), &Options::default());
+        let again = lay_out(block(), site.clone(), &Options { to_street: false, ..Default::default() });
         assert_eq!((again.lots.len(), again.taken), (0, 11));
         // a new one beside them still goes in
         let mut more = block();
         more.push(ground(43.7, 6.2, 9.0, 12.0, 99));
-        let again = lay_out(more, site, &Options::default());
+        let again = lay_out(more, site, &Options { to_street: false, ..Default::default() });
         assert_eq!((again.lots.len(), again.taken), (1, 11));
     }
 
@@ -414,7 +455,7 @@ mod tests {
         v[1].estimate = Some(3.9);
         v[2].estimate = Some(6.3);
         v[3].floors = Some(9);
-        let f = lay_out(v, Site::street(6.0), &Options::default());
+        let f = lay_out(v, Site::street(6.0), &Options { to_street: false, ..Default::default() });
         assert_eq!((f.known, f.estimated, f.guessed), (2, 2, 0));
         let got: Vec<_> = f.lots.iter().map(|l| (l.house.floors, l.house.kind)).collect();
         assert_eq!(got.iter().map(|g| g.0).collect::<Vec<_>>(), [4, 1, 2, 9]);
@@ -424,7 +465,7 @@ mod tests {
 
     #[test]
     fn with_no_street_the_open_side_is_the_front() {
-        let f = lay_out(vec![ground(0.0, 0.0, 9.0, 12.0, 1), ground(9.0, 0.0, 9.0, 12.0, 2)], Site::default(), &Options::default());
+        let f = lay_out(vec![ground(0.0, 0.0, 9.0, 12.0, 1), ground(9.0, 0.0, 9.0, 12.0, 2)], Site::default(), &Options { to_street: false, ..Default::default() });
         for l in &f.lots {
             assert_eq!(l.house.sides.iter().filter(|s| **s == Side::Front).count(), 1);
         }

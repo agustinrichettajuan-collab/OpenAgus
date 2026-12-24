@@ -277,6 +277,45 @@ impl Editor {
         self.doc.iter().flat_map(|d| d.tiles.iter()).flat_map(|(k, t)| t.tile.objects.iter().filter(|o| o.file.to_lowercase().starts_with(&FOLDER.to_lowercase())).map(move |o| tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]))).collect()
     }
 
+    /// The entrances before the gates of these buildings taken away (they are to be moved).
+    /// How many there were.
+    pub fn take_driveways_of(&mut self, roots: &Roots, ids: &[i64]) -> usize {
+        let Some(doc) = self.doc.as_mut() else { return 0 };
+        let ids: std::collections::HashSet<i64> = ids.iter().copied().collect();
+        let is_one = |f: &str| f.to_lowercase().starts_with(&FOLDER.to_lowercase());
+        if !doc.tiles.values().any(|t| t.tile.objects.iter().any(|o| is_one(&o.file))) {
+            return 0;
+        }
+        let mut known: std::collections::HashMap<String, Vec<(DVec2, DVec2, f64)>> = Default::default();
+        let mut before = Vec::new();
+        for (k, t) in &doc.tiles {
+            for o in t.tile.objects.iter().filter(|o| ids.contains(&o.id)) {
+                let g = known.entry(o.file.to_lowercase()).or_insert_with(|| if crate::editable::is_editable(roots, &o.file) { crate::editable::load(roots, &o.file).map(|s| gates(&s)).unwrap_or_default() } else { Vec::new() });
+                let at = tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]);
+                before.extend(g.iter().map(|(p, n, _)| (at + roads::turn_cw(*p, o.rot[0]), roads::turn_cw(*n, o.rot[0]))));
+            }
+        }
+        // (straight out from the gate, as far as they are put)
+        let of_these = |p: DVec2| before.iter().any(|(g, out)| { let d = p - *g; (-0.5..13.0).contains(&d.dot(*out)) && d.perp_dot(*out).abs() < 1.0 });
+        self.history.begin(driveway_name());
+        let mut n = 0;
+        for k in doc.tiles.keys().copied().collect::<Vec<_>>() {
+            let gone = |o: &MapObject| is_one(&o.file) && of_these(tile_origin(k) + DVec2::new(o.pos[0], o.pos[1]));
+            if !doc.tiles[&k].tile.objects.iter().any(&gone) {
+                continue;
+            }
+            self.history.touch_tile(doc, k);
+            if let Some(t) = doc.tiles.get_mut(&k) {
+                let was = t.tile.objects.len();
+                t.tile.objects.retain(|o| !gone(o));
+                n += was - t.tile.objects.len();
+                t.touch_content();
+            }
+        }
+        if n > 0 { self.history.commit() } else { self.history.cancel() }
+        n
+    }
+
     /// An entrance `wide` m across at the kerb nearest a click.
     pub fn driveway_at(&mut self, assets: &mut Assets, roots: &Roots, p: DVec2, wide: f64) -> bool {
         let Some(k) = self.kerb_near(assets, &mut Types::of(roots), p, 6.0, None) else {

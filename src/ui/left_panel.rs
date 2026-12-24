@@ -65,6 +65,46 @@ fn above_list<R>(ui: &mut egui::Ui, id: &str, add: impl FnOnce(&mut egui::Ui) ->
     }).inner
 }
 
+/// The least height left to a tool's options and to the list under them.
+const LEAST: f32 = 110.0;
+
+/// A tool's options over its list, however many they are: they scroll, with a bar that is
+/// always there to see, and a grip under them shares the height out between the two (dragged;
+/// a double click puts it back). Fewer than that, and the list has the rest.
+pub(super) fn options_above<R>(ui: &mut egui::Ui, id: &str, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    const GRIP: f32 = 12.0;
+    let key = egui::Id::new(("options share", id));
+    let (w, h) = (ui.available_width(), ui.available_height());
+    let (least, most) = (LEAST.min(h * 0.3), (h - LEAST - GRIP).max(h * 0.5));
+    let share = ui.data_mut(|d| d.get_persisted::<f32>(key)).unwrap_or(0.58);
+    let height = (h * share).clamp(least, most);
+    let out = ui.scope(|ui| {
+        ui.spacing_mut().scroll = egui::style::ScrollStyle::solid();
+        egui::ScrollArea::vertical().id_salt(id).max_width(w).max_height(height).auto_shrink([false, true]).show(ui, |ui| {
+            let inner = ui.available_width();
+            ui.set_max_width(inner);
+            ui.spacing_mut().slider_width = (inner - 150.0).clamp(50.0, 200.0);
+            add(ui)
+        })
+    }).inner;
+    // (all of them in sight without it: nothing to share out)
+    if out.content_size.y > least {
+        let (rect, grip) = ui.allocate_exact_size(Vec2::new(w, GRIP), Sense::click_and_drag());
+        let grip = grip.on_hover_cursor(egui::CursorIcon::ResizeVertical).on_hover_text(tr("Drag: more room for the options or for the list. Double click: as it was", "Drag: more room for the options or for the list. Double click: as it was"));
+        if grip.double_clicked() {
+            ui.data_mut(|d| d.remove::<f32>(key));
+        } else if grip.dragged() && h > 1.0 {
+            // (from where it is: the options may be shorter than their share)
+            let to = (out.inner_rect.height() + grip.drag_delta().y).clamp(least, most);
+            ui.data_mut(|d| d.insert_persisted(key, to / h));
+        }
+        let color = if grip.hovered() || grip.dragged() { pal().accent } else { pal().border };
+        ui.painter().hline(rect.x_range(), rect.center().y, Stroke::new(1.0, color));
+        ui.painter().rect_filled(egui::Rect::from_center_size(rect.center(), Vec2::new(36.0, 4.0)), CornerRadius::same(2), color);
+    }
+    out.inner
+}
+
 #[allow(clippy::too_many_arguments)]
 fn tool_body(
     ui: &mut egui::Ui,
@@ -374,6 +414,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
     });
     if logic.is_some() {
     } else if kind == Kind::Spline {
+        options_above(ui, "road options", |ui| {
         if ui.button(icons::labelled(Icon::Road, tr("Road types and junctions…", "Типы дорог и перекрёстки…"))).clicked() {
             actions.push(Action::RoadTypes);
         }
@@ -410,13 +451,15 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
             actions.push(Action::ComplexJunctions);
         }
         check(ui, &mut ed.inherit_type, tr("Go on with the type of the road I start from", "Продолжать типом дороги, от которой начинаю"));
+        crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
+        });
         let current = ed.road_type.as_deref().map(|r| lib.find(r).map(|a| a.name.clone()).unwrap_or_else(|| r.to_string()));
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr("Building with:", "Строится:")).color(pal().text_dim));
             ui.label(RichText::new(current.unwrap_or_else(|| tr("nothing chosen", "ничего не выбрано").to_string())).strong().color(pal().text_strong));
         });
-        crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
     } else {
+        options_above(ui, "object options", |ui| {
         check(ui, &mut ed.align_to_road, tr("Line up with the nearest road (Shift: put it freely)", "Выравнивать по ближайшей дороге (Shift: ставить свободно)"));
         if ed.align_to_road {
             ui.horizontal(|ui| {
@@ -430,6 +473,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         if ed.plant_brush {
             super::scatter_panel::plant_brush(ui, ed, lib);
         }
+        });
     }
     let selected = if logic == Some(LogicMode::Paths) { ed.path_type.clone() } else if kind == Kind::Spline { ed.road_type.clone() } else { ed.object_type.clone() };
     if logic.is_none() {

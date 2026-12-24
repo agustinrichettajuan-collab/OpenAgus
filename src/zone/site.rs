@@ -7,13 +7,14 @@ use std::collections::{HashMap, HashSet};
 
 use glam::{DVec2, DVec3};
 
+use super::align::{Piece, Street};
 use crate::assets::{Assets, ObjectModel, SplineModel};
 use crate::building_gen::poly;
 use crate::doc::{tile_origin, tile_size, Document};
 
 const CELL: f64 = 10.0;
 /// A thing standing lower than this is something laid on the ground, not a building.
-const LOW: f32 = 1.6;
+pub(super) const LOW: f32 = 1.6;
 /// How much of a footprint may have something standing on it already.
 const TAKEN: f64 = 0.10;
 /// The widest sidewalk a road's own profile is believed to have beside its lanes.
@@ -129,7 +130,7 @@ fn paved_span(m: &SplineModel) -> Option<(f64, f64)> {
     Some((-(x0 as f64).max(lo - SIDEWALK), (x1 as f64).min(hi + SIDEWALK)))
 }
 
-fn plan_of(pos: DVec3, rot: [f64; 3], p: glam::Vec3) -> DVec3 {
+pub(super) fn plan_of(pos: DVec3, rot: [f64; 3], p: glam::Vec3) -> DVec3 {
     crate::render::object_matrix(DVec3::ZERO, rot).transform_point3(p).as_dvec3() + pos
 }
 
@@ -153,6 +154,11 @@ impl Site {
 
     /// Read the map round a box (world). What is still being read is waited for.
     pub fn read(doc: &Document, assets: &mut Assets, lo: DVec2, hi: DVec2) -> Site {
+        Self::read_without(doc, assets, lo, hi, &HashSet::new())
+    }
+
+    /// The same as if these objects (by their id) were not there.
+    pub fn read_without(doc: &Document, assets: &mut Assets, lo: DVec2, hi: DVec2, left_out: &HashSet<i64>) -> Site {
         let mut s = Site::default();
         let started = std::time::Instant::now();
         while Site::unread(doc, assets, lo, hi) > 0 && started.elapsed().as_secs() < 60 {
@@ -175,7 +181,7 @@ impl Site {
                     s.add_road(Stretch { a: w[0], b: w[1], left, right });
                 }
             }
-            for o in t.tile.objects.iter() {
+            for o in t.tile.objects.iter().filter(|o| !left_out.contains(&o.id)) {
                 let at = org + DVec2::new(o.pos[0], o.pos[1]);
                 if !near(at, 150.0) {
                     continue;
@@ -256,6 +262,38 @@ impl Site {
         self.plates.holds(p) || self.roads_near(p, self.widest).any(|r| r.paved(p))
     }
 
+    pub fn on_junction(&self, p: DVec2) -> bool {
+        self.plates.holds(p)
+    }
+
+    /// The street a building (its middle at `c`) stands on, if its line is within `reach`: the
+    /// nearest, taking no account of those that run as `not` does.
+    pub fn street_of(&self, piece: &Piece, c: DVec2, reach: f64, not: Option<DVec2>) -> Option<Street> {
+        let round: Vec<DVec2> = piece.round().collect();
+        let far = round.iter().map(|p| p.distance(c)).fold(0.0, f64::max);
+        let mut seen: Vec<(f64, DVec2, DVec2, f64)> = Vec::new();
+        for r in self.roads_near(c, far + reach + self.widest) {
+            let d = (r.b - r.a).normalize_or_zero();
+            if d == DVec2::ZERO || not.is_some_and(|n| n.dot(d).abs() > 0.8) {
+                continue;
+            }
+            let side = if r.frame(c).0 >= 0.0 { 1.0 } else { -1.0 };
+            let edge = if side > 0.0 { r.right } else { r.left };
+            let gap = round.iter().map(|p| r.frame(*p)).filter(|f| (0.0..=1.0).contains(&f.1)).map(|f| f.0 * side - edge).fold(f64::MAX, f64::min);
+            if gap <= reach {
+                let away = DVec2::new(d.y, -d.x) * side;
+                seen.push((gap, d, away, away.dot(r.a) + edge));
+            }
+        }
+        let best = *seen.iter().min_by(|a, b| a.0.total_cmp(&b.0))?;
+        // (its way: that of all the stretches before the building, not of one of a few metres)
+        let along = seen.iter().filter(|s| s.0 < best.0 + 1.5 && s.2.dot(best.2) > 0.9).map(|s| s.1 * s.1.dot(best.1).signum()).sum::<DVec2>().normalize_or(best.1);
+        let away = if along.perp().dot(best.2) > 0.0 { along.perp() } else { -along.perp() };
+        // (the line through where that nearest one is met)
+        let line = round.iter().map(|p| away.dot(*p)).fold(f64::MAX, f64::min) - best.0;
+        Some(Street { along, away, line, gap: best.0 })
+    }
+
     /// Is something standing at `p`.
     pub fn taken(&self, p: DVec2) -> bool {
         self.solid.holds(p)
@@ -265,6 +303,11 @@ impl Site {
     fn share(rings: &[Vec<DVec2>], is: impl Fn(DVec2) -> bool) -> f64 {
         let s = samples(rings, 160);
         s.iter().filter(|p| is(**p)).count() as f64 / s.len().max(1) as f64
+    }
+
+    /// Whether something stands on more of a shape's ground than two walls sharing it take.
+    pub fn mostly_taken(&self, rings: &[Vec<DVec2>]) -> bool {
+        Self::share(rings, |p| self.taken(p)) > TAKEN
     }
 
     /// The shape as it can stand here: cut back from the streets it reaches into, or why it

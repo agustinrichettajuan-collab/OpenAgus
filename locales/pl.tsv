@@ -4491,6 +4491,11 @@ The download was cut short.	Pobieranie zostało przerwane.
 Concrete girders	Belki betonowe
 Thin slab with railings	Cienka płyta z barierkami
 Steel girders	Belki stalowe
+Concrete box	Betonowa skrzynka
+Steel lattice	Stalowa kratownica
+Brick	Cegła
+Bridges and tunnels	Mosty i tunele
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Drogi, które w OpenStreetMap biegną mostem, przechodzą nad innymi, a te w tunelu pod nimi, razem z podjazdami; droga pod mostem kolejowym schodzi pod tor. Wyłączone: wszystkie drogi leżą na ziemi, ze skrzyżowaniem tam, gdzie dwie się przecinają
 Bridge	Most
 The ramp needs {} m of road before the next junction	Podjazd potrzebuje {} m drogi przed następnym skrzyżowaniem
 Height of a road	Wysokość drogi

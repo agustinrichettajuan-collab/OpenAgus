@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.1 - 2026-12-24
+
+### Added
+- Roads from OpenStreetMap: those on a bridge pass over the others and those in a tunnel under them, with ramps, piers, walls and lamps; over a stream the bridge is level and the ground is cleared under it; a road under a short railway bridge dips below the track. Roads that meet on a ramp meet at one height. "Bridges and tunnels" in the OpenStreetMap window turns it off.
+- The map generator's raised and sunk streets get bridges, cuttings and tunnels.
+- Three more bridge styles: a concrete box with a handrail, steel lattice girders, brick.
+### Fixed
+- Joined junctions on bridges have parapets all round and are closed from below; the footways of every junction on a bridge are closed from below too.
+
 ## 0.6.0 - 2026-12-23
 
 ### Added

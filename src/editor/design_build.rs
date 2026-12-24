@@ -477,6 +477,7 @@ impl Editor {
         let mut laid_of: std::collections::HashMap<usize, Vec<(TileKey, i64)>> = Default::default();
         let zebras_of = |si: usize| -> Vec<DVec2> { d.zebras.iter().filter(|z| z.street == si).map(|z| z.at).collect() };
         let lifts = fair_lifts(d);
+        let mut off_ground = bridges::Lifted::default();
         for (i, st) in d.streets.iter().enumerate() {
             let Some((rel, half, spec)) = typ[i].clone() else { continue };
             let Some(doc) = self.doc.as_ref() else { break };
@@ -571,6 +572,17 @@ impl Editor {
                 rep.streets += 1;
                 rep.pieces += laid.len();
                 laid_of.entry(st.street).or_default().extend(laid.iter().copied());
+                // (where it leaves the ground: a bridge or a cutting there)
+                if !lift.is_empty() && let Some(doc) = self.doc.as_ref() {
+                    for (k, id) in &laid {
+                        let Some(s) = doc.spline(*k, *id) else { continue };
+                        let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
+                        let n = (s.length / 2.0).ceil().max(1.0) as usize;
+                        for p in (0..=n).map(|i| c.point_at(s.length * i as f64 / n as f64)) {
+                            if (p.z - doc.ground(p.truncate())).abs() > 0.3 { off_ground.push(p) }
+                        }
+                    }
+                }
                 if starts_here {
                     ends.insert((st.street, false), (laid[0].0, laid[0].1, false));
                 }
@@ -794,6 +806,7 @@ impl Editor {
 
         // 7. the footpaths
         self.lay_design_paths(assets, d, looks, &mut rep);
+        self.dress_lifted(assets, &off_ground);
         self.finish_step();
         rep
     }

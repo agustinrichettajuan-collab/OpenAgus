@@ -4491,6 +4491,11 @@ The download was cut short.	Unduhan terputus.
 Concrete girders	Gelagar beton
 Thin slab with railings	Pelat tipis berpagar
 Steel girders	Gelagar baja
+Concrete box	Kotak beton
+Steel lattice	Rangka baja
+Brick	Bata
+Bridges and tunnels	Jembatan dan terowongan
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Jalan yang di OpenStreetMap berada di jembatan melintas di atas jalan lain, dan yang di terowongan melintas di bawahnya, lengkap dengan tanjakannya; jalan di bawah jembatan kereta turun ke bawah rel. Mati: semua jalan berada di tanah, dengan persimpangan di tempat dua jalan berpotongan
 Bridge	Jembatan
 The ramp needs {} m of road before the next junction	Tanjakan butuh {} m jalan sebelum persimpangan berikutnya
 Height of a road	Ketinggian jalan

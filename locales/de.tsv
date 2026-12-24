@@ -4489,6 +4489,11 @@ The download was cut short.	Der Download wurde abgebrochen.
 Concrete girders	Betonträger
 Thin slab with railings	Dünne Platte mit Geländern
 Steel girders	Stahlträger
+Concrete box	Betonkasten
+Steel lattice	Stahlfachwerk
+Brick	Ziegel
+Bridges and tunnels	Brücken und Tunnel
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Straßen, die in OpenStreetMap auf einer Brücke liegen, führen über die anderen, die in einem Tunnel unter ihnen hindurch, samt Rampen; eine Straße unter einer Eisenbahnbrücke senkt sich unter das Gleis. Aus: Alle Straßen liegen auf dem Boden, mit einer Kreuzung, wo sich zwei schneiden
 Bridge	Brücke
 The ramp needs {} m of road before the next junction	Die Rampe braucht {} m Straße vor der nächsten Kreuzung
 Height of a road	Höhe einer Straße

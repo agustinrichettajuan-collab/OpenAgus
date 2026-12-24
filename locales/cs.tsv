@@ -4491,6 +4491,11 @@ The download was cut short.	Stahování se přerušilo.
 Concrete girders	Betonové nosníky
 Thin slab with railings	Tenká deska se zábradlím
 Steel girders	Ocelové nosníky
+Concrete box	Betonový komorový nosník
+Steel lattice	Ocelová příhrada
+Brick	Cihla
+Bridges and tunnels	Mosty a tunely
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Silnice, které mají v OpenStreetMap most, vedou nad ostatními a ty v tunelu pod nimi, i s rampami; silnice pod železničním mostem klesne pod kolej. Vypnuto: všechny silnice leží na zemi a kde se dvě kříží, je křižovatka
 Bridge	Most
 The ramp needs {} m of road before the next junction	Rampa potřebuje {} m silnice před další křižovatkou
 Height of a road	Výška silnice

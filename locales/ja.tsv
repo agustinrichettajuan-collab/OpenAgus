@@ -4491,6 +4491,11 @@ The download was cut short.	ダウンロードが途中で切れました。
 Concrete girders	コンクリート桁
 Thin slab with railings	手すり付きの薄い床版
 Steel girders	鋼桁
+Concrete box	コンクリート箱桁
+Steel lattice	鋼トラス
+Brick	れんが
+Bridges and tunnels	橋とトンネル
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	OpenStreetMapで橋の上にある道路はほかの道路の上を、トンネルの道路は下を、取付け坂とともに通ります。鉄道橋の下の道路は線路の下へ下がります。オフ：すべての道路が地面に置かれ、交わる所は交差点になります
 Bridge	橋
 The ramp needs {} m of road before the next junction	スロープには次の交差点までに {} m の道路が必要です
 Height of a road	道路の高さ

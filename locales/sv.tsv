@@ -4491,6 +4491,11 @@ The download was cut short.	Nedladdningen avbröts.
 Concrete girders	Betongbalkar
 Thin slab with railings	Tunn platta med räcken
 Steel girders	Stålbalkar
+Concrete box	Betonglåda
+Steel lattice	Stålfackverk
+Brick	Tegel
+Bridges and tunnels	Broar och tunnlar
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Vägar som ligger på en bro i OpenStreetMap går över de andra, och de i en tunnel under dem, med sina ramper; en väg under en järnvägsbro dyker under spåret. Av: alla vägar ligger på marken, med en korsning där två möts
 Bridge	Bro
 The ramp needs {} m of road before the next junction	Rampen behöver {} m väg före nästa korsning
 Height of a road	En vägs höjd

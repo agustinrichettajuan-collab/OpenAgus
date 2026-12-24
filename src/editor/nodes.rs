@@ -369,6 +369,14 @@ impl Editor {
                 }
             }
         }
+        // (a road put on a bridge since, or taken off it: its line through the junction as well)
+        for line in lines.iter_mut() {
+            let files: Vec<String> = line.arms.iter().flatten().filter_map(|a| doc.spline(a.key, a.id)).map(|s| s.file.clone()).collect();
+            let deck = |f: &str| crate::bridge::info(content, f).map(|i| i.style);
+            if let Some(f) = files.first() && files.iter().all(|g| deck(g) == deck(f)) && deck(f) != deck(&line.file) {
+                line.file = f.clone();
+            }
+        }
         let new = merged::make(doc, assets, content, asphalt.as_deref(), lines).map_err(|e| {
             log::warn!("junction: {e}");
             no_road()

@@ -488,7 +488,7 @@ impl App {
                     runs.push(Vec::new());
                 }
             }
-            let roads: Vec<crate::osm::Road> = runs.into_iter().filter(|r| r.len() >= 2).map(|r| crate::osm::Road { class: crate::osm::Class::Street, oneway: false, points: crate::osm::simplify(&r) }).collect();
+            let roads: Vec<crate::osm::Road> = runs.into_iter().filter(|r| r.len() >= 2).map(|r| crate::osm::Road::plain(crate::osm::Class::Street, false, crate::osm::simplify(&r))).collect();
             if roads.is_empty() {
                 self.ed.error(tr("The track does not run over the map's tiles", "Трек не проходит по тайлам карты"));
             } else {

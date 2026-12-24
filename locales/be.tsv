@@ -4491,6 +4491,11 @@ The download was cut short.	Спампоўванне перарвалася.
 Concrete girders	Бетонныя бэлькі
 Thin slab with railings	Тонкая пліта з парэнчамі
 Steel girders	Сталёвыя бэлькі
+Concrete box	Бетонная каробка
+Steel lattice	Стальныя фермы
+Brick	Цэгла
+Bridges and tunnels	Масты і тунэлі
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Дарогі, якія ў OpenStreetMap ідуць па мосце, праходзяць над іншымі, а тыя, што ў тунэлі, — пад імі, разам са з'ездамі; дарога пад чыгуначным мостам апускаецца пад пуць. Выключана: усе дарогі ляжаць на зямлі, са скрыжаваннем на кожным перасячэнні
 Bridge	Мост
 The ramp needs {} m of road before the next junction	Для пад'ёму трэба {} м дарогі да наступнага скрыжавання
 Height of a road	Вышыня дарогі

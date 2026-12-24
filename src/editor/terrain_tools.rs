@@ -345,6 +345,33 @@ pub(super) fn embank_ground_under(doc: &mut Document, curves: &[omsi_geometry::S
     }
 }
 
+/// The ground under bridges (each piece of one, how wide it is to a side) no higher than `room`
+/// under the road on them, but for the banks they land on.
+pub(super) fn clear_ground_under(doc: &mut Document, decks: &[(omsi_geometry::SplineCurve, f64)], room: f64) {
+    let (cell, n) = grid();
+    let ends: Vec<DVec2> = decks.iter().flat_map(|d| [d.0.point_at(0.0).truncate(), d.0.end_point().truncate()]).collect();
+    let banks: Vec<DVec2> = ends.iter().enumerate().filter(|(i, p)| !ends.iter().enumerate().any(|(j, q)| j != *i && (*q - **p).length() < 0.5)).map(|e| *e.1).collect();
+    let mut dummy = History::default();
+    for (c, half) in decks {
+        let steps = (c.length / 2.0).ceil().max(1.0) as usize;
+        let line = terrain_shape::Line::new((0..=steps).map(|i| { let q = c.point_at(c.length * i as f64 / steps as f64); (q.truncate(), q.z - room) }).collect());
+        let reach = half + 1.0;
+        let (lo, hi) = line.bounds(reach);
+        for gy in (lo.y / cell).floor() as i64..=(hi.y / cell).ceil() as i64 {
+            for gx in (lo.x / cell).floor() as i64..=(hi.x / cell).ceil() as i64 {
+                let q = DVec2::new(gx as f64, gy as f64) * cell;
+                let Some((_, z)) = line.nearest(q, reach) else { continue };
+                if banks.iter().any(|b| (*b - q).length() < half + 4.0) {
+                    continue;
+                }
+                if world_sample(doc, gx, gy, n).is_some_and(|old| old as f64 > z) {
+                    set_world_sample(doc, &mut dummy, gx, gy, n, z as f32);
+                }
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

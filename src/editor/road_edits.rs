@@ -1036,6 +1036,7 @@ impl Editor {
         let was = self.road_type.clone();
         let (mut built, mut junctions, mut switches, mut joined_plates) = (0, 0, 0, 0);
         let mut ends_made: Vec<Option<(TileKey, i64, bool)>> = Vec::new();
+        let mut lifted = bridges::Lifted::default();
         for r in list {
             let Some(rel) = types.iter().find(|t| t.0 == r.class).map(|t| t.1.clone()) else { continue };
             let track = r.class.is_track();
@@ -1062,11 +1063,18 @@ impl Editor {
             let (p0, p1) = (segs[0].start, segs.last().unwrap().end());
             // (a track may meet another's middle only where a switch is made)
             let mid_ok = |a: &Anchor| !track || a.mid.is_none() || self.auto_switches;
+            // (how far over or under the ground OpenStreetMap has it; not what lies on another
+            // level where it ends)
+            let rises: &[crate::osm_heights::Rise] = if track || !self.osm_bridges { &[] } else { &r.rises };
+            let (o0, o1) = (rises.first().map_or(0.0, |x| x.up), rises.last().map_or(0.0, |x| x.up));
+            let (g0, g1) = self.doc.as_ref().map(|d| (d.ground(p0), d.ground(p1))).unwrap_or_default();
+            let level0 = |z: f64| !self.osm_bridges || (z - g0 - o0).abs() < 2.5;
+            let level1 = |z: f64| !self.osm_bridges || (z - g1 - o1).abs() < 2.5;
             // an end in a junction plate already there: run to its centre, an arm of it
-            let plate0 = if track || !self.auto_junctions { None } else { self.plate_at(assets, p0) };
-            let plate1 = if track || !self.auto_junctions { None } else { self.plate_at(assets, p1) };
-            let a0 = if plate0.is_some() { None } else { self.snap_anchor(assets, p0, 3.0).map(|a| a.0).filter(mid_ok) };
-            let a1 = if plate1.is_some() { None } else { self.snap_anchor(assets, p1, 3.0).map(|a| a.0).filter(|a| a.spline.map(|s| Some(s) != a0.and_then(|b| b.spline)).unwrap_or(true)).filter(mid_ok) };
+            let plate0 = if track || !self.auto_junctions { None } else { self.plate_at(assets, p0) }.filter(|p| level0(p.1.z));
+            let plate1 = if track || !self.auto_junctions { None } else { self.plate_at(assets, p1) }.filter(|p| level1(p.1.z));
+            let a0 = if plate0.is_some() { None } else { self.snap_anchor(assets, p0, 3.0).map(|a| a.0).filter(mid_ok).filter(|a| level0(a.pos.z)) };
+            let a1 = if plate1.is_some() { None } else { self.snap_anchor(assets, p1, 3.0).map(|a| a.0).filter(|a| level1(a.pos.z)).filter(|a| a.spline.map(|s| Some(s) != a0.and_then(|b| b.spline)).unwrap_or(true)).filter(mid_ok) };
             if let Some(p) = plate0 {
                 if let Some(sg) = roads::straight(p.1.truncate(), p0) {
                     segs.insert(0, sg);
@@ -1171,13 +1179,15 @@ impl Editor {
             let Some(doc) = self.doc.as_ref() else { break };
             let q0 = segs[0].start;
             let q1 = segs.last().unwrap().end();
-            let z0 = start_heel.map(|h| h.pos.z).or(plate0.map(|p| p.1.z)).or(a0.map(|a| a.pos.z)).unwrap_or_else(|| doc.ground(q0));
-            let z1 = end_heel.map(|h| h.pos.z).or(plate1.map(|p| p.1.z)).or(a1.map(|a| a.pos.z)).unwrap_or_else(|| if auto_terrain { doc.ground(q1) } else { z0 });
+            let z0 = start_heel.map(|h| h.pos.z).or(plate0.map(|p| p.1.z)).or(a0.map(|a| a.pos.z)).unwrap_or_else(|| doc.ground(q0) + o0);
+            let z1 = end_heel.map(|h| h.pos.z).or(plate1.map(|p| p.1.z)).or(a1.map(|a| a.pos.z)).unwrap_or_else(|| if auto_terrain { doc.ground(q1) + o1 } else { z0 });
             if segs.iter().any(|s| !doc.tiles.contains_key(&tile_of(s.start)) || !doc.tiles.contains_key(&tile_of(s.end()))) {
                 continue;
             }
-            let pieces = roads::split(&segs, 50.0);
-            let Some(made) = self.lay_road(assets, &rel, &pieces, z0, z1, start_link, end_link, half) else { continue };
+            // (cut shorter where it goes up and down)
+            let pieces = roads::split(&segs, if rises.is_empty() { 50.0 } else { 18.0 });
+            let given = (!rises.is_empty()).then(|| bridges::risen_profile(doc, &pieces, rises, (z0 - o0, z1 - o1), &mut lifted));
+            let Some(made) = self.lay_road_with(assets, &rel, &pieces, z0, z1, start_link, end_link, half, given) else { continue };
             built += 1;
             ends_made.push(made.first().map(|m| (m.0, m.1, false)));
             ends_made.push(made.last().map(|m| (m.0, m.1, true)));
@@ -1221,6 +1231,7 @@ impl Editor {
             log::info!("osm: {switches} switches, {joined_plates} roads joined to junctions there before");
         }
         self.road_type = was;
+        self.dress_lifted(assets, &lifted);
         self.finish_step();
         log::info!("osm: {built} of {} roads built, {junctions} junctions", list.len());
         (built, junctions)
@@ -1259,11 +1270,11 @@ impl Editor {
         };
         let Some(doc) = self.doc.as_ref() else { return 0 };
         let all = free(doc, assets);
-        let seeds: Vec<DVec2> = ends.iter().filter_map(|(k, id, at_end)| all.iter().find(|e| e.0 == *k && e.1 == *id && e.2 == *at_end).map(|e| e.3.truncate())).collect();
+        let seeds: Vec<DVec3> = ends.iter().filter_map(|(k, id, at_end)| all.iter().find(|e| e.0 == *k && e.1 == *id && e.2 == *at_end).map(|e| e.3)).collect();
         let mut used = vec![false; all.len()];
         let mut clusters: Vec<Vec<usize>> = Vec::new();
         for s in seeds {
-            let near: Vec<usize> = (0..all.len()).filter(|&i| !used[i] && (all[i].3.truncate() - s).length() < 3.0).collect();
+            let near: Vec<usize> = (0..all.len()).filter(|&i| !used[i] && (all[i].3.truncate() - s.truncate()).length() < 3.0 && (all[i].3.z - s.z).abs() < 2.5).collect();
             if near.len() < 2 {
                 continue;
             }
@@ -1277,7 +1288,7 @@ impl Editor {
             let headings: Vec<f64> = c.iter().map(|&i| all[i].4).collect();
             let sharpest = headings.iter().enumerate().flat_map(|(i, a)| headings.iter().skip(i + 1).map(move |b| (roads::norm_deg(a - b + 180.0) - 180.0).abs())).fold(180.0f64, f64::min);
             let centre = c.iter().map(|&i| all[i].3).sum::<DVec3>() / c.len() as f64;
-            if self.plate_at(assets, centre.truncate()).is_some() {
+            if self.plate_at(assets, centre.truncate()).is_some_and(|p| (p.1.z - centre.z).abs() < 2.5) {
                 continue;
             }
             let halves: Vec<f64> = c.iter().map(|&i| all[i].5).collect();

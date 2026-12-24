@@ -38,6 +38,12 @@ pub enum Style {
     Slab,
     /// Steel girders standing up on both sides of the road: an old railway town's.
     Steel,
+    /// A box of concrete under low walls with a handrail: a ring road's flyover.
+    Box,
+    /// Lattice girders as high as a bus on both sides: an old river bridge.
+    Truss,
+    /// Brick walls with a stone coping, on brick piers.
+    Brick,
     /// No bridge: the road in a cutting between walls, open above.
     Trench,
     /// No bridge: the road in a tunnel.
@@ -50,8 +56,8 @@ pub const CEILING: f64 = 5.4;
 pub const SLAB: f64 = 0.6;
 
 impl Style {
-    pub const ALL: [Style; 3] = [Style::Beams, Style::Slab, Style::Steel];
-    const EVERY: [Style; 5] = [Style::Beams, Style::Slab, Style::Steel, Style::Trench, Style::Tunnel];
+    pub const ALL: [Style; 6] = [Style::Beams, Style::Slab, Style::Box, Style::Steel, Style::Truss, Style::Brick];
+    const EVERY: [Style; 8] = [Style::Beams, Style::Slab, Style::Box, Style::Steel, Style::Truss, Style::Brick, Style::Trench, Style::Tunnel];
 
     /// A bridge, not a road under the ground.
     pub fn is_bridge(self) -> bool {
@@ -63,6 +69,9 @@ impl Style {
             Style::Beams => tr("Concrete girders", "Бетонные балки"),
             Style::Slab => tr("Thin slab with railings", "Тонкая плита с перилами"),
             Style::Steel => tr("Steel girders", "Стальные балки"),
+            Style::Box => tr("Concrete box", "Бетонная коробка"),
+            Style::Truss => tr("Steel lattice", "Стальные фермы"),
+            Style::Brick => tr("Brick", "Кирпич"),
             Style::Trench => tr("Cutting with walls", "Выемка со стенами"),
             Style::Tunnel => tr("Tunnel", "Тоннель"),
         }
@@ -73,6 +82,9 @@ impl Style {
             Style::Beams => "beams",
             Style::Slab => "slab",
             Style::Steel => "steel",
+            Style::Box => "box",
+            Style::Truss => "truss",
+            Style::Brick => "brick",
             Style::Trench => "cutting",
             Style::Tunnel => "tunnel",
         }
@@ -87,7 +99,9 @@ impl Style {
         match self {
             Style::Beams => 1.55,
             Style::Slab => 0.6,
-            Style::Steel => 0.95,
+            Style::Steel | Style::Truss => 0.95,
+            Style::Box => 1.6,
+            Style::Brick => 0.9,
             Style::Trench | Style::Tunnel => 0.3,
         }
     }
@@ -97,14 +111,16 @@ impl Style {
         match self {
             Style::Beams => 0.55,
             Style::Slab => 0.6,
-            Style::Steel => 0.5,
+            Style::Steel | Style::Truss => 0.5,
+            Style::Box => 0.4,
+            Style::Brick => 0.9,
             Style::Trench | Style::Tunnel => 0.3,
         }
     }
 
     /// The picture its underside has.
     pub fn underside(self, content: &Path) -> PathBuf {
-        content.join("Splines").join("openMapper").join("texture").join(format!("{PICTURE}{}.png", if self == Style::Steel { "plate" } else { "concrete" }))
+        content.join("Splines").join("openMapper").join("texture").join(format!("{PICTURE}{}.png", if matches!(self, Style::Steel | Style::Truss) { "plate" } else { "concrete" }))
     }
 
     /// How far the deck reaches out past the road on each side.
@@ -112,7 +128,7 @@ impl Style {
         match self {
             Style::Beams => 0.3,
             Style::Slab => 0.18,
-            Style::Steel => 0.4,
+            Style::Steel | Style::Truss | Style::Box | Style::Brick => 0.4,
             Style::Trench | Style::Tunnel => 0.25,
         }
     }
@@ -182,7 +198,7 @@ fn add_deck(s: &mut Sli, style: Style) -> anyhow::Result<()> {
             return n.1;
         }
         let mut t = Texture::new(&format!("{PICTURE}{name}.png"));
-        if name == "rail" {
+        if matches!(name, "rail" | "lattice" | "handrail") {
             t.alpha = Some(1);
         }
         s.textures.push(El::new(t));
@@ -241,6 +257,51 @@ fn add_deck(s: &mut Sli, style: Style) -> anyhow::Result<()> {
             face(s, "plate", 2.0, &[(lo - b, hl + top), (lo, hl + top)]);
             face(s, "plate", 2.0, &[(hi, hr + top), (hi + b, hr + top)]);
             face(s, "plate", 2.0, &[(hi + b, bottom), (hi - 0.1, bottom), (hi - 0.1, slab), (lo + 0.1, slab), (lo + 0.1, bottom), (lo - b, bottom)]);
+        }
+        Style::Box => {
+            let slab = road - 0.4;
+            // low walls that slope in to the road, a handrail on them
+            let top = 0.78;
+            face(s, "concrete", 4.0, &[(lo - b, slab), (lo - b, hl + top), (lo - 0.18, hl + top), (lo - 0.1, hl + 0.3), (lo, hl)]);
+            face(s, "concrete", 4.0, &[(hi, hr), (hi + 0.1, hr + 0.3), (hi + 0.18, hr + top), (hi + b, hr + top), (hi + b, slab)]);
+            // the box: narrower than the deck, narrower still at its foot
+            let c = ((hi - lo) * 0.2).max(0.3);
+            face(s, "concrete", 4.0, &[(hi + b, slab), (hi - c, slab - 0.25), (hi - c - 0.5, bottom), (lo + c + 0.5, bottom), (lo + c, slab - 0.25), (lo - b, slab)]);
+            let t = tex(s, "handrail");
+            for (x, h) in [(lo - 0.28, hl + top), (hi + 0.28, hr + top)] {
+                let (a, c) = (Pnt { x, h, u: 0.0, v: 0.5 }, Pnt { x, h: h + 0.45, u: 1.0, v: 0.5 });
+                s.profiles.push(El::new(Profile { tex: t, pts: vec![a, c] }));
+                s.profiles.push(El::new(Profile { tex: t, pts: vec![c, a] }));
+            }
+        }
+        Style::Truss => {
+            let slab = road - 0.5;
+            const HIGH: f64 = 4.6;
+            for (out, inn, h) in [(lo - b, lo, hl), (hi, hi + b, hr)] {
+                // the chords, above and below, and the lattice between them
+                for (a, z) in [(bottom, h + 0.35), (h + HIGH, h + HIGH + 0.4)] {
+                    face(s, "plate", 2.0, &[(out, a), (out, z), (inn, z), (inn, a)]);
+                }
+                face(s, "plate", 2.0, &[(inn, h + HIGH), (out, h + HIGH)]);
+            }
+            face(s, "plate", 2.0, &[(hi + b, bottom), (hi - 0.1, bottom), (hi - 0.1, slab), (lo + 0.1, slab), (lo + 0.1, bottom), (lo - b, bottom)]);
+            for (out, inn, h) in [(lo - b, lo, hl), (hi, hi + b, hr)] {
+                let t = tex(s, "lattice");
+                let x = (out + inn) * 0.5;
+                let (p, q) = (Pnt { x, h: h + 0.3, u: 0.0, v: 1.0 / 4.0 }, Pnt { x, h: h + HIGH + 0.05, u: 1.0, v: 1.0 / 4.0 });
+                s.profiles.push(El::new(Profile { tex: t, pts: vec![p, q] }));
+                s.profiles.push(El::new(Profile { tex: t, pts: vec![q, p] }));
+            }
+        }
+        Style::Brick => {
+            let top = 1.0;
+            for (x0, x1, h) in [(lo - b, lo, hl), (hi, hi + b, hr)] {
+                face(s, "brick", 2.0, &[(x0, if x0 < lo { bottom } else { h }), (x0, h + top)]);
+                face(s, "brick", 2.0, &[(x1, h + top), (x1, if x0 < lo { h } else { bottom })]);
+                // (the coping, a little wider than the wall)
+                face(s, "concrete", 4.0, &[(x0, h + top), (x0 - 0.05, h + top), (x0 - 0.05, h + top + 0.12), (x1 + 0.05, h + top + 0.12), (x1 + 0.05, h + top), (x1, h + top)]);
+            }
+            face(s, "concrete", 4.0, &[(hi + b, bottom), (lo - b, bottom)]);
         }
         Style::Trench | Style::Tunnel => {
             // a gutter each side, down to the foot of the wall
@@ -475,6 +536,14 @@ impl Support {
     /// Where its columns stand across the road (m from the deck's middle), and how thick.
     pub fn columns(&self) -> (Vec<f64>, f64) {
         let w = self.wide as f64 / 10.0;
+        if self.style == Style::Brick {
+            // (a wall right across)
+            let n = ((w - 1.4) / 1.3).ceil().max(1.0) as usize;
+            return ((0..=n).map(|i| (w - 1.4) * (i as f64 / n as f64 - 0.5)).collect(), 0.7);
+        }
+        if self.style == Style::Box && w < 14.0 {
+            return (vec![0.0], 0.8);
+        }
         let r = if self.style == Style::Slab { 0.35 } else { 0.5 };
         let v = if w < 7.0 { vec![0.0] } else if w < 20.0 { vec![-w * 0.27, w * 0.27] } else { vec![-w * 0.34, 0.0, w * 0.34] };
         (v, r)
@@ -501,8 +570,16 @@ impl Support {
             // the beam under the deck, and its columns
             let (cols, r) = self.columns();
             let (cap, reach) = if self.style == Style::Slab { (0.5, half - 0.3) } else { (0.9, half - 0.5) };
-            block(&mut m, Vec3::new(-reach, -0.6, under - cap), Vec3::new(reach, 0.6, under));
-            for x in cols {
+            let walled = self.style == Style::Brick;
+            if walled {
+                // (a wall of brick, a stone band under the deck)
+                block(&mut m, Vec3::new(-half, -0.7, -DOWN), Vec3::new(half, 0.7, under - 0.35));
+            } else {
+                // (a box stands on a narrow head: its foot is no wider)
+                let reach = if self.style == Style::Box { (half * 0.6 - 0.7).max(0.9) } else { reach };
+                block(&mut m, Vec3::new(-reach, -0.6, under - cap), Vec3::new(reach, 0.6, under));
+            }
+            for x in if walled { Vec::new() } else { cols } {
                 let on = |i: usize, z: f32| { let a = i as f32 / 12.0 * std::f32::consts::TAU; Vec3::new(x as f32 + a.cos() * r as f32, a.sin() * r as f32, z) };
                 let round = std::f32::consts::TAU * r as f32;
                 for i in 0..12 {
@@ -513,9 +590,20 @@ impl Support {
                 }
             }
         }
-        let material = Material { name: "Concrete".into(), color: [1.0; 4], texture: Some(format!("{PICTURE}concrete.png")), specular: [0.02; 3], ..Default::default() };
+        let picture = if self.style == Style::Brick { "brick_wall" } else { "concrete" };
+        let material = Material { name: "Concrete".into(), color: [1.0; 4], texture: Some(format!("{PICTURE}{picture}.png")), specular: [0.02; 3], ..Default::default() };
+        let stone = Material { name: "Stone".into(), texture: Some(format!("{PICTURE}concrete.png")), ..material.clone() };
+        let mut parts = vec![Part::new("Body", m)];
+        let mut materials = vec![material];
+        if self.style == Style::Brick && !self.end {
+            let mut b = Mesh::default();
+            block(&mut b, Vec3::new(-half - 0.06, -0.78, under - 0.36), Vec3::new(half + 0.06, 0.78, under));
+            for f in &mut b.faces { f.material = 1 }
+            parts.push(Part::new("Band", b));
+            materials.push(stone);
+        }
         let name = format!("{} {:.1} m", if self.end { "Bridge abutment" } else { "Bridge pier" }, self.wide as f32 / 10.0);
-        Source { name, model: Model { parts: vec![Part::new("Body", m)], materials: vec![material] }, abs_height: true, collision: true, ..Default::default() }
+        Source { name, model: Model { parts, materials }, abs_height: true, collision: true, ..Default::default() }
     }
 }
 
@@ -523,7 +611,7 @@ impl Support {
 
 /// The bridges' pictures, in `dir`, those not there yet.
 fn pictures(dir: &Path) -> anyhow::Result<()> {
-    for (name, make) in [("concrete", concrete as fn() -> image::RgbaImage), ("steel", || steel(true)), ("plate", || steel(false)), ("rail", rail), ("tiles", tiles), ("ceiling", ceiling), ("lamp", lit)] {
+    for (name, make) in [("concrete", concrete as fn() -> image::RgbaImage), ("steel", || steel(true)), ("plate", || steel(false)), ("rail", rail), ("handrail", handrail), ("lattice", lattice), ("brick", || bricks(true)), ("brick_wall", || bricks(false)), ("tiles", tiles), ("ceiling", ceiling), ("lamp", lit)] {
         let p = dir.join(format!("{PICTURE}{name}.png"));
         if !p.is_file() {
             make().save(&p)?;
@@ -607,6 +695,58 @@ fn ceiling() -> image::RgbaImage {
         let c = 0.40 + (soft(fx, fy, 128.0) - 0.5) * 0.12 + (soft(fx, fy, 32.0) - 0.5) * 0.06 + (noise(x as i32, y as i32) - 0.5) * 0.04 - if y < 4 { 0.14 } else { 0.0 };
         let p = |k: f32| ((c * k).clamp(0.0, 1.0) * 255.0) as u8;
         image::Rgba([p(1.0), p(0.98), p(0.94), 255])
+    })
+}
+
+/// Bricks in courses: `along`, down the picture (a road type's strips, 2 m to it); else across it
+/// (4 m to it, as a block's faces are laid).
+fn bricks(along: bool) -> image::RgbaImage {
+    image::RgbaImage::from_fn(512, 512, |x, y| {
+        // (across the courses, along them; in metres)
+        let m = if along { 2.0 } else { 4.0 } / 512.0;
+        let (a, l) = if along { (x, y) } else { (511 - y, x) };
+        let (up, run) = (a as f32 * m, l as f32 * m);
+        let (tall, long) = (2.0 / 24.0, 0.25);
+        let row = (up / tall) as i32;
+        let at = run + if row % 2 == 0 { 0.0 } else { long * 0.5 };
+        let (n, joint) = (((at / long) as i32).rem_euclid((if along { 2.0 } else { 4.0f32 } / long) as i32), up % tall < 0.012 || at % long < 0.012);
+        let dirt = (soft(x as f32, y as f32, 128.0) - 0.5) * 0.16 + (noise(x as i32, y as i32) - 0.5) * 0.06;
+        let own = (noise(n * 7 + 3, row * 13 + 5) - 0.5) * 0.22;
+        let c = if joint { [0.60, 0.57, 0.52] } else { [0.56 + own, 0.31 + own * 0.6, 0.24 + own * 0.45] };
+        image::Rgba([0, 1, 2, 3].map(|k| if k == 3 { 255 } else { ((c[k] + dirt).clamp(0.0, 1.0) * 255.0) as u8 }))
+    })
+}
+
+/// The lattice of a high girder: posts every 4 m and a cross between them, of riveted bars.
+/// Across the picture: from the lower chord up (4.35 m); down it: 4 m along the road.
+fn lattice() -> image::RgbaImage {
+    image::RgbaImage::from_fn(512, 512, |x, y| {
+        let (u, v) = (x as f32 / 512.0, y as f32 / 512.0);
+        let post = !(0.035..=0.965).contains(&v);
+        let (d1, d2) = ((u - v).abs(), (u + v - 1.0).abs());
+        let bar = |d: f32| d < 0.045;
+        // (plates where the bars meet)
+        let plate = (u - 0.5).abs() + (v - 0.5).abs() < 0.10 || (!(0.09..=0.91).contains(&u) && !(0.12..=0.88).contains(&v));
+        let on = post || plate || bar(d1) || bar(d2);
+        let edge = |d: f32| if d > 0.036 { 0.75 } else { 1.0 };
+        let mut k = 1.0 + (soft(x as f32, y as f32, 64.0) - 0.5) * 0.2 + (noise(x as i32, y as i32) - 0.5) * 0.06;
+        if !post && !plate { k *= if bar(d1) { edge(d1) } else { edge(d2) } }
+        if (post || plate) && x % 24 < 5 && y % 24 < 5 { k *= 1.2 }
+        let p = |c: f32| ((c * k).clamp(0.0, 1.0) * 255.0) as u8;
+        image::Rgba([p(0.33), p(0.41), p(0.38), if on { 255 } else { 0 }])
+    })
+}
+
+/// A handrail on a low wall: a post every two metres, two tubes. Across the picture: from its
+/// foot up (0.45 m); down it: 2 m along the road.
+fn handrail() -> image::RgbaImage {
+    image::RgbaImage::from_fn(128, 512, |x, y| {
+        let (up, along) = (x as f32 / 128.0 * 0.45, y as f32 / 512.0 * 2.0);
+        let tube = [0.21f32, 0.41].iter().map(|c| (up - c).abs() / 0.035).fold(f32::MAX, f32::min);
+        let post = along < 0.08;
+        let c = if tube < 1.0 { 0.72 - tube * 0.22 } else { 0.5 };
+        let p = |k: f32| ((c * k).clamp(0.0, 1.0) * 255.0) as u8;
+        image::Rgba([p(0.97), p(1.0), p(1.0), if tube < 1.0 || post { 255 } else { 0 }])
     })
 }
 

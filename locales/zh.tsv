@@ -4487,6 +4487,11 @@ The download was cut short.	下载中途中断。
 Concrete girders	混凝土梁
 Thin slab with railings	带栏杆的薄桥板
 Steel girders	钢梁
+Concrete box	混凝土箱梁
+Steel lattice	钢桁架
+Brick	砖
+Bridges and tunnels	桥梁和隧道
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	在 OpenStreetMap 中位于桥上的道路会从其他道路上方通过，隧道中的道路则从下方通过，并带有坡道；铁路桥下的道路会降到轨道下面。关闭：所有道路都在地面，两路相交处设路口
 Bridge	桥
 The ramp needs {} m of road before the next junction	坡道在下一个路口之前需要 {} 米道路
 Height of a road	道路高度

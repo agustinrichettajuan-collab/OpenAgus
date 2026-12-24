@@ -4491,6 +4491,11 @@ The download was cut short.	डाउनलोड बीच में रुक 
 Concrete girders	कंक्रीट की बीम
 Thin slab with railings	रेलिंग वाली पतली स्लैब
 Steel girders	स्टील की बीम
+Concrete box	कंक्रीट बॉक्स
+Steel lattice	इस्पात की जाली
+Brick	ईंट
+Bridges and tunnels	पुल और सुरंगें
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	OpenStreetMap में जो सड़कें पुल पर हैं वे दूसरी सड़कों के ऊपर से जाती हैं, और जो सुरंग में हैं वे उनके नीचे से, अपने रैंप के साथ; रेलवे पुल के नीचे की सड़क पटरी के नीचे उतरती है। बंद: सभी सड़कें ज़मीन पर रहती हैं और जहाँ दो मिलती हैं वहाँ चौराहा बनता है
 Bridge	पुल
 The ramp needs {} m of road before the next junction	ढलान को अगले जंक्शन से पहले {} m सड़क चाहिए
 Height of a road	सड़क की ऊँचाई

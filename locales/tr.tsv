@@ -4491,6 +4491,11 @@ The download was cut short.	İndirme yarıda kesildi.
 Concrete girders	Beton kirişler
 Thin slab with railings	Korkuluklu ince döşeme
 Steel girders	Çelik kirişler
+Concrete box	Beton kutu kiriş
+Steel lattice	Çelik kafes kiriş
+Brick	Tuğla
+Bridges and tunnels	Köprüler ve tüneller
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	OpenStreetMap'te köprüde olan yollar diğerlerinin üstünden, tünelde olanlar altından, rampalarıyla birlikte geçer; demiryolu köprüsünün altındaki yol rayın altına iner. Kapalı: bütün yollar yerdedir, ikisinin kesiştiği yerde kavşak olur
 Bridge	Köprü
 The ramp needs {} m of road before the next junction	Rampa için sonraki kavşaktan önce {} m yol gerekir
 Height of a road	Bir yolun yüksekliği

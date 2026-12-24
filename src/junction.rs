@@ -2238,6 +2238,24 @@ pub fn reach(doc: &Document, assets: &mut Assets, centre: DVec3, arms: &[Arm]) -
         .fold(0.0, f64::max)
 }
 
+/// The underside of a plate all of whose roads are on bridges (`files`, their road types).
+fn close_under(mesh: &mut Mesh, content: &Path, files: &[String]) {
+    let styles: Option<Vec<crate::bridge::Style>> = files.iter().map(|f| crate::bridge::info(content, f).map(|i| i.style).filter(|s| s.is_bridge())).collect();
+    let Some(&under) = styles.as_ref().and_then(|s| s.first()) else { return };
+    // (the roadway and the footways, not the parapets' tops)
+    let deck = |m: usize| mesh.textures[m].as_ref().and_then(|p| p.file_name()).is_some_and(|n| n.to_string_lossy().starts_with("om_bridge_"));
+    let top: Vec<(bool, [DVec3; 3])> = mesh.tris.iter().filter(|t| !deck(t.1)).map(|t| (t.1 == 0, t.0.map(|i| mesh.verts[i]))).filter(|v| v.1[0].1[2] > 0.7).map(|v| (v.0, v.1.map(|v| DVec3::from(v.0)))).collect();
+    // (level underneath: the footways' by a kerb's height more)
+    let mean = |road: bool| { let v: Vec<f64> = top.iter().filter(|t| t.0 == road).map(|t| t.1[0].z).collect(); v.iter().sum::<f64>() / v.len().max(1) as f64 };
+    let kerb = (mean(false) - mean(true)).clamp(0.0, 0.25);
+    let mat = mesh.material(Some(under.underside(content)));
+    for (road, [a, b, c]) in top {
+        let down = DVec3::Z * (under.slab() + if road { 0.0 } else { kerb });
+        let uv = |p: DVec3| [p.x / 4.0, p.y / 4.0];
+        mesh.tri([a - down, c - down, b - down], [uv(a), uv(c), uv(b)], -DVec3::Z, mat);
+    }
+}
+
 /// The same with lights, crossings and ways chosen by hand as `opts` says.
 pub fn make_with(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Option<&Path>, centre: DVec3, arms: &[Arm], opts: &Options) -> anyhow::Result<i64> {
     make_with_surface(doc, assets, content, asphalt, centre, arms, opts, None)
@@ -2356,14 +2374,7 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
         turn_lane::add_mesh(&mut mesh, a, period, along);
     }
     // (all its roads on bridges: closed underneath as they are)
-    if !files.is_empty() && let Some(under) = files.iter().map(|f| crate::bridge::info(content, f).map(|i| i.style).filter(|s| s.is_bridge())).collect::<Option<Vec<_>>>() {
-        let mat = mesh.material(Some(under[0].underside(content)));
-        for [a, b, c] in mesh.roadway.clone() {
-            let down = DVec3::Z * under[0].slab();
-            let uv = |p: DVec3| [p.x / 4.0, p.y / 4.0];
-            mesh.tri([a - down, c - down, b - down], [uv(a), uv(c), uv(b)], -DVec3::Z, mat);
-        }
-    }
+    close_under(&mut mesh, content, &files);
     if let Some(m) = &strip {
         m.lay(&mut mesh, &m.gaps(|n| opts.crossing_at(plate.arms[n].out)));
     }

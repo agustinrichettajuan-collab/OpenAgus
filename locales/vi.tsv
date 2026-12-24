@@ -4491,6 +4491,11 @@ The download was cut short.	Tải xuống bị ngắt giữa chừng.
 Concrete girders	Dầm bê tông
 Thin slab with railings	Bản mỏng có lan can
 Steel girders	Dầm thép
+Concrete box	Dầm hộp bê tông
+Steel lattice	Giàn thép
+Brick	Gạch
+Bridges and tunnels	Cầu và hầm
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Đường nằm trên cầu trong OpenStreetMap đi phía trên các đường khác, đường trong hầm đi phía dưới, kèm theo dốc dẫn; đường dưới cầu đường sắt hạ xuống dưới đường ray. Tắt: mọi con đường nằm trên mặt đất, có nút giao ở nơi hai đường cắt nhau
 Bridge	Cầu
 The ramp needs {} m of road before the next junction	Dốc cần {} m đường trước nút giao kế tiếp
 Height of a road	Độ cao của đường

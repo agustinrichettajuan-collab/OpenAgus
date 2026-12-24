@@ -290,6 +290,14 @@ impl OsmUi {
                 });
                 ui.end_row();
             });
+            // the bridges and tunnels, or everything on the ground
+            let lifted = roads.iter().filter(|r| !r.rises.is_empty() && self.include.get(&r.class).copied().unwrap_or(false)).count();
+            if lifted > 0 {
+                ui.horizontal(|ui| {
+                    crate::ui::check(ui, &mut ed.osm_bridges, tr("Bridges and tunnels", "Мосты и туннели")).on_hover_text(tr("Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross", "Дороги, которые в OpenStreetMap идут по мосту, проходят над другими, а те, что в туннеле, — под ними, вместе со съездами; дорога под железнодорожным мостом опускается под путь. Выключено: все дороги лежат на земле, с перекрёстком на каждом пересечении"));
+                    ui.label(RichText::new(format!("{lifted}")).small().color(pal().text_dim));
+                });
+            }
             // the stops, with the stop object chosen in the catalogue
             let stops_in = &derived.stops;
             ui.horizontal(|ui| {

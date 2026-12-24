@@ -94,6 +94,8 @@ pub struct Way {
     /// Traffic one way only (`oneway`, a roundabout, a motorway): one carriageway of a
     /// dual road, a one-way street.
     pub oneway: bool,
+    /// 0 on the ground, above 0 on a bridge, below in a tunnel.
+    pub level: i8,
     pub nodes: Vec<i64>,
     pub geometry: Vec<(f64, f64)>,
 }
@@ -136,17 +138,26 @@ pub fn parse(body: &str) -> Result<Vec<Way>, String> {
         }
         let tag = |k: &str| e.get("tags").and_then(|t| t.get(k)).and_then(|v| v.as_str()).unwrap_or("");
         let Some(class) = Class::of(tag("highway")).or_else(|| Class::of_railway(tag("railway"))) else { continue };
-        // (a tunnel runs under the ground the map has: not built on it)
-        if tag("tunnel") == "yes" {
-            continue;
-        }
+        let layer: i8 = tag("layer").trim_start_matches('+').parse::<f64>().map(|l| l.clamp(-5.0, 5.0) as i8).unwrap_or(0);
+        // (a passage through a house is on the ground)
+        let level = if !matches!(tag("bridge"), "" | "no") {
+            layer.max(1)
+        } else if !matches!(tag("tunnel"), "" | "no" | "building_passage" | "culvert") || tag("covered") == "yes" && layer < 0 {
+            layer.min(-1)
+        } else {
+            0
+        };
         let oneway = matches!(tag("oneway"), "yes" | "1" | "true") || tag("junction") == "roundabout" || tag("highway") == "motorway";
         let nodes: Vec<i64> = e.get("nodes").and_then(|n| n.as_array()).into_iter().flatten().filter_map(|n| n.as_i64()).collect();
         let geometry: Vec<(f64, f64)> = e.get("geometry").and_then(|g| g.as_array()).into_iter().flatten().filter_map(|p| Some((p.get("lat")?.as_f64()?, p.get("lon")?.as_f64()?))).collect();
         if nodes.len() < 2 || nodes.len() != geometry.len() {
             continue;
         }
-        out.push(Way { class, oneway, nodes, geometry });
+        // (a track in a tunnel: the ground is not opened for it)
+        if level < 0 && class.is_track() {
+            continue;
+        }
+        out.push(Way { class, oneway, level, nodes, geometry });
     }
     Ok(out)
 }
@@ -157,6 +168,15 @@ pub struct Road {
     pub class: Class,
     pub oneway: bool,
     pub points: Vec<DVec2>,
+    /// How far over or under the ground it lies along it (empty: on the ground).
+    pub rises: Vec<crate::osm_heights::Rise>,
+}
+
+impl Road {
+    /// One that lies on the ground.
+    pub fn plain(class: Class, oneway: bool, points: Vec<DVec2>) -> Road {
+        Road { class, oneway, points, rises: Vec::new() }
+    }
 }
 
 /// The ways put into world coordinates (`to_world`), the parts outside the map (`inside`)
@@ -173,6 +193,7 @@ pub fn roads(ways: &[Way], to_world: impl Fn(f64, f64) -> DVec2, inside: impl Fn
     // the parts of each way within the map: its runs of nodes inside, from and to where it
     // crosses the map's edge (new nodes there, numbered below zero)
     let mut parts: Vec<(Kind, Vec<i64>)> = Vec::new();
+    let mut level: HashMap<(i64, i64), i8> = HashMap::new();
     let mut fresh = -1i64;
     let mut edge = |at: &mut HashMap<i64, DVec2>, a: DVec2, b: DVec2| -> i64 {
         // (a inside, b outside: halved down to a centimetre, then a little inside)
@@ -187,6 +208,7 @@ pub fn roads(ways: &[Way], to_world: impl Fn(f64, f64) -> DVec2, inside: impl Fn
         at.insert(id, lo + back);
         id
     };
+    let mut note = |run: &[i64], l: i8| if l != 0 { for w in run.windows(2) { level.insert((w[0], w[1]), l); level.insert((w[1], w[0]), l); } };
     for w in ways {
         let kind = Kind { class: w.class, oneway: w.oneway };
         let mut run: Vec<i64> = Vec::new();
@@ -203,17 +225,21 @@ pub fn roads(ways: &[Way], to_world: impl Fn(f64, f64) -> DVec2, inside: impl Fn
                     run.push(edge(&mut at, q, p));
                 }
                 if run.len() >= 2 {
+                    note(&run, w.level);
                     parts.push((kind, std::mem::take(&mut run)));
                 }
                 run.clear();
             }
         }
         if run.len() >= 2 {
+            note(&run, w.level);
             parts.push((kind, run));
         }
     }
     let parts = join(parts, &at);
-    order(parts, &at)
+    let lines: Vec<crate::osm_heights::Line> = parts.iter().map(|p| crate::osm_heights::Line { track: p.0.class.is_track(), nodes: &p.1 }).collect();
+    let rises = crate::osm_heights::heights(&lines, &at, &level);
+    order(parts, rises, &at)
 }
 
 /// What a road is built as: its class, and whether it is one way.
@@ -298,7 +324,7 @@ fn join(mut parts: Vec<(Kind, Vec<i64>)>, at: &HashMap<i64, DVec2>) -> Vec<(Kind
 }
 
 /// Built first: the roads others end on in their middle, then main roads, the long first.
-fn order(parts: Vec<(Kind, Vec<i64>)>, at: &HashMap<i64, DVec2>) -> Vec<Road> {
+fn order(parts: Vec<(Kind, Vec<i64>)>, mut rises: Vec<Vec<crate::osm_heights::Rise>>, at: &HashMap<i64, DVec2>) -> Vec<Road> {
     let n = parts.len();
     // where each node lies inside a road (not at its ends)
     let mut interior: HashMap<i64, Vec<usize>> = HashMap::new();
@@ -332,7 +358,7 @@ fn order(parts: Vec<(Kind, Vec<i64>)>, at: &HashMap<i64, DVec2>) -> Vec<Road> {
     out.into_iter()
         .map(|i| {
             let (kind, nodes) = &parts[i];
-            Road { class: kind.class, oneway: kind.oneway, points: nodes.iter().map(|n| at[n]).collect() }
+            Road { class: kind.class, oneway: kind.oneway, points: nodes.iter().map(|n| at[n]).collect(), rises: std::mem::take(&mut rises[i]) }
         })
         .collect()
 }
@@ -432,7 +458,7 @@ mod tests {
 
     fn way(class: Class, nodes: &[i64], pts: &[(f64, f64)]) -> Way {
         // (the "latitude and longitude" here are world metres: the test's to_world is plain)
-        Way { class, oneway: false, nodes: nodes.to_vec(), geometry: pts.to_vec() }
+        Way { class, oneway: false, level: 0, nodes: nodes.to_vec(), geometry: pts.to_vec() }
     }
 
     #[test]
@@ -485,5 +511,14 @@ mod tests {
         let s = parse_stops(body).unwrap();
         assert_eq!(s[0].name, "Markt");
         assert_eq!(w[0].class, Class::Street);
+        // bridges and tunnels: their levels
+        let one = |tags: &str| parse(&format!(r#"{{"elements":[{{"type":"way","id":7,"nodes":[1,2],"geometry":[{{"lat":52.5,"lon":13.4}},{{"lat":52.501,"lon":13.4}}],"tags":{{{tags}}}}}]}}"#)).unwrap().first().map(|w| w.level);
+        assert_eq!(one(r#""highway":"primary","bridge":"yes""#), Some(1));
+        assert_eq!(one(r#""highway":"primary","bridge":"viaduct","layer":"2""#), Some(2));
+        assert_eq!(one(r#""highway":"primary","tunnel":"yes","layer":"-2""#), Some(-2));
+        assert_eq!(one(r#""highway":"primary","tunnel":"yes""#), Some(-1));
+        assert_eq!(one(r#""highway":"primary","tunnel":"building_passage""#), Some(0));
+        assert_eq!(one(r#""highway":"primary","bridge":"no","layer":"1""#), Some(0));
+        assert_eq!(one(r#""railway":"rail","tunnel":"yes""#), None);
     }
 }

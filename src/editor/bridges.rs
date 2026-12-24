@@ -136,7 +136,108 @@ pub(super) fn smooth_profile(pieces: &[Seg], z0: f64, z1: f64, ends: (f64, f64))
     std::iter::once(0.0).chain(pieces.iter().map(|p| p.length)).map(|l| { at += l; let (z, g) = hermite(z0, ends.0, z1, ends.1, total, at); (z, g * 100.0) }).collect()
 }
 
+/// Where roads laid from OpenStreetMap leave the ground: a place every couple of metres, and
+/// whether on a bridge there.
+#[derive(Debug, Default)]
+pub(super) struct Lifted {
+    line: Vec<(DVec3, bool)>,
+}
+
+impl Lifted {
+    pub(super) fn push(&mut self, p: DVec3) {
+        self.line.push((p, false));
+    }
+
+    fn at(&self, p: DVec3) -> Option<bool> {
+        let near = |q: &&(DVec3, bool)| (q.0.truncate() - p.truncate()).length() < 2.0 && (q.0.z - p.z).abs() < 2.5;
+        self.line.iter().filter(near).map(|q| q.1).reduce(|a, b| a || b)
+    }
+}
+
+/// The heights and slopes (%) at the joints of a road that rises and sinks as told, over the
+/// ground, level with its ends on a bridge; `ends`: the ground its two ends are reckoned from.
+/// Where it leaves the ground is put down in `lifted`.
+pub(super) fn risen_profile(doc: &Document, pieces: &[Seg], rises: &[crate::osm_heights::Rise], ends: (f64, f64), lifted: &mut Lifted) -> Vec<(f64, f64)> {
+    let total = roads::total_length(pieces).max(0.1);
+    // (the ground along it, a bridge's from bank to bank)
+    let mut along: Vec<(f64, DVec2, f64, f64, bool)> = Vec::new();
+    let mut s0 = 0.0;
+    for g in pieces {
+        let n = (g.length / 2.0).ceil().max(1.0) as usize;
+        for i in usize::from(!along.is_empty())..=n {
+            let t = g.length * i as f64 / n as f64;
+            let p = g.point(t);
+            let (up, deck) = crate::osm_heights::rise_at(rises, p, s0 + t);
+            along.push((s0 + t, p, doc.ground(p), up, deck));
+        }
+        s0 += g.length;
+    }
+    let mut i = 0;
+    while i < along.len() {
+        let n = along[i..].iter().take_while(|a| a.4).count();
+        if n > 1 {
+            let (a, b) = (i.saturating_sub(2), (i + n + 1).min(along.len() - 1));
+            let ((s0, z0), (s1, z1)) = ((along[a].0, along[a].2), (along[b].0, along[b].2));
+            for x in &mut along[a..=b] {
+                x.2 = z0 + (z1 - z0) * (x.0 - s0) / (s1 - s0).max(0.1);
+            }
+        }
+        i += n.max(1);
+    }
+    let ground = |s: f64, w: f64| {
+        let near: Vec<f64> = along.iter().filter(|a| (a.0 - s).abs() <= w).map(|a| a.2).collect();
+        near.iter().sum::<f64>() / near.len().max(1) as f64
+    };
+    // (its ends' own ground eased into over the first metres)
+    let off = (ends.0 - ground(0.0, 1.5), ends.1 - ground(total, 1.5));
+    let z = |s: f64| {
+        let w = 15.0f64.min(s).min(total - s).max(1.5);
+        let up = along.iter().min_by(|a, b| (a.0 - s).abs().total_cmp(&(b.0 - s).abs())).map_or(0.0, |a| a.3);
+        ground(s, w) + up + off.0 * (1.0 - s / 30.0).max(0.0) + off.1 * (1.0 - (total - s) / 30.0).max(0.0)
+    };
+    for a in along.iter().filter(|a| a.4 || a.3.abs() > 0.05) {
+        lifted.line.push((a.1.extend(z(a.0)), a.4));
+    }
+    let mut s = 0.0;
+    std::iter::once(0.0).chain(pieces.iter().map(|p| p.length)).map(|l| {
+        s = (s + l).min(total);
+        let (a, b) = ((s - 4.0).max(0.0), (s + 4.0).min(total));
+        (z(s), (z(b) - z(a)) / (b - a).max(0.1) * 100.0)
+    }).collect()
+}
+
 impl Editor {
+    /// What the roads just laid from OpenStreetMap stand on where they leave the ground: bridges
+    /// where it has them, cuttings and tunnels, earth under the ramps.
+    pub(super) fn dress_lifted(&mut self, assets: &mut Assets, lifted: &Lifted) {
+        if lifted.line.is_empty() {
+            return;
+        }
+        let Some(doc) = self.doc.as_ref() else { return };
+        let mut ids: std::collections::HashSet<i64> = Default::default();
+        for (k, t) in &doc.tiles {
+            for s in t.tile.splines.iter().filter(|s| !s.deleted && assets.spline(&s.file).is_some_and(|m| m.joinable() && !m.is_track())) {
+                let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
+                if [0.25, 0.5, 0.75].iter().any(|t| lifted.at(c.point_at(s.length * t)).is_some()) {
+                    ids.insert(s.id);
+                }
+            }
+        }
+        let was = std::mem::replace(&mut self.bridges.build, Build::Auto);
+        self.dress_with(assets, &ids, &|p| lifted.at(p) == Some(true));
+        self.bridges.build = was;
+        // (a level bridge stands clear of what is under it)
+        let Some(doc) = self.doc.as_mut() else { return };
+        let content = assets.roots().content;
+        let decks: Vec<(omsi_geometry::SplineCurve, f64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted).map(move |s| (*k, s))).filter_map(|(k, s)| {
+            let i = bridge::info(&content, &s.file).filter(|i| i.style.is_bridge())?;
+            // (a long one was cut where the bridge begins: its pieces are told by where they lie)
+            let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(k));
+            lifted.at(c.point_at(s.length * 0.5)).map(|_| (c, i.hi.max(-i.lo)))
+        }).collect();
+        super::terrain_tools::clear_ground_under(doc, &decks, 0.9 + self.bridges.style.depth() * 0.5);
+    }
+
     /// The road being drawn keeps to heights of its own instead of the ground's.
     pub(super) fn holds(&self) -> bool {
         self.keep_height || self.raised
@@ -278,6 +379,11 @@ impl Editor {
     /// they run low and a tunnel where they run deep, the ground brought to them between. Inside an open step that keeps every tile. False:
     /// the bridge's road type could not be made.
     pub(super) fn dress(&mut self, assets: &mut Assets, ids: &std::collections::HashSet<i64>) -> bool {
+        self.dress_with(assets, ids, &|_| false)
+    }
+
+    /// As `dress`; `deck`: where a bridge is wanted however low the road lies.
+    fn dress_with(&mut self, assets: &mut Assets, ids: &std::collections::HashSet<i64>, deck: &dyn Fn(DVec3) -> bool) -> bool {
         let set = self.bridges;
         let roots = assets.roots();
         let from = match set.build { Build::Bare => return true, Build::Embankment => f64::MAX, Build::Bridge => 0.8, Build::Auto => set.from.max(0.8) };
@@ -302,7 +408,7 @@ impl Editor {
                 let Some(s) = doc.spline(*k, *id) else { continue };
                 let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
                 let n = s.length.ceil().max(1.0) as usize;
-                at.extend((0..=n).map(|i| { let t = s.length * i as f64 / n as f64; let p = c.point_at(t); (s0 + t, p.z - doc.ground(p.truncate())) }));
+                at.extend((0..=n).map(|i| { let t = s.length * i as f64 / n as f64; let p = c.point_at(t); let over = p.z - doc.ground(p.truncate()); (s0 + t, if deck(p) { over.max(from + 0.1) } else { over }) }));
             }
             // (short gaps are taken in, and what is too short for its kind is none)
             let runs_of = |is: &dyn Fn(f64) -> bool, gap: f64, least: f64| -> Vec<(f64, f64)> {

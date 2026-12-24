@@ -788,6 +788,7 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
     for m in medians.iter().flatten() {
         m.lay(&mut mesh, &[]);
     }
+    close_under(&mut mesh, content, &lines.iter().map(|l| l.file.clone()).collect::<Vec<_>>());
     let recs = ways_along(&local, &bands, &lanes, &open, 0.0, &medians);
     let mut names = Vec::new();
     for t in &mesh.textures {

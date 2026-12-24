@@ -3,6 +3,25 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.1 - 2026-12-24
+
+### Nuevo
+- **Los puentes y túneles de OpenStreetMap se arman solos.** Al traer las calles, lo que ahí figura como puente pasa por arriba y lo que figura como túnel, por abajo, con sus rampas, columnas, muros y luces.
+  - Un puente sobre un arroyo queda a nivel, con el terreno rebajado debajo.
+  - Una calle que pasa por abajo de un puente ferroviario corto baja en un bajo nivel y la vía no se mueve. Bajo un viaducto largo la calle no se toca.
+  - Las calles que se juntan en una rampa llegan todas a la misma altura.
+  - Se puede apagar en la ventana de OpenStreetMap con "Puentes y túneles".
+- El generador de mapas ahora también les pone puente, muros o túnel a las calles que ya subía o bajaba.
+- **Tres estilos más de puente:** cajón de hormigón con pasamanos, reticulado de acero y ladrillo.
+- Los cruces unidos que quedan en altura tienen baranda en todo el borde y están cerrados por abajo.
+
+### Arreglado
+- Los cruces en altura dejaban ver el cielo por debajo de las veredas.
+
+### A tener en cuenta
+- Las alturas son calculadas (6,8 m sobre una calle, 7,6 m sobre una vía), porque OpenStreetMap no trae la medida real.
+- Un viaducto ferroviario largo sigue quedando en el suelo.
+
 ## 0.6.0 - 2026-12-23
 
 ### Nuevo

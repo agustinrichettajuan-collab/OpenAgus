@@ -4491,6 +4491,11 @@ The download was cut short.	다운로드가 중간에 끊겼습니다.
 Concrete girders	콘크리트 거더
 Thin slab with railings	난간이 있는 얇은 슬래브
 Steel girders	강철 거더
+Concrete box	콘크리트 박스
+Steel lattice	강철 트러스
+Brick	벽돌
+Bridges and tunnels	다리와 터널
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	OpenStreetMap에서 다리 위에 있는 도로는 다른 도로 위로, 터널에 있는 도로는 아래로 경사로와 함께 지나갑니다. 철도 다리 아래의 도로는 선로 밑으로 내려갑니다. 끄면 모든 도로가 지면에 놓이고 두 도로가 만나는 곳에 교차로가 생깁니다
 Bridge	다리
 The ramp needs {} m of road before the next junction	경사로에는 다음 교차로 전까지 도로 {} m가 필요합니다
 Height of a road	도로 높이

@@ -4491,6 +4491,11 @@ The download was cut short.	A transferência foi interrompida.
 Concrete girders	Vigas de betão
 Thin slab with railings	Laje fina com guardas
 Steel girders	Vigas de aço
+Concrete box	Caixão de betão
+Steel lattice	Treliça de aço
+Brick	Tijolo
+Bridges and tunnels	Pontes e túneis
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	As estradas que no OpenStreetMap estão numa ponte passam por cima das outras, e as que estão num túnel por baixo, com as suas rampas; uma estrada sob uma ponte ferroviária desce por baixo da via. Desligado: todas as estradas ficam no chão, com um cruzamento onde duas se cortam
 Bridge	Ponte
 The ramp needs {} m of road before the next junction	A rampa precisa de {} m de estrada antes do próximo cruzamento
 Height of a road	Altura de uma estrada

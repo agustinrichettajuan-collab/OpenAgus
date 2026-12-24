@@ -4492,6 +4492,11 @@ The download was cut short.	De download is afgebroken.
 Concrete girders	Betonnen liggers
 Thin slab with railings	Dunne plaat met leuningen
 Steel girders	Stalen liggers
+Concrete box	Betonnen koker
+Steel lattice	Stalen vakwerk
+Brick	Baksteen
+Bridges and tunnels	Bruggen en tunnels
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Wegen die in OpenStreetMap op een brug liggen gaan over de andere heen, en die in een tunnel eronderdoor, met hun hellingen; een weg onder een spoorbrug duikt onder het spoor door. Uit: alle wegen liggen op de grond, met een kruispunt waar er twee elkaar kruisen
 Bridge	Brug
 The ramp needs {} m of road before the next junction	De helling heeft {} m weg nodig voor het volgende kruispunt
 Height of a road	Hoogte van een weg

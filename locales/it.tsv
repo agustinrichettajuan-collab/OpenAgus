@@ -4491,6 +4491,11 @@ The download was cut short.	Il download si è interrotto.
 Concrete girders	Travi in calcestruzzo
 Thin slab with railings	Soletta sottile con ringhiere
 Steel girders	Travi in acciaio
+Concrete box	Cassone in calcestruzzo
+Steel lattice	Traliccio d'acciaio
+Brick	Mattoni
+Bridges and tunnels	Ponti e gallerie
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Le strade che in OpenStreetMap sono su un ponte passano sopra le altre, e quelle in galleria sotto, con le loro rampe; una strada sotto un ponte ferroviario scende sotto il binario. Disattivato: tutte le strade restano a terra, con un incrocio dove due si tagliano
 Bridge	Ponte
 The ramp needs {} m of road before the next junction	La rampa richiede {} m di strada prima del prossimo incrocio
 Height of a road	Altezza di una strada

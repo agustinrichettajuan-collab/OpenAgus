@@ -64,8 +64,9 @@ corners, crosswalks, stop lines, turn pockets, refuges, slip lanes) are decided 
 every street is fitted as straights and arcs from one arm's end to the other's, so roads
 are never cut back, bent or snapped afterwards. Roundabouts are made at the designed size.
 Streets on bridges stand 6.5 m up per level with their approaches ramping up at 5 %;
-tunnels run 7 m below the ground per level and ramp down the same way (the ground is not
-opened over them, but their junctions and links stay whole). Two arms within about 30° of
+tunnels run 7 m below the ground per level and ramp down the same way. Where they leave the
+ground they are given a deck with its piers, a cutting with walls or a tunnel
+(`Editor::dress_lifted` in `src/editor/bridges.rs`). Two arms within about 30° of
 each other part as a narrow Y fork. Each distinct cross-section becomes its own road type, named after
 its style (three or more looks per region and class, chosen by the street's name). Painted
 roads are cut into pieces a whole number of dash periods long, so the dashes run on across

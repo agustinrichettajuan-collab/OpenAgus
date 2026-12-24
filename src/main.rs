@@ -71,6 +71,7 @@ mod retexture;
 mod onground;
 mod omsi_name;
 mod osm;
+mod osm_heights;
 mod osm_map;
 mod osm_buildings;
 mod osm_green;

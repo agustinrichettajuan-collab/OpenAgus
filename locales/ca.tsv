@@ -4491,6 +4491,11 @@ The download was cut short.	La baixada s'ha tallat.
 Concrete girders	Bigues de formigó
 Thin slab with railings	Llosa prima amb baranes
 Steel girders	Bigues d'acer
+Concrete box	Caixó de formigó
+Steel lattice	Gelosia d'acer
+Brick	Maó
+Bridges and tunnels	Ponts i túnels
+Roads that OpenStreetMap has on a bridge pass over the others, and those in a tunnel under them, with their ramps; a road under a railway bridge dips below the track. Off: every road lies on the ground, with a junction where two cross	Els carrers que a OpenStreetMap van per un pont passen per sobre dels altres, i els que van per un túnel, per sota, amb les seves rampes; un carrer sota un pont ferroviari baixa per sota de la via. Desactivat: tots els carrers queden a nivell del terra, amb una cruïlla on dos es creuen
 Bridge	Pont
 The ramp needs {} m of road before the next junction	La rampa necessita {} m de carretera abans del proper creuament
 Height of a road	Alçada d'una carretera

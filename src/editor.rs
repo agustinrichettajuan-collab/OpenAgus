@@ -834,6 +834,8 @@ pub struct Editor {
     /// Roads from OpenStreetMap built even where they run along roads the map has (an
     /// interchange's carriageways and ramps lie close side by side).
     pub osm_keep_overlaps: bool,
+    /// The bridges and tunnels OpenStreetMap has are built (else its roads all lie on the ground).
+    pub osm_bridges: bool,
     /// Where a ramp of the Terrain tool starts (its first click).
     pub ramp_start: Option<DVec3>,
     /// The plant brush fills (or clears) an outline clicked round instead of painting.
@@ -1108,6 +1110,7 @@ impl Default for Editor {
             plant_scales: Vec::new(),
             paint_along: Default::default(),
             osm_keep_overlaps: false,
+            osm_bridges: true,
             ramp_start: None,
             plant_area: false,
             plant_outline: Vec::new(),

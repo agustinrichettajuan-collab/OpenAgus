@@ -1756,6 +1756,12 @@ impl App {
                     self.ed.take_stations(a, r);
                 }
             }
+            Action::ChangeFlow(to, span) => {
+                if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
+                    let picked: Vec<_> = self.ed.selection().into_iter().filter_map(|s| if let crate::doc::Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect();
+                    self.ed.set_flow(a, r, &picked, span, to);
+                }
+            }
             Action::ChangeLanes(which, add, span) => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     let known = r.content.join("Splines").join("openMapper");

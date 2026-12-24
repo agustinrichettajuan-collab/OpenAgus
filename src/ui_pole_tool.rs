@@ -12,11 +12,11 @@ use crate::theme::pal;
 use crate::ui::{check, prop_row};
 
 pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
-    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.busway.on || ed.stops.on;
+    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.busway.on || ed.stops.on || ed.flows.on;
     let r = check(ui, &mut ed.poles.on, icons::labelled(Icon::Light, tr("Street lights and cable posts", "Street lights and cable posts")));
     let r = r.on_hover_text(tr("Tick it, then press on a side of a road: a row of them is set out along it, evenly and clear of side streets and bus stops. The cables hang from post to post and follow one that is moved", "Tick it, then press on a side of a road: a row of them is set out along it, evenly and clear of side streets and bus stops. The cables hang from post to post and follow one that is moved"));
     if r.changed() && ed.poles.on {
-        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.busway.on, ed.stops.on) = (false, false, false, false, false, false, false);
+        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.busway.on, ed.stops.on, ed.flows.on) = (false, false, false, false, false, false, false, false);
         if ed.multi.on {
             ed.multi.on = false;
             ed.multi.stop();

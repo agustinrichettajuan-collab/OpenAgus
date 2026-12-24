@@ -1511,6 +1511,16 @@ fn lane_rows(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<crate::ui::Ac
         });
     }
     ui.data_mut(|d| d.insert_temp(tid, (far, taper)));
+    // the way the cars go
+    use crate::lane_count::Flow;
+    ui.add_space(4.0);
+    ui.label(RichText::new(tr("Direction of the cars", "Direction of the cars")).strong());
+    ui.horizontal(|ui| {
+        let span = if far == 1 { Span::Through } else { Span::Road };
+        let mut go = |r: egui::Response, help: &str, to: fn(Flow) -> Flow| if r.on_hover_text(help).clicked() { actions.push(crate::ui::Action::ChangeFlow(to, span)) };
+        go(ui.button(icons::labelled(Icon::Reverse, tr("The other way", "The other way"))), tr("One way: the other way round. Both ways: one way", "One way: the other way round. Both ways: one way"), |f| if f == Flow::Along { Flow::Against } else { Flow::Along });
+        go(ui.button(tr("Both ways", "Both ways")), tr("Half of the lanes each way", "Half of the lanes each way"), |_| Flow::Both);
+    });
     crate::ui_busway::row(ui, ed, far == 1, actions);
 }
 

@@ -6,7 +6,7 @@ use super::median_tests::{only, settle, ways, NEAR, T, X};
 use super::*;
 
 /// The streets of a net, all of one plain type with a lane each way.
-fn streets(tag: &str, net: &[(bool, [(f64, f64); 2])]) -> (Editor, Assets, std::path::PathBuf, crate::install::Roots, String) {
+pub(super) fn streets(tag: &str, net: &[(bool, [(f64, f64); 2])]) -> (Editor, Assets, std::path::PathBuf, crate::install::Roots, String) {
     let (mut ed, mut a, d) = begin(tag);
     let tex = |n: &str, c: [u8; 3]| { let p = d.join(n); image::RgbaImage::from_fn(64, 64, |x, y| { let k = ((x * 7 + y * 3) % 9) as u8; image::Rgba([c[0] + k, c[1] + k, c[2] + k, 255]) }).save(&p).unwrap(); p };
     let mut spec = crate::road_maker::RoadSpec { name: "Calle".into(), roadway_tex: tex("road.png", [84, 86, 90]), footway_tex: tex("walk.png", [176, 172, 164]), marked: true, ..Default::default() };

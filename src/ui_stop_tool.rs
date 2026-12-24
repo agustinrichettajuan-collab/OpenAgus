@@ -11,11 +11,11 @@ use crate::theme::pal;
 use crate::ui::{check, prop_row};
 
 pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
-    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.busway.on || ed.poles.on;
+    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.busway.on || ed.poles.on || ed.flows.on;
     let r = check(ui, &mut ed.stops.on, icons::labelled(Icon::Bus, tr("Bus stop beside the road", "Остановка у дороги")));
     let r = r.on_hover_text(tr("Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting", "Включите и нажмите с той стороны дороги, где нужна остановка: столб, павильон или высокая платформа автобусного коридора, целиком, с названием и ожидающими людьми"));
     if r.changed() && ed.stops.on {
-        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.busway.on, ed.poles.on) = (false, false, false, false, false, false, false);
+        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.busway.on, ed.poles.on, ed.flows.on) = (false, false, false, false, false, false, false, false);
         if ed.multi.on {
             ed.multi.on = false;
             ed.multi.stop();

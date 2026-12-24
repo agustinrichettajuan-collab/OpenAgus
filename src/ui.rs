@@ -154,6 +154,8 @@ pub enum Action {
     /// The stations of the selected roads' corridor taken away.
     TakeStations,
     ChangeLanes(crate::editor::lane_buttons::Which, bool, crate::editor::lane_buttons::Span),
+    /// The way the cars go on the selected roads, as told by the way they go now.
+    ChangeFlow(fn(crate::lane_count::Flow) -> crate::lane_count::Flow, crate::editor::lane_buttons::Span),
     /// The selected stretch of road so many metres over the ground, its ramps no steeper than (%).
     LiftRoad(f64, f64),
     /// A deck put on the selected roads, or taken off.

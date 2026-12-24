@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.9 - 2026-12-24
+
+### Added
+- The way the cars go on a street, with a button a section (the Roads tool's Directions of the streets, or a selected road's panel): one way, the other way, both ways, from junction to junction or on through them. Its junctions are made again to match; its lanes, width and look stay.
+
 ## 0.6.8 - 2026-12-24
 
 ### Added

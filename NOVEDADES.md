@@ -3,6 +3,21 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.9 - 2026-12-24
+
+### Nuevo
+- **Cambiar el sentido de las calles con un botón por tramo.** Herramienta Calles > **Sentido de las calles**: cada tramo, de cruce a cruce, muestra un botón con la flecha del sentido de los autos. Un clic lo va cambiando: **mano única, al revés, doble mano**.
+  - Azul es doble mano y naranja es mano única, hacia donde apunta la flecha.
+  - Los cruces de las puntas **se rehacen solos**, con los giros que corresponden al sentido nuevo.
+  - Con **Seguir a través de los cruces** cambia la avenida entera mientras sea la misma calle.
+- También está en el panel de una calle seleccionada, debajo de Carriles: **Al revés** y **Doble mano**.
+- La calle conserva el ancho, los carriles, las veredas y las filas de objetos.
+
+### A tener en cuenta
+- Las líneas ya pintadas en el asfalto no cambian: si la calle tiene doble línea amarilla en el medio, la sigue teniendo.
+- Si un recorrido de colectivo ya armado pasaba en contra del sentido nuevo, hay que rehacer ese tramo del recorrido.
+- En una calle con corredor de Metrobus, primero hay que sacar el corredor.
+
 ## 0.6.8 - 2026-12-24
 
 ### Nuevo

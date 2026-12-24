@@ -382,9 +382,75 @@ pub fn changed(roots: &Roots, rel: &str, side: Side, add: bool) -> anyhow::Resul
         narrow(&mut s, side)
     }
     .map_err(|w| anyhow::anyhow!(w.text()))?;
+    keep(roots, rel, &from, s, &origin).map(|rel| (rel, moved))
+}
+
+/// Which way the cars go on a road, by its line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Flow {
+    Along,
+    Against,
+    Both,
+}
+
+impl Flow {
+    pub fn turned(self) -> Flow {
+        match self { Flow::Along => Flow::Against, Flow::Against => Flow::Along, Flow::Both => Flow::Both }
+    }
+
+    /// The way of a type's lanes; None: it has none for cars.
+    pub fn of<'a>(dirs: impl Iterator<Item = &'a i32>) -> Option<Flow> {
+        let v: Vec<i32> = dirs.copied().collect();
+        if v.is_empty() { return None }
+        Some(if v.iter().all(|d| *d == 0) { Flow::Along } else if v.iter().all(|d| *d == 1) { Flow::Against } else { Flow::Both })
+    }
+}
+
+/// Which way each car lane goes, from left to right as the road is drawn, for `n` of them:
+/// both ways the half on the right goes along it (on the left where they drive there), one
+/// lane alone goes both ways.
+fn ways(n: usize, to: Flow, left: bool) -> Vec<i32> {
+    match to {
+        Flow::Along => vec![0; n],
+        Flow::Against => vec![1; n],
+        Flow::Both if n == 1 => vec![2],
+        Flow::Both => (0..n).map(|i| if left { i32::from(i >= n.div_ceil(2)) } else { i32::from(i < n / 2) }).collect(),
+    }
+}
+
+/// The road type `rel` with its cars going `to`, `left`: along it on its left half where they
+/// go both ways. Its relative path, made the first time.
+pub fn flowed(roots: &Roots, rel: &str, to: Flow, left: bool) -> anyhow::Result<String> {
+    if crate::busway::is_busway(rel) {
+        anyhow::bail!(crate::i18n::tr("Take the bus corridor off this road first", "Take the bus corridor off this road first"));
+    }
+    let find = |rel: &str| [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file());
+    let from = find(rel).ok_or_else(|| anyhow::anyhow!("{rel} is not installed"))?;
+    let mut s = Sli::from_bytes(&std::fs::read(&from)?);
+    let origin = s.to_text().lines().find_map(|l| l.trim().strip_prefix(ORIGIN)).unwrap_or(rel).to_string();
+    let mut lanes: Vec<usize> = (0..s.paths.len()).filter(|i| s.paths[*i].kind == 0).collect();
+    anyhow::ensure!(!lanes.is_empty(), crate::i18n::tr("There are no lanes for cars on this road", "There are no lanes for cars on this road"));
+    lanes.sort_by(|a, b| s.paths[*a].x.total_cmp(&s.paths[*b].x));
+    let new = ways(lanes.len(), to, left);
+    if lanes.iter().zip(&new).all(|(i, d)| s.paths[*i].dir == *d) {
+        return Ok(rel.to_string());
+    }
+    for (i, d) in lanes.iter().zip(new) { s.paths[*i].v.dir = d }
+    std::fs::create_dir_all(roots.content.join("Splines").join("openMapper").join("texture"))?;
+    keep(roots, rel, &from, s, &origin)
+}
+
+/// A road type made out of `rel` (its file `from`) written under a name that says its lanes,
+/// or the one that is as it is already.
+fn keep(roots: &Roots, rel: &str, from: &Path, s: Sli, origin: &str) -> anyhow::Result<String> {
+    let find = |rel: &str| [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file());
+    let dir = roots.content.join("Splines").join("openMapper");
+    let tex_dir = dir.join("texture");
+    let base = crate::editable::safe_name(&Path::new(&origin.replace('\\', "/")).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "road".into()));
+    let textures = Textures::of(roots, from);
     // as it was at first: its own type again
-    if origin != rel && let Some(p) = find(&origin) && same(&s, &Sli::from_bytes(&std::fs::read(p)?)) {
-        return Ok((origin, moved));
+    if origin != rel && let Some(p) = find(origin) && same(&s, &Sli::from_bytes(&std::fs::read(p)?)) {
+        return Ok(origin.to_string());
     }
     // (the textures it names, found as the game finds them, brought along)
     for t in &s.textures {
@@ -392,7 +458,7 @@ pub fn changed(roots: &Roots, rel: &str, side: Side, add: bool) -> anyhow::Resul
     }
     let count = |d: i32| s.paths.iter().filter(|p| p.kind == 0 && p.dir == d).count();
     let lanes = format!("{}x{}", count(1), count(0));
-    let text = named(&s.to_text().replace("\r\n", "\n"), &origin, &base, &lanes);
+    let text = named(&s.to_text().replace("\r\n", "\n"), origin, &base, &lanes);
     let bytes = omsi_cfg::encode_text(&text.replace('\n', "\r\n"));
     for n in 0..40u8 {
         // (another road of the same name with as many lanes: a letter more)
@@ -401,12 +467,12 @@ pub fn changed(roots: &Roots, rel: &str, side: Side, add: bool) -> anyhow::Resul
         let rel = format!("Splines\\openMapper\\{name}.sli");
         if path.is_file() {
             if same(&s, &Sli::from_bytes(&std::fs::read(&path)?)) {
-                return Ok((rel, moved));
+                return Ok(rel);
             }
             continue;
         }
         crate::doc::safe::write_atomic(&path, &bytes)?;
-        return Ok((rel, moved));
+        return Ok(rel);
     }
     anyhow::bail!("too many road types called {base}")
 }

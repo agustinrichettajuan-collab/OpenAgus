@@ -290,6 +290,7 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Visible, "What the game does not show", "То, чего не видно в игре", "technical helpers invisible технические помощники", "", |_, ed, _| ed.show_technical = !ed.show_technical),
         cmd!(Icon::Route, "AI lanes", "Полосы ИИ", "paths arrows пути стрелки", "", |_, ed, _| ed.show_lanes = !ed.show_lanes),
         cmd!(Icon::Label, "Names of stops and start points", "Названия остановок и точек старта", "labels show подписи показать", "", |_, ed, _| ed.show_names = !ed.show_names),
+        cmd!(Icon::Layers, "Underground view", "Underground view", "tunnel underpass subterráneo tunel bajo tierra", "Shift+U", |_, ed, _| ed.see_under(!ed.under.on)),
         cmd!(Icon::Terrain, "Contour lines", "Горизонтали", "topology topography heights isolines relief топография высоты изолинии рельеф", "", |_, ed, _| ed.contours.on = !ed.contours.on),
         cmd!(Icon::Satellite, "Satellite overlay", "Спутниковая подложка", "imagery aerial show hide снимок показать скрыть", "", |st, _, _| {
             let on = !st.geo.overlay;

@@ -905,6 +905,8 @@ pub struct Editor {
     pub show_lanes: bool,
     /// The names of bus stops and start points float over them in the view.
     pub show_names: bool,
+    /// The view under the ground, for tunnels.
+    pub under: under::Under,
     /// Contour lines over the terrain (View > Contour lines).
     pub contours: crate::contours::Contours,
     /// A window picks things on the map (the Lines window its stops): a click only notes
@@ -1155,6 +1157,7 @@ impl Default for Editor {
             hammer: Default::default(),
             show_lanes: false,
             show_names: true,
+            under: Default::default(),
             contours: Default::default(),
             pick_mode: false,
             picked: None,
@@ -2061,6 +2064,7 @@ pub mod bridges;
 pub mod level_crossings;
 pub mod stop_tool;
 pub mod busway_tool;
+pub mod under;
 #[cfg(test)]
 mod busway_tests;
 #[cfg(test)]

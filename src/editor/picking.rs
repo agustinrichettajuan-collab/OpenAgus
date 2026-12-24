@@ -9,9 +9,11 @@ impl Editor {
     pub fn ground_hit(&self, o: DVec3, d: DVec3) -> Option<DVec3> {
         let doc = self.doc.as_ref()?;
         let mut t = 0.0;
+        // (seen under the ground: down to the tunnels, and the place over what is met there)
+        let low = self.under_reach();
         let max = 20000.0;
         let mut prev = o;
-        let above = |p: DVec3| -> Option<bool> { doc.height_at(p.truncate()).map(|h| p.z > h as f64) };
+        let above = |p: DVec3| -> Option<bool> { doc.height_at(p.truncate()).map(|h| p.z > h as f64 - low) };
         let mut step = 2.0f64;
         while t < max {
             let p = o + d * t;
@@ -288,6 +290,7 @@ impl Editor {
         // one behind it, so two splines or a spline and an object a hand's breadth apart can
         // each be picked)
         let mut all: Vec<(f64, Sel)> = Vec::new();
+        let (o, ground) = self.under_ray(o, d, ground);
         // (relative to the ray's origin: f32 world positions far from the map's origin are
         // half a metre coarse)
         let ov = glam::Vec3::ZERO;

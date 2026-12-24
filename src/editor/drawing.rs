@@ -45,6 +45,8 @@ impl Editor {
         let mut x = FrameExtras { grid: self.show_grid, selected: self.selected, selected_more: self.selection().into_iter().skip(1).collect(), hover: self.hover, ..Default::default() };
         let Some(doc) = self.doc.as_ref() else { return x };
         x.contours = self.contours.uniform(doc, cam);
+        self.aim_under(cam.target.truncate());
+        x.under = self.under_cut();
         let w = (cam.distance * 0.004).clamp(0.08, 6.0) as f32;
         // (the dots that mark places on the ground are small: they are there to be seen, not to cover)
         let dw = w * 0.4;

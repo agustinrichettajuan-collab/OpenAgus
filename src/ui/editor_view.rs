@@ -225,6 +225,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 check(ui, &mut ed.show_technical, icons::labelled(icon, tr("What the game does not show", "То, чего не видно в игре")));
                 check(ui, &mut ed.show_lanes, icons::labelled(Icon::Route, tr("AI lanes", "Полосы ИИ")));
                 check(ui, &mut ed.show_names, icons::labelled(Icon::Label, tr("Names of stops and start points", "Названия остановок и точек старта")));
+                crate::ui_edit::underground(ui, ed);
                 crate::ui_contours::view_menu(ui, &mut ed.contours);
                 crate::ui_hammer::view_menu(ui, ed);
                 ui.menu_button(icons::labelled(Icon::Layers, tr("Show", "Показывать")), |ui| {

@@ -105,6 +105,7 @@ fn contour_lines(base: vec3<f32>, h: f32) -> vec3<f32> {
 
 @fragment
 fn fs(i: VsOut) -> @location(0) vec4<f32> {
+    let veil = veiled(i.rel.z, i.clip);
     let ts = g.grid.x;
     let uv = i.local / ts;
     // (masks: row 0 is the north edge)
@@ -127,6 +128,9 @@ fn fs(i: VsOut) -> @location(0) vec4<f32> {
     // (the walls down a hole's rim stand where the ground is cut, and their normals lie
     // flat: the ground's own always point up)
     if (keep < 0.5 && abs(i.normal.z) > 0.05) {
+        discard;
+    }
+    if (veil) {
         discard;
     }
     let n = normalize(i.normal);

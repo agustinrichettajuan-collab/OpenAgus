@@ -106,7 +106,7 @@ fn fs(i: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
             base.a = 1.0;
         }
     }
-    if (mat.mode.x > 0.5 && mat.mode.x < 1.5 && base.a < 0.5) {
+    if ((mat.mode.x > 0.5 && mat.mode.x < 1.5 && base.a < 0.5) || veiled(i.rel.z, i.clip)) {
         discard;
     }
     var n = normalize(i.normal);

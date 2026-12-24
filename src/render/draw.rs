@@ -30,9 +30,10 @@ impl Renderer {
             grid: [tile_size() as f32, if extras.grid { 1.0 } else { 0.0 }, ht[0], ht[1]],
             light_vp: light.0.to_cols_array_2d(),
             // (z: how much night it is: the lights of objects on)
-            shadow: [if self.quality.shadow_size() > 0 && day.shadows { 1.0 } else { 0.0 }, light.1, day.night, 0.0],
-            light_b: [day.light_b[0], day.light_b[1], day.light_b[2], 0.0],
-            light_c: [day.light_c[0], day.light_c[1], day.light_c[2], 0.0],
+            shadow: [if self.quality.shadow_size() > 0 && day.shadows && extras.under.is_none() { 1.0 } else { 0.0 }, light.1, day.night, 0.0],
+            // (w: seen under the ground, and in light_c the height of the cut)
+            light_b: [day.light_b[0], day.light_b[1], day.light_b[2], if extras.under.is_some() { 1.0 } else { 0.0 }],
+            light_c: [day.light_c[0], day.light_c[1], day.light_c[2], extras.under.map(|z| (z - cam.origin().z) as f32).unwrap_or(0.0)],
             contour: extras.contours,
         }
     }

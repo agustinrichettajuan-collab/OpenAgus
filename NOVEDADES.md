@@ -3,6 +3,19 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.7 - 2026-12-24
+
+### Nuevo
+- **Vista bajo tierra**, para editar túneles y bajos niveles. Se activa con **Shift+U**, desde el menú **Ver** o en las opciones de la herramienta Calles.
+  - El suelo y las calles de arriba quedan como un velo, y los túneles se ven **sin el techo**, sobre fondo oscuro.
+  - Los clics pasan de largo lo de arriba: podés seleccionar, mover y seguir dibujando la calle de abajo como si estuviera en la superficie.
+  - El corte sigue solo al túnel más cercano al centro de la vista, o a la calle que tengas seleccionada. Si estás dibujando bajo tierra (con Re Pág / Av Pág), sigue a esa profundidad.
+  - También podés elegir a mano a qué profundidad cortar.
+
+### A tener en cuenta
+- Mientras está activa, lo que quedó por encima del corte no se puede seleccionar: apagala con Shift+U para volver a la vista normal.
+- Es solo una ayuda del editor: no cambia nada del mapa.
+
 ## 0.6.6 - 2026-12-24
 
 ### Nuevo

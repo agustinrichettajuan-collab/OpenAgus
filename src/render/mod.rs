@@ -216,6 +216,8 @@ pub struct FrameExtras {
     /// Contour lines over the terrain: spacing (0: none), colour band on, lowest and highest
     /// height (`contours::Contours::uniform`).
     pub contours: [f32; 4],
+    /// The view under the ground: the height it is cut at, all above it only a veil.
+    pub under: Option<f64>,
     /// A crossing's light program being played in its window: the crossing object's IDCode
     /// and what each of its lights shows at the play cursor. The heads linked to it show that.
     pub signal_preview: Option<(i64, Vec<i32>)>,

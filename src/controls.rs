@@ -221,6 +221,7 @@ pub enum Cmd {
     HideUnselected,
     UnhideAll,
     PasteSpecial,
+    Underground,
 }
 
 use Cmd::*;
@@ -229,7 +230,7 @@ pub const ALL: &[Cmd] = &[
     Forward, Back, Left, Right, TurnLeft, TurnRight, LookDown, View2d, Focus, TileGrid, Overview, Assets, Lines, Traffic, Imagery, ToolSelect, ToolRoads, ToolObjects, ToolLogic,
     ToolTerrain, ToolPaint, ToolTiles, ToolTraffic, NewObject, XformMove, XformRotate, XformScale, SnapVertex, SnapEdge, EditMesh, JoinObjects, Rotate, Ruler, Knife, CompleteTo, BuildRoad, Confirm, BrushSmaller, BrushLarger, Delete, Group, Ungroup, Copy, Cut, Paste, Duplicate, SelectAll, Undo,
     Redo, Save, Find, Commands, Settings, TestDrive, Picture, Polygon, PolygonClick, NextPiece, PrevPiece,
-    HideSelected, HideUnselected, UnhideAll, PasteSpecial,
+    HideSelected, HideUnselected, UnhideAll, PasteSpecial, Underground,
 ];
 
 impl Cmd {
@@ -298,6 +299,7 @@ impl Cmd {
             HideSelected => "hide_selected",
             HideUnselected => "hide_unselected",
             UnhideAll => "unhide_all",
+            Underground => "underground",
             PasteSpecial => "paste_special",
         }
     }
@@ -365,6 +367,7 @@ impl Cmd {
             SnapEdge => tr("Snap edge to edge", "Привязать ребро к ребру"),
             HideSelected => tr("Hide the selection", "Скрыть выделенное"),
             HideUnselected => tr("Hide everything else (isolate the selection)", "Скрыть всё остальное (оставить только выделенное)"),
+            Underground => tr("Underground view", "Underground view"),
             UnhideAll => tr("Show everything hidden", "Показать всё скрытое"),
             PasteSpecial => tr("Paste special: copies with an offset, turn and size step…", "Особая вставка: копии со сдвигом, поворотом и шагом размера…"),
         }
@@ -410,6 +413,7 @@ impl Cmd {
             BuildRoad => Chord::key(KeyCode::Enter),
             Confirm => Chord::key(KeyCode::NumpadEnter),
             TileGrid => Chord::key(KeyCode::KeyG),
+            Underground => Chord { code: KeyCode::KeyU, ctrl: false, shift: true },
             Group => Chord::ctrl(KeyCode::KeyG),
             Ungroup => Chord { code: KeyCode::KeyG, ctrl: true, shift: true },
             LookDown => Chord::key(KeyCode::Home),

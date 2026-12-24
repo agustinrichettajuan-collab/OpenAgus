@@ -22,6 +22,15 @@ fn the_terrain_shader_takes_every_ground_layer() {
     assert!(GROUND_LAYERS > 9);
 }
 
+/// The other shaders compile too (the view under the ground is in all of them).
+#[test]
+fn the_shaders_compile() {
+    for (name, own) in [("mesh", include_str!("mesh.wgsl")), ("sky", include_str!("sky.wgsl")), ("overlay", include_str!("overlay.wgsl"))] {
+        let module = wgpu::naga::front::wgsl::parse_str(&format!("{COMMON}\n{own}")).unwrap_or_else(|e| panic!("{name}: {e}"));
+        wgpu::naga::valid::Validator::new(wgpu::naga::valid::ValidationFlags::all(), wgpu::naga::valid::Capabilities::all()).validate(&module).unwrap_or_else(|e| panic!("{name}: {e:?}"));
+    }
+}
+
 fn a_material(alpha: Alpha, texture: Option<&str>) -> Material {
     Material { texture: texture.map(PathBuf::from), color: [1.0; 4], alpha, glow: None }
 }

@@ -43,6 +43,7 @@ pub(crate) fn is_on(id: &str, st: &UiState, ed: &Editor) -> Option<bool> {
         "What the game does not show" => Some(ed.show_technical),
         "AI lanes" => Some(ed.show_lanes),
         "Names of stops and start points" => Some(ed.show_names),
+        "Underground view" => Some(ed.under.on),
         "Contour lines" => Some(ed.contours.on),
         "Satellite overlay" => Some(st.geo.overlay),
         "Assets" => Some(st.assets.open),

@@ -312,6 +312,43 @@ fn under_a_street(tag: &str, deep: f64) -> (Editor, Assets, std::path::PathBuf) 
     (ed, a, d)
 }
 
+/// The view under the ground: cut over the road below the street, whose ends come up; the
+/// pointer goes through the street and the slab to that road, and the place it points at is
+/// over the road's own, however slanted the ray.
+#[test]
+fn seen_under_the_ground_the_pointer_reaches_the_tunnel() {
+    let (mut ed, mut a, d) = under_a_street("undersee", 6.0);
+    ed.set_tool(crate::editor::Tool::Select);
+    let eye = DVec3::new(302.0, 110.0, 40.0);
+    let to = DVec3::new(302.0, 150.0, -6.0);
+    let ray = (to - eye).normalize();
+    let height = |ed: &Editor, s: Option<Sel>| match s { Some(Sel::Spline(k, id)) => { let s = ed.doc.as_ref().unwrap().spline(k, id).unwrap(); omsi_geometry::SplineCurve::from_map(s, tile_origin(k)).point_at(s.length * 0.5).z } _ => f64::MAX };
+    let above = ed.ground_hit(eye, ray);
+    let s = ed.pick(&mut a, eye, ray, above);
+    assert!(height(&ed, s) > -1.0, "{s:?}");
+    ed.see_under(true);
+    ed.aim_under(DVec2::new(300., 150.));
+    let cut = ed.under_cut().unwrap();
+    assert!((cut + 6.0 - 3.2).abs() < 0.5, "{cut}");
+    let g = ed.ground_hit(eye, ray).unwrap();
+    assert!((g.truncate() - to.truncate()).length() < 0.6 && g.z.abs() < 0.3, "{g:?}");
+    let s = ed.pick(&mut a, eye, ray, Some(g));
+    assert!(height(&ed, s) < -3.0, "{s:?} {}", height(&ed, s));
+    // drawing deeper: it goes there; a depth typed: cut there
+    ed.set_tool(crate::editor::Tool::Roads);
+    ed.bridges.raise = -10.0;
+    ed.see_under(true);
+    ed.aim_under(DVec2::new(300., 150.));
+    assert!((ed.under_cut().unwrap() + 6.8).abs() < 0.3);
+    ed.under.depth = Some(2.0);
+    ed.see_under(true);
+    ed.aim_under(DVec2::new(300., 150.));
+    assert!((ed.under_cut().unwrap() + 2.0).abs() < 0.3);
+    ed.see_under(false);
+    assert!(ed.under_cut().is_none() && ed.under_reach() == 0.0);
+    let _ = std::fs::remove_dir_all(d);
+}
+
 fn styles(ed: &Editor, d: &std::path::Path, file: &str) -> Vec<(DVec3, DVec3, Option<Style>, bool)> {
     let doc = ed.doc.as_ref().unwrap();
     doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && s.file.contains(file)).map(move |s| (*k, s))).map(|(k, s)| { let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(k)); (c.point_at(0.0), c.end_point(), bridge::info(&d.join("content"), &s.file).map(|i| i.style), s.terrain_align_flag) }).collect()

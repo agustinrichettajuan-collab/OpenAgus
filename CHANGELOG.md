@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.7 - 2026-12-24
+
+### Added
+- The underground view (Shift+U, the View menu, the Roads tool): the ground and the streets become a veil, tunnels are seen without their ceiling, and the pointer goes through to them, so they are picked, moved and drawn as roads on the ground are. The cut follows the nearest tunnel, the road selected or the depth drawn at; or a depth is typed.
+
 ## 0.6.6 - 2026-12-24
 
 ### Added

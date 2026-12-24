@@ -64,6 +64,16 @@ fn tonemap(c: vec3<f32>) -> vec3<f32> {
     return clamp(c, vec3<f32>(0.0), vec3<f32>(1.0));
 }
 
+// The view under the ground: what lies above the cut is a thin veil (one pixel in four), so
+// that tunnels show through the streets over them. `z` as drawn (relative to the origin).
+fn veiled(z: f32, clip: vec4<f32>) -> bool {
+    if (g.light_b.w < 0.5 || z <= g.light_c.w) {
+        return false;
+    }
+    let p = vec2<u32>(clip.xy);
+    return ((p.x & 1u) + (p.y & 1u)) != 0u;
+}
+
 fn sky_colour(dir: vec3<f32>) -> vec3<f32> {
     let up = clamp(dir.z, -1.0, 1.0);
     let t = pow(clamp(up, 0.0, 1.0), 0.45);

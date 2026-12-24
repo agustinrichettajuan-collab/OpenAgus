@@ -17,6 +17,9 @@ fn vs(@builtin(vertex_index) i: u32) -> VsOut {
 
 @fragment
 fn fs(i: VsOut) -> @location(0) vec4<f32> {
+    if (g.light_b.w > 0.5) {
+        return vec4<f32>(0.075, 0.085, 0.105, 1.0);
+    }
     let a = g.inv_view_proj * vec4<f32>(i.ndc, 1.0, 1.0);
     let b = g.inv_view_proj * vec4<f32>(i.ndc, 0.1, 1.0);
     let dir = normalize(b.xyz / b.w - a.xyz / a.w);

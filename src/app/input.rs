@@ -352,6 +352,7 @@ impl App {
             // (Enter, as OMSI 2's editor has it: what is being drawn is finished)
             Cmd::Confirm => actions.push(Action::BuildRoad),
             Cmd::NewObject => self.ed.new_object(&self.lib),
+            Cmd::Underground => self.ed.see_under(!self.ed.under.on),
             Cmd::TileGrid => self.ed.show_grid = !self.ed.show_grid,
             Cmd::Group => self.ed.group_selection(),
             Cmd::Ungroup => self.ed.ungroup_selection(),

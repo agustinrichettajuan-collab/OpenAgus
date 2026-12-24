@@ -1202,6 +1202,29 @@ fn road_modes(ui: &mut egui::Ui, ed: &mut Editor) {
     ui.separator();
 }
 
+/// The view under the ground on or off, and where it is cut.
+pub fn underground(ui: &mut egui::Ui, ed: &mut Editor) {
+    let mut on = ed.under.on;
+    let name = format!("{}{}", tr("Underground view", "Underground view"), crate::controls::key_hint(crate::controls::Cmd::Underground));
+    let r = check(ui, &mut on, icons::labelled(Icon::Layers, &name));
+    if r.on_hover_text(tr("The ground and the streets become a veil and tunnels are seen without their ceiling: click, move and draw down there as on the ground. The cut follows the tunnel nearest the middle of the view, or the depth being drawn at", "The ground and the streets become a veil and tunnels are seen without their ceiling: click, move and draw down there as on the ground. The cut follows the tunnel nearest the middle of the view, or the depth being drawn at")).changed() {
+        ed.see_under(on);
+    }
+    if !on {
+        return;
+    }
+    ui.horizontal(|ui| {
+        ui.add_space(18.0);
+        let mut own = ed.under.depth.is_some();
+        if check(ui, &mut own, tr("Cut at a depth of my own", "Cut at a depth of my own")).changed() {
+            ed.under.depth = own.then_some(3.0);
+        }
+        if let Some(d) = &mut ed.under.depth {
+            ui.add(egui::DragValue::new(d).range(0.0..=60.0).speed(0.1).suffix(" m"));
+        }
+    });
+}
+
 /// The Roads tool's options for roads that keep their height.
 pub fn road_options(ui: &mut egui::Ui, ed: &mut Editor) {
     road_modes(ui, ed);
@@ -1220,6 +1243,7 @@ pub fn road_options(ui: &mut egui::Ui, ed: &mut Editor) {
             ed.replan = true;
         }
     });
+    underground(ui, ed);
     ui.horizontal(|ui| {
         ui.label(tr("Step", "Шаг"));
         for s in [1.0, 2.5, 5.0, 10.0] {

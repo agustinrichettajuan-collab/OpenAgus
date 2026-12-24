@@ -1,0 +1,241 @@
+//! Roads over the ground, drawn and lifted as the tools do it.
+
+use super::aim_tests::{click, net, ready};
+use super::median_tests::settle;
+use super::*;
+use crate::bridge::{self, Style};
+
+fn supports(ed: &Editor, what: &str) -> Vec<DVec3> {
+    let mut v: Vec<DVec3> = ed.doc.as_ref().unwrap().tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| o.file.contains(what)).map(move |o| tile_origin(*k).extend(0.0) + DVec3::from(o.pos))).collect();
+    v.sort_by(|a, b| a.x.total_cmp(&b.x));
+    v
+}
+
+/// The road's pieces along y = `y` from west to east: (from, to, height at both, has a deck).
+fn along(ed: &Editor, d: &std::path::Path, y: f64) -> Vec<(f64, f64, f64, f64, bool)> {
+    let doc = ed.doc.as_ref().unwrap();
+    let mut v: Vec<(f64, f64, f64, f64, bool)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted).map(move |s| (*k, s))).filter_map(|(k, s)| {
+        let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(k));
+        let (a, b) = (c.point_at(0.0), c.end_point());
+        ((a.y - y).abs() < 0.1 && (b.y - y).abs() < 0.1).then(|| (a.x, b.x, a.z, b.z, bridge::info(&d.join("content"), &s.file).is_some()))
+    }).collect();
+    v.sort_by(|a, b| a.0.total_cmp(&b.0));
+    v
+}
+
+/// Up over a street and down again: no junction with it, a deck where the road is high, piers
+/// beside the street, an abutment at each end, earth under the ramps; and all of it undone.
+fn over_a_street(tag: &str, style: Style) -> (Editor, Assets, std::path::PathBuf) {
+    // (a street from south to north, met in the middle)
+    let (mut ed, mut a, d) = net(tag, &[(true, [(300., 40.), (300., 260.)])]);
+    ed.bridges.style = style;
+    ed.keep_drawing = true;
+    ed.bridges.raise = 0.0;
+    click(&mut ed, &mut a, (60., 150.));
+    ed.raise_road(3.0);
+    assert_eq!(ed.bridges.raise, 7.5);
+    click(&mut ed, &mut a, (240., 150.));
+    let f = { ed.cursor = Some(DVec3::new(360., 150., 0.)); ed.plan_road(&mut a); ed.raise_facts.unwrap() };
+    assert!((f.height - 7.5).abs() < 0.01 && (f.clear.unwrap() - (7.5 - style.depth())).abs() < 0.8, "{f:?}");
+    click(&mut ed, &mut a, (360., 150.));
+    ed.raise_road(-3.0);
+    click(&mut ed, &mut a, (540., 150.));
+    ed.right_click();
+    settle(&mut ed, &mut a);
+    ready(&mut ed, &mut a);
+    (ed, a, d)
+}
+
+#[test]
+fn a_road_goes_over_another_on_a_bridge() {
+    for style in Style::ALL {
+        let (mut ed, mut a, d) = over_a_street(&format!("bridge{style:?}"), style);
+        assert!(ed.own_plates().is_empty(), "no junction with the street under it");
+        let v = along(&ed, &d, 150.0);
+        assert!((v[0].0 - 60.0).abs() < 0.1 && (v.last().unwrap().1 - 540.0).abs() < 0.1);
+        for w in v.windows(2) {
+            assert!((w[0].1 - w[1].0).abs() < 0.01 && (w[0].3 - w[1].2).abs() < 0.01, "{w:?}");
+        }
+        // (one deck, from 3 m up to 3 m down)
+        let deck: Vec<&(f64, f64, f64, f64, bool)> = v.iter().filter(|p| p.4).collect();
+        let (from, to) = (deck[0].0, deck.last().unwrap().1);
+        assert!(v.iter().filter(|p| p.0 > from - 0.1 && p.1 < to + 0.1).all(|p| p.4) && from > 90.0 && to < 510.0 && (deck[0].2 - 3.0).abs() < 0.6, "{v:?}");
+        let (ends, piers) = (supports(&ed, "abutment"), supports(&ed, "pier"));
+        assert_eq!(ends.len(), 2, "{ends:?}");
+        assert!((ends[0].x - from).abs() < 0.1 && (ends[1].x - to).abs() < 0.1);
+        assert!(piers.len() >= 8, "{piers:?}");
+        assert!(piers.iter().all(|p| (p.x - 300.0).abs() > 4.0), "on the street: {piers:?}");
+        assert!(piers.windows(2).all(|w| w[1].x - w[0].x < 40.0));
+        // the ground: under the ramps up to the road, by the street as it was
+        let doc = ed.doc.as_ref().unwrap();
+        let g = |x: f64, y: f64| doc.ground(DVec2::new(x, y));
+        assert!(g(300.0, 150.0).abs() < 0.13 && g(300.0, 120.0).abs() < 0.13 && g(200.0, 150.0).abs() < 0.01);
+        assert!(g(from - 10.0, 150.0) > 1.0, "{}", g(from - 10.0, 150.0));
+        // moved, its piers go with it
+        let street = ed.road_at(DVec2::new(300.0, 100.0)).unwrap();
+        ed.doc.as_mut().unwrap().delete_spline(street.0, street.1);
+        ed.stand_all();
+        settle(&mut ed, &mut a);
+        assert!(supports(&ed, "pier").iter().any(|p| (p.x - 300.0).abs() < 14.0));
+        for _ in 0..12 { ed.undo(); settle(&mut ed, &mut a); }
+        assert!(supports(&ed, "Bridges").is_empty());
+        assert!(ed.doc.as_ref().unwrap().ground(DVec2::new(from - 10.0, 150.0)).abs() < 0.01);
+        let _ = std::fs::remove_dir_all(d);
+    }
+}
+
+/// A road that is there already lifted in its middle, and laid down again.
+#[test]
+fn a_stretch_of_a_road_is_lifted_and_laid_down() {
+    let (mut ed, mut a, d) = net("lift", &[(true, [(40., 150.), (560., 150.)])]);
+    let at = |ed: &Editor, x: f64| { let (k, id, _) = ed.road_at(DVec2::new(x, 150.0)).unwrap(); Sel::Spline(k, id) };
+    ed.select(Some(at(&ed, 300.0)));
+    assert!(ed.lift_road(&mut a, 6.0, 6.0));
+    settle(&mut ed, &mut a);
+    let v = along(&ed, &d, 150.0);
+    assert!(v.windows(2).all(|w| (w[0].3 - w[1].2).abs() < 0.01) && v[0].2.abs() < 0.3 && v.last().unwrap().3.abs() < 0.3, "{v:?}");
+    assert!(v.iter().any(|p| p.4 && (p.2 - 6.0).abs() < 0.3));
+    assert_eq!(supports(&ed, "abutment").len(), 2);
+    // no steeper than asked
+    let doc = ed.doc.as_ref().unwrap();
+    let steep = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().map(move |s| omsi_geometry::SplineCurve::from_map(s, tile_origin(*k)))).flat_map(|c| (0..=20).map(move |i| c.slope_at(c.length * i as f64 / 20.0).abs())).fold(0.0, f64::max);
+    assert!((0.03..0.065).contains(&steep), "{steep}");
+    ed.select(Some(at(&ed, 300.0)));
+    assert!(ed.lift_road(&mut a, 0.0, 6.0));
+    settle(&mut ed, &mut a);
+    let v = along(&ed, &d, 150.0);
+    assert!((v.iter().find(|p| p.0 < 300.0 && p.1 > 300.0).unwrap().2).abs() < 0.3, "{v:?}");
+    // (too near its end for so long a ramp)
+    ed.select(Some(at(&ed, 80.0)));
+    ed.lift_road(&mut a, 12.0, 4.0);
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// `BRIDGE_OUT=dir`: a bridge of each kind, to look at.
+#[test]
+fn bridges_to_look_at() {
+    let Ok(out) = std::env::var("BRIDGE_OUT") else { return };
+    for style in Style::ALL {
+        let (ed, _a, d) = over_a_street(&format!("bridgelook{style:?}"), style);
+        dump3(&ed, &d, &out, &format!("{style:?}"));
+        let _ = std::fs::remove_dir_all(d);
+    }
+}
+
+/// Everything as triangles with their pictures: `T texture x y z u v (three times)`.
+pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
+    let doc = ed.doc.as_ref().unwrap();
+    let mut s = String::new();
+    let pic = |dir: &std::path::Path, n: &str| dir.join("texture").join(n).display().to_string();
+    for (k, t) in &doc.tiles {
+        let org = tile_origin(*k);
+        for sp in t.tile.splines.iter().filter(|s| !s.deleted) {
+            let f = omsi_cfg::resolve_path(&d.join("content"), &sp.file);
+            let f = if f.is_file() { f } else { omsi_cfg::resolve_path(&d.join("omsi"), &sp.file) };
+            let Ok(b) = std::fs::read(&f) else { continue };
+            let sli = crate::sli::Sli::from_bytes(&b);
+            let c = omsi_geometry::SplineCurve::from_map(sp, org);
+            let n = (sp.length / 4.0).ceil().max(1.0) as usize;
+            for p in &sli.profiles {
+                let tex = pic(f.parent().unwrap(), sli.textures[p.tex].name());
+                for w in p.pts.windows(2) {
+                    for i in 0..n {
+                        let (a, b) = (sp.length * i as f64 / n as f64, sp.length * (i + 1) as f64 / n as f64);
+                        let q = |s: f64, x: &crate::sli::Pnt| { let p = c.point_at(s); let r = roads::right(c.heading_at(s)); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x + r.x * x.x, p.y + r.y * x.x, p.z + x.h, x.u, x.v * s) };
+                        let (p0, p1, p2, p3) = (q(a, &w[0]), q(a, &w[1]), q(b, &w[1]), q(b, &w[0]));
+                        s += &format!("T {tex} {p0} {p1} {p2}\nT {tex} {p0} {p2} {p3}\n");
+                    }
+                }
+            }
+        }
+        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges")) {
+            let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
+            let src = crate::editable::load(&roots, &o.file).unwrap();
+            let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
+            let m = object_matrix(DVec3::ZERO, o.rot);
+            let mesh = &src.model.parts[0].mesh;
+            let tex = pic(f.parent().unwrap(), "om_bridge_concrete.png");
+            for face in &mesh.faces {
+                let q = |i: usize| { let p = m.transform_point3(mesh.positions[face.verts[i] as usize]).as_dvec3() + org.extend(0.0) + DVec3::from(o.pos); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, p.z, face.uvs[i].x, face.uvs[i].y) };
+                for i in 1..face.verts.len() - 1 {
+                    s += &format!("T {tex} {} {} {}\n", q(0), q(i), q(i + 1));
+                }
+            }
+        }
+    }
+    // the ground
+    for x in 0..120 {
+        for y in 20..40 {
+            let g = |i: i32, j: i32| { let p = DVec2::new((x + i) as f64 * 5.0, (y + j) as f64 * 5.0); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, doc.ground(p), p.x / 5.0, p.y / 5.0) };
+            s += &format!("T ground {} {} {}\nT ground {} {} {}\n", g(0, 0), g(1, 0), g(1, 1), g(0, 0), g(1, 1), g(0, 1));
+        }
+    }
+    let _ = std::fs::create_dir_all(out);
+    let tex = std::path::Path::new(out).join(format!("tex_{name}"));
+    let _ = std::fs::create_dir_all(&tex);
+    // (its pictures kept: the folder of the test goes)
+    let names: std::collections::HashSet<String> = s.lines().map(|l| l.split(' ').nth(1).unwrap().to_string()).collect();
+    for n in names {
+        if n != "ground" {
+            let to = tex.join(std::path::Path::new(&n).file_name().unwrap());
+            let _ = std::fs::copy(&n, &to);
+            s = s.replace(&format!("T {n} "), &format!("T {} ", to.display()));
+        }
+    }
+    std::fs::write(format!("{out}/{name}.tris"), s).unwrap();
+}
+
+/// Two roads in the air at one height make a junction up there, the ground left where it is;
+/// a street drawn under a bridge afterwards has the piers step aside, in the same step.
+#[test]
+fn a_junction_in_the_air_and_a_street_put_under_a_bridge() {
+    let (mut ed, mut a, d) = net("bridgecross", &[]);
+    ed.raise_road(3.0);
+    for (p, q) in [((60., 150.), (460., 150.)), ((150., 60.), (150., 240.))] {
+        click(&mut ed, &mut a, p);
+        click(&mut ed, &mut a, q);
+        ed.right_click();
+        settle(&mut ed, &mut a);
+        ready(&mut ed, &mut a);
+    }
+    assert_eq!(ed.own_plates().len(), 1);
+    let doc = ed.doc.as_ref().unwrap();
+    let plate = doc.tiles.values().flat_map(|t| &t.tile.objects).find(|o| is_own_junction(&o.file)).unwrap();
+    assert!((plate.pos[2] - 7.5).abs() < 0.2, "{}", plate.pos[2]);
+    if let Ok(out) = std::env::var("BRIDGE_OUT") {
+        dump3(&ed, &d, &out, "cross");
+        super::aim_tests::dump(&ed, &d, &out, "cross");
+    }
+    assert!(doc.ground(DVec2::new(150.0, 150.0)).abs() < 0.01);
+    assert!(along(&ed, &d, 150.0).iter().all(|p| p.4));
+    // (a parapet round each of its corners, and closed from below)
+    let f = omsi_cfg::resolve_path(&d.join("content"), &plate.file);
+    let x = std::fs::read_to_string(f.with_file_name("model").join(f.file_name().unwrap()).with_extension("x")).unwrap();
+    let body = x[x.find("Mesh {").unwrap() + 6..].trim_start();
+    let mut l = body.lines();
+    let n: usize = l.next().unwrap().trim().trim_end_matches(';').parse().unwrap();
+    let mut quarters = [0; 4];
+    let mut under = 0;
+    for l in l.take(n) {
+        let v: Vec<f64> = l.trim().trim_end_matches([',', ';']).split(';').filter_map(|v| v.trim().parse().ok()).collect();
+        if v[1] > 0.8 { quarters[usize::from(v[0] > 0.0) + 2 * usize::from(v[2] > 0.0)] += 1 }
+        if v[1] < -0.3 && v[0].hypot(v[2]) < 1.0 { under += 1 }
+    }
+    assert!(quarters.iter().all(|q| *q > 10) && under > 0, "{quarters:?} {under}");
+    let before = supports(&ed, "pier");
+    let hit = before.iter().filter(|p| (p.y - 150.0).abs() < 1.0 && p.x > 200.0).min_by(|p, q| (p.x - 330.0).abs().total_cmp(&(q.x - 330.0).abs())).unwrap().x;
+    ed.raise_road(-3.0);
+    assert_eq!(ed.bridges.raise, 0.0);
+    click(&mut ed, &mut a, (hit, 100.));
+    click(&mut ed, &mut a, (hit, 200.));
+    ed.right_click();
+    settle(&mut ed, &mut a);
+    ready(&mut ed, &mut a);
+    assert_eq!(ed.own_plates().len(), 1, "it passes under");
+    let after = supports(&ed, "pier");
+    assert!(after.iter().filter(|p| (p.y - 150.0).abs() < 1.0).all(|p| (p.x - hit).abs() > 4.0), "{hit} {after:?}");
+    ed.undo();
+    settle(&mut ed, &mut a);
+    assert_eq!(supports(&ed, "pier"), before);
+    let _ = std::fs::remove_dir_all(d);
+}

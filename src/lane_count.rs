@@ -330,7 +330,7 @@ fn straight(pts: &mut Vec<Pnt>) {
 }
 
 /// Whether two types are the same road (the text round them aside).
-fn same(a: &Sli, b: &Sli) -> bool {
+pub(crate) fn same(a: &Sli, b: &Sli) -> bool {
     let near = |x: f64, y: f64| (x - y).abs() < 2e-3;
     let strips = |s: &Sli| -> Vec<(String, Vec<Pnt>)> { s.profiles.iter().map(|p| { let mut v = p.pts.clone(); straight(&mut v); (s.textures.get(p.tex).map(|t| t.name().to_lowercase()).unwrap_or_default(), v) }).collect() };
     let (x, y) = (strips(a), strips(b));
@@ -417,13 +417,13 @@ fn named(text: &str, origin: &str, base: &str, lanes: &str) -> String {
 }
 
 /// Where a road type's textures are found.
-struct Textures {
+pub(crate) struct Textures {
     dirs: Vec<PathBuf>,
     global: [PathBuf; 2],
 }
 
 impl Textures {
-    fn of(roots: &Roots, sli: &Path) -> Textures {
+    pub(crate) fn of(roots: &Roots, sli: &Path) -> Textures {
         Textures { dirs: crate::assets::texture_dirs(&roots.omsi, &roots.content, sli.parent().unwrap_or(Path::new(""))), global: [omsi_cfg::resolve_path(&roots.content, "Texture"), omsi_cfg::resolve_path(&roots.omsi, "Texture")] }
     }
 
@@ -432,7 +432,7 @@ impl Textures {
         omsi_texture::find_texture(name, &refs)
     }
 
-    fn bring(&self, name: &str, to: &Path) {
+    pub(crate) fn bring(&self, name: &str, to: &Path) {
         let Some(found) = self.find(name) else { return };
         if found.parent().is_some_and(|p| p == to || self.global.iter().any(|g| g == p)) {
             return;

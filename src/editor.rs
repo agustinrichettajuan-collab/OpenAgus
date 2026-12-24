@@ -671,6 +671,17 @@ pub struct Editor {
     /// Roads keep their height (bridges, embankments): an even gradient from end to end,
     /// the ground left as it is.
     pub keep_height: bool,
+    /// Heights over the ground and bridges (see `bridges`).
+    pub bridges: bridges::Settings,
+    /// The road being drawn is one over the ground; its slopes at its ends; what is told of it.
+    raised: bool,
+    raise_ends: (f64, f64),
+    pub raise_facts: Option<bridges::Facts>,
+    /// The bridges as their piers were put, and the history step that was at.
+    bridges_stood: std::collections::HashMap<i64, bridges::Stood>,
+    bridges_at: Option<u64>,
+    /// Road types were made that the catalogue does not have yet.
+    pub new_types: bool,
     /// The ruler, when on: its first point and, once clicked, its second.
     pub ruler: Option<(Option<DVec3>, Option<DVec3>)>,
     /// The corners of an outline the ruler measures (Shift + clicks; see `ruler_area`).
@@ -1019,6 +1030,13 @@ impl Default for Editor {
             bay_mark: None,
             ring_centre: None,
             keep_height: false,
+            bridges: Default::default(),
+            raised: false,
+            raise_ends: (0.0, 0.0),
+            raise_facts: None,
+            bridges_stood: Default::default(),
+            bridges_at: None,
+            new_types: false,
             snap_grid: false,
             grid_step: 1.0,
             snap_angle: false,
@@ -2027,6 +2045,7 @@ mod drawing;
 mod frame;
 mod grab;
 mod junctions;
+pub mod bridges;
 pub mod lane_buttons;
 mod dead_ends;
 pub use dead_ends::BULB;
@@ -2069,6 +2088,8 @@ mod median_tests;
 mod lane_tests;
 #[cfg(test)]
 mod aim_tests;
+#[cfg(test)]
+mod bridge_tests;
 #[cfg(test)]
 mod chamfer_tests;
 #[cfg(test)]

@@ -78,7 +78,11 @@ pub(super) fn width_step(doc: &Document, assets: &mut Assets, a: &crate::junctio
             return None;
         }
         let (lo, hi) = crate::pocket::extent(&m).unwrap_or((-m.half_width, m.half_width));
-        let (lo, hi) = (lo as f64, hi as f64);
+        // (a bridge's deck reaches past the road on it: the road is no wider for that)
+        let (lo, hi) = match crate::bridge::info(&assets.roots().content, &s.file) {
+            Some(i) => (i.lo + i.style.beyond(), i.hi - i.style.beyond()),
+            None => (lo as f64, hi as f64),
+        };
         Some(if s.mirror { (-hi, -lo) } else { (lo, hi) })
     };
     let (ea, eb) = (extent(assets, a)?, extent(assets, b)?);
@@ -942,25 +946,6 @@ pub(super) fn relink_start(doc: &mut Document, hist: &mut crate::history::Histor
 }
 
 /// The splines linked on after the one spline in `sels`, where they stand now.
-/// Where a road drawn from `from` towards `to` runs into a junction plate round `centre`
-/// (its arms reach `r`): the centre when the road is aimed at it, else the point of the road's
-/// line nearest the centre, so the road comes in straight, an arm a few metres off the middle.
-/// A line that only grazes the plate still goes to the centre.
-pub(super) fn plate_entry(from: DVec2, to: DVec2, centre: DVec2, r: f64) -> DVec2 {
-    let d = to - from;
-    let len2 = d.length_squared();
-    if len2 < 1e-6 {
-        return centre;
-    }
-    let foot = from + d * ((centre - from).dot(d) / len2).max(0.0);
-    let off = (foot - centre).length();
-    if off < 1.5 || off > r {
-        centre
-    } else {
-        foot
-    }
-}
-
 pub(super) fn spline_tail(doc: &Document, sels: &[Sel]) -> Vec<Origin> {
     let Sel::Spline(_, id) = (if sels.len() == 1 { sels[0] } else { return Vec::new() }) else { return Vec::new() };
     reshape::chain_after(doc, id).into_iter().filter_map(|(k, sid)| selection::origin_of(doc, Sel::Spline(k, sid))).collect()
@@ -1000,8 +985,11 @@ pub(super) fn arm_ends_world(doc: &Document, arms: &[crate::junction::Arm]) -> V
 
 /// Bring the ground under a junction to its plate: within `r` of the centre onto the plane
 /// through its arms' ends (a junction on a hill slopes with its roads), blending back to
-/// the old ground over the next 8 m.
+/// the old ground over the next 8 m. (One in the air, of roads on bridges, leaves it.)
 pub(crate) fn conform_disc(doc: &mut Document, centre: DVec3, r: f64, ends: &[DVec3]) {
+    if centre.z - doc.ground(centre.truncate()) > bridges::IN_THE_AIR {
+        return;
+    }
     // the plane z = a + b x + c y through the ends (least squares; level at the centre's
     // height if they say nothing)
     let plane = {

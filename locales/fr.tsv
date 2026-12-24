@@ -4475,6 +4475,35 @@ Make a junction here	Créer un carrefour ici
 Make the junctions round here again	Refaire les carrefours de cette zone
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Les carrefours d'openMapper à moins de 60 m du clic sont refaits tous ensemble ; ceux trop proches les uns des autres n'en font plus qu'un. Les feux et autres réglages des anciens sont perdus
 Junctions made again	Carrefours refaits
+Concrete girders	Poutres en béton
+Thin slab with railings	Dalle mince avec garde-corps
+Steel girders	Poutres en acier
+Bridge	Pont
+The ramp needs {} m of road before the next junction	La rampe demande {} m de route avant le prochain carrefour
+Height of a road	Hauteur d'une route
+The bridge could not be made for this road type	Le pont n'a pas pu être fait pour ce type de route
+Height over the ground	Hauteur au-dessus du sol
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Où finit la route en cours de tracé. Page préc. et Page suiv. la changent pendant le tracé
+Bridges and embankments	Ponts et remblais
+Room under it	Hauteur libre dessous
+Built on	Construit sur
+By its height	Selon la hauteur
+Always an embankment	Toujours un remblai
+Always a bridge	Toujours un pont
+Nothing	Rien
+A bridge from	Pont à partir de
+Between piers	Entre les piles
+Less than this over another road is shown in red while drawing	Moins que cela au-dessus d'une autre route s'affiche en rouge pendant le tracé
+Height and bridge	Hauteur et pont
+Over the ground	Au-dessus du sol
+Lift this piece	Soulever ce tronçon
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Le tronçon sélectionné à cette hauteur, avec des rampes depuis la route des deux côtés, sur un remblai ou un pont. Le couteau (K) découpe le tronçon
+Back to the ground	Retour au sol
+Put a deck on it	Ajouter un pont
+On the selected pieces as they lie, whatever their height	Sur les tronçons sélectionnés tels quels, à toute hauteur
+Take the deck off	Enlever le pont
+Piers anew	Refaire les piles
+Every bridge's piers put again, by the distance above	Les piles de tous les ponts refaites, à la distance ci-dessus
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Le carrefour a perdu ses feux : une route qui le rejoint à côté de son milieu en fait un carrefour à plusieurs endroits
 The road up to the next junctions	La route jusqu'aux prochains carrefours
 The whole avenue, as long as the road ahead is of the same type	Toute l'avenue, tant que la route devant est du même type

@@ -81,6 +81,7 @@ mod parallel;
 mod path_rules;
 mod traffic_rules;
 mod bay;
+mod bridge;
 mod building_gen;
 mod zone;
 mod facade;

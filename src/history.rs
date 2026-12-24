@@ -176,6 +176,11 @@ impl History {
         }
     }
 
+    /// How many steps were ever kept.
+    pub fn count(&self) -> u64 {
+        self.kept
+    }
+
     /// Where the history stands now, for `merge_since`.
     pub fn mark(&mut self) -> u64 {
         self.commit();

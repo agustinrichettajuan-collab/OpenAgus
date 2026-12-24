@@ -507,6 +507,23 @@ impl Editor {
                         let total = roads::total_length(&pieces).max(0.1);
                         let _ = total;
                         let profile = self.road_heights(assets, doc, &pieces, *z0, *z1);
+                        // (over the ground: a post down to it every 10 m, blue where a bridge goes)
+                        if let Some(f) = self.raise_facts {
+                            let b = self.bridges;
+                            let bad = f.steep > b.steep + 0.05 || f.clear.is_some_and(|c| c < b.clear);
+                            for (i, p) in pieces.iter().enumerate() {
+                                let c = omsi_geometry::SplineCurve::from_map(&piece_spline(rel, p, &profile, i, DVec2::ZERO), DVec2::ZERO);
+                                let n = (p.length / 10.0).ceil().max(1.0) as usize;
+                                for j in 0..=n {
+                                    let q = c.point_at(p.length * j as f64 / n as f64);
+                                    let g = doc.ground(q.truncate());
+                                    if q.z - g > 0.3 {
+                                        let high = b.build != bridges::Build::Embankment && q.z - g > if b.build == bridges::Build::Bridge { 0.8 } else { b.from };
+                                        line(&mut x.overlay, cam, q, q.truncate().extend(g), w * 0.7, if bad { [0.95, 0.25, 0.2, 0.9] } else if high { [0.3, 0.7, 1.0, 0.9] } else { [0.85, 0.65, 0.35, 0.9] });
+                                    }
+                                }
+                            }
+                        }
                         for (i, p) in pieces.iter().enumerate() {
                             let mut s = piece_spline(rel, p, &profile, i, DVec2::ZERO);
                             // (the guide is the road's own height, surface included, not the ground under it)

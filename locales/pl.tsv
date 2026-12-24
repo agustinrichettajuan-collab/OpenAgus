@@ -4477,6 +4477,35 @@ Make a junction here	Utwórz tu skrzyżowanie
 Make the junctions round here again	Utwórz ponownie skrzyżowania w okolicy
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Skrzyżowania openMapper w promieniu 60 m od kliknięcia są tworzone na nowo, wszystkie razem; te zbyt blisko siebie stają się jednym. Sygnalizacja i inne ustawienia poprzednich przepadają
 Junctions made again	Skrzyżowania utworzone ponownie
+Concrete girders	Belki betonowe
+Thin slab with railings	Cienka płyta z barierkami
+Steel girders	Belki stalowe
+Bridge	Most
+The ramp needs {} m of road before the next junction	Podjazd potrzebuje {} m drogi przed następnym skrzyżowaniem
+Height of a road	Wysokość drogi
+The bridge could not be made for this road type	Dla tego typu drogi nie udało się zrobić mostu
+Height over the ground	Wysokość nad ziemią
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Gdzie kończy się rysowana droga. Page Up i Page Down zmieniają to podczas rysowania
+Bridges and embankments	Mosty i nasypy
+Room under it	Prześwit pod spodem
+Built on	Zbudowana na
+By its height	Według wysokości
+Always an embankment	Zawsze nasyp
+Always a bridge	Zawsze most
+Nothing	Niczym
+A bridge from	Most od
+Between piers	Między filarami
+Less than this over another road is shown in red while drawing	Mniej niż tyle nad inną drogą podczas rysowania widać na czerwono
+Height and bridge	Wysokość i most
+Over the ground	Nad ziemią
+Lift this piece	Podnieś ten odcinek
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Zaznaczony odcinek na tej wysokości, z podjazdami od drogi z obu stron, na nasypie lub moście. Nóż (K) wycina odcinek
+Back to the ground	Z powrotem na ziemię
+Put a deck on it	Dodaj most
+On the selected pieces as they lie, whatever their height	Na zaznaczone odcinki tak, jak leżą, na każdej wysokości
+Take the deck off	Usuń most
+Piers anew	Filary od nowa
+Every bridge's piers put again, by the distance above	Filary wszystkich mostów od nowa, w odległości powyżej
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Skrzyżowanie straciło sygnalizację: droga dołączona obok jego środka czyni z niego skrzyżowanie kilku miejsc
 The road up to the next junctions	Droga do najbliższych skrzyżowań
 The whole avenue, as long as the road ahead is of the same type	Cała aleja, dopóki droga przed nią jest tego samego typu

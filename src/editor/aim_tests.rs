@@ -4,7 +4,7 @@ use super::line236_tests::{begin, draw};
 use super::median_tests::{settle, ways, T, X};
 use super::*;
 
-fn net(tag: &str, streets: &[(bool, [(f64, f64); 2])]) -> (Editor, Assets, std::path::PathBuf) {
+pub(super) fn net(tag: &str, streets: &[(bool, [(f64, f64); 2])]) -> (Editor, Assets, std::path::PathBuf) {
     let (mut ed, mut a, d) = begin(tag);
     for (_, p) in streets {
         draw(&mut ed, &mut a, &p.map(|p| DVec2::new(p.0, p.1)));
@@ -16,7 +16,7 @@ fn net(tag: &str, streets: &[(bool, [(f64, f64); 2])]) -> (Editor, Assets, std::
 }
 
 /// The junctions' models read (a click is on them only then).
-fn ready(ed: &mut Editor, a: &mut Assets) {
+pub(super) fn ready(ed: &mut Editor, a: &mut Assets) {
     for _ in 0..500 {
         settle(ed, a);
         let files: Vec<String> = ed.doc.as_ref().unwrap().tiles.values().flat_map(|t| t.tile.objects.iter().filter(|o| is_own_junction(&o.file)).map(|o| o.file.clone())).collect();
@@ -27,7 +27,7 @@ fn ready(ed: &mut Editor, a: &mut Assets) {
     }
 }
 
-fn click(ed: &mut Editor, a: &mut Assets, p: (f64, f64)) {
+pub(super) fn click(ed: &mut Editor, a: &mut Assets, p: (f64, f64)) {
     ed.cursor = Some(DVec3::new(p.0, p.1, 0.0));
     ed.plan_road(a);
     ed.road_click(a, &Library::default());

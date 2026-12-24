@@ -4477,6 +4477,35 @@ Make a junction here	Buat persimpangan di sini
 Make the junctions round here again	Buat ulang persimpangan di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan openMapper dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
 Junctions made again	Persimpangan dibuat ulang
+Concrete girders	Gelagar beton
+Thin slab with railings	Pelat tipis berpagar
+Steel girders	Gelagar baja
+Bridge	Jembatan
+The ramp needs {} m of road before the next junction	Tanjakan butuh {} m jalan sebelum persimpangan berikutnya
+Height of a road	Ketinggian jalan
+The bridge could not be made for this road type	Jembatan tidak bisa dibuat untuk jenis jalan ini
+Height over the ground	Tinggi dari tanah
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Di mana jalan yang digambar berakhir. Page Up dan Page Down mengubahnya saat menggambar
+Bridges and embankments	Jembatan dan tanggul
+Room under it	Ruang bebas di bawah
+Built on	Dibangun di atas
+By its height	Menurut tingginya
+Always an embankment	Selalu tanggul
+Always a bridge	Selalu jembatan
+Nothing	Tidak ada
+A bridge from	Jembatan mulai
+Between piers	Antar pilar
+Less than this over another road is shown in red while drawing	Kurang dari ini di atas jalan lain ditampilkan merah saat menggambar
+Height and bridge	Tinggi dan jembatan
+Over the ground	Di atas tanah
+Lift this piece	Naikkan potongan ini
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Potongan yang dipilih pada tinggi itu, dengan tanjakan dari jalan di kedua sisi, di atas tanggul atau jembatan. Pisau (K) memotongnya
+Back to the ground	Kembali ke tanah
+Put a deck on it	Beri jembatan
+On the selected pieces as they lie, whatever their height	Pada potongan yang dipilih apa adanya, berapa pun tingginya
+Take the deck off	Lepas jembatan
+Piers anew	Pilar ulang
+Every bridge's piers put again, by the distance above	Pilar semua jembatan dipasang ulang, dengan jarak di atas
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Persimpangan kehilangan lampunya: jalan yang masuk di samping tengahnya membuatnya menjadi persimpangan beberapa titik
 The road up to the next junctions	Jalan sampai persimpangan berikutnya
 The whole avenue, as long as the road ahead is of the same type	Seluruh jalan, selama jalan di depannya berjenis sama

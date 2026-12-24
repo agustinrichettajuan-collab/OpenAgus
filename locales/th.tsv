@@ -4477,6 +4477,35 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+Concrete girders	คานคอนกรีต
+Thin slab with railings	แผ่นพื้นบางพร้อมราวกันตก
+Steel girders	คานเหล็ก
+Bridge	สะพาน
+The ramp needs {} m of road before the next junction	ทางลาดต้องใช้ถนน {} ม. ก่อนถึงทางแยกถัดไป
+Height of a road	ความสูงของถนน
+The bridge could not be made for this road type	สร้างสะพานสำหรับถนนชนิดนี้ไม่ได้
+Height over the ground	ความสูงจากพื้นดิน
+Where the road being drawn ends. Page Up and Page Down change it while drawing	ถนนที่กำลังวาดจบที่ความสูงเท่าใด Page Up และ Page Down เปลี่ยนค่านี้ขณะวาด
+Bridges and embankments	สะพานและคันดิน
+Room under it	ช่องลอดด้านล่าง
+Built on	รองรับด้วย
+By its height	ตามความสูง
+Always an embankment	คันดินเสมอ
+Always a bridge	สะพานเสมอ
+Nothing	ไม่มี
+A bridge from	เป็นสะพานตั้งแต่
+Between piers	ระยะระหว่างตอม่อ
+Less than this over another road is shown in red while drawing	ถ้าเหนือถนนอื่นน้อยกว่านี้ จะแสดงเป็นสีแดงขณะวาด
+Height and bridge	ความสูงและสะพาน
+Over the ground	เหนือพื้นดิน
+Lift this piece	ยกช่วงนี้ขึ้น
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	ช่วงที่เลือกอยู่ที่ความสูงนั้น มีทางลาดจากถนนทั้งสองด้าน บนคันดินหรือสะพาน มีด (K) ใช้ตัดช่วงถนน
+Back to the ground	กลับลงพื้นดิน
+Put a deck on it	ใส่สะพาน
+On the selected pieces as they lie, whatever their height	กับช่วงที่เลือกตามที่เป็นอยู่ ที่ความสูงใดก็ได้
+Take the deck off	เอาสะพานออก
+Piers anew	วางตอม่อใหม่
+Every bridge's piers put again, by the distance above	วางตอม่อของทุกสะพานใหม่ ตามระยะด้านบน
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	ทางแยกไม่มีไฟจราจรแล้ว: ถนนที่เข้ามาข้างจุดกลางทำให้กลายเป็นทางแยกหลายจุด
 The road up to the next junctions	ถนนจนถึงทางแยกถัดไป
 The whole avenue, as long as the road ahead is of the same type	ถนนทั้งสาย ตราบที่ถนนข้างหน้าเป็นชนิดเดียวกัน

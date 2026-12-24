@@ -4477,6 +4477,35 @@ Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
+Concrete girders	Mga kongkretong biga
+Thin slab with railings	Manipis na slab na may barandilya
+Steel girders	Mga bakal na biga
+Bridge	Tulay
+The ramp needs {} m of road before the next junction	Kailangan ng rampa ng {} m na kalsada bago ang susunod na junction
+Height of a road	Taas ng kalsada
+The bridge could not be made for this road type	Hindi magawan ng tulay ang uri ng kalsadang ito
+Height over the ground	Taas mula sa lupa
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Kung saan nagtatapos ang iginuguhit na kalsada. Binabago ito ng Page Up at Page Down habang gumuguhit
+Bridges and embankments	Mga tulay at tambak
+Room under it	Luwang sa ilalim
+Built on	Nakapatong sa
+By its height	Ayon sa taas
+Always an embankment	Laging tambak
+Always a bridge	Laging tulay
+Nothing	Wala
+A bridge from	Tulay mula sa
+Between piers	Pagitan ng mga haligi
+Less than this over another road is shown in red while drawing	Kapag mas mababa rito sa ibabaw ng ibang kalsada, pula ang kulay habang gumuguhit
+Height and bridge	Taas at tulay
+Over the ground	Sa ibabaw ng lupa
+Lift this piece	Itaas ang pirasong ito
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Ang napiling piraso sa taas na iyon, may mga rampa mula sa kalsada sa magkabilang panig, sa tambak o tulay. Pinuputol ng kutsilyo (K) ang piraso
+Back to the ground	Ibalik sa lupa
+Put a deck on it	Lagyan ng tulay
+On the selected pieces as they lie, whatever their height	Sa mga napiling piraso kung paano sila nakalatag, anuman ang taas
+Take the deck off	Alisin ang tulay
+Piers anew	Mga haligi muli
+Every bridge's piers put again, by the distance above	Muling ilagay ang mga haligi ng lahat ng tulay, ayon sa layo sa itaas
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Nawala ang mga traffic light ng junction: ang kalsadang pumapasok sa tabi ng gitna nito ay ginagawa itong junction ng ilang lugar
 The road up to the next junctions	Ang kalsada hanggang sa mga susunod na junction
 The whole avenue, as long as the road ahead is of the same type	Ang buong kalye, hangga't pareho ang uri ng kalsada sa unahan

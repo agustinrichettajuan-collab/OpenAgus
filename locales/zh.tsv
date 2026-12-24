@@ -4473,6 +4473,35 @@ Make a junction here	在此创建路口
 Make the junctions round here again	重建此处附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	点击处 60 m 范围内由 openMapper 创建的路口会一起重建；彼此太近的会合并为一个。旧路口的红绿灯和其他设置将丢失
 Junctions made again	已重建路口
+Concrete girders	混凝土梁
+Thin slab with railings	带栏杆的薄桥板
+Steel girders	钢梁
+Bridge	桥
+The ramp needs {} m of road before the next junction	坡道在下一个路口之前需要 {} 米道路
+Height of a road	道路高度
+The bridge could not be made for this road type	无法为此道路类型建造桥
+Height over the ground	离地高度
+Where the road being drawn ends. Page Up and Page Down change it while drawing	正在绘制的道路的终点高度。绘制时可用 Page Up 和 Page Down 更改
+Bridges and embankments	桥与路堤
+Room under it	桥下净空
+Built on	支撑方式
+By its height	按高度
+Always an embankment	始终用路堤
+Always a bridge	始终用桥
+Nothing	无
+A bridge from	建桥高度
+Between piers	桥墩间距
+Less than this over another road is shown in red while drawing	在另一条道路上方低于此值时，绘制期间显示为红色
+Height and bridge	高度与桥
+Over the ground	离地
+Lift this piece	抬高这一段
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	把所选的一段抬到该高度，两侧由道路以坡道连接，下面是路堤或桥。刀 (K) 可切出该段
+Back to the ground	放回地面
+Put a deck on it	加上桥
+On the selected pieces as they lie, whatever their height	加在所选各段当前的位置，不论高度
+Take the deck off	去掉桥
+Piers anew	重设桥墩
+Every bridge's piers put again, by the distance above	按上面的间距重新放置所有桥的桥墩
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	路口失去了红绿灯：从中心旁边接入的道路会使它变成由多个地点组成的路口
 The road up to the next junctions	到下一个路口为止的道路
 The whole avenue, as long as the road ahead is of the same type	整条大道，只要前方道路是同一类型

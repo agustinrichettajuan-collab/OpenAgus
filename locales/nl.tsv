@@ -4478,6 +4478,35 @@ Make a junction here	Hier een kruispunt maken
 Make the junctions round here again	Kruispunten in deze omgeving opnieuw maken
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	De kruispunten van openMapper binnen 60 m van de klik worden allemaal samen opnieuw gemaakt; die te dicht bij elkaar liggen worden er één. Verkeerslichten en andere instellingen van de oude gaan verloren
 Junctions made again	Kruispunten opnieuw gemaakt
+Concrete girders	Betonnen liggers
+Thin slab with railings	Dunne plaat met leuningen
+Steel girders	Stalen liggers
+Bridge	Brug
+The ramp needs {} m of road before the next junction	De helling heeft {} m weg nodig voor het volgende kruispunt
+Height of a road	Hoogte van een weg
+The bridge could not be made for this road type	Voor dit wegtype kon geen brug gemaakt worden
+Height over the ground	Hoogte boven de grond
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Waar de getekende weg eindigt. Page Up en Page Down veranderen het tijdens het tekenen
+Bridges and embankments	Bruggen en taluds
+Room under it	Vrije ruimte eronder
+Built on	Gebouwd op
+By its height	Naar de hoogte
+Always an embankment	Altijd een talud
+Always a bridge	Altijd een brug
+Nothing	Niets
+A bridge from	Brug vanaf
+Between piers	Tussen de pijlers
+Less than this over another road is shown in red while drawing	Minder dan dit boven een andere weg wordt tijdens het tekenen rood getoond
+Height and bridge	Hoogte en brug
+Over the ground	Boven de grond
+Lift this piece	Dit stuk optillen
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Het geselecteerde stuk op die hoogte, met hellingen vanaf de weg aan beide kanten, op een talud of een brug. Het mes (K) snijdt het stuk uit
+Back to the ground	Terug naar de grond
+Put a deck on it	Brug eronder zetten
+On the selected pieces as they lie, whatever their height	Onder de geselecteerde stukken zoals ze liggen, op elke hoogte
+Take the deck off	Brug weghalen
+Piers anew	Pijlers opnieuw
+Every bridge's piers put again, by the distance above	De pijlers van alle bruggen opnieuw, met de afstand hierboven
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Het kruispunt is zijn verkeerslichten kwijt: een weg die naast het midden aansluit maakt er een kruispunt van meerdere plekken van
 The road up to the next junctions	De weg tot de volgende kruispunten
 The whole avenue, as long as the road ahead is of the same type	De hele laan, zolang de weg ervoor van hetzelfde type is

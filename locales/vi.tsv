@@ -4477,6 +4477,35 @@ Make a junction here	Tạo nút giao tại đây
 Make the junctions round here again	Tạo lại các nút giao quanh đây
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của openMapper trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
 Junctions made again	Đã tạo lại các nút giao
+Concrete girders	Dầm bê tông
+Thin slab with railings	Bản mỏng có lan can
+Steel girders	Dầm thép
+Bridge	Cầu
+The ramp needs {} m of road before the next junction	Dốc cần {} m đường trước nút giao kế tiếp
+Height of a road	Độ cao của đường
+The bridge could not be made for this road type	Không làm được cầu cho loại đường này
+Height over the ground	Độ cao so với mặt đất
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Nơi con đường đang vẽ kết thúc. Page Up và Page Down thay đổi nó khi vẽ
+Bridges and embankments	Cầu và nền đắp
+Room under it	Khoảng trống bên dưới
+Built on	Đặt trên
+By its height	Theo độ cao
+Always an embankment	Luôn là nền đắp
+Always a bridge	Luôn là cầu
+Nothing	Không gì cả
+A bridge from	Cầu từ
+Between piers	Giữa các trụ
+Less than this over another road is shown in red while drawing	Nếu trên một đường khác còn ít hơn mức này, khi vẽ sẽ hiện màu đỏ
+Height and bridge	Độ cao và cầu
+Over the ground	Trên mặt đất
+Lift this piece	Nâng đoạn này
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Đoạn được chọn ở độ cao đó, có dốc từ đường ở hai phía, trên nền đắp hoặc cầu. Dao (K) cắt đoạn ra
+Back to the ground	Trở về mặt đất
+Put a deck on it	Đặt cầu
+On the selected pieces as they lie, whatever their height	Cho các đoạn được chọn như hiện trạng, ở mọi độ cao
+Take the deck off	Bỏ cầu
+Piers anew	Đặt lại trụ
+Every bridge's piers put again, by the distance above	Đặt lại trụ của mọi cây cầu, theo khoảng cách ở trên
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Nút giao đã mất đèn giao thông: một con đường nối vào bên cạnh tâm khiến nó thành nút giao nhiều điểm
 The road up to the next junctions	Con đường tới các nút giao kế tiếp
 The whole avenue, as long as the road ahead is of the same type	Cả đại lộ, miễn là đường phía trước cùng loại

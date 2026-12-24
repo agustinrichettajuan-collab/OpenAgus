@@ -305,6 +305,11 @@ fn line_points(curves: &[omsi_geometry::SplineCurve]) -> impl Iterator<Item = DV
 /// half width, and from there sides at `rise` metres per metre down or up to the ground as it
 /// was. Never above the road within a cell's diagonal of its edge (see `conform_ground`).
 pub(super) fn embank_ground(doc: &mut Document, curves: &[omsi_geometry::SplineCurve], half: f64, rise: f64) {
+    embank_ground_under(doc, curves, half, rise, &|_| None);
+}
+
+/// The same, the ground kept under `cap` where it says how high it may be.
+pub(super) fn embank_ground_under(doc: &mut Document, curves: &[omsi_geometry::SplineCurve], half: f64, rise: f64, cap: &dyn Fn(DVec2) -> Option<f64>) {
     let (cell, n) = grid();
     let core = half + 0.5;
     let below = half + cell * std::f64::consts::SQRT_2 + 0.1;
@@ -331,6 +336,8 @@ pub(super) fn embank_ground(doc: &mut Document, curves: &[omsi_geometry::SplineC
             let Some(old) = world_sample(doc, gx, gy, n) else { continue };
             let h = terrain_shape::embanked(old as f64, d, z, core, rise);
             let h = if d <= below { h.min(z) } else { h };
+            // (it may stay as high as it was, no higher)
+            let h = if h > old as f64 { cap(q).map_or(h, |c| h.min(c.max(old as f64))) } else { h };
             if (h - old as f64).abs() > 1e-5 {
                 set_world_sample(doc, &mut dummy, gx, gy, n, h as f32);
             }

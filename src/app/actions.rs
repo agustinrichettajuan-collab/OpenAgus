@@ -1763,6 +1763,16 @@ impl App {
                     self.ed.toast(format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")));
                 }
             }
+            Action::LiftRoad(to, grade) => {
+                if let Some(a) = self.assets.as_mut() {
+                    self.ed.lift_road(a, to, grade);
+                }
+            }
+            Action::Deck(style) => {
+                if let Some(a) = self.assets.as_mut() {
+                    self.ed.set_deck(a, style);
+                }
+            }
             Action::GreenWave(w) => {
                 if let Some(a) = self.assets.as_mut()
                     && let Some(d) = self.ed.green_wave(a, w)

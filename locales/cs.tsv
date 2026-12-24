@@ -4477,6 +4477,35 @@ Make a junction here	Vytvořit zde křižovatku
 Make the junctions round here again	Znovu vytvořit křižovatky v okolí
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Křižovatky openMapper do 60 m od kliknutí se vytvoří znovu všechny najednou; ty příliš blízko u sebe se spojí v jednu. Semafory a další nastavení původních se ztratí
 Junctions made again	Křižovatky vytvořeny znovu
+Concrete girders	Betonové nosníky
+Thin slab with railings	Tenká deska se zábradlím
+Steel girders	Ocelové nosníky
+Bridge	Most
+The ramp needs {} m of road before the next junction	Rampa potřebuje {} m silnice před další křižovatkou
+Height of a road	Výška silnice
+The bridge could not be made for this road type	Pro tento typ silnice se most nepodařilo postavit
+Height over the ground	Výška nad zemí
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Kde končí kreslená silnice. Page Up a Page Down ji při kreslení mění
+Bridges and embankments	Mosty a náspy
+Room under it	Prostor pod mostem
+Built on	Postaveno na
+By its height	Podle výšky
+Always an embankment	Vždy násep
+Always a bridge	Vždy most
+Nothing	Ničem
+A bridge from	Most od
+Between piers	Mezi pilíři
+Less than this over another road is shown in red while drawing	Méně než toto nad jinou silnicí se při kreslení ukáže červeně
+Height and bridge	Výška a most
+Over the ground	Nad zemí
+Lift this piece	Zvednout tento kus
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Vybraný kus v této výšce, s rampami od silnice z obou stran, na náspu nebo na mostě. Nůž (K) kus vyřízne
+Back to the ground	Zpět na zem
+Put a deck on it	Přidat most
+On the selected pieces as they lie, whatever their height	Na vybrané kusy tak, jak leží, v jakékoli výšce
+Take the deck off	Odebrat most
+Piers anew	Pilíře znovu
+Every bridge's piers put again, by the distance above	Pilíře všech mostů znovu, podle vzdálenosti výše
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Křižovatka přišla o semafory: silnice připojená mimo její střed z ní dělá křižovatku z několika míst
 The road up to the next junctions	Silnice k nejbližším křižovatkám
 The whole avenue, as long as the road ahead is of the same type	Celá ulice, dokud je silnice před ní stejného typu

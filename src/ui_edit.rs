@@ -590,6 +590,7 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
         }
         if splines > 0 && !ed.editing_paths() {
             lane_rows(ui, actions);
+            height_rows(ui, ed, actions);
             wave_rows(ui, actions);
         }
         if splines > 0 {
@@ -1211,6 +1212,22 @@ pub fn road_options(ui: &mut egui::Ui, ed: &mut Editor) {
             check(ui, &mut ed.ring_oval, tr("Oval: click the centre, the far tip, then the side", "Овальное: клик в центр, в дальний край, потом сбоку")).on_hover_text(tr("A ring of two straight sides and two half circles, any way round. Roads that run along its side are cut back and brought in too", "Кольцо из двух прямых и двух полукругов под любым углом. Дороги, идущие вдоль его стороны, тоже обрезаются и подводятся к нему"));
         });
     }
+    // (heights over the ground, by the keys too)
+    ui.horizontal(|ui| {
+        ui.label(tr("Height over the ground", "Высота над землёй"));
+        let r = ui.add(egui::DragValue::new(&mut ed.bridges.raise).speed(0.1).range(0.0..=crate::editor::bridges::HIGHEST).suffix(" m"));
+        if r.on_hover_text(tr("Where the road being drawn ends. Page Up and Page Down change it while drawing", "Где заканчивается рисуемая дорога. Page Up и Page Down меняют её при рисовании")).changed() {
+            ed.replan = true;
+        }
+    });
+    ui.horizontal(|ui| {
+        ui.label(tr("Step", "Шаг"));
+        for s in [1.0, 2.5, 5.0, 10.0] {
+            ui.selectable_value(&mut ed.bridges.step, s, format!("{s}"));
+        }
+        ui.label(RichText::new("Page Up / Page Down").small().color(pal().text_dim));
+    });
+    egui::CollapsingHeader::new(tr("Bridges and embankments", "Мосты и насыпи")).id_salt("bridge options").default_open(false).show(ui, |ui| bridge_rows(ui, ed));
     let r = check(ui, &mut ed.keep_height, tr("Keep the height (bridge, embankment)", "Держать высоту (мост, насыпь)"));
     r.on_hover_text(tr("An even gradient from end to end, the ground left as it is; the rise to the end can be typed while drawing. Pillars: select the road and put them along it as objects.", "Ровный уклон от начала до конца, земля не меняется; подъём к концу можно ввести при рисовании. Опоры: выберите дорогу и расставьте их вдоль неё как объекты."));
     check(ui, &mut ed.snap_surface, tr("Snap to road edges and surfaces", "Привязка к краям дорог и поверхностям")).on_hover_text(tr("What is drawn beside a road starts on its edge; over an object it starts on the object's own face, at that height", "Что рисуется рядом с дорогой, начинается на её краю; над объектом - на его грани, на её высоте"));
@@ -1322,6 +1339,18 @@ pub fn road_entry(ctx: &egui::Context, ed: &mut Editor, view: egui::Rect, action
                     }
                     if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                         enter = true;
+                    }
+                }
+                if let Some(f) = ed.raise_facts {
+                    let b = ed.bridges;
+                    let mark = |ui: &mut egui::Ui, name: &str, v: String, bad: bool| {
+                        ui.label(RichText::new(name).small().color(pal().text_dim));
+                        ui.label(RichText::new(v).strong().color(if bad { pal().error } else { pal().text }));
+                    };
+                    mark(ui, tr("Height", "Высота"), format!("{:.1} m", f.height), false);
+                    mark(ui, tr("Steepest slope", "Наибольший уклон"), format!("{:.1} %", f.steep), f.steep > b.steep + 0.05);
+                    if let Some(c) = f.clear {
+                        mark(ui, tr("Room under it", "Просвет под мостом"), format!("{c:.1} m"), c < b.clear);
                     }
                 }
                 if ed.typed_text.iter().any(|t| !t.is_empty()) && ui.small_button(icons::labelled(Icon::Eraser, tr("Clear", "Сброс"))).clicked() {
@@ -1458,6 +1487,85 @@ fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
         });
     }
     ui.data_mut(|d| d.insert_temp(tid, (far, taper)));
+}
+
+/// The styles of bridge, to pick one.
+fn bridge_style(ui: &mut egui::Ui, style: &mut crate::bridge::Style) {
+    egui::ComboBox::from_id_salt("bridge style").selected_text(style.name()).width(170.0).show_ui(ui, |ui| {
+        for s in crate::bridge::Style::ALL {
+            ui.selectable_value(style, s, s.name());
+        }
+    });
+}
+
+/// How the roads over the ground are held up: what new ones get.
+fn bridge_rows(ui: &mut egui::Ui, ed: &mut Editor) {
+    use crate::editor::bridges::Build;
+    let b = &mut ed.bridges;
+    egui::Grid::new("bridge grid").num_columns(2).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {
+        prop_row(ui, tr("Built on", "На чём"), |ui| {
+            let name = |v: Build| match v {
+                Build::Auto => tr("By its height", "По высоте"),
+                Build::Embankment => tr("Always an embankment", "Всегда насыпь"),
+                Build::Bridge => tr("Always a bridge", "Всегда мост"),
+                Build::Bare => tr("Nothing", "Ни на чём"),
+            };
+            egui::ComboBox::from_id_salt("bridge build").selected_text(name(b.build)).width(170.0).show_ui(ui, |ui| {
+                for v in [Build::Auto, Build::Embankment, Build::Bridge, Build::Bare] {
+                    ui.selectable_value(&mut b.build, v, name(v));
+                }
+            });
+        });
+        if b.build == Build::Auto {
+            prop_row(ui, tr("A bridge from", "Мост с высоты"), |ui| {
+                ui.add(egui::DragValue::new(&mut b.from).speed(0.1).range(1.0..=15.0).suffix(" m"));
+            });
+        }
+        prop_row(ui, tr("Bridge", "Мост"), |ui| bridge_style(ui, &mut b.style));
+        prop_row(ui, tr("Between piers", "Между опорами"), |ui| {
+            ui.add(egui::DragValue::new(&mut b.span).speed(0.2).range(8.0..=80.0).suffix(" m"));
+        });
+        prop_row(ui, tr("Room under it", "Просвет под мостом"), |ui| {
+            ui.add(egui::DragValue::new(&mut b.clear).speed(0.05).range(2.0..=12.0).suffix(" m")).on_hover_text(tr("Less than this over another road is shown in red while drawing", "Меньше этого над другой дорогой при рисовании показывается красным"));
+        });
+        prop_row(ui, tr("Steepest slope", "Наибольший уклон"), |ui| {
+            ui.add(egui::DragValue::new(&mut b.steep).speed(0.1).range(1.0..=20.0).suffix(" %"));
+        });
+    });
+}
+
+/// The selected road's height over the ground, and its bridge.
+fn height_rows(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<crate::ui::Action>) {
+    ui.add_space(4.0);
+    egui::CollapsingHeader::new(icons::heading(Icon::Slope, tr("Height and bridge", "Высота и мост"))).id_salt("height and bridge").default_open(false).show(ui, |ui| {
+        let tid = egui::Id::new("lift road");
+        let mut to: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || 7.0));
+        ui.horizontal(|ui| {
+            ui.label(tr("Over the ground", "Над землёй"));
+            ui.add(egui::DragValue::new(&mut to).speed(0.1).range(0.0..=crate::editor::bridges::HIGHEST).suffix(" m"));
+        });
+        ui.data_mut(|d| d.insert_temp(tid, to));
+        ui.horizontal_wrapped(|ui| {
+            if ui.button(icons::labelled(Icon::Slope, tr("Lift this piece", "Поднять этот кусок"))).on_hover_text(tr("The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece", "Выделенный кусок на этой высоте, с подъёмами к нему от дороги с обеих сторон, на насыпи или мосту. Нож (K) вырезает кусок")).clicked() {
+                actions.push(crate::ui::Action::LiftRoad(to, ed.bridges.steep));
+            }
+            if ui.button(tr("Back to the ground", "Обратно на землю")).clicked() {
+                actions.push(crate::ui::Action::LiftRoad(0.0, ed.bridges.steep));
+            }
+        });
+        bridge_rows(ui, ed);
+        ui.horizontal_wrapped(|ui| {
+            if ui.button(tr("Put a deck on it", "Добавить мост")).on_hover_text(tr("On the selected pieces as they lie, whatever their height", "На выделенные куски как они лежат, при любой высоте")).clicked() {
+                actions.push(crate::ui::Action::Deck(Some(ed.bridges.style)));
+            }
+            if ui.button(tr("Take the deck off", "Убрать мост")).clicked() {
+                actions.push(crate::ui::Action::Deck(None));
+            }
+            if ui.button(tr("Piers anew", "Опоры заново")).on_hover_text(tr("Every bridge's piers put again, by the distance above", "Опоры всех мостов заново, с расстоянием выше")).clicked() {
+                ed.stand_all();
+            }
+        });
+    });
 }
 
 /// A green wave along the selected road.

@@ -4475,6 +4475,35 @@ Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
+Concrete girders	Betonträger
+Thin slab with railings	Dünne Platte mit Geländern
+Steel girders	Stahlträger
+Bridge	Brücke
+The ramp needs {} m of road before the next junction	Die Rampe braucht {} m Straße vor der nächsten Kreuzung
+Height of a road	Höhe einer Straße
+The bridge could not be made for this road type	Für diesen Straßentyp ließ sich keine Brücke bauen
+Height over the ground	Höhe über dem Boden
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Wo die gezeichnete Straße endet. Bild auf und Bild ab ändern es beim Zeichnen
+Bridges and embankments	Brücken und Dämme
+Room under it	Lichte Höhe darunter
+Built on	Gebaut auf
+By its height	Nach der Höhe
+Always an embankment	Immer Damm
+Always a bridge	Immer Brücke
+Nothing	Nichts
+A bridge from	Brücke ab
+Between piers	Zwischen den Pfeilern
+Less than this over another road is shown in red while drawing	Weniger als das über einer anderen Straße wird beim Zeichnen rot gezeigt
+Height and bridge	Höhe und Brücke
+Over the ground	Über dem Boden
+Lift this piece	Dieses Stück anheben
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Das ausgewählte Stück auf dieser Höhe, mit Rampen von der Straße auf beiden Seiten, darunter ein Damm oder eine Brücke. Das Messer (K) schneidet das Stück heraus
+Back to the ground	Zurück auf den Boden
+Put a deck on it	Brücke hinzufügen
+On the selected pieces as they lie, whatever their height	Auf die ausgewählten Stücke, wie sie liegen, bei jeder Höhe
+Take the deck off	Brücke entfernen
+Piers anew	Pfeiler neu setzen
+Every bridge's piers put again, by the distance above	Die Pfeiler aller Brücken neu, mit dem Abstand oben
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Die Kreuzung hat ihre Ampeln verloren: Eine Straße, die neben der Mitte einmündet, macht sie zu einer Kreuzung aus mehreren Stellen
 The road up to the next junctions	Die Straße bis zu den nächsten Kreuzungen
 The whole avenue, as long as the road ahead is of the same type	Die ganze Allee, solange die Straße davor vom selben Typ ist

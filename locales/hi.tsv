@@ -4477,6 +4477,35 @@ Make a junction here	यहाँ जंक्शन बनाएँ
 Make the junctions round here again	आसपास के जंक्शन फिर से बनाएँ
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर openMapper के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
 Junctions made again	जंक्शन फिर से बनाए गए
+Concrete girders	कंक्रीट की बीम
+Thin slab with railings	रेलिंग वाली पतली स्लैब
+Steel girders	स्टील की बीम
+Bridge	पुल
+The ramp needs {} m of road before the next junction	ढलान को अगले जंक्शन से पहले {} m सड़क चाहिए
+Height of a road	सड़क की ऊँचाई
+The bridge could not be made for this road type	इस प्रकार की सड़क के लिए पुल नहीं बन सका
+Height over the ground	ज़मीन से ऊँचाई
+Where the road being drawn ends. Page Up and Page Down change it while drawing	बनाई जा रही सड़क कहाँ ख़त्म होती है। Page Up और Page Down इसे बनाते समय बदलते हैं
+Bridges and embankments	पुल और तटबंध
+Room under it	नीचे की ख़ाली ऊँचाई
+Built on	किस पर
+By its height	ऊँचाई के अनुसार
+Always an embankment	हमेशा तटबंध
+Always a bridge	हमेशा पुल
+Nothing	कुछ नहीं
+A bridge from	पुल इतने से
+Between piers	खंभों के बीच
+Less than this over another road is shown in red while drawing	दूसरी सड़क के ऊपर इससे कम हो तो बनाते समय लाल दिखता है
+Height and bridge	ऊँचाई और पुल
+Over the ground	ज़मीन के ऊपर
+Lift this piece	यह टुकड़ा उठाएँ
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	चुना हुआ टुकड़ा उस ऊँचाई पर, दोनों ओर की सड़क से ढलानों के साथ, नीचे तटबंध या पुल। चाकू (K) टुकड़ा काटता है
+Back to the ground	वापस ज़मीन पर
+Put a deck on it	पुल लगाएँ
+On the selected pieces as they lie, whatever their height	चुने हुए टुकड़ों पर जैसे वे हैं, किसी भी ऊँचाई पर
+Take the deck off	पुल हटाएँ
+Piers anew	खंभे फिर से
+Every bridge's piers put again, by the distance above	सभी पुलों के खंभे फिर से, ऊपर दी दूरी पर
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	जंक्शन की ट्रैफ़िक लाइटें हट गईं: बीच से हटकर जुड़ने वाली सड़क इसे कई जगहों वाला जंक्शन बना देती है
 The road up to the next junctions	अगले जंक्शनों तक की सड़क
 The whole avenue, as long as the road ahead is of the same type	पूरी सड़क, जब तक आगे की सड़क उसी प्रकार की है

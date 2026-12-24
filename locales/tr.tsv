@@ -4477,6 +4477,35 @@ Make a junction here	Burada kavşak yap
 Make the junctions round here again	Buradaki kavşakları yeniden yap
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMapper'ın tıklamanın 60 m çevresindeki kavşakları hep birlikte yeniden yapılır; birbirine çok yakın olanlar tek kavşak olur. Eskilerin trafik ışıkları ve diğer ayarları kaybolur
 Junctions made again	Kavşaklar yeniden yapıldı
+Concrete girders	Beton kirişler
+Thin slab with railings	Korkuluklu ince döşeme
+Steel girders	Çelik kirişler
+Bridge	Köprü
+The ramp needs {} m of road before the next junction	Rampa için sonraki kavşaktan önce {} m yol gerekir
+Height of a road	Bir yolun yüksekliği
+The bridge could not be made for this road type	Bu yol türü için köprü yapılamadı
+Height over the ground	Yerden yükseklik
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Çizilen yolun bittiği yükseklik. Page Up ve Page Down çizerken değiştirir
+Bridges and embankments	Köprüler ve dolgular
+Room under it	Altındaki açıklık
+Built on	Neyin üzerinde
+By its height	Yüksekliğine göre
+Always an embankment	Her zaman dolgu
+Always a bridge	Her zaman köprü
+Nothing	Hiçbiri
+A bridge from	Köprü başlangıcı
+Between piers	Ayaklar arası
+Less than this over another road is shown in red while drawing	Başka bir yolun üzerinde bundan azsa çizerken kırmızı gösterilir
+Height and bridge	Yükseklik ve köprü
+Over the ground	Yerin üzerinde
+Lift this piece	Bu parçayı yükselt
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Seçili parça o yükseklikte, iki yandaki yoldan rampalarla, altında dolgu ya da köprüyle. Bıçak (K) parçayı keser
+Back to the ground	Yere geri indir
+Put a deck on it	Köprü ekle
+On the selected pieces as they lie, whatever their height	Seçili parçalara durdukları gibi, her yükseklikte
+Take the deck off	Köprüyü kaldır
+Piers anew	Ayakları yeniden koy
+Every bridge's piers put again, by the distance above	Bütün köprülerin ayakları yukarıdaki aralıkla yeniden konur
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Kavşak trafik ışıklarını kaybetti: ortasının yanından bağlanan yol onu birkaç noktalı bir kavşağa dönüştürür
 The road up to the next junctions	Sonraki kavşaklara kadar yol
 The whole avenue, as long as the road ahead is of the same type	İlerideki yol aynı türden oldukça bütün cadde

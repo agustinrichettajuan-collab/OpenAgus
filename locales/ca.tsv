@@ -4477,6 +4477,35 @@ Make a junction here	Fes un creuament aquí
 Make the junctions round here again	Refés els creuaments d'aquesta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Els creuaments d'openMapper a menys de 60 m del clic es refan tots alhora; els que són massa a prop es converteixen en un de sol. Es perden els semàfors i altres ajustos dels anteriors
 Junctions made again	Creuaments refets
+Concrete girders	Bigues de formigó
+Thin slab with railings	Llosa prima amb baranes
+Steel girders	Bigues d'acer
+Bridge	Pont
+The ramp needs {} m of road before the next junction	La rampa necessita {} m de carretera abans del proper creuament
+Height of a road	Alçada d'una carretera
+The bridge could not be made for this road type	No s'ha pogut fer el pont per a aquest tipus de carretera
+Height over the ground	Alçada sobre el terreny
+Where the road being drawn ends. Page Up and Page Down change it while drawing	On acaba la carretera que dibuixes. Re Pàg i Av Pàg la canvien mentre dibuixes
+Bridges and embankments	Ponts i terraplens
+Room under it	Espai lliure a sota
+Built on	Suport
+By its height	Segons l'alçada
+Always an embankment	Sempre terraplè
+Always a bridge	Sempre pont
+Nothing	Res
+A bridge from	Pont des de
+Between piers	Entre pilars
+Less than this over another road is shown in red while drawing	Si queda menys que això sobre una altra carretera, es mostra en vermell mentre dibuixes
+Height and bridge	Alçada i pont
+Over the ground	Sobre el terreny
+Lift this piece	Aixeca aquest tram
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	El tram seleccionat a aquesta alçada, amb rampes des de la carretera a banda i banda i un terraplè o un pont a sota. El ganivet (K) talla el tram
+Back to the ground	Torna al terreny
+Put a deck on it	Posa-hi pont
+On the selected pieces as they lie, whatever their height	Als trams seleccionats tal com estan, a qualsevol alçada
+Take the deck off	Treu el pont
+Piers anew	Refés els pilars
+Every bridge's piers put again, by the distance above	Torna a posar els pilars de tots els ponts, amb la distància de dalt
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	El creuament ha perdut els semàfors: una carretera que hi entra fora del centre el converteix en un creuament de diversos punts
 The road up to the next junctions	La carretera fins als propers creuaments
 The whole avenue, as long as the road ahead is of the same type	Tota l'avinguda, mentre la carretera de davant sigui del mateix tipus

@@ -4477,6 +4477,35 @@ Make a junction here	Осы жерде қиылыс жасау
 Make the junctions round here again	Осы маңдағы қиылыстарды қайта жасау
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Басқан жерден 60 м ішіндегі openMapper қиылыстары бәрі бірге қайта жасалады; бір-біріне тым жақындары біріктіріледі. Бұрынғыларының бағдаршамдары мен басқа параметрлері жоғалады
 Junctions made again	Қиылыстар қайта жасалды
+Concrete girders	Бетон арқалықтар
+Thin slab with railings	Сүйенішті жұқа тақта
+Steel girders	Болат арқалықтар
+Bridge	Көпір
+The ramp needs {} m of road before the next junction	Көтерілуге келесі қиылысқа дейін {} м жол керек
+Height of a road	Жол биіктігі
+The bridge could not be made for this road type	Бұл жол түріне көпір салу мүмкін болмады
+Height over the ground	Жерден биіктігі
+Where the road being drawn ends. Page Up and Page Down change it while drawing	Сызылып жатқан жол қайда бітеді. Page Up және Page Down оны сызу кезінде өзгертеді
+Bridges and embankments	Көпірлер мен үйінділер
+Room under it	Астындағы бос биіктік
+Built on	Ненің үстінде
+By its height	Биіктігіне қарай
+Always an embankment	Әрқашан үйінді
+Always a bridge	Әрқашан көпір
+Nothing	Ештеңе
+A bridge from	Көпір биіктігі
+Between piers	Тіректер арасы
+Less than this over another road is shown in red while drawing	Басқа жолдың үстінде бұдан аз болса, сызу кезінде қызылмен көрсетіледі
+Height and bridge	Биіктік пен көпір
+Over the ground	Жер үстінде
+Lift this piece	Осы бөлікті көтеру
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	Таңдалған бөлік сол биіктікте, екі жағынан жолдан көтерілумен, астында үйінді не көпір. Пышақ (K) бөлікті кеседі
+Back to the ground	Жерге қайтару
+Put a deck on it	Көпір қосу
+On the selected pieces as they lie, whatever their height	Таңдалған бөліктерге сол күйінде, кез келген биіктікте
+Take the deck off	Көпірді алып тастау
+Piers anew	Тіректерді қайта қою
+Every bridge's piers put again, by the distance above	Барлық көпірлердің тіректері қайтадан, жоғарыдағы арақашықтықпен
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Қиылыс бағдаршамсыз қалды: ортасынан тыс қосылған жол оны бірнеше жерден тұратын қиылысқа айналдырады
 The road up to the next junctions	Келесі қиылыстарға дейінгі жол
 The whole avenue, as long as the road ahead is of the same type	Алдағы жол сол түрден болғанша бүкіл көше

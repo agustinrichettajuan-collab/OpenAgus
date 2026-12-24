@@ -2355,6 +2355,15 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     for a in &approaches {
         turn_lane::add_mesh(&mut mesh, a, period, along);
     }
+    // (all its roads on bridges: closed underneath as they are)
+    if !files.is_empty() && let Some(under) = files.iter().map(|f| crate::bridge::info(content, f).map(|i| i.style)).collect::<Option<Vec<_>>>() {
+        let mat = mesh.material(Some(under[0].underside(content)));
+        for [a, b, c] in mesh.roadway.clone() {
+            let down = DVec3::Z * under[0].slab();
+            let uv = |p: DVec3| [p.x / 4.0, p.y / 4.0];
+            mesh.tri([a - down, c - down, b - down], [uv(a), uv(c), uv(b)], -DVec3::Z, mat);
+        }
+    }
     if let Some(m) = &strip {
         m.lay(&mut mesh, &m.gaps(|n| opts.crossing_at(plate.arms[n].out)));
     }

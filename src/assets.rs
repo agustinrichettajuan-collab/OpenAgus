@@ -392,6 +392,11 @@ pub(crate) fn norm_asset_key(rel: &str) -> String {
 }
 
 impl Assets {
+    /// Where OMSI is and where what the person makes goes.
+    pub fn roots(&self) -> crate::install::Roots {
+        crate::install::Roots { omsi: self.omsi.clone(), content: self.content.clone() }
+    }
+
     pub fn new(omsi: PathBuf, content: PathBuf) -> Assets {
         let (tx, wrx) = mpsc::channel::<Req>();
         let (wtx, rx) = mpsc::channel::<Resp>();

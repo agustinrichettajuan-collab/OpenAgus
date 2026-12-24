@@ -3,6 +3,23 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.8 - 2026-12-23
+
+### Nuevo
+- **Calles en altura y puentes.** Con la herramienta de calles, Re Pág y Av Pág suben o bajan el final de la calle que estás dibujando, en pasos de 1, 2,5, 5 o 10 m.
+  - Hasta 3 m se arma un terraplén; más arriba, un puente. Podés cambiar esa altura o forzar una de las dos cosas.
+  - Hay tres tipos de puente: vigas de hormigón, losa fina con barandas y vigas de acero.
+  - Las columnas y los estribos se ponen solos. Las columnas esquivan las calles y las vías de abajo, y se acomodan si movés el puente o si después dibujás una calle por debajo.
+  - Mientras dibujás ves la altura, la pendiente máxima y el espacio libre sobre la calle de abajo. Se ponen en rojo si la rampa es muy empinada o si no pasa un colectivo.
+  - Una calle que pasa por arriba de otra no arma cruce.
+- **Subir una calle que ya está hecha.** Seleccionala y abrí "Altura y puente": elegís la altura y "Subir este tramo" hace las rampas de los dos lados. "Volver al suelo" la baja.
+- **"Ponerle puente" y "Quitar el puente"** en los tramos seleccionados, sin cambiarles la altura.
+
+### A tener en cuenta
+- El tablero es parte de la calle: si la movés, la doblás o le agregás carriles, el puente la sigue.
+- Un cruce arriba de un puente se arma con barandas y tablero. En los de varios puntos (calles que entran muy juntas) todavía falta la parte de abajo.
+- Los terraplenes no tapan las calles de al lado, pero tampoco tienen muro de contención.
+
 ## 0.5.7 - 2026-12-23
 
 ### Mejorado

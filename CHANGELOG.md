@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.8 - 2026-12-23
+
+### Added
+- Roads over the ground: Page Up and Page Down raise the end of the road being drawn; low stretches get an embankment, high ones a bridge of concrete girders, a thin slab or steel girders, with piers that keep off the roads below and abutments at its ends.
+- The height, the steepest slope and the room over the road below are shown while drawing.
+- A stretch of a road there is lifted with ramps on both sides, or laid back on the ground; a deck put on a road or taken off.
+### Changed
+- The ground is no longer brought up to a junction of roads in the air.
+
 ## 0.5.7 - 2026-12-23
 
 ### Changed

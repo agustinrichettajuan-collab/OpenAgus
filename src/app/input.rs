@@ -149,6 +149,8 @@ impl App {
                 let step = if shift { 1.0 } else { 0.1 };
                 self.ed.raise_selection(if k == KeyCode::PageUp { step } else { -step });
             }
+            // Page Up / Down while roads are drawn: the road's end higher or lower
+            Some(k @ (KeyCode::PageUp | KeyCode::PageDown)) if !ctrl && self.ed.tool == crate::editor::Tool::Roads => self.ed.raise_road(if k == KeyCode::PageUp { 1.0 } else { -1.0 }),
             Some(KeyCode::Backspace) | Some(KeyCode::Delete) => self.ed.delete_selected(),
             _ => {
                 if let Some(c) = cmd {

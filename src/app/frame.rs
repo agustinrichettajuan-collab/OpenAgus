@@ -205,6 +205,10 @@ impl App {
         }
         if let Some(assets) = self.assets.as_mut() {
             self.ed.tick(assets, dt, self.mouse.left && !self.mouse.over_ui);
+            // (a bridge's road type made just now goes into the catalogue)
+            if std::mem::take(&mut self.ed.new_types) && let Some(r) = &self.roots {
+                self.lib.start_scan(r);
+            }
             if let Some(roots) = &self.roots {
                 self.ed.apply_scales(roots);
             }

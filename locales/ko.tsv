@@ -4477,6 +4477,35 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+Concrete girders	콘크리트 거더
+Thin slab with railings	난간이 있는 얇은 슬래브
+Steel girders	강철 거더
+Bridge	다리
+The ramp needs {} m of road before the next junction	경사로에는 다음 교차로 전까지 도로 {} m가 필요합니다
+Height of a road	도로 높이
+The bridge could not be made for this road type	이 도로 종류로는 다리를 만들 수 없습니다
+Height over the ground	지면에서의 높이
+Where the road being drawn ends. Page Up and Page Down change it while drawing	그리고 있는 도로가 끝나는 높이. 그리는 동안 Page Up과 Page Down으로 바뀝니다
+Bridges and embankments	다리와 성토
+Room under it	아래 여유 높이
+Built on	받치는 방식
+By its height	높이에 따라
+Always an embankment	항상 성토
+Always a bridge	항상 다리
+Nothing	없음
+A bridge from	다리 시작 높이
+Between piers	교각 간격
+Less than this over another road is shown in red while drawing	다른 도로 위가 이보다 낮으면 그리는 동안 빨간색으로 표시됩니다
+Height and bridge	높이와 다리
+Over the ground	지면 위
+Lift this piece	이 구간 올리기
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	선택한 구간을 그 높이로 올리고, 양쪽 도로에서 경사로로 이으며, 아래는 성토나 다리로 합니다. 칼(K)로 구간을 자릅니다
+Back to the ground	지면으로 되돌리기
+Put a deck on it	다리 붙이기
+On the selected pieces as they lie, whatever their height	선택한 구간에 놓인 그대로, 높이와 상관없이
+Take the deck off	다리 떼기
+Piers anew	교각 다시 놓기
+Every bridge's piers put again, by the distance above	모든 다리의 교각을 위의 간격으로 다시 놓습니다
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	교차로의 신호등이 없어졌습니다. 가운데를 벗어나 도로가 들어오면 여러 지점으로 된 교차로가 됩니다
 The road up to the next junctions	다음 교차로까지의 도로
 The whole avenue, as long as the road ahead is of the same type	앞 도로가 같은 종류인 동안 거리 전체

@@ -390,7 +390,14 @@ impl Editor {
     }
 
     pub(super) fn plan_road(&mut self, assets: &mut Assets) {
+        self.plan_road_flat(assets);
+        self.plan_heights(assets);
+    }
+
+    fn plan_road_flat(&mut self, assets: &mut Assets) {
         self.road_plan = None;
+        self.raise_facts = None;
+        self.raised = self.road_start.is_some() && self.is_raised(assets, self.road_start.map(|s| s.0.pos));
         self.plate_hint = None;
         self.bay_plan = None;
         if self.bus_pocket && !self.drawing_paths() {
@@ -417,7 +424,7 @@ impl Editor {
             pts.push(self.bend_at(&start, fixed, c.truncate()));
             if let Some(segs) = road_modes::through(&pts) {
                 let end = pts.last().unwrap();
-                let z1 = if self.keep_height || !self.auto_terrain { start.pos.z } else { self.doc.as_ref().map(|d| d.ground(*end)).unwrap_or(c.z) };
+                let z1 = if self.holds() && !self.keep_height { self.end_height(start.pos.z, *end) } else if self.keep_height || !self.auto_terrain { start.pos.z } else { self.doc.as_ref().map(|d| d.ground(*end)).unwrap_or(c.z) };
                 self.road_plan = Some((segs, start.pos.z, z1, None));
             }
             return;
@@ -444,6 +451,8 @@ impl Editor {
         let snap = found.map(|f| f.0);
         // (the start end itself is not a target)
         let snap = snap.filter(|a| self.road_start.as_ref().map(|(s, _)| (s.pos - a.pos).length() > 1.0).unwrap_or(true));
+        // (nor is what lies on another level: a road under the bridge being drawn)
+        let snap = snap.filter(|a| self.road_start.is_none() || !self.other_level(a.pos.z, a.pos.truncate()));
         self.road_snap = snap;
         // (over a junction: where on it a click joins, its middle or the place under the cursor)
         self.plate_hint = if snap.is_none() && joins && !self.drawing_paths() && !self.drawing_track(assets) {
@@ -484,9 +493,9 @@ impl Editor {
         self.road_plate_end = None;
         self.plate_beside[1] = None;
         if snap.is_none() && !self.drawing_paths() && joins {
-            if let Some(q) = self.on_merged(assets, c.truncate()) {
+            if let Some(q) = self.on_merged(assets, c.truncate()).filter(|q| !self.other_level(q.z, q.truncate())) {
                 target = q.truncate();
-            } else if let Some(p) = self.plate_at(assets, c.truncate()) {
+            } else if let Some(p) = self.plate_at(assets, c.truncate()).filter(|p| !self.other_level(p.1.z, p.1.truncate())) {
                 match self.place_on_plate(assets, p, c.truncate()) {
                     Some(q) => {
                         target = q.truncate();
@@ -564,7 +573,7 @@ impl Editor {
             let Some(segs) = crate::draw::plan(start.pos.truncate(), fixed.then_some(start.heading), self.snap_point(c.truncate()), &typed, self.straight_lock) else { return };
             self.road_snap = None;
             let end = segs.last().unwrap().end();
-            let z1 = if self.keep_height { z0 + self.typed_rise() } else if !self.auto_terrain { z0 } else { self.doc.as_ref().map(|d| d.ground(end)).unwrap_or(c.z) };
+            let z1 = if self.holds() { self.end_height(z0, end) } else if !self.auto_terrain { z0 } else { self.doc.as_ref().map(|d| d.ground(end)).unwrap_or(c.z) };
             self.road_plan = Some((segs, z0, z1, None));
             return;
         }
@@ -578,7 +587,7 @@ impl Editor {
             _ if self.road_plate_end.is_some() => self.road_plate_end.unwrap().1.z,
             Some(a) => a.pos.z,
             None if surface.is_some() => surface.unwrap().z,
-            None if self.keep_height => z0 + self.typed_rise(),
+            None if self.holds() => self.end_height(z0, target),
             None if !self.auto_terrain => z0,
             None => c.z,
         };
@@ -598,7 +607,9 @@ impl Editor {
             if self.inherit_type && !self.drawing_paths() {
                 if let (Some(_), Some(f)) = (self.road_snap, self.road_snap_file.clone()) {
                     if lib.find(&f).is_some() && assets.spline(&f).is_some() {
-                        self.road_type = Some(f);
+                        // (on from a bridge: with the road it carries; the deck comes by height)
+                        let plain = crate::bridge::made(&assets.roots(), &f, None).ok().filter(|p| lib.find(p).is_some() || assets.spline_wait(p, 5000).is_some());
+                        self.road_type = Some(plain.unwrap_or(f));
                     }
                 }
             }
@@ -615,7 +626,7 @@ impl Editor {
                         Some(q) => (q.truncate(), q.z),
                         None => {
                             let q = self.snap_point(c.truncate());
-                            (q, self.doc.as_ref().map(|d| d.ground(q)).unwrap_or(c.z))
+                            (q, self.doc.as_ref().map(|d| d.ground(q)).unwrap_or(c.z) + if self.is_raised(assets, None) { self.bridges.raise } else { 0.0 })
                         }
                     };
                     let on = if self.joins(assets) && self.road_plate_start.is_none() { self.on_merged(assets, c.truncate()) } else { None };
@@ -649,6 +660,7 @@ impl Editor {
         let mids: Vec<_> = [start.mid, end.and_then(|e| e.mid)].into_iter().flatten().collect();
         let end_link = end.filter(|e| e.mid.is_none());
         let start_link = if start.mid.is_some() { Anchor { spline: None, ..start } } else { start };
+        let before = self.raised.then(|| self.spline_ids());
         let made = self.build_road(assets, &rel, &segs, z0, z1, start_link, end_link, half as f64);
         let mut last = made.as_ref().and_then(|m| m.last().copied());
         if let Some(made) = &made {
@@ -718,6 +730,14 @@ impl Editor {
             }
             if self.parallel_on() {
                 self.lay_parallel(assets, &rel, &segs, (z0, z1), half as f64);
+            }
+            // (over the ground: its embankments and bridges)
+            if let Some(before) = before {
+                self.ease_joint(start.spline, self.raise_ends.0);
+                let new: std::collections::HashSet<i64> = self.spline_ids().difference(&before).copied().collect();
+                if !self.dress(assets, &new) {
+                    self.error(tr("The bridge could not be made for this road type", "Для этого типа дороги мост построить не удалось"));
+                }
             }
             self.finish_step();
         }
@@ -932,7 +952,7 @@ impl Editor {
             }
         }
         // (a road laid on a surface keeps that surface: the ground under it is not raised up to it)
-        if !designed && self.follow_ground && self.auto_terrain && !self.keep_height && !self.snap_surface && !(self.tool == Tool::Logic) {
+        if !designed && self.follow_ground && self.auto_terrain && !(self.keep_height || self.raised) && !self.snap_surface && !(self.tool == Tool::Logic) {
             conform_ground(doc, &curves, half);
         }
         // (the step stays open: the caller may cut the road it joined, in the same step)
@@ -943,7 +963,9 @@ impl Editor {
     /// the road under it (the ground only where there is neither), and may be as steep as that
     /// surface. Otherwise the ground, no steeper than 10 %.
     pub(super) fn road_heights(&self, assets: &mut Assets, doc: &Document, pieces: &[Seg], z0: f64, z1: f64) -> Vec<(f64, f64)> {
-        if self.keep_height || !self.auto_terrain {
+        if self.raised {
+            bridges::smooth_profile(pieces, z0, z1, self.raise_ends)
+        } else if self.keep_height || !self.auto_terrain {
             even_profile(pieces, z0, z1)
         } else if self.snap_surface {
             let hide = self.hide[2];
@@ -1000,6 +1022,7 @@ impl Editor {
             let (cx, cy) = cell(p);
             (cx - 1..=cx + 1).any(|x| (cy - 1..=cy + 1).any(|y| had.get(&(x, y)).map(|v| v.iter().any(|q| (*q - p).length() < 4.0)).unwrap_or(false)))
         };
+        self.raised = false;
         self.history.begin(tr("Roads from OpenStreetMap", "Дороги из OpenStreetMap"));
         let keys: Vec<TileKey> = doc.tiles.keys().copied().collect();
         for k in keys {

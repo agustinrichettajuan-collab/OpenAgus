@@ -4477,6 +4477,35 @@ Make a junction here	Hacer un cruce aquí
 Make the junctions round here again	Rehacer los cruces de esta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Los cruces de openMapper a menos de 60 m del clic se hacen de nuevo todos juntos; los que están demasiado cerca se convierten en uno solo. Se pierden los semáforos y otros ajustes de los anteriores
 Junctions made again	Cruces rehechos
+Concrete girders	Vigas de hormigón
+Thin slab with railings	Losa fina con barandas
+Steel girders	Vigas de acero
+Bridge	Puente
+The ramp needs {} m of road before the next junction	La rampa necesita {} m de calle antes del próximo cruce
+Height of a road	Altura de una calle
+The bridge could not be made for this road type	No se pudo armar el puente para este tipo de calle
+Height over the ground	Altura sobre el suelo
+Where the road being drawn ends. Page Up and Page Down change it while drawing	A qué altura termina la calle que estás dibujando. Re Pág y Av Pág la cambian mientras dibujás
+Bridges and embankments	Puentes y terraplenes
+Room under it	Espacio libre abajo
+Built on	Apoyo
+By its height	Según la altura
+Always an embankment	Siempre terraplén
+Always a bridge	Siempre puente
+Nothing	Nada
+A bridge from	Puente desde
+Between piers	Entre columnas
+Less than this over another road is shown in red while drawing	Si queda menos que esto sobre otra calle, se muestra en rojo mientras dibujás
+Height and bridge	Altura y puente
+Over the ground	Sobre el suelo
+Lift this piece	Subir este tramo
+The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece	El tramo seleccionado a esa altura, con rampas desde la calle de los dos lados y un terraplén o un puente abajo. El cuchillo (K) corta el tramo
+Back to the ground	Volver al suelo
+Put a deck on it	Ponerle puente
+On the selected pieces as they lie, whatever their height	En los tramos seleccionados tal como están, a cualquier altura
+Take the deck off	Quitar el puente
+Piers anew	Rehacer las columnas
+Every bridge's piers put again, by the distance above	Vuelve a poner las columnas de todos los puentes, con la distancia de arriba
 The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	El cruce perdió los semáforos: al entrarle una calle fuera del centro pasa a ser un cruce de varios puntos
 The road up to the next junctions	La calle hasta los próximos cruces
 The whole avenue, as long as the road ahead is of the same type	Toda la avenida, mientras la calle de adelante sea del mismo tipo

@@ -6310,3 +6310,51 @@ The bend is too tight for a road beside it	La curva es muy cerrada para poner ot
 The grid leaves the map: add tiles there first	La cuadrícula se sale del mapa: primero agrega tiles ahí
 Build a grid of streets	Construir cuadrícula de calles
 City blocks	Manzanas
+A bus corridor goes on a road with lanes for each way of its own	El corredor va en una calle que tenga carriles propios para cada mano
+There is a track in the middle of this road	Por el medio de esta calle pasa una vía
+That side of the road has only one lane: put the stop on the footway or in a bay	De ese lado la calle tiene un solo carril: poné la parada en la vereda o en una dársena
+At a junction, one on each side of it	En la esquina, uno de cada lado del cruce
+One platform, for this side's buses	Un solo parador, para los que van por este lado
+Two platforms, across from each other	Dos paradores, uno frente al otro
+One in the middle (buses with doors on the left)	Uno en el medio (colectivos con puerta a la izquierda)
+Point at a road with a bus corridor (a button in the road's properties gives it one)	Apuntá a una calle con corredor de Metrobus (se lo ponés con un botón en las propiedades de la calle)
+Take the stations off this road first	Primero sacá las estaciones de esta calle
+Bus corridor	Corredor de Metrobus
+Objects taken off the green strip:	Objetos sacados del boulevard:
+There is a station here already	Acá ya hay una estación
+The road is too short here for a station of that length	La calle es muy corta acá para una estación de ese largo
+The road changes its type where the station would be	La calle cambia de tipo donde iría la estación
+A platform in the middle needs a bus lane on each side of it	Un parador en el medio necesita un carril de Metrobus de cada lado
+There are no cars on that side of the corridor	De ese lado del corredor no hay carriles de autos
+Point at a junction on a road with a bus corridor	Apuntá a un cruce de una calle con corredor de Metrobus
+Bus corridor station	Estación de Metrobus
+Station laid	Estación puesta
+This road has a bus corridor or a stop like that already	Esta calle ya tiene un corredor o una parada así
+The road is too short here for one on each side	La calle es muy corta acá para poner una de cada lado
+Station taken away	Estación quitada
+Select the road at a station first	Primero seleccioná la calle donde está la estación
+Straight roof	Techo recto
+Arched roof	Techo curvo
+Umbrella, columns in the middle	Paraguas, con columnas en el medio
+Separate shelters in coloured frames	Módulos separados con marcos de color
+Closed station of glass	Estación cerrada de vidrio
+Take the station away	Quitar la estación
+Its platforms go and the corridor runs through as before	Se van los paradores y la calle sigue como antes
+Take the bus corridor away	Quitar el corredor de Metrobus
+The road is as it was before, its green strip too. Its stations have to be taken away first	La calle queda como antes, con su boulevard. Primero hay que quitarle las estaciones
+Stations: Roads tool, Bus corridor station	Estaciones: herramienta de calles, Estación de Metrobus
+Bus corridor in the middle	Metrobus por el medio
+A lane for buses alone each way in the middle of the road, with a kerb between them and the cars. It takes the place of the green strip where there is one, and of the avenue's inner lanes where there is none: the footways stay. It goes from junction to junction, or on through them as chosen above	Un carril solo para colectivos por mano en el medio de la calle, con un cordón que los separa de los autos. Ocupa el lugar del boulevard si lo hay, y si no, los carriles de adentro de la avenida: las veredas quedan donde están. Va de cruce a cruce, o sigue a través de ellos según lo elegido arriba
+Bus lane	Carril de colectivos
+Out of the roadway, the footways stay	Achicar la calle y dejar las veredas
+It takes the avenue's inner lane where there is no green strip to lie in, never more, and a station takes none. The kerb moves out only where the lanes would get too narrow. Off: the cars keep all their lanes and the road grows	Usa el carril de adentro de la avenida si no hay boulevard donde ponerse, nunca más de uno, y las estaciones no sacan ninguno. El cordón se corre solo si los carriles quedarían demasiado angostos. Apagado: los autos conservan todos sus carriles y la calle se ensancha
+BUS painted on the lanes	SOLO BUS pintado en los carriles
+Tick it, then press on a road with a bus corridor (a road gets one with a button in its properties). The platforms are thin and the lanes shift round them: none is lost. A button in the properties of the road there takes the station away	Marcalo y tocá una calle con corredor de Metrobus (se lo ponés con un botón en las propiedades de la calle). Los paradores son finos y los carriles se corren apenas para esquivarlos: no se pierde ninguno. Para quitar la estación hay un botón en las propiedades de la calle en ese tramo
+After the junction	Después del cruce
+Before the junction	Antes del cruce
+Length of the shift	Largo de la transición
+What the lanes take to shift where the station begins and ends away from a junction	Lo que tardan los carriles en correrse donde la estación empieza o termina lejos de un cruce
+A second lane, so that other buses pass	Un segundo carril para que los demás pasen
+On the footway	En la vereda
+In the outer lane, the footway stays	En el carril de afuera, la vereda queda entera
+On the footway: the bus stops on its lane and the platform stands on the pavement. In the outer lane: that lane ends there and the pavement stays whole (two lanes that way are needed). In a bay: one is cut into the pavement	En la vereda: el colectivo para sobre su carril y el andén va arriba de la vereda. En el carril de afuera: ese carril termina ahí y la vereda queda entera (hacen falta dos carriles de esa mano). En una dársena: se corta en la vereda

@@ -56,7 +56,7 @@ fn sizes(ed: &Editor) -> Sizes {
 
 /// A new spline along `g`, beside the road: its heights the road's where it lies beside it,
 /// `lift` m higher.
-fn beside(file: &str, g: &Seg, road: &RoadLine, mirror: bool, lift: f64, chain_at: f64) -> MapSpline {
+pub(super) fn beside(file: &str, g: &Seg, road: &RoadLine, mirror: bool, lift: f64, chain_at: f64) -> MapSpline {
     let (end, _) = bay::seg_end(g);
     let (s0, _) = road.project(g.start);
     let (s1, _) = road.project(end);
@@ -82,7 +82,7 @@ fn beside(file: &str, g: &Seg, road: &RoadLine, mirror: bool, lift: f64, chain_a
 }
 
 /// Splines along the segments, linked as one chain: their textures run on from `chain_at`.
-fn chain_of_segs(file: &str, segs: &[Seg], road: &RoadLine, mirror: bool, lift: f64, chain_at: f64) -> Vec<MapSpline> {
+pub(super) fn chain_of_segs(file: &str, segs: &[Seg], road: &RoadLine, mirror: bool, lift: f64, chain_at: f64) -> Vec<MapSpline> {
     let mut at = chain_at;
     segs.iter().filter(|g| g.length > 0.02).map(|g| {
         let s = beside(file, g, road, mirror, lift, at);
@@ -102,7 +102,7 @@ fn pack_folder(rel: &str) -> String {
 }
 
 /// Write `text` as `Splines\openMapper\<name>.sli` unless it is there already as it is.
-fn write_type(content: &std::path::Path, sub: &str, name: &str, text: &str) -> Result<String, String> {
+pub(super) fn write_type(content: &std::path::Path, sub: &str, name: &str, text: &str) -> Result<String, String> {
     let mut dir = content.join("Splines").join("openMapper");
     if !sub.is_empty() {
         dir = dir.join(sub);

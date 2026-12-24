@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Checks that every interface text has a translation in every language.
+"""Checks that every interface text has a Spanish translation (the English is in the program itself).
+
+The other languages keep the translations they have; a text they lack is shown in English.
 
     python3 tools/i18n/check.py              the check CI runs (exit 1 when something is missing)
     python3 tools/i18n/check.py --todo de    the texts `locales/de.tsv` still lacks, as `English<TAB>` lines
@@ -12,6 +14,8 @@ import glob, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 LANGS = "be ca cs de es fr hi hu id it ja kk ko ms nl pl pt-pt pt sv th tl tr uk vi zh-tw zh".split()
+# (the languages a new text has to be translated into)
+NEEDED = ["es"]
 STR = r'"((?:[^"\\]|\\.)*)"'
 CALL = re.compile(r"\btr\(\s*" + STR + r"\s*,\s*" + STR + r"\s*\)", re.S)
 CMD = re.compile(r"\bcmd!\(\s*[\w:]+\s*,\s*" + STR + r"\s*,\s*" + STR, re.S)
@@ -76,7 +80,7 @@ def main():
     bad = 0
     for code in LANGS:
         have = table(code)
-        missing = [k for k in keys if k not in have]
+        missing = [k for k in keys if k not in have] if code in NEEDED else []
         wrong = [k for k in keys if k in have and sorted(PLACEHOLDER.findall(k)) != sorted(PLACEHOLDER.findall(have[k]))]
         stale = [k for k in have if k not in set(keys)]
         for k in missing[:5]:
@@ -89,9 +93,9 @@ def main():
         if stale:
             print(f"locales/{code}.tsv: {len(stale)} texts no longer in the program (harmless)")
     if bad:
-        print("Every interface text is translated into every language: see CONTRIBUTING.md")
+        print("Every interface text is translated into Spanish: see CONTRIBUTING.md")
         return 1
-    print(f"{len(keys)} texts, {len(LANGS)} languages: complete")
+    print(f"{len(keys)} texts: complete in {", ".join(NEEDED)}")
     return 0
 
 

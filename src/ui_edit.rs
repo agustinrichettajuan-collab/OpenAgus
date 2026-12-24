@@ -589,7 +589,7 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
             }
         }
         if splines > 0 && !ed.editing_paths() {
-            lane_rows(ui, actions);
+            lane_rows(ui, ed, actions);
             height_rows(ui, ed, actions);
             wave_rows(ui, actions);
         }
@@ -1457,7 +1457,7 @@ fn chamfer_row(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
 }
 
 /// A lane more or less on the selected roads.
-fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
+fn lane_rows(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<crate::ui::Action>) {
     use crate::ctx_menu::items::{lanes_help, lanes_name};
     use crate::editor::lane_buttons::{Span, Which};
     ui.add_space(4.0);
@@ -1487,6 +1487,7 @@ fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
         });
     }
     ui.data_mut(|d| d.insert_temp(tid, (far, taper)));
+    crate::ui_busway::row(ui, ed, far == 1, actions);
 }
 
 /// The styles of bridge, to pick one.

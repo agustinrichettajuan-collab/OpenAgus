@@ -423,7 +423,7 @@ fn widen(plate: &mut PlateFrame, a: &Approach) {
     if lay.width > 0.0 {
         let h = inner.map(|l| l.pos.z - a.end.z).unwrap_or(lay.road_z);
         let p = a.mouth.truncate() + rin * (lay.sigma * lay.lane_x());
-        plate.lanes.push(LaneEnd { arm: n, pos: DVec3::new(p.x, p.y, a.mouth.z + h), flow: roads::norm_deg(a.out + 180.0), kind: 0, width: lay.width * 0.9, side: lay.sigma * lay.lane_x(), incoming: true, turn: Some(lay.blinker()) });
+        plate.lanes.push(LaneEnd { arm: n, pos: DVec3::new(p.x, p.y, a.mouth.z + h), flow: roads::norm_deg(a.out + 180.0), kind: 0, width: lay.width * 0.9, side: lay.sigma * lay.lane_x(), incoming: true, bus: false, turn: Some(lay.blinker()) });
     }
 }
 

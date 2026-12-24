@@ -159,6 +159,9 @@ impl Editor {
     /// Close the open step, unless junction plates are still to be made again in it (the
     /// next tick does that and closes it).
     pub(crate) fn finish_step(&mut self) {
+        if let Some(doc) = self.doc.as_mut() {
+            crate::busway::mend_rules(doc, &mut self.history);
+        }
         if self.pending_rebuild.is_empty() {
             self.history.commit();
         }

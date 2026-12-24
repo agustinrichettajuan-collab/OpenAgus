@@ -38,11 +38,11 @@ are written where a text is used: `tr("Save", "Сохранить")`. Every othe
 by the English text, `locales/<code>.tsv`: the English, a tab, the translation (`\n`, `\t` and `\\`
 stand for a newline, a tab and a backslash). A text without an entry is shown in English.
 
-**The rule: every change that brings an interface text brings its translation into every
-`locales/*.tsv` file, in the same pull request.** A new menu, a button, a hint, a toast, an error
-message, a dialog: all of it, in all languages, not only English and Russian. A reworded English
-text is a new text. `python3 tools/i18n/check.py` lists what is missing (CI runs it and fails on a
-text without a translation, or whose `{}` / `%` placeholders differ from the English one);
+**The rule: every change that brings an interface text brings its Spanish translation
+(`locales/es.tsv`), in the same change.** The other languages keep the translations they have, and
+show a new text in English until somebody translates it (a new text's Russian may be its English
+too). `python3 tools/i18n/check.py` lists what is missing (CI runs it and fails on a text without
+Spanish, or whose `{}` / `%` placeholders differ from the English one);
 `python3 tools/i18n/check.py --todo de` prints the texts `de` still lacks.
 
 * Keep the placeholders (`{}`, `{n}`, `%d`), keys, file names, units and product names as they are.

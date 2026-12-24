@@ -3,6 +3,30 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.4 - 2026-12-24
+
+### Nuevo
+- **Metrobus por el medio de la avenida.** Seleccioná la calle y tocá "Metrobus por el medio".
+  - Queda un carril solo para colectivos por mano, con cordón que los separa de los autos y "SOLO BUS" pintado.
+  - Si hay boulevard, ocupa su lugar. Si no, usa el carril de adentro que ya existe: una avenida de 3 y 3 queda con 2 y 2 para autos y 1 y 1 para Metrobus. **Las veredas no se mueven.**
+  - Va de cruce a cruce o a lo largo de toda la avenida. Con otro botón se quita y la calle vuelve a ser la de antes.
+- **En los cruces** los colectivos siguen derecho por su carril, los autos no pueden doblar cruzando el corredor y el Metrobus tiene su propio semáforo, que cambia junto con el de la avenida. Los giros se pueden habilitar a mano en los carriles de cada cruce.
+- **Estaciones con un clic** (herramienta de calles, "Estación de Metrobus"):
+  - **En la esquina, una de cada lado del cruce**, como en la avenida San Martín: antes o después del cruce, con la senda peatonal para llegar.
+  - **Los andenes son finos (2 m) y no sacan ningún carril**: los del Metrobus se corren apenas para el otro lado y entran todos.
+  - Un solo parador, dos enfrentados, o uno en el medio para colectivos con puerta a la izquierda.
+  - De 1 a 4 colectivos, con paradas A, B, C, y un segundo carril para pasar si querés.
+- **Cinco modelos de parador**: techo recto, techo curvo, paraguas, módulos separados y estación cerrada de vidrio, en cinco colores. Sirven también para las paradas del costado.
+- **Parada del costado en el carril de afuera**: ese carril termina en el parador y la vereda queda entera.
+
+### Cambios
+- Los textos nuevos del editor salen en español e inglés. Los demás idiomas conservan lo que ya tenían traducido.
+
+### A tener en cuenta
+- Una avenida de dos carriles por mano sin boulevard queda con uno para autos. Si preferís que conserve los dos y se ensanche, apagá "Achicar la calle y dejar las veredas" antes de tocar el botón. Con un boulevard de unos 6 m quedan los dos.
+- Lo que estaba plantado en el boulevard se saca. Con deshacer vuelve.
+- El semáforo del Metrobus no tiene una fase propia: abre junto con el de los autos que siguen derecho.
+
 ## 0.6.3 - 2026-12-24
 
 ### Nuevo

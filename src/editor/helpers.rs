@@ -87,6 +87,9 @@ pub(super) fn width_step(doc: &Document, assets: &mut Assets, a: &crate::junctio
     };
     let (ea, eb) = (extent(assets, a)?, extent(assets, b)?);
     let step = (ea.0 - eb.0).abs().max((ea.1 - eb.1).abs());
+    // (a corridor's station: the lanes shift between the same kerbs)
+    let file = |arm: &crate::junction::Arm| doc.spline(arm.key, arm.id).map(|s| s.file.to_lowercase());
+    let step = if file(a) != file(b) && [a, b].iter().any(|x| file(x).is_some_and(|f| f.contains("_station_") && crate::busway::is_busway(&f))) { step.max(0.5) } else { step };
     (step >= 0.25).then_some(step)
 }
 

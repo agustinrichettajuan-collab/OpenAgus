@@ -47,6 +47,37 @@ impl Kind {
     }
 }
 
+/// What a platform's roof is like.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Style {
+    /// Leaning up to the road from columns along the back.
+    #[default]
+    Straight,
+    /// Bent over in an arch, in the colour.
+    Arch,
+    /// A V on columns in the middle, open at the back.
+    Umbrella,
+    /// Shelters by themselves in coloured frames, with room between.
+    Modules,
+    /// Glass on both sides, a gap at each door, gates at the way in.
+    Closed,
+}
+
+impl Style {
+    pub const ALL: [Style; 5] = [Style::Straight, Style::Arch, Style::Umbrella, Style::Modules, Style::Closed];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Style::Straight => tr("Straight roof", "Straight roof"),
+            Style::Arch => tr("Arched roof", "Arched roof"),
+            Style::Umbrella => tr("Umbrella, columns in the middle", "Umbrella, columns in the middle"),
+            Style::Modules => tr("Separate shelters in coloured frames", "Separate shelters in coloured frames"),
+            Style::Closed => tr("Closed station of glass", "Closed station of glass"),
+        }
+    }
+}
+
 /// The colour of the roof's edge and the signs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -92,6 +123,7 @@ impl Tint {
 #[derive(Debug, Clone, PartialEq)]
 pub struct Look {
     pub kind: Kind,
+    pub style: Style,
     pub tint: Tint,
     /// The platform's length and width (m).
     pub length: f64,
@@ -355,67 +387,143 @@ impl Look {
             let q = if back { [q[1], q[0], q[3], q[2]] } else { q };
             b.face(KERB, &q, &q.map(|p| Vec2::new(p.z / 0.5, p.x / 2.0)));
         }
-        // the roof over the middle, on columns along the back
+        // the roof over the middle: what it looks like is the style's
         let long = (e - a - 2.4).max(5.0).min(e - a);
-        let bays = (long / 3.4).round().max(1.0) as usize;
-        let step = long / bays as f32;
         let r0 = a + ((e - a - long) / 2.0).min(0.6);
         let back = w - 0.32;
-        // (a roof leans up towards the road)
-        let roof = |x: f32| h + 2.62 + (back - x) * 0.13;
-        for i in 0..=bays {
-            let y = r0 + step * i as f32;
-            b.block(DARK, Vec3::new(back - 0.07, y - 0.05, h - 0.1), Vec3::new(back + 0.07, y + 0.05, h + 2.62), 1.0);
-            b.block(STEEL, Vec3::new(back - 0.13, y - 0.11, h), Vec3::new(back + 0.13, y + 0.11, h + 0.025), 1.0);
-            // (the rafter, thinner towards its end)
-            let q = |x: f32, dz: f32, y: f32| Vec3::new(x, y, roof(x) + dz);
-            for (s, t) in [(y + 0.04, 1.0f32), (y - 0.04, -1.0)] {
-                let mut p = vec![q(back, -0.24, s), q(back, 0.0, s), q(0.42, 0.0, s), q(0.42, -0.07, s)];
-                if t < 0.0 { p.reverse() }
-                let uv: Vec<Vec2> = p.iter().map(|p| Vec2::new(p.x, p.z)).collect();
-                b.face(DARK, &p, &uv);
+        let style = self.style;
+        // (the columns stand along the back, or in the middle; its height across, and the places
+        // across it bends at)
+        let post = match style { Style::Umbrella => w * 0.60, _ => back };
+        let roof = |x: f32| -> f32 {
+            match style {
+                // (it leans up towards the road)
+                Style::Straight => h + 2.62 + (back - x) * 0.13,
+                Style::Arch => { let t = ((back + 0.3 - x) / (back + 0.3)).clamp(0.0, 1.0); h + 2.30 + 0.86 * (t * 2.05).sin() }
+                Style::Umbrella => h + 2.52 + (x - post).abs() * 0.24,
+                Style::Modules => h + 2.62,
+                Style::Closed => h + 2.95,
             }
-            let under = [q(0.42, -0.07, y - 0.04), q(0.42, -0.07, y + 0.04), q(back, -0.24, y + 0.04), q(back, -0.24, y - 0.04)];
-            b.face(DARK, &under, &under.map(|p| Vec2::new(p.x, p.y)));
-        }
-        let (ra, re) = (r0 - 0.45, r0 + long + 0.45);
-        let (x0, x1) = (0.38f32, w - 0.02);
-        let cut = ((re - ra) / 2.0).ceil() as usize;
-        for i in 0..cut {
-            let (s, t) = (ra + (re - ra) * i as f32 / cut as f32, ra + (re - ra) * (i + 1) as f32 / cut as f32);
-            let q = |x: f32, dz: f32, y: f32| Vec3::new(x, y, roof(x) + dz);
-            let over = [q(x0, 0.1, s), q(x1, 0.1, s), q(x1, 0.1, t), q(x0, 0.1, t)];
-            b.face(DARK, &over, &over.map(|p| Vec2::new(p.x, p.y)));
-            let under = [q(x1, 0.0, s), q(x0, 0.0, s), q(x0, 0.0, t), q(x1, 0.0, t)];
-            b.face(STEEL, &under, &under.map(|p| Vec2::new(p.x, p.y)));
-            let rear = [q(x1, 0.0, s), q(x1, 0.0, t), q(x1, 0.1, t), q(x1, 0.1, s)];
-            b.face(DARK, &rear, &rear.map(|p| Vec2::new(p.z, p.y)));
-        }
-        for (y, last) in [(ra, false), (re, true)] {
-            let p = [Vec3::new(x0, y, roof(x0)), Vec3::new(x1, y, roof(x1)), Vec3::new(x1, y, roof(x1) + 0.1), Vec3::new(x0, y, roof(x0) + 0.1)];
-            let p = if last { [p[1], p[0], p[3], p[2]] } else { p };
-            b.face(DARK, &p, &p.map(|p| Vec2::new(p.x, p.z)));
-        }
-        // the coloured band along its edge, the name on it
-        let band = roof(x0);
-        b.block(TINT, Vec3::new(x0 - 0.05, ra - 0.03, band - 0.14), Vec3::new(x0, re + 0.03, band + 0.16), 1.0);
-        let names = (long / 9.0).round().max(1.0) as usize;
-        for i in 0..names {
-            let y = r0 + long * (i as f32 + 0.5) / names as f32;
-            b.name(Vec3::new(x0 - 0.05, y, band + 0.01), 5.12, 0.32, &[Seen::Road], 0.006);
-        }
-        // between the columns: glass, a bench or the plan
-        for i in 0..bays {
-            let y = r0 + step * i as f32;
-            self.pane(b, Vec3::new(back, y + 0.07, h + 0.16), step - 0.14, 2.2);
-            let mid = y + step / 2.0;
-            if i % 3 == 2 {
-                self.case(b, Vec3::new(back - 0.02, mid, h + 1.45));
-            } else {
-                self.bench(b, Vec3::new(back - 0.36, mid, h), (step - 0.9).min(2.2));
-                for k in 0..3 { places.push([back as f64 - 0.36, mid as f64 - 0.6 + k as f64 * 0.6, self.height, 0.45, 0.0]) }
+        };
+        let (x0, x1) = match style { Style::Umbrella => (0.38f32, w + 0.05), Style::Closed => (0.30, w - 0.02), _ => (0.38, w - 0.02) };
+        let bends: Vec<f32> = match style {
+            Style::Arch => (0..=9).map(|i| x0 + (x1 - x0) * i as f32 / 9.0).collect(),
+            Style::Umbrella => vec![x0, post, x1],
+            _ => vec![x0, x1],
+        };
+        let (over, thick) = match style { Style::Arch => (TINT, 0.07), Style::Modules => (DARK, 0.16), Style::Closed => (DARK, 0.18), _ => (DARK, 0.10) };
+        // (its lengths, each with its bays: one, but for the modules)
+        let runs: Vec<(f32, f32, usize)> = if style == Style::Modules {
+            let n = ((long + 2.2) / 6.6).round().max(1.0) as usize;
+            let one = (long - 2.2 * (n - 1) as f32) / n as f32;
+            (0..n).map(|i| (r0 + (one + 2.2) * i as f32, one, (one / 2.3).round().max(1.0) as usize)).collect()
+        } else {
+            vec![(r0, long, (long / 3.4).round().max(1.0) as usize)]
+        };
+        for (r0, long, bays) in runs.iter().copied() {
+            let step = long / bays as f32;
+            for i in 0..=bays {
+                let y = r0 + step * i as f32;
+                let stem = if style == Style::Modules { TINT } else { DARK };
+                b.block(stem, Vec3::new(post - 0.07, y - 0.05, h - 0.1), Vec3::new(post + 0.07, y + 0.05, roof(post)), 1.0);
+                b.block(STEEL, Vec3::new(post - 0.13, y - 0.11, h), Vec3::new(post + 0.13, y + 0.11, h + 0.025), 1.0);
+                match style {
+                    // (a frame right round: posts at the road's side too, clear of the doors' way)
+                    Style::Modules if i == 0 || i == bays => {
+                        b.block(TINT, Vec3::new(x0 + 0.35, y - 0.05, h - 0.1), Vec3::new(x0 + 0.47, y + 0.05, roof(x0)), 1.0);
+                        b.board(GLASS, Vec3::new((x0 + 0.47 + post) / 2.0, y, h + 1.25), post - x0 - 0.62, 2.1, Seen::Coming, [0.0, 0.0, 1.0, 1.0]);
+                        b.board(GLASS, Vec3::new((x0 + 0.47 + post) / 2.0, y + 0.01, h + 1.25), post - x0 - 0.62, 2.1, Seen::Leaving, [0.0, 0.0, 1.0, 1.0]);
+                        continue;
+                    }
+                    Style::Modules => continue,
+                    Style::Closed => {
+                        b.block(DARK, Vec3::new(0.56, y - 0.05, h - 0.1), Vec3::new(0.66, y + 0.05, roof(0.6)), 1.0);
+                        continue;
+                    }
+                    _ => {}
+                }
+                // (the rafter under it, thinner towards its ends)
+                let deep = |x: f32| 0.07 + 0.17 * (1.0 - (x - post).abs() / (post - x0).max(0.5)).clamp(0.0, 1.0);
+                let q = |x: f32, dz: f32, y: f32| Vec3::new(x, y, roof(x) + dz);
+                for k in bends.windows(2) {
+                    for (s, t) in [(y + 0.04, 1.0f32), (y - 0.04, -1.0)] {
+                        let mut p = vec![q(k[1], -deep(k[1]), s), q(k[1], 0.0, s), q(k[0], 0.0, s), q(k[0], -deep(k[0]), s)];
+                        if t < 0.0 { p.reverse() }
+                        let uv: Vec<Vec2> = p.iter().map(|p| Vec2::new(p.x, p.z)).collect();
+                        b.face(DARK, &p, &uv);
+                    }
+                    let under = [q(k[0], -deep(k[0]), y - 0.04), q(k[0], -deep(k[0]), y + 0.04), q(k[1], -deep(k[1]), y + 0.04), q(k[1], -deep(k[1]), y - 0.04)];
+                    b.face(DARK, &under, &under.map(|p| Vec2::new(p.x, p.y)));
+                }
             }
-            self.lamp(b, lights, Vec3::new(1.35, mid, roof(1.35)), (step - 0.8).min(1.8));
+            let (ra, re) = (r0 - 0.45, r0 + long + 0.45);
+            let cut = ((re - ra) / 2.0).ceil() as usize;
+            let q = |x: f32, dz: f32, y: f32| Vec3::new(x, y, roof(x) + dz);
+            for i in 0..cut {
+                let (s, t) = (ra + (re - ra) * i as f32 / cut as f32, ra + (re - ra) * (i + 1) as f32 / cut as f32);
+                for k in bends.windows(2) {
+                    let top = [q(k[0], thick, s), q(k[1], thick, s), q(k[1], thick, t), q(k[0], thick, t)];
+                    b.face(over, &top, &top.map(|p| Vec2::new(p.x, p.y)));
+                    let under = [q(k[1], 0.0, s), q(k[0], 0.0, s), q(k[0], 0.0, t), q(k[1], 0.0, t)];
+                    b.face(STEEL, &under, &under.map(|p| Vec2::new(p.x, p.y)));
+                }
+                let rear = [q(x1, 0.0, s), q(x1, 0.0, t), q(x1, thick, t), q(x1, thick, s)];
+                b.face(over, &rear, &rear.map(|p| Vec2::new(p.z, p.y)));
+            }
+            for (y, last) in [(ra, false), (re, true)] {
+                for k in bends.windows(2) {
+                    let p = [q(k[0], 0.0, y), q(k[1], 0.0, y), q(k[1], thick, y), q(k[0], thick, y)];
+                    let p = if last { [p[1], p[0], p[3], p[2]] } else { p };
+                    b.face(over, &p, &p.map(|p| Vec2::new(p.x, p.z)));
+                }
+            }
+            // the coloured band along its edge, the name on it
+            let band = roof(x0) + if style == Style::Closed { 0.06 } else { 0.0 };
+            b.block(TINT, Vec3::new(x0 - 0.05, ra - 0.03, band - 0.14), Vec3::new(x0, re + 0.03, band + 0.16), 1.0);
+            if matches!(style, Style::Umbrella | Style::Closed) {
+                b.block(TINT, Vec3::new(x1, ra - 0.03, roof(x1) - 0.10), Vec3::new(x1 + 0.05, re + 0.03, roof(x1) + 0.18), 1.0);
+            }
+            let names = (long / 9.0).round().max(1.0) as usize;
+            for i in 0..names {
+                let y = r0 + long * (i as f32 + 0.5) / names as f32;
+                b.name(Vec3::new(x0 - 0.05, y, band + 0.01), long.min(5.12), 0.32 * (long.min(5.12) / 5.12), &[Seen::Road], 0.006);
+            }
+            // between the columns: glass, a bench or the plan
+            for i in 0..bays {
+                let y = r0 + step * i as f32;
+                let mid = y + step / 2.0;
+                let plan = i % 3 == 2 || (style == Style::Modules && i == bays - 1);
+                if style != Style::Umbrella || plan {
+                    self.pane(b, Vec3::new(post, y + 0.07, h + 0.16), step - 0.14, if style == Style::Closed { 2.7 } else { 2.2 });
+                }
+                if style == Style::Closed {
+                    // (glass towards the road, a door's width open in each bay)
+                    let door = 1.5f32.min(step - 1.0);
+                    let side = (step - door) / 2.0 - 0.07;
+                    for lo in [y + 0.06, y + step - 0.06 - side] {
+                        self.pane(b, Vec3::new(0.61, lo, h + 0.12), side, 2.2);
+                        b.block(TINT, Vec3::new(0.57, lo, h + 1.0), Vec3::new(0.60, lo + side, h + 1.08), 1.0);
+                    }
+                    b.block(DARK, Vec3::new(0.57, y, h + 2.36), Vec3::new(0.65, y + step, h + 2.46), 1.0);
+                }
+                if plan {
+                    self.case(b, Vec3::new(post - 0.02, mid, h + 1.45));
+                } else {
+                    self.bench(b, Vec3::new(post - 0.36, mid, h), (step - 0.9).min(2.2));
+                    for k in 0..3 { places.push([post as f64 - 0.36, mid as f64 - 0.6 + k as f64 * 0.6, self.height, 0.45, 0.0]) }
+                }
+                let x = if style == Style::Umbrella { (x0 + post) / 2.0 } else { 1.35f32.min(w - 0.7) };
+                self.lamp(b, lights, Vec3::new(x, mid, roof(x)), (step - 0.8).min(1.8));
+            }
+        }
+        // (the closed one's way in, behind: gates between two low walls)
+        if style == Style::Closed {
+            let y = r0 - 0.1;
+            for i in 0..3 {
+                let x = 0.75 + (back - 0.75) * (i as f32 + 0.5) / 3.0;
+                b.block(STEEL, Vec3::new(x - 0.1, y - 0.55, h), Vec3::new(x + 0.1, y + 0.35, h + 0.98), 1.0);
+                b.block(TINT, Vec3::new(x - 0.1, y - 0.55, h + 0.98), Vec3::new(x + 0.1, y + 0.35, h + 1.03), 1.0);
+            }
         }
         // railings along the back beyond the roof, down the slopes
         for (from, to) in [(y0, r0 - 0.1), (r0 + long + 0.1, y1)] {
@@ -427,7 +535,7 @@ impl Look {
             for i in 0..n { for z in [0.38, 0.70, 1.02] { b.bar(STEEL, at(i, z), at(i + 1, z), if z > 1.0 { 0.026 } else { 0.012 }) } }
         }
         // the totem where the front of the bus stops: a slab as tall as a door, name and letter
-        let t = Vec3::new(1.35, e - 0.6, h);
+        let t = Vec3::new(1.35f32.min(w - 0.42), e - 0.6, h);
         b.block(DARK, t + Vec3::new(-0.36, -0.07, -0.05), t + Vec3::new(0.36, 0.07, 2.3), 1.0);
         b.block(TINT, t + Vec3::new(-0.36, -0.07, 2.3), t + Vec3::new(0.36, 0.07, 3.2), 1.0);
         for s in [Seen::Coming, Seen::Leaving] {
@@ -538,7 +646,7 @@ pub fn is_own(file: &str) -> bool {
 
 // ---------------------------------------------------------------------------------- lettering
 
-fn face() -> ab_glyph::FontRef<'static> {
+pub(crate) fn face() -> ab_glyph::FontRef<'static> {
     ab_glyph::FontRef::try_from_slice(include_bytes!("../assets/fonts/InterUI.ttf")).expect("the program's own typeface")
 }
 

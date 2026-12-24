@@ -4,6 +4,17 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.4 - 2026-12-24
+
+### Added
+- Bus corridors in the middle of avenues, with a button: a lane for buses alone each way, kerbs between them and the cars, in the place of the median. Without one it lies in the avenue's inner lanes (three each way become two and a bus lane) and the footways stay; off, the road grows. Through junctions the bus lanes lead straight on, no car turns across them, and they have lights of their own beside their lane. Another button makes the avenue what it was.
+- Stations on them with a click: at a junction, one platform on each side of it with the pedestrian crossings to them; one platform, two across from each other, or one in the middle; one to four buses, a second lane to pass. The platforms are thin and the lanes shift round them: none is lost.
+- Five models of platform: straight or arched roof, umbrella, separate modules, closed station.
+- A stop beside the road in its outer lane, which ends there: the footway stays whole.
+
+### Changed
+- New interface texts are translated into Spanish only; the other languages keep what they have.
+
 ## 0.6.3 - 2026-12-24
 
 ### Added

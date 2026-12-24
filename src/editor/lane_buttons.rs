@@ -8,11 +8,15 @@ use crate::lane_count::{self, Side as Edge};
 
 /// A piece of the road being changed: whether it runs against the first one picked, and what
 /// changes across it (outward from its line on a side: from where, how far).
-struct Piece {
-    key: TileKey,
-    id: i64,
-    flip: bool,
+pub(super) struct Piece {
+    pub key: TileKey,
+    pub id: i64,
+    pub flip: bool,
 }
+
+/// A piece given another type: whether it is laid mirrored, the type, and what moves across it
+/// (on which side of its line: 1 right, -1 left).
+pub(super) type Work = (TileKey, i64, bool, String, Vec<(f64, lane_count::Moved)>);
 
 /// What a click on the buttons asks for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -72,10 +76,8 @@ impl Editor {
         out
     }
 
-    /// The selected roads (each whole, from junction to junction; `through`: and on through
-    /// them, as long as the road ahead is of the same type) with a lane more or less.
-    pub fn change_lanes(&mut self, assets: &mut Assets, roots: &crate::install::Roots, which: Which, add: bool, span: Span) {
-        let picked: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect();
+    /// The pieces a change to the roads `picked` goes for, each once.
+    pub(super) fn pieces_of(&self, assets: &mut Assets, picked: &[(TileKey, i64)], span: Span) -> Vec<Piece> {
         // the pieces, each road once
         let mut pieces: Vec<Piece> = Vec::new();
         for (k, id) in picked.iter().copied() {
@@ -91,11 +93,19 @@ impl Editor {
             road.retain(|p| !pieces.iter().any(|q| q.id == p.id));
             pieces.extend(road);
         }
+        pieces
+    }
+
+    /// The selected roads (each whole, from junction to junction; `through`: and on through
+    /// them, as long as the road ahead is of the same type) with a lane more or less.
+    pub fn change_lanes(&mut self, assets: &mut Assets, roots: &crate::install::Roots, which: Which, add: bool, span: Span) {
+        let picked: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect();
+        let pieces = self.pieces_of(assets, &picked, span);
         let Some(doc) = self.doc.as_ref() else { return };
         // each type as it will be, for the side it is changed on
         type Done = Result<(String, Vec<(f64, lane_count::Moved)>), String>;
         let mut types: std::collections::HashMap<(String, bool), Done> = Default::default();
-        let mut work: Vec<(TileKey, i64, bool, String, Vec<(f64, lane_count::Moved)>)> = Vec::new();
+        let mut work: Vec<Work> = Vec::new();
         let mut why = None;
         for p in &pieces {
             let Some(s) = doc.spline(p.key, p.id) else { continue };
@@ -127,7 +137,16 @@ impl Editor {
             self.error(why.unwrap_or_else(|| tr("Select a road first", "Сначала выделите дорогу").into()));
             return;
         }
-        for (old, new) in types.iter().filter_map(|(k, v)| v.as_ref().ok().map(|v| (k.0.clone(), v.0.clone()))) {
+        let types: Vec<(String, String)> = types.iter().filter_map(|(k, v)| v.as_ref().ok().map(|v| (k.0.clone(), v.0.clone()))).collect();
+        self.retype_roads(assets, roots, tr("Lanes of a road", "Полосы дороги"), types, work, span, why, &Default::default());
+    }
+
+    /// The pieces of roads given other types (`types`: each old one's, in small letters, with its
+    /// new one), in one step: what stands on their footways moves with the kerb, and their
+    /// junctions are made again as wide. `rules`: those of pieces whose lanes are numbered anew.
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn retype_roads(&mut self, assets: &mut Assets, roots: &crate::install::Roots, what: &'static str, types: Vec<(String, String)>, work: Vec<Work>, span: Span, why: Option<String>, rules: &std::collections::HashMap<i64, Vec<omsi_map::MapRule>>) {
+        for (old, new) in types {
             if assets.spline_wait(&new, 5000).is_none() {
                 self.error(tr("The road with that lane could not be read", "Дорогу с такой полосой не удалось прочитать"));
                 return;
@@ -142,7 +161,7 @@ impl Editor {
         }
         let mut plates: Vec<i64> = self.own_plates().into_iter().filter(|id| self.arms_of_plate(assets, *id).iter().any(|a| work.iter().any(|w| w.1 == a.id))).collect();
         plates.sort();
-        self.history.begin(tr("Lanes of a road", "Полосы дороги"));
+        self.history.begin(what);
         let doc = self.doc.as_mut().unwrap();
         for k in doc.tiles.keys().copied().collect::<Vec<_>>() {
             self.history.touch_tile(doc, k);
@@ -153,13 +172,19 @@ impl Editor {
             let Some(t) = doc.tiles.get_mut(k) else { continue };
             let Some(n) = t.tile.splines.iter().position(|s| s.id == *id) else { continue };
             let s = &mut t.tile.splines[n];
-            s.file = rel.clone();
+            let old = std::mem::replace(&mut s.file, rel.clone());
+            let buses = crate::busway::bus_lanes(&old);
+            match rules.get(id) {
+                Some(r) => s.rules = r.clone(),
+                None => s.rules.retain(|r| !buses.iter().any(|b| *b as i32 == r.path_index)),
+            }
             for gone in moved.iter().filter_map(|m| m.1.gone) {
                 s.rules.retain(|r| r.path_index != gone as i32);
                 for r in s.rules.iter_mut().filter(|r| r.path_index > gone as i32) {
                     r.path_index -= 1;
                 }
             }
+            crate::busway::renew_rules("", rel, &mut s.rules);
             // (rows of lamps and trees along it: out with the kerb)
             for a in t.tile.spline_attachments.iter_mut().filter(|a| a.spline_index == n as i32) {
                 for (sign, m) in moved {
@@ -235,7 +260,7 @@ impl Editor {
 
     /// An ordinary junction made again for a road wider than it was: the roads that come out on
     /// the side it grew on cut back as far first. Whether that was possible.
-    fn widen_plate(&mut self, assets: &mut Assets, id: i64, work: &[(TileKey, i64, bool, String, Vec<(f64, lane_count::Moved)>)]) -> bool {
+    fn widen_plate(&mut self, assets: &mut Assets, id: i64, work: &[Work]) -> bool {
         let Some(content) = self.content_dir.clone() else { return false };
         let file = self.doc.as_ref().and_then(|d| d.tiles.values().find_map(|t| t.tile.objects.iter().find(|o| o.id == id)).map(|o| o.file.clone()));
         if file.is_none_or(|f| merged::is_merged(&omsi_cfg::resolve_path(&content, &f))) {
@@ -318,7 +343,7 @@ impl Editor {
 /// The objects standing past the lanes that change, on the roads' footways, and where they go:
 /// out (or in) with the kerb. Junctions, their lights and what is far off stay.
 #[allow(clippy::type_complexity)]
-fn beside(doc: &Document, assets: &mut Assets, work: &[(TileKey, i64, bool, String, Vec<(f64, lane_count::Moved)>)]) -> Vec<(TileKey, i64, DVec2)> {
+pub(super) fn beside(doc: &Document, assets: &mut Assets, work: &[Work]) -> Vec<(TileKey, i64, DVec2)> {
     let mut roads_: Vec<(omsi_geometry::SplineCurve, f64, f64, f64, f64, f64)> = Vec::new();
     for (k, id, mirror, _, moved) in work {
         let Some(s) = doc.spline(*k, *id) else { continue };

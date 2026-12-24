@@ -449,6 +449,9 @@ impl Editor {
                 if self.multi.on && !self.drawing_paths() {
                     self.multi_extras(&mut x, cam, w, dw);
                 }
+                if self.busway.on && !self.drawing_paths() {
+                    self.station_extras(&mut x, cam, w);
+                }
                 if self.stops.on && !self.drawing_paths() {
                     self.stop_extras(&mut x, cam, w);
                 }

@@ -347,6 +347,17 @@ const ORIGIN: &str = "openMapper lanes of: ";
 /// The road type `rel` with a lane more (`add`) or less on `side`: its relative path, made the
 /// first time, and what moved.
 pub fn changed(roots: &Roots, rel: &str, side: Side, add: bool) -> anyhow::Result<(String, Moved)> {
+    // (a road with a bus corridor: the avenue under it, and the corridor in it again)
+    if let Some(m) = crate::busway::made(roots, rel) {
+        anyhow::ensure!(m.part == crate::busway::Part::Whole, crate::i18n::tr("Take the stations off this road first", "Сначала уберите станции с этой дороги"));
+        let was = crate::busway::make(roots, &m.of, &m.look, m.left_hand, m.part)?.frame;
+        let (of, moved) = changed(roots, &m.of, side, add)?;
+        let t = crate::busway::make(roots, &of, &m.look, m.left_hand, m.part)?;
+        let i = usize::from(side == Side::Right);
+        // (the corridor may have taken a lane already: which one goes by the number it has now)
+        let gone = moved.gone.and_then(|g| was.ids.iter().position(|n| *n == g));
+        return Ok((t.rel, Moved { by: (t.frame.kerbs[i] - was.kerbs[i]) * sign(side), from: was.kerbs[i] * sign(side) - 0.4, gone }));
+    }
     let find = |rel: &str| [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file());
     let from = find(rel).ok_or_else(|| anyhow::anyhow!("{rel} is not installed"))?;
     let mut s = Sli::from_bytes(&std::fs::read(&from)?);

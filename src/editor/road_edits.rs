@@ -403,6 +403,9 @@ impl Editor {
         if self.bus_pocket && !self.drawing_paths() {
             return self.plan_bay(assets);
         }
+        if self.busway.on && !self.drawing_paths() {
+            return self.plan_station(assets);
+        }
         if self.stops.on && !self.drawing_paths() {
             return self.plan_stop(assets);
         }
@@ -895,6 +898,8 @@ impl Editor {
                 mirror,
                 ..sp
             };
+            let mut sp = sp;
+            crate::busway::renew_rules("", rel, &mut sp.rules);
             chain += p.length;
             curves.push(omsi_geometry::SplineCurve::from_map(&sp, org));
             let Some(t) = doc.tiles.get_mut(&k) else { continue };

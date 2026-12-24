@@ -149,6 +149,10 @@ pub enum Action {
     /// One before every garage gate of the buildings made here (these, or all on the map).
     DrivewaysAtGates(Option<Vec<i64>>),
     /// The selected roads with a lane more or less (which side, more, on through junctions).
+    /// A bus corridor in the selected roads' middle (or none any more).
+    Busway(bool, crate::editor::lane_buttons::Span),
+    /// The stations of the selected roads' corridor taken away.
+    TakeStations,
     ChangeLanes(crate::editor::lane_buttons::Which, bool, crate::editor::lane_buttons::Span),
     /// The selected stretch of road so many metres over the ground, its ramps no steeper than (%).
     LiftRoad(f64, f64),

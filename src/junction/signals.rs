@@ -231,6 +231,16 @@ pub(super) fn stand(doc: &mut Document, content: &Path, parent: i64, look: &Look
                 columns.push(at);
             }
         }
+        // a bus corridor's own, on the kerb beside its lane
+        if let (Some(at), Some((light, _))) = (corridor::light_place(lanes, m.arm, g.out), m.lights.iter().find(|l| !l.1)) {
+            match &look.kind {
+                Kind::Omsi => {
+                    put.push(Stand { file: LIGHT_POLE.into(), at, seen, z: 0.0, light: None });
+                    put.push(Stand { file: LIGHT_HEAD.into(), at, seen, z: HEAD_Z, light: Some(*light) });
+                }
+                _ => put.extend(made(piece(Mount::Post, Face::Round)).map(|file| Stand { file, at, seen, z: 0.0, light: Some(*light) })),
+            }
+        }
         // the same beyond the junction, on the kerb of the road they go on into
         if look.far && look.kind != Kind::Omsi {
             let on = arms.iter().filter(|a| signed_turn(seen, a.out).abs() < 40.0).min_by(|a, b| signed_turn(seen, a.out).abs().total_cmp(&signed_turn(seen, b.out).abs()));

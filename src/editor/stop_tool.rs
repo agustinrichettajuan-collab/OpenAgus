@@ -4,13 +4,14 @@
 
 use super::*;
 use crate::bay::{self, RoadLine};
-use crate::stop_model::{Kind, Look, Tint, HEIGHT};
+use crate::stop_model::{Kind, Look, Style, Tint, HEIGHT};
 use crate::stops::{StopKind, StopSettings};
 
 /// The stop tool's settings.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Settings {
     pub kind: Kind,
+    pub style: Style,
     pub tint: Tint,
     pub name: String,
     /// How many buses a platform takes one behind the other.
@@ -19,6 +20,8 @@ pub struct Settings {
     pub apart: bool,
     /// In a bay cut into the footway (else beside the lane).
     pub bay: bool,
+    /// In the road's outer lane, which ends there: the footway stays (platforms only).
+    pub road: bool,
     /// One on the other side of the road as well.
     pub both: bool,
     pub width: f64,
@@ -26,7 +29,7 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { kind: Kind::Platform, tint: Tint::Yellow, name: String::new(), buses: 2, apart: false, bay: false, both: false, width: 3.0 }
+        Settings { kind: Kind::Platform, style: Style::Straight, tint: Tint::Yellow, name: String::new(), buses: 2, apart: false, bay: false, road: false, both: false, width: 3.0 }
     }
 }
 
@@ -77,6 +80,10 @@ pub(super) const BERTH: f64 = 13.0;
 const SLOPES: f64 = 4.8;
 
 impl Settings {
+    pub fn in_road(&self) -> bool {
+        self.road && !self.bay && self.kind == Kind::Platform
+    }
+
     /// How long the stop is along the road.
     pub fn length(&self) -> f64 {
         match self.kind {
@@ -149,6 +156,9 @@ impl Editor {
         if self.stops.settings.bay {
             return self.with_stop_bay(|ed| ed.plan_bay(assets));
         }
+        if self.stops.settings.in_road() {
+            return self.plan_bulge(assets, c);
+        }
         let set = self.stops.settings.clone();
         let plan = self.stop_place(assets, c, 16.0, set.length(), false).and_then(|a| if set.both { Ok(vec![a, self.stop_place(assets, c, 16.0, set.length(), true)?]) } else { Ok(vec![a]) });
         self.stops.plan = Some(plan);
@@ -168,6 +178,7 @@ impl Editor {
     pub fn stop_problem(&self) -> Option<&str> {
         match &self.stops.plan {
             Some(Err(e)) if !e.is_empty() => Some(e),
+            _ if self.stops.settings.in_road() => self.station_problem(),
             _ => self.bay_problem(),
         }
     }
@@ -178,6 +189,16 @@ impl Editor {
             return self.with_stop_bay(|ed| ed.bay_click(assets, lib));
         }
         let Some(c) = self.cursor.map(|c| c.truncate()) else { return };
+        if self.stops.settings.in_road() {
+            match self.lay_bulges(assets, c) {
+                Ok(made) => {
+                    self.set_selection(made.iter().map(|m| Sel::Object(m.0, m.1)).collect());
+                    self.toast(tr("Bus stop laid", "Остановка сделана"));
+                }
+                Err(e) => self.error(e),
+            }
+            return;
+        }
         let set = self.stops.settings.clone();
         // (read again: what the cursor went over may not have been loaded yet)
         let spots = self.stop_place(assets, c, 16.0, set.length(), false).and_then(|a| if set.both { Ok(vec![a, self.stop_place(assets, c, 16.0, set.length(), true)?]) } else { Ok(vec![a]) });
@@ -236,7 +257,7 @@ impl Editor {
                 let r = |v: f64| ((v * 200.0).round() / 200.0) as f32;
                 (Vec3::new(r(q.x), r(q.y), r(p.z - o.z)), (roads::norm_deg(hp - h) * 20.0).round() / 20.0)
             };
-            let look = Look { kind: set.kind, tint: set.tint, length, width: set.width.clamp(2.2, 5.0), height: HEIGHT.max(spot.walk + 0.08), walk: spot.walk, ramps, letter, left: spot.left() };
+            let look = Look { kind: set.kind, style: if set.kind == Kind::Platform { set.style } else { Style::Straight }, tint: set.tint, length, width: set.width.clamp(1.7, 5.0), height: HEIGHT.max(spot.walk + 0.08), walk: spot.walk, ramps, letter, left: spot.left() };
             let file = look.file(&content, &line).map_err(|e| e.to_string())?;
             let k = tile_of(o.truncate());
             let org = tile_origin(k);
@@ -288,6 +309,9 @@ impl Editor {
     pub(super) fn stop_extras(&self, x: &mut FrameExtras, cam: &crate::camera::Camera, w: f32) {
         if self.stops.settings.bay {
             return self.bay_extras(x, cam, w);
+        }
+        if self.stops.settings.in_road() {
+            return self.station_extras(x, cam, w);
         }
         match &self.stops.plan {
             Some(Ok(spots)) => {

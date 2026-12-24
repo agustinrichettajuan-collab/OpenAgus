@@ -76,6 +76,44 @@ fn a_stop_in_a_bay_is_one_step() {
     let _ = std::fs::remove_dir_all(d);
 }
 
+/// The room out of the road: its outer lane ends at the platform, the footway stays.
+#[test]
+fn a_platform_in_the_outer_lane() {
+    let (mut ed, mut a, d) = super::median_tests::drawn("stoproad", 0.0, false, &[(true, [(20., 150.), (580., 150.)])], false);
+    let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
+    let was: Vec<String> = ed.doc.as_ref().unwrap().tiles.values().flat_map(|t| t.tile.splines.iter().map(|s| s.file.clone())).collect();
+    for both in [false, true] {
+        ed.stops.settings.road = true;
+        ed.stops.settings.both = both;
+        press(&mut ed, &mut a, (300., 145.));
+        let s = stops(&ed);
+        assert_eq!(s.len(), 1 + usize::from(both), "{:?}", ed.toasts.iter().map(|t| &t.text).collect::<Vec<_>>());
+        for q in &s {
+            assert!((3.0..4.5).contains(&(q.0.y - 150.0).abs()), "in the outer lane, not on the footway: {:?}", q.0);
+            assert_eq!((q.1.rem_euclid(360.0) - 90.0).abs() < 1.0, q.0.y < 150.0);
+            assert_eq!(q.2.side, crate::stops::Side::Right);
+        }
+        assert_eq!(ed.own_plates().len(), 2 * s.len());
+        // (and the road its old self again)
+        let r = |x: f64| { let (k, id, _) = crate::switches::spline_at(ed.doc.as_ref().unwrap(), DVec2::new(x, 150.0), 6.0).unwrap(); Sel::Spline(k, id) };
+        let sel: Vec<Sel> = s.iter().map(|q| r(q.0.x)).collect();
+        ed.set_selection(sel);
+        ed.take_stations(&mut a, &roots);
+        settle(&mut ed, &mut a);
+        assert!(stops(&ed).is_empty() && ed.own_plates().is_empty() && ed.doc.as_ref().unwrap().tiles.values().flat_map(|t| &t.tile.splines).all(|q| was.contains(&q.file)));
+        ed.undo();
+        ed.undo();
+        assert!(stops(&ed).is_empty());
+        settle(&mut ed, &mut a);
+    }
+    // a street of one lane each way has none to give
+    let (mut ed, mut a, e) = road("stoproad1");
+    ed.stops.settings.road = true;
+    press(&mut ed, &mut a, (300., 145.));
+    assert!(stops(&ed).is_empty());
+    for d in [d, e] { let _ = std::fs::remove_dir_all(d); }
+}
+
 #[test]
 fn stops_of_openstreetmap_as_poles_and_shelters() {
     let (mut ed, mut a, d) = road("stoposm");
@@ -92,9 +130,10 @@ fn stops_of_openstreetmap_as_poles_and_shelters() {
 #[test]
 fn stops_to_look_at() {
     let Ok(out) = std::env::var("BRIDGE_OUT") else { return };
-    for (name, kind, bay, tint) in [("stplat", Kind::Platform, false, Tint::Yellow), ("stbay", Kind::Platform, true, Tint::Blue), ("stshel", Kind::Shelter, false, Tint::Green), ("stpole", Kind::Pole, false, Tint::Red)] {
-        let (mut ed, mut a, d) = road(name);
-        ed.stops.settings = super::stop_tool::Settings { kind, bay, tint, name: "Av. Eva Perón y Oro".into(), apart: bay, ..Default::default() };
+    use crate::stop_model::Style;
+    for (name, style, bay, tint) in [("starch", Style::Arch, false, Tint::Yellow), ("stumb", Style::Umbrella, true, Tint::Blue), ("stmod", Style::Modules, false, Tint::Red), ("stclosed", Style::Closed, false, Tint::Green), ("stroad", Style::Straight, false, Tint::Yellow)] {
+        let (mut ed, mut a, d) = if name == "stroad" { super::median_tests::drawn(name, 0.0, false, &[(true, [(20., 150.), (580., 150.)])], false) } else { road(name) };
+        ed.stops.settings = super::stop_tool::Settings { kind: Kind::Platform, road: name == "stroad", style, bay, tint, width: 2.0, name: "Av. Eva Perón y Oro".into(), ..Default::default() };
         press(&mut ed, &mut a, (300., 145.));
         super::bridge_tests::dump3(&ed, &d, &out, name);
         let _ = std::fs::remove_dir_all(d);

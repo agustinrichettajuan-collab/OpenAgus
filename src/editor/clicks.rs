@@ -246,6 +246,7 @@ impl Editor {
                 });
                 self.drag = Drag::Brush;
             }
+            Tool::Roads if self.busway.on && !self.drawing_paths() => self.station_click(assets),
             Tool::Roads if self.stops.on && !self.drawing_paths() => self.stop_click(assets, lib),
             Tool::Roads if self.level.on && !self.drawing_paths() => self.level_crossing_click(assets),
             Tool::Roads if self.insert_crossing.on && !self.drawing_paths() => self.insert_crossing_click(assets),

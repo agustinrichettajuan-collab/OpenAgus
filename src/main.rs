@@ -164,6 +164,8 @@ mod golden;
 mod ui_assets;
 mod ui_crossing;
 mod ui_crossing_insert;
+mod busway;
+mod ui_busway;
 mod ui_level_crossing;
 mod ui_stop_tool;
 mod ui_signal_wizard;

@@ -1745,6 +1745,17 @@ impl App {
                 let n = self.ed.flatten_terrain();
                 self.ed.toast(format!("{} {n}", tr("Terrain flattened; splines laid on it:", "Рельеф убран; сплайнов уложено:")));
             }
+            Action::Busway(on, span) => {
+                if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
+                    self.ed.set_busway(a, r, on, span);
+                    self.lib.start_scan(r);
+                }
+            }
+            Action::TakeStations => {
+                if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
+                    self.ed.take_stations(a, r);
+                }
+            }
             Action::ChangeLanes(which, add, span) => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     let known = r.content.join("Splines").join("openMapper");

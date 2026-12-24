@@ -148,7 +148,7 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
                 }
             }
         }
-        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings") || o.file.contains("\\Stops\\")) {
+        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings") || o.file.contains("\\Stops\\") || o.file.contains("\\Busway\\") || o.file.contains("\\Signals\\")) {
             let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
             let src = crate::editable::load(&roots, &o.file).unwrap();
             let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
@@ -184,6 +184,23 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
             }
         }
     }
+    // (the junctions' models beside it, with their pictures: put in by the script that draws)
+    let mut plates = String::new();
+    for (k, t) in &doc.tiles {
+        for o in t.tile.objects.iter().filter(|o| is_own_junction(&o.file)) {
+            let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
+            let to = std::path::Path::new(out).join(format!("plate_{name}_{}", o.id));
+            let _ = std::fs::create_dir_all(&to);
+            let _ = std::fs::copy(f.with_file_name("model").join(f.file_name().unwrap()).with_extension("x"), to.join("plate.x"));
+            for e in std::fs::read_dir(f.with_file_name("texture")).into_iter().flatten().flatten() {
+                let _ = std::fs::copy(e.path(), to.join(e.file_name()));
+            }
+            let at = tile_origin(*k);
+            plates += &format!("{} {} {} {} {}\n", to.display(), at.x + o.pos[0], at.y + o.pos[1], o.pos[2], o.rot[0]);
+        }
+    }
+    let _ = std::fs::create_dir_all(out);
+    std::fs::write(format!("{out}/{name}.plates"), plates).unwrap();
     // the ground, open where a road cuts it
     let holes: Vec<Vec<DVec2>> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && s.terrain_align_flag).map(move |s| (*k, s))).flat_map(|(k, s)| {
         let def = omsi_scenery::Spline::load(&omsi_cfg::resolve_path(&d.join("content"), &s.file)).unwrap();

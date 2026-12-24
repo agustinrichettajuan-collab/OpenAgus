@@ -11,11 +11,11 @@ use crate::theme::pal;
 use crate::ui::{check, prop_row, Action};
 
 pub fn options(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<Action>) {
-    let others = ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.stops.on;
+    let others = ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.stops.on || ed.busway.on;
     let r = check(ui, &mut ed.level.on, icons::labelled(Icon::Tram, tr("Level crossing", "Железнодорожный переезд")));
     let r = r.on_hover_text(tr("Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away", "Включите и нажмите там, где дорога пересекает путь. Дорога поднимается к рельсам, между ними укладываются плиты, а огни и шлагбаумы сами срабатывают при подходе поезда. Нажмите на готовый ещё раз, чтобы сделать его по этим настройкам; Del убирает выбранный"));
     if r.changed() && ed.level.on {
-        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.stops.on) = (false, false, false, false, false);
+        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.stops.on, ed.busway.on) = (false, false, false, false, false, false);
         if ed.multi.on {
             ed.multi.on = false;
             ed.multi.stop();
@@ -24,7 +24,7 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<Action>) {
     } else if ed.level.on && others && !ed.level.others_were {
         ed.level.on = false;
     }
-    ed.level.others_were = ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.stops.on;
+    ed.level.others_were = ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.stops.on || ed.busway.on;
     if !ed.level.on {
         return;
     }

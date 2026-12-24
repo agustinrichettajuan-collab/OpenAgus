@@ -144,6 +144,7 @@ struct Lane {
     z: f64,
     way: f64,
     width: f64,
+    bus: bool,
 }
 
 /// Where two lines meet: the lines and how far along each.
@@ -232,9 +233,13 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
     // goes on past it)
     let past = |l: usize, s: f64, w: f64| meets.iter().flat_map(|m| [(m[0], m[1]), (m[1], m[0])]).filter(|(me, other)| me.0 == l && medians[other.0].is_some() && (me.1 - s) * w > 0.5).map(|(me, _)| (me.1 - s) * w).fold(f64::MAX, f64::min);
     // (the side the lanes driven that way lie on, right of the line, and whether `d` points there)
-    let own_side = |l: usize, s: f64, w: f64, d: DVec2| {
+    let own_side = |l: usize, s: f64, w: f64, d: DVec2, leaving: bool| {
         if medians[l].is_none() {
-            return true;
+            // (nor off a road across its bus corridor)
+            let (cars, bus) = (lanes[l].iter().filter(|q| q.way == w && !q.bus).map(|q| q.x).next(), lanes[l].iter().filter(|q| q.way == w && q.bus).map(|q| q.x).next());
+            let (true, Some(cars), Some(bus)) = (leaving, cars, bus) else { return true };
+            let to = d.dot(roads::right(station(&lines[l].segs, s).1));
+            return to.abs() < 0.35 || to * (cars - bus) > 0.0;
         }
         let of = |w: f64| { let v: Vec<f64> = lanes[l].iter().filter(|q| q.way == w).map(|q| q.x).collect(); v.iter().sum::<f64>() / v.len().max(1) as f64 };
         let to = d.dot(roads::right(station(&lines[l].segs, s).1));
@@ -271,7 +276,7 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
                     for w2 in [1.0, -1.0] {
                         let room = if w2 > 0.0 { bands[other.0].len - other.1 } else { other.1 };
                         let there = station(&lines[other.0].segs, other.1).1 + if w2 > 0.0 { 0.0 } else { 180.0 };
-                        if room < 1.0 || !drives(other.0, w2) || roads::signed_deg(there - here).abs() > 150.0 || (run < 0.5 && !legs.is_empty()) || !own_side(l, me.1, w, roads::dir(there)) || !own_side(other.0, other.1, w2, -roads::dir(here)) {
+                        if room < 1.0 || !drives(other.0, w2) || roads::signed_deg(there - here).abs() > 150.0 || (run < 0.5 && !legs.is_empty()) || !own_side(l, me.1, w, roads::dir(there), true) || !own_side(other.0, other.1, w2, -roads::dir(here), false) {
                             continue;
                         }
                         let mut legs = legs.clone();
@@ -292,14 +297,22 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
             let mut legs = legs.clone();
             legs.push((l, s, if w > 0.0 { bands[l].len } else { 0.0 }, w));
             // each lane coming in, in its order from the kerb
-            let pick = |l: usize, w: f64| { let mut v: Vec<Lane> = lanes[l].iter().copied().filter(|q| q.way == w).collect(); v.sort_by(|a, b| (b.x * w).total_cmp(&(a.x * w))); v };
-            let (own, w1) = (pick(l0, w0).len(), legs.last().unwrap());
+            let pick = |l: usize, w: f64| { let mut v: Vec<Lane> = lanes[l].iter().copied().filter(|q| q.way == w).collect(); v.sort_by(|a, b| a.bus.cmp(&b.bus).then((b.x * w).total_cmp(&(a.x * w)))); v };
+            let (first, w1) = (pick(l0, w0), legs.last().unwrap());
+            let cars = first.iter().filter(|q| !q.bus).count();
             let along = |l: usize, s: f64, w: f64| station(&lines[l].segs, s).1 + if w > 0.0 { 0.0 } else { 180.0 };
             let turn = roads::signed_deg(along(w1.0, w1.2, w1.3) - along(l0, s0, w0));
-            for n in 0..own {
+            for n in 0..first.len() {
+                let (bus, own) = (first[n].bus, cars);
                 // (a turn to the right keeps by the kerb, one to the left by the middle; a lane
                 // with none there waits: it takes it only when it has no other way)
                 let lane = |v: &[Lane]| -> (Lane, bool) {
+                    // (the corridor's lane goes on in the corridor, else beside the middle: straight on only)
+                    let drive = v.iter().filter(|q| !q.bus).count();
+                    if bus {
+                        return (v.iter().find(|q| q.bus).copied().unwrap_or(v[drive.max(1) - 1]), turn.abs() < 40.0);
+                    }
+                    let v = if drive > 0 { &v[..drive] } else { v };
                     let i = if turn < -40.0 { (v.len() + n).checked_sub(own) } else { Some(n) };
                     let fits = turn.abs() < 40.0 || i.is_some_and(|i| i < v.len());
                     (v[i.unwrap_or(0).min(v.len() - 1)], fits)
@@ -647,8 +660,9 @@ fn band(assets: &mut Assets, l: &Line) -> Option<(Band, Vec<Lane>)> {
     }
     let mirror = if l.mirror { -1.0 } else { 1.0 };
     let mut lanes = Vec::new();
-    for q in model.def.paths.iter().filter(|q| q.kind == 0) {
-        let lane = Lane { x: q.start[0] as f64 * mirror, z: q.start[2] as f64, way: 1.0, width: q.width as f64 };
+    let buses = crate::busway::bus_lanes(&l.file);
+    for (n, q) in model.def.paths.iter().enumerate().filter(|q| q.1.kind == 0) {
+        let lane = Lane { bus: buses.contains(&n), x: q.start[0] as f64 * mirror, z: q.start[2] as f64, way: 1.0, width: q.width as f64 };
         let dir = if l.mirror { match q.direction { 0 => 1, 1 => 0, d => d } } else { q.direction };
         if dir != 1 {
             lanes.push(lane);
@@ -830,7 +844,12 @@ pub fn make(doc: &mut Document, assets: &mut Assets, content: &Path, asphalt: Op
     let outs: Vec<f64> = geo.iter().map(|g| g.out).collect();
     let signs = crate::traffic_rules::arm_signs(&main_through(&geo), &outs, &[], false);
     let ways: Vec<(i32, Option<usize>, i32)> = recs.iter().map(|p| (p.kind, p.from, p.blinker)).collect();
-    let rules = crate::traffic_rules::junction_rules(&ways, &signs, doc.global.left_hand_traffic);
+    let mut rules = crate::traffic_rules::junction_rules(&ways, &signs, doc.global.left_hand_traffic);
+    let buses: Vec<(DVec2, bool)> = open.iter().flat_map(|(i, e)| {
+        let (p, h) = station(&local[*i].segs, if *e == 0 { 0.0 } else { bands[*i].len });
+        lanes[*i].iter().filter(|q| q.bus).map(move |q| (p + roads::right(h) * q.x, (q.way > 0.0) == (*e == 0))).collect::<Vec<_>>()
+    }).collect();
+    super::corridor::rules_at(&buses, &recs, &mut rules);
     let t = doc.tiles.get_mut(&k).ok_or_else(|| anyhow::anyhow!("no tile"))?;
     t.tile.objects.push(MapObject { file: format!("Sceneryobjects\\openMapper\\{folder}\\{name}.sco"), id, pos: [centre.x - org.x, centre.y - org.y, centre.z], rot: [0.0; 3], rules, ..Default::default() });
     t.touch_content();

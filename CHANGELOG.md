@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.7 - 2026-12-23
+
+### Changed
+- A road drawn from or into a junction joins it at the place aimed at, not always at its middle; the place is shown under the cursor.
+- Junctions of several meetings close together: turns too tight for a bend at each meeting take one smooth curve, and those no car can make are left out where the lane has another way.
+- The plate between two roads of different width has curved kerbs, and the lines both roads have run on over it.
+### Added
+- Lanes added or taken only on the selected piece of a road, widening over a length of 10 to 80 m.
+
 ## 0.5.6 - 2026-12-23
 
 ### Added

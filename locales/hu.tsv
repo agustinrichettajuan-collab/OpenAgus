@@ -4477,6 +4477,12 @@ Make a junction here	Csomópont készítése itt
 Make the junctions round here again	A környék csomópontjainak újraépítése
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Az openMapper kattintástól 60 m-en belüli csomópontjai egyszerre újra elkészülnek; az egymáshoz túl közeliekből egy lesz. A régiek jelzőlámpái és egyéb beállításai elvesznek
 Junctions made again	Csomópontok újraépítve
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	A csomópont elvesztette a jelzőlámpáit: a közepe mellett becsatlakozó út több helyből álló csomóponttá teszi
+The road up to the next junctions	Az út a következő csomópontokig
+The whole avenue, as long as the road ahead is of the same type	Az egész sugárút, amíg az előtte lévő út ugyanolyan típusú
+Only the piece selected, widening little by little	Csak a kijelölt szakasz, fokozatos átmenettel
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	Ahol az út változatlanul folytatódik, az alábbi hosszon fokozatosan szélesedik vagy szűkül. A kés (K) ott vágja el az utat, ahol a változás legyen
+Length of the change	Az átmenet hossza
 Traffic lights timed:	Összehangolt jelzőlámpák:
 cycle	ciklus
 green through all, along / against:	folyamatos zöld, oda / vissza:

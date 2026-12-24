@@ -2,6 +2,9 @@
 
 use super::*;
 
+/// A click this near a junction's middle (m) goes to the middle itself.
+pub(super) const MIDDLE: f64 = 2.5;
+
 impl Editor {
     // ------------------------------------------------------------ junctions and ground
 
@@ -213,6 +216,28 @@ impl Editor {
             }
         }
         None
+    }
+
+    /// Where a click at `p` on an ordinary junction (`plate_at`) joins it: its middle where the
+    /// click is near it, else the place on the roads through it nearest to the click.
+    pub(super) fn place_on_plate(&self, assets: &mut Assets, plate: (i64, DVec3, f64), p: DVec2) -> Option<DVec3> {
+        if (p - plate.1.truncate()).length() <= MIDDLE {
+            return None;
+        }
+        let (doc, content) = (self.doc.as_ref()?, self.content_dir.as_deref()?);
+        let (k, o) = doc.tiles.iter().find_map(|(k, t)| t.tile.objects.iter().find(|o| o.id == plate.0).map(|o| (*k, o)))?;
+        let (abs, helpers) = plate_helpers(content, assets, &o.file)?;
+        let known = crate::junction::merged::drawn(&omsi_cfg::resolve_path(content, &o.file), plate.1, o.rot[0]);
+        let mut lines: Vec<Vec<DVec3>> = known.iter().map(|l| { let total = roads::total_length(&l.segs).max(0.01); let mut at = 0.0; l.segs.iter().flat_map(|s| { let n = (s.length / 0.25).ceil().max(1.0) as usize; let a = at; at += s.length; (0..=n).map(|i| { let t = s.length * i as f64 / n as f64; s.point(t).extend(l.z.0 + (l.z.1 - l.z.0) * (a + t) / total) }).collect::<Vec<_>>() }).collect() }).collect();
+        // (its arms as they are now: one made before junctions kept their roads, or an arm since)
+        lines.extend(selection::helper_points(doc, k, plate.0, abs, &helpers).iter().map(|(h, _)| vec![plate.1, *h]));
+        lines.iter().flat_map(|l| l.windows(2)).map(|w| { let d = w[1] - w[0]; let t = ((p - w[0].truncate()).dot(d.truncate()) / d.truncate().length_squared().max(1e-9)).clamp(0.0, 1.0); w[0] + d * t }).min_by(|a, b| (a.truncate() - p).length().total_cmp(&(b.truncate() - p).length())).filter(|q| (q.truncate() - plate.1.truncate()).length() > MIDDLE)
+    }
+
+    /// Whether a junction of openMapper's has traffic lights.
+    pub(super) fn had_lights(&self, id: i64) -> bool {
+        let (Some(doc), Some(content)) = (self.doc.as_ref(), self.content_dir.as_deref()) else { return false };
+        doc.tiles.values().flat_map(|t| &t.tile.objects).find(|o| o.id == id).is_some_and(|o| crate::junction::Options::read(&omsi_cfg::resolve_path(content, &o.file)).lights)
     }
 
     /// The headings out of a junction of the roads it holds (its known helpers).

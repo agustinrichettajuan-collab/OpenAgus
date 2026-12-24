@@ -179,7 +179,7 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
             }
         }
         Do::DrivewayAtGate(id) => r.actions.push(Action::DrivewaysAtGates(Some(vec![*id]))),
-        Do::Lanes(which, add) => r.actions.push(Action::ChangeLanes(*which, *add, false)),
+        Do::Lanes(which, add) => r.actions.push(Action::ChangeLanes(*which, *add, crate::editor::lane_buttons::Span::Road)),
         Do::Straighten => {
             if let Target::Spline(k, id) = t
                 && let Err(e) = ed.straighten(k, id)

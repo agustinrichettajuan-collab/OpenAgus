@@ -1,6 +1,6 @@
 //! Roads given a lane more or less with the buttons, their junctions made as wide.
 
-use super::lane_buttons::Which;
+use super::lane_buttons::{Span, Which};
 use super::line236_tests::{begin, draw};
 use super::median_tests::{only, settle, ways, NEAR, T, X};
 use super::*;
@@ -67,7 +67,7 @@ fn a_street_through_a_junction_becomes_an_avenue() {
     let text = |ed: &Editor| format!("{:?}", ed.doc.as_ref().unwrap().tiles[&k].tile.splines);
     let before = text(&ed);
     ed.select(Some(at(&ed, 80.0, 150.0)));
-    ed.change_lanes(&mut a, &roots, Which::Both, true, true);
+    ed.change_lanes(&mut a, &roots, Which::Both, true, Span::Through);
     settle(&mut ed, &mut a);
     for x in [80.0, 220.0] {
         assert_eq!(file(&ed, x, 150.0), "Calle_2x2.sli");
@@ -84,12 +84,12 @@ fn a_street_through_a_junction_becomes_an_avenue() {
     assert_eq!(text(&ed), before);
     assert!((place(&ed, lamp) - DVec2::new(80.0, 155.0)).length() < 1e-9);
     ed.select(Some(at(&ed, 80.0, 150.0)));
-    ed.change_lanes(&mut a, &roots, Which::Right, true, false);
+    ed.change_lanes(&mut a, &roots, Which::Right, true, Span::Road);
     settle(&mut ed, &mut a);
     assert_eq!((file(&ed, 80.0, 150.0).as_str(), file(&ed, 220.0, 150.0).as_str()), ("Calle_1x2.sli", "Calle.sli"));
     sound(&ed, &mut a, &d, 5, "one side, one block");
     ed.select(Some(at(&ed, 80.0, 150.0)));
-    ed.change_lanes(&mut a, &roots, Which::Right, false, false);
+    ed.change_lanes(&mut a, &roots, Which::Right, false, Span::Road);
     settle(&mut ed, &mut a);
     assert_eq!(format!("Splines\\openMapper\\{}", file(&ed, 80.0, 150.0)), rel);
     sound(&ed, &mut a, &d, 4, "a street again");
@@ -101,7 +101,7 @@ fn joint_junctions_and_side_streets_widen_too() {
     for (name, net, n) in [("t", T, 5), ("near", NEAR, 6)] {
         let (mut ed, mut a, d, roots, _) = streets(&format!("lanes{name}"), net);
         ed.select(Some(at(&ed, 70.0, 150.0)));
-        ed.change_lanes(&mut a, &roots, Which::Both, true, true);
+        ed.change_lanes(&mut a, &roots, Which::Both, true, Span::Through);
         settle(&mut ed, &mut a);
         for x in [70.0, 230.0] {
             assert_eq!(file(&ed, x, 150.0), "Calle_2x2.sli", "{name}");
@@ -120,7 +120,7 @@ fn lanes_to_look_at() {
         for on in [false, true] {
             if on {
                 ed.select(Some(at(&ed, 70.0, 150.0)));
-                ed.change_lanes(&mut a, &roots, Which::Both, true, true);
+                ed.change_lanes(&mut a, &roots, Which::Both, true, Span::Through);
                 settle(&mut ed, &mut a);
             }
             let j = only(&ed);
@@ -147,5 +147,52 @@ fn lanes_to_look_at() {
             }
             std::fs::write(format!("{out}/{name}_{on}.txt"), s).unwrap();
         }
+    }
+}
+
+/// `LANES_OUT=dir`: a stretch of a street widened by itself, to draw it.
+#[test]
+fn a_stretch_to_look_at() {
+    let Ok(out) = std::env::var("LANES_OUT") else { return };
+    for (name, which, pts) in [("both", Which::Both, vec![(60., 150.), (240., 150.)]), ("right", Which::Right, vec![(60., 150.), (240., 150.)]), ("bend", Which::Both, vec![(60., 120.), (130., 150.), (240., 150.)])] {
+        let (mut ed, mut a, d, roots, _) = streets(&format!("lanestaper{name}"), &[]);
+        draw(&mut ed, &mut a, &pts.iter().map(|p| DVec2::new(p.0, p.1)).collect::<Vec<_>>());
+        settle(&mut ed, &mut a);
+        let (x, y) = pts[pts.len() - 1];
+        ed.select(Some(at(&ed, x - 10.0, y)));
+        ed.change_lanes(&mut a, &roots, which, true, Span::Selected(30.0));
+        settle(&mut ed, &mut a);
+        println!("SHOW {name}: {} plates", ed.own_plates().len());
+        super::aim_tests::dump(&ed, &d, &out, &format!("taper_{name}"));
+    }
+}
+
+/// Only the piece selected gets the lane; the road takes the length asked for to widen, its
+/// lanes and kerbs without a corner, and one undo takes it back.
+#[test]
+fn a_stretch_widens_little_by_little() {
+    for (which, lanes) in [(Which::Both, "Calle_2x2.sli"), (Which::Right, "Calle_1x2.sli")] {
+        let (mut ed, mut a, d, roots, _) = streets("lanesstretch", &[(true, [(40., 150.), (260., 150.)])]);
+        let before = format!("{:?}", ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile.splines);
+        ed.select(Some(at(&ed, 220.0, 150.0)));
+        ed.change_lanes(&mut a, &roots, which, true, Span::Selected(24.0));
+        settle(&mut ed, &mut a);
+        assert_eq!((file(&ed, 60.0, 150.0).as_str(), file(&ed, 235.0, 150.0).as_str()), ("Calle.sli", lanes));
+        assert!(ed.own_plates().len() <= 2 && !ed.own_plates().is_empty());
+        let doc = ed.doc.as_ref().unwrap();
+        for j in ed.own_plates() {
+            let w = ways(&ed, &d, ((0, 0), j));
+            assert_eq!(w.len(), if which == Which::Both { 4 } else { 3 });
+            for w in w {
+                assert!((w[0] - *w.last().unwrap()).length() > 23.0);
+                let dirs: Vec<DVec2> = w.windows(2).map(|p| (p[1] - p[0]).normalize_or_zero()).filter(|d| d.length() > 0.5).collect();
+                assert!(dirs.windows(2).all(|d| d[0].dot(d[1]) > 0.995), "a corner");
+            }
+        }
+        let _ = doc;
+        ed.undo();
+        settle(&mut ed, &mut a);
+        assert_eq!(before, format!("{:?}", ed.doc.as_ref().unwrap().tiles[&(0, 0)].tile.splines));
+        let _ = std::fs::remove_dir_all(d);
     }
 }

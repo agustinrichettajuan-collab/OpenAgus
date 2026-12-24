@@ -4477,6 +4477,12 @@ Make a junction here	Criar um cruzamento aqui
 Make the junctions round here again	Refazer os cruzamentos desta área
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Os cruzamentos do openMapper a até 60 m do clique são refeitos todos juntos; os que estão próximos demais viram um só. Os semáforos e outras configurações dos anteriores são perdidos
 Junctions made again	Cruzamentos refeitos
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	O cruzamento perdeu os semáforos: uma via que entra ao lado do centro o transforma em um cruzamento de vários pontos
+The road up to the next junctions	A via até os próximos cruzamentos
+The whole avenue, as long as the road ahead is of the same type	Toda a avenida, enquanto a via à frente for do mesmo tipo
+Only the piece selected, widening little by little	Só o trecho selecionado, com transição suave
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	Onde a via continua como estava, ela alarga ou estreita aos poucos no comprimento abaixo. A faca (K) corta a via onde deve haver a mudança
+Length of the change	Comprimento da transição
 Traffic lights timed:	Semáforos coordenados:
 cycle	ciclo
 green through all, along / against:	verde contínuo, ida / volta:

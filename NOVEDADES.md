@@ -3,6 +3,20 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.7 - 2026-12-23
+
+### Mejorado
+- **Una calle nueva entra al cruce donde vos apuntás, no siempre al centro.** Tanto si la empezás en un cruce como si la terminás ahí.
+  - Al pasar el mouse por un cruce ves un aro blanco en el centro y un punto naranja donde se va a unir la calle. Dentro del aro va al centro; fuera, al lugar que marcás.
+- **Giros más suaves en los cruces de varios puntos.** Los autos ya no hacen quiebres cuando dos calles entran muy cerca una de otra. Los giros imposibles, por ser demasiado cerrados, se sacan si el carril tiene otra salida.
+- **El paso de una calle angosta a una ancha es suave:** el cordón va en curva y las líneas pintadas siguen de un lado al otro.
+
+### Nuevo
+- **Agregar o quitar carriles solo en un tramo, con transición.** En "Carriles" elegí "Solo el tramo seleccionado, con transición suave" y el largo, de 10 a 80 m. Con el cuchillo (K) cortás la calle justo donde querés que empiece.
+
+### A tener en cuenta
+- Un cruce con semáforos los pierde si le entra una calle fuera del centro. El editor te avisa cuando pasa; con Ctrl+Z vuelve como estaba.
+
 ## 0.5.6 - 2026-12-23
 
 ### Nuevo

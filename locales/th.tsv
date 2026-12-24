@@ -4477,6 +4477,12 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	ทางแยกไม่มีไฟจราจรแล้ว: ถนนที่เข้ามาข้างจุดกลางทำให้กลายเป็นทางแยกหลายจุด
+The road up to the next junctions	ถนนจนถึงทางแยกถัดไป
+The whole avenue, as long as the road ahead is of the same type	ถนนทั้งสาย ตราบที่ถนนข้างหน้าเป็นชนิดเดียวกัน
+Only the piece selected, widening little by little	เฉพาะช่วงที่เลือก ค่อย ๆ กว้างขึ้น
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	ตรงที่ถนนไปต่อแบบเดิม ถนนจะค่อย ๆ กว้างขึ้นหรือแคบลงตามความยาวด้านล่าง มีด (K) ใช้ตัดถนนตรงจุดที่ต้องการเปลี่ยน
+Length of the change	ความยาวช่วงเปลี่ยน
 Traffic lights timed:	ไฟจราจรที่ประสานแล้ว:
 cycle	รอบ
 green through all, along / against:	ไฟเขียวต่อเนื่อง ไป / กลับ:

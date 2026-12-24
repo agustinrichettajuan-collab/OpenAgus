@@ -4477,6 +4477,12 @@ Make a junction here	Utwórz tu skrzyżowanie
 Make the junctions round here again	Utwórz ponownie skrzyżowania w okolicy
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Skrzyżowania openMapper w promieniu 60 m od kliknięcia są tworzone na nowo, wszystkie razem; te zbyt blisko siebie stają się jednym. Sygnalizacja i inne ustawienia poprzednich przepadają
 Junctions made again	Skrzyżowania utworzone ponownie
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Skrzyżowanie straciło sygnalizację: droga dołączona obok jego środka czyni z niego skrzyżowanie kilku miejsc
+The road up to the next junctions	Droga do najbliższych skrzyżowań
+The whole avenue, as long as the road ahead is of the same type	Cała aleja, dopóki droga przed nią jest tego samego typu
+Only the piece selected, widening little by little	Tylko zaznaczony odcinek, z łagodnym przejściem
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	Tam, gdzie droga biegnie dalej jak była, stopniowo się poszerza lub zwęża na długości podanej niżej. Nóż (K) przecina drogę tam, gdzie ma być zmiana
+Length of the change	Długość przejścia
 Traffic lights timed:	Skoordynowane sygnalizacje:
 cycle	cykl
 green through all, along / against:	ciągłe zielone, tam / z powrotem:

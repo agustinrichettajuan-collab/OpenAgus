@@ -4477,6 +4477,12 @@ Make a junction here	यहाँ जंक्शन बनाएँ
 Make the junctions round here again	आसपास के जंक्शन फिर से बनाएँ
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर openMapper के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
 Junctions made again	जंक्शन फिर से बनाए गए
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	जंक्शन की ट्रैफ़िक लाइटें हट गईं: बीच से हटकर जुड़ने वाली सड़क इसे कई जगहों वाला जंक्शन बना देती है
+The road up to the next junctions	अगले जंक्शनों तक की सड़क
+The whole avenue, as long as the road ahead is of the same type	पूरी सड़क, जब तक आगे की सड़क उसी प्रकार की है
+Only the piece selected, widening little by little	केवल चुना हुआ टुकड़ा, धीरे-धीरे चौड़ा होते हुए
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	जहाँ सड़क पहले जैसी आगे जाती है, वहाँ वह नीचे दी लंबाई में धीरे-धीरे चौड़ी या सँकरी होती है। चाकू (K) सड़क को वहाँ काटता है जहाँ बदलाव चाहिए
+Length of the change	बदलाव की लंबाई
 Traffic lights timed:	समन्वित ट्रैफ़िक लाइटें:
 cycle	चक्र
 green through all, along / against:	लगातार हरी बत्ती, जाते / लौटते:

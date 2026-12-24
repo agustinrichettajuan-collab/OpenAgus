@@ -1740,12 +1740,12 @@ impl App {
                 let n = self.ed.flatten_terrain();
                 self.ed.toast(format!("{} {n}", tr("Terrain flattened; splines laid on it:", "Рельеф убран; сплайнов уложено:")));
             }
-            Action::ChangeLanes(which, add, through) => {
+            Action::ChangeLanes(which, add, span) => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     let known = r.content.join("Splines").join("openMapper");
                     let count = || std::fs::read_dir(&known).map(|d| d.count()).unwrap_or(0);
                     let before = count();
-                    self.ed.change_lanes(a, r, which, add, through);
+                    self.ed.change_lanes(a, r, which, add, span);
                     // (a type made for it goes into the catalogue)
                     if count() != before {
                         self.lib.start_scan(r);

@@ -1430,24 +1430,34 @@ fn chamfer_row(ui: &mut egui::Ui, ed: &mut Editor, k: TileKey, id: i64) {
 /// A lane more or less on the selected roads.
 fn lane_rows(ui: &mut egui::Ui, actions: &mut Vec<crate::ui::Action>) {
     use crate::ctx_menu::items::{lanes_help, lanes_name};
-    use crate::editor::lane_buttons::Which;
+    use crate::editor::lane_buttons::{Span, Which};
     ui.add_space(4.0);
     ui.label(RichText::new(tr("Lanes", "Полосы")).strong()).on_hover_text(lanes_help());
     // (kept while the program runs)
     let tid = egui::Id::new("lanes through junctions");
-    let mut through: bool = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || false));
+    // (how far it goes, and how long the road takes to widen)
+    let (mut far, mut taper): (u8, f64) = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || (0, 30.0)));
+    let span = match far { 1 => Span::Through, 2 => Span::Selected(taper), _ => Span::Road };
     egui::Grid::new("lane buttons").num_columns(3).spacing(Vec2::new(4.0, 4.0)).show(ui, |ui| {
         for add in [true, false] {
             for (which, name) in [(Which::Both, tr("Each side", "С обеих сторон")), (Which::Left, tr("Left", "Слева")), (Which::Right, tr("Right", "Справа"))] {
                 if ui.button(format!("{} {name}", if add { "+1" } else { "−1" })).on_hover_text(format!("{}\n{}", lanes_name(which, add), lanes_help())).clicked() {
-                    actions.push(crate::ui::Action::ChangeLanes(which, add, through));
+                    actions.push(crate::ui::Action::ChangeLanes(which, add, span));
                 }
             }
             ui.end_row();
         }
     });
-    check(ui, &mut through, tr("On through the junctions, while the road is the same", "И дальше через перекрёстки, пока дорога та же")).on_hover_text(tr("Off: only up to the next junction each way. On: the whole avenue, as long as the road ahead is of the same type", "Выкл.: только до ближайшего перекрёстка в каждую сторону. Вкл.: вся улица, пока впереди дорога того же типа"));
-    ui.data_mut(|d| d.insert_temp(tid, through));
+    ui.radio_value(&mut far, 0, tr("The road up to the next junctions", "Дорога до ближайших перекрёстков"));
+    ui.radio_value(&mut far, 1, tr("On through the junctions, while the road is the same", "И дальше через перекрёстки, пока дорога та же")).on_hover_text(tr("The whole avenue, as long as the road ahead is of the same type", "Вся улица, пока впереди дорога того же типа"));
+    ui.radio_value(&mut far, 2, tr("Only the piece selected, widening little by little", "Только выделенный кусок, с плавным расширением")).on_hover_text(tr("Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be", "Там, где дорога идёт дальше как была, она плавно расширяется или сужается на длине, заданной ниже. Нож (K) разрезает дорогу в нужном месте"));
+    if far == 2 {
+        ui.horizontal(|ui| {
+            ui.label(tr("Length of the change", "Длина перехода"));
+            ui.add(egui::DragValue::new(&mut taper).speed(0.5).range(10.0..=80.0).suffix(" m"));
+        });
+    }
+    ui.data_mut(|d| d.insert_temp(tid, (far, taper)));
 }
 
 /// A green wave along the selected road.

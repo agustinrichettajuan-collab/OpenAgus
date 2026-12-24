@@ -4477,6 +4477,12 @@ Make a junction here	Buat simpang di sini
 Make the junctions round here again	Buat semula simpang di sekitar sini
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Simpang openMapper dalam 60 m dari klik dibuat semula semuanya sekali gus; yang terlalu dekat antara satu sama lain menjadi satu. Lampu isyarat dan tetapan lain yang lama akan hilang
 Junctions made again	Simpang dibuat semula
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Simpang ini kehilangan lampu isyarat: jalan yang masuk di sisi tengahnya menjadikannya simpang beberapa tempat
+The road up to the next junctions	Jalan hingga simpang seterusnya
+The whole avenue, as long as the road ahead is of the same type	Seluruh jalan, selagi jalan di hadapan daripada jenis yang sama
+Only the piece selected, widening little by little	Hanya bahagian yang dipilih, melebar perlahan-lahan
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	Di tempat jalan bersambung seperti asal, ia melebar atau mengecil perlahan-lahan sepanjang nilai di bawah. Pisau (K) memotong jalan di tempat perubahan
+Length of the change	Panjang peralihan
 Traffic lights timed:	Lampu isyarat diselaraskan:
 cycle	kitaran
 green through all, along / against:	hijau berterusan, pergi / balik:

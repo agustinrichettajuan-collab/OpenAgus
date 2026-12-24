@@ -4477,6 +4477,12 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	교차로의 신호등이 없어졌습니다. 가운데를 벗어나 도로가 들어오면 여러 지점으로 된 교차로가 됩니다
+The road up to the next junctions	다음 교차로까지의 도로
+The whole avenue, as long as the road ahead is of the same type	앞 도로가 같은 종류인 동안 거리 전체
+Only the piece selected, widening little by little	선택한 구간만, 서서히 넓어지게
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	도로가 원래대로 이어지는 곳에서는 아래 길이에 걸쳐 서서히 넓어지거나 좁아집니다. 바뀔 곳은 칼(K)로 도로를 자르세요
+Length of the change	전환 길이
 Traffic lights timed:	연동한 신호등:
 cycle	주기
 green through all, along / against:	이어지는 녹색, 가는 길 / 오는 길:

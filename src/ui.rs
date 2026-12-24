@@ -147,7 +147,7 @@ pub enum Action {
     /// One before every garage gate of the buildings made here (these, or all on the map).
     DrivewaysAtGates(Option<Vec<i64>>),
     /// The selected roads with a lane more or less (which side, more, on through junctions).
-    ChangeLanes(crate::editor::lane_buttons::Which, bool, bool),
+    ChangeLanes(crate::editor::lane_buttons::Which, bool, crate::editor::lane_buttons::Span),
     /// Objects and splines of the tiles chosen with the Tiles tool, written as one OBJ.
     ExportTiles,
     /// The Logic tool's AI paths drawn as rail lanes, from the openMapper spline made for it.

@@ -4477,6 +4477,12 @@ Make a junction here	ここに交差点を作成
 Make the junctions round here again	この周辺の交差点を作り直す
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
 Junctions made again	交差点を作り直しました
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	交差点の信号がなくなりました。中心を外れて道路が入ると、複数の地点からなる交差点になります
+The road up to the next junctions	次の交差点までの道路
+The whole avenue, as long as the road ahead is of the same type	先の道路が同じ種類である限り、通り全体
+Only the piece selected, widening little by little	選択した区間だけ(ゆるやかに広がる)
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	道路が元のまま続くところでは、下の長さをかけて少しずつ広がるか狭まります。変化させたい場所はナイフ (K) で道路を切ります
+Length of the change	移行の長さ
 Traffic lights timed:	連動させた信号:
 cycle	周期
 green through all, along / against:	通しの青、行き / 帰り:

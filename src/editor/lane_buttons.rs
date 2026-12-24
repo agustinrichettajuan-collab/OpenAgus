@@ -22,6 +22,17 @@ pub enum Which {
     Both,
 }
 
+/// How much of the selected roads a change of lanes goes for.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Span {
+    /// Each whole, from junction to junction.
+    Road,
+    /// And on through the junctions, as long as the road ahead is of the same type.
+    Through,
+    /// Only the pieces selected, the road widening into them over this many metres.
+    Selected(f64),
+}
+
 impl Editor {
     /// The roads through one junction of openMapper's, as its arms.
     pub(crate) fn arms_of_plate(&self, assets: &mut Assets, id: i64) -> Vec<crate::junction::Arm> {
@@ -63,17 +74,19 @@ impl Editor {
 
     /// The selected roads (each whole, from junction to junction; `through`: and on through
     /// them, as long as the road ahead is of the same type) with a lane more or less.
-    pub fn change_lanes(&mut self, assets: &mut Assets, roots: &crate::install::Roots, which: Which, add: bool, through: bool) {
+    pub fn change_lanes(&mut self, assets: &mut Assets, roots: &crate::install::Roots, which: Which, add: bool, span: Span) {
         let picked: Vec<(TileKey, i64)> = self.selection().into_iter().filter_map(|s| if let Sel::Spline(k, id) = s { Some((k, id)) } else { None }).collect();
         // the pieces, each road once
         let mut pieces: Vec<Piece> = Vec::new();
-        for (k, id) in picked {
+        for (k, id) in picked.iter().copied() {
             if pieces.iter().any(|p| p.id == id) {
                 continue;
             }
             let mut road = self.same_road(k, id, false);
-            if through {
-                self.on_through(assets, &mut road);
+            match span {
+                Span::Through => self.on_through(assets, &mut road),
+                Span::Selected(_) => road.retain(|p| picked.iter().any(|q| q.1 == p.id)),
+                Span::Road => {}
             }
             road.retain(|p| !pieces.iter().any(|q| q.id == p.id));
             pieces.extend(road);
@@ -171,6 +184,15 @@ impl Editor {
         }
         for id in anew {
             self.remake_plate(assets, id);
+        }
+        // (where the road goes on as it was: widened little by little)
+        if let Span::Selected(taper) = span {
+            let ends: Vec<(TileKey, i64, bool)> = {
+                let Some(doc) = self.doc.as_ref() else { return };
+                let on = |id: i64| id != 0 && !work.iter().any(|w| w.1 == id);
+                work.iter().filter_map(|w| doc.spline(w.0, w.1).map(|s| (w, s))).flat_map(|(w, s)| [(on(s.prev_id), false), (on(s.next_id), true)].into_iter().filter(|e| e.0).map(|e| (w.0, w.1, e.1)).collect::<Vec<_>>()).collect()
+            };
+            self.adapt_joints_over(assets, ends, taper);
         }
         self.finish_step();
         self.set_selection(work.iter().map(|w| Sel::Spline(w.0, w.1)).filter(|s| matches!(s, Sel::Spline(k, id) if self.doc.as_ref().is_some_and(|d| d.spline(*k, *id).is_some()))).collect());

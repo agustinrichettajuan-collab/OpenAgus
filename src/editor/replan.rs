@@ -678,6 +678,7 @@ impl Editor {
         let streets = self.streets_near(assets, &places, 25.0);
         let meets: Vec<Meet> = self.meets(&streets, &places, 25.0).into_iter().filter(|m| m.on.iter().any(|(i, _)| streets[*i].pieces.iter().any(|p| mine.contains(&p.1)))).collect();
         let plates = self.plates_near(assets, &line, 14.0);
+        let beside = self.plate_beside;
         // (what each new meeting is among: meetings, and junctions with their roads)
         let mut spots: Vec<(DVec2, f64, usize, bool, Option<i64>)> = meets
             .iter()
@@ -689,6 +690,14 @@ impl Editor {
             .collect();
         spots.extend(corners.iter().map(|c| (*c, 10.0, 1, true, None)));
         for p in &plates {
+            // (started from or run into away from its middle: made again with the road there)
+            if beside.contains(&Some(p.0)) {
+                if self.had_lights(p.0) {
+                    self.toast(tr("The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places", "Перекрёсток остался без светофоров: дорога, примыкающая сбоку от середины, превращает его в несколько мест сразу"));
+                }
+                spots.push((p.1, p.2, 9, true, Some(p.0)));
+                continue;
+            }
             // (a junction only passed by is none of the road's business)
             let hit = me_near(&line, p.1) < p.2 * 0.9;
             if !p.3.is_empty() {

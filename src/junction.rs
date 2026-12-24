@@ -897,6 +897,9 @@ fn junction_mesh(arms: &[ArmGeo], centre: DVec3, core_tex: Option<PathBuf>, peri
         let to = b.end.truncate() + roads::right(b.out) * b.right_w;
         let segs = match end {
             Some(r) if arms.len() == 1 => dead_end::kerb(a, r),
+            // (between two roads in line, of different width: out to the wider one in a smooth
+            // curve, along each road where it meets it)
+            _ if arms.len() == 2 && a.pull[1].is_none() && b.pull[0].is_none() && straight_on(a, b) && (to - from).dot(roads::right(a.out)).abs() > 0.05 => roads::biarc(from, roads::norm_deg(a.out + 180.0), to, roads::norm_deg(b.out)).unwrap_or_else(|| corners::kerb(from, a, to, b)),
             _ => corners::kerb(from, a, to, b),
         };
         let total: f64 = segs.iter().map(|s| s.length).sum();
@@ -1743,6 +1746,42 @@ fn plate_marks_for(mesh: &Mesh, arms: &[ArmGeo], lanes: &[LaneEnd], paint: &[Opt
     out
 }
 
+/// Between two roads in line: the lines both have - the middle one, those between lanes that go
+/// on, those along the kerbs - run on from the one's to the other's, in place of the ends of them
+/// (`marks`). A line only one has stops where its road does.
+fn joint_marks(arms: &[ArmGeo], paint: &[Option<ArmPaint>], solid: &[Vec<bool>], marks: &mut Vec<Mark>) {
+    let ([a, b], [Some(pa), Some(pb)]) = (arms, paint) else { return };
+    if !straight_on(a, b) {
+        return;
+    }
+    let by_kerb = |g: &ArmGeo, off: f64| if off > 0.0 { g.right_w - off < 0.6 } else { off + g.left_w < 0.6 };
+    let mut used = vec![false; pb.lines.len()];
+    for (i, &(off, width, inner)) in pa.lines.iter().enumerate() {
+        if !inner {
+            continue;
+        }
+        // (the other road runs out the other way: its right is this one's left)
+        let kerb = by_kerb(a, off);
+        let near = |o: f64| (o + off).abs();
+        let Some(j) = (0..pb.lines.len()).filter(|j| !used[*j] && pb.lines[*j].2 && by_kerb(b, pb.lines[*j].0) == kerb && if kerb { pb.lines[*j].0 * off < 0.0 } else { near(pb.lines[*j].0) < 0.8 }).min_by(|x, y| near(pb.lines[*x].0).total_cmp(&near(pb.lines[*y].0))) else { continue };
+        let at = |g: &ArmGeo, o: f64| g.end.truncate() + roads::right(g.out) * o;
+        let (p, q) = (at(a, off), at(b, pb.lines[j].0));
+        let Some(way) = roads::biarc(p, roads::norm_deg(a.out + 180.0), q, roads::norm_deg(b.out)) else { continue };
+        used[j] = true;
+        let ends = [(0, off), (1, pb.lines[j].0)];
+        marks.retain(|m| !ends.iter().any(|(n, o)| m.arm == *n && !m.stop && (m.a - at(&arms[*n], *o)).length() < 0.05));
+        let total = roads::total_length(&way);
+        let whole = solid[0].get(i).copied().unwrap_or(true) || solid[1].get(j).copied().unwrap_or(true);
+        // (a broken one: 3 m of line and 6 m without)
+        let runs: Vec<(f64, f64)> = if whole { vec![(0.0, total)] } else { (0..(total / 9.0).ceil() as usize).map(|k| k as f64 * 9.0 + 3.0).filter(|s| s + 3.0 <= total).map(|s| (s, s + 3.0)).collect() };
+        for (from, to) in runs {
+            let n = ((to - from) / 1.5).ceil().max(1.0) as usize;
+            let on = |k: usize| merged::station(&way, from + (to - from) * k as f64 / n as f64).0;
+            marks.extend((0..n).map(|k| Mark { arm: 0, stop: false, a: on(k), b: on(k + 1), width, rgb: pa.rgb }));
+        }
+    }
+}
+
 /// A plain picture of the paint's colour in `dir` (made once): the markings' texture.
 fn marking_texture(dir: &Path, rgb: [u8; 3]) -> Option<PathBuf> {
     let p = dir.join(format!("om_marking_{:02x}{:02x}{:02x}.png", rgb[0], rgb[1], rgb[2]));
@@ -2337,7 +2376,11 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
     let outs: Vec<f64> = plate.arms.iter().map(|g| g.out).collect();
     let through = crate::traffic_rules::through(&auto_main, &outs, &opts.signs);
     // (a plate of two roads, a joint, has nobody to stop for)
-    let marks = plate_marks_for(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, plate.arms.len() >= 3, DVec3::ZERO, &through);
+    let mut marks = plate_marks_for(&mesh, &plate.arms, &plate.lanes, &paint, &zebra_arm, plate.arms.len() >= 3, DVec3::ZERO, &through);
+    if plate.arms.len() == 2 && !opts.mid_crossing {
+        let solid: Vec<Vec<bool>> = plate.order.iter().map(|i| assets.spline(&files[*i]).map(|m| road_paint(&m).lines.iter().map(|l| l.solid).collect()).unwrap_or_default()).collect();
+        joint_marks(&plate.arms, &paint, &solid, &mut marks);
+    }
     add_marks(&mut mesh, &marks, &tex_dir, DVec3::ZERO);
     // (and, where the ways are chosen, arrows on the lanes coming in that show them)
     if let Some(c) = &chosen {

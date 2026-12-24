@@ -4472,6 +4472,12 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	路口失去了交通燈：從中心旁邊接入的道路會令它變成由多個地點組成的路口
+The road up to the next junctions	到下一個路口為止的道路
+The whole avenue, as long as the road ahead is of the same type	整條大道，只要前方道路是同一類型
+Only the piece selected, widening little by little	只限所選的一段，逐漸變闊
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	在道路照原樣延續的地方，它會在下面的長度內逐漸變闊或變窄。刀 (K) 可在需要改變的位置切斷道路
+Length of the change	過渡長度
 Traffic lights timed:	已協調的交通燈：
 cycle	週期
 green through all, along / against:	連續綠燈，去程 / 回程：

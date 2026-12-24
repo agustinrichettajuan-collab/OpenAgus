@@ -581,6 +581,11 @@ pub struct Editor {
     /// A road being drawn from or into a junction plate (its IDCode, centre, radius).
     road_plate_start: Option<(i64, DVec3, f64)>,
     road_plate_end: Option<(i64, DVec3, f64)>,
+    /// A junction the road being drawn starts from or runs into away from its middle, at the
+    /// place clicked on its roads: it is made again with the road joined there.
+    plate_beside: [Option<i64>; 2],
+    /// The junction under the cursor: its middle, and where a click would join it.
+    plate_hint: Option<(DVec3, DVec3)>,
     /// Switches the track being drawn lays where it leaves or joins another track.
     switch_plans: Vec<crate::switches::Plan>,
     /// The turnouts the installation and the mods offer (filled when the library is read).
@@ -966,6 +971,8 @@ impl Default for Editor {
             pending_arms: Default::default(),
             road_plate_start: None,
             road_plate_end: None,
+            plate_beside: [None; 2],
+            plate_hint: None,
             switch_plans: Vec::new(),
             switch_catalogue: Vec::new(),
             reshape_plate: None,
@@ -2060,6 +2067,8 @@ pub mod line236_tests;
 mod median_tests;
 #[cfg(test)]
 mod lane_tests;
+#[cfg(test)]
+mod aim_tests;
 #[cfg(test)]
 mod chamfer_tests;
 #[cfg(test)]

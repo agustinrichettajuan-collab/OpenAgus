@@ -576,6 +576,15 @@ impl Editor {
                         }
                     }
                 }
+                // over a junction: its middle (within the ring a click goes to it), and the place
+                // a click joins it at
+                if let Some((middle, at)) = self.plate_hint.filter(|_| self.cursor_in_view) {
+                    let on = |i: usize| middle + (roads::dir(i as f64 * 15.0) * junctions::MIDDLE).extend(0.4);
+                    for i in 0..24 {
+                        line(&mut x.overlay, cam, on(i), on(i + 1), w * 0.6, [1.0, 1.0, 1.0, 0.8]);
+                    }
+                    disc(&mut x.overlay, cam, at + DVec3::Z * 0.4, dw * 2.5, ORANGE);
+                }
                 if let Some(a) = &self.road_snap {
                     disc(&mut x.overlay, cam, a.pos, dw * 1.5, ORANGE);
                     let d = roads::dir(a.heading);

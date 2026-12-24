@@ -4475,6 +4475,12 @@ Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
+The junction lost its traffic lights: a road that joins it beside its middle makes it one of several places	Перехрестя залишилося без світлофорів: дорога, що примикає збоку від середини, робить його перехрестям із кількох місць
+The road up to the next junctions	Дорога до найближчих перехресть
+The whole avenue, as long as the road ahead is of the same type	Уся вулиця, поки попереду дорога того ж типу
+Only the piece selected, widening little by little	Лише виділений шматок, із плавним розширенням
+Where the road goes on as it was, it takes the length below to become wider or narrower. The knife (K) cuts a road where the change is to be	Там, де дорога йде далі як була, вона плавно розширюється або звужується на довжині, заданій нижче. Ніж (K) розрізає дорогу в потрібному місці
+Length of the change	Довжина переходу
 Traffic lights timed:	Світлофорів узгоджено:
 cycle	цикл
 green through all, along / against:	зелений наскрізь, туди / назад:

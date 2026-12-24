@@ -353,6 +353,16 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
                     }
                     segs.extend(part);
                 }
+                // (meetings too close for a bend of its own at each: one curve from the lane come
+                // in by to the one gone out by)
+                if fine && legs.len() > 1 && kink(&segs) > 12.0 {
+                    let lane = |i: usize| { let (l, a, b, w) = legs[i]; stretch(&lines[l].segs, a, b, at[i].0.x * w) };
+                    if let Some(better) = eased(bands, &lane(0), &lane(legs.len() - 1), &segs) {
+                        segs = better;
+                    }
+                }
+                // (round a corner too sharp for a car: taken only by a lane with no other way)
+                let easy = kink(&segs) < 25.0;
                 if !fine || segs.is_empty() || medians.iter().flatten().any(|m| m.crossed(&segs)) {
                     continue;
                 }
@@ -364,7 +374,7 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
                     acc += s.length;
                     PathRec { seg: s, z0, z1: zs.0 + (zs.1 - zs.0) * acc / total - base, kind: 0, width, direction: 0, blinker: blinker_of(turn), light: None, from: Some(arm) }
                 }).collect::<Vec<_>>();
-                if at.iter().all(|q| q.1) {
+                if easy && at.iter().all(|q| q.1) {
                     led.insert(n);
                     out.extend(recs);
                 } else {
@@ -379,6 +389,45 @@ fn ways_along(lines: &[Line], bands: &[Band], lanes: &[Vec<Lane>], ends: &[(usiz
         }
     }
     out
+}
+
+/// The sharpest corner between the pieces of a way (degrees).
+fn kink(segs: &[Seg]) -> f64 {
+    segs.windows(2).map(|w| roads::signed_deg(w[1].heading - w[0].end_heading()).abs()).fold(0.0, f64::max)
+}
+
+/// One smooth curve from the lane `from` to the lane `to` in place of `was`, which has corners in
+/// it: as wide as the room allows, on the roadway. None where there is no better one.
+fn eased(bands: &[Band], from: &[Seg], to: &[Seg], was: &[Seg]) -> Option<Vec<Seg>> {
+    let (lf, lt) = (roads::total_length(from), roads::total_length(to));
+    // (how much of it runs over a kerb, or nearer to one than a car's side)
+    let over = |segs: &[Seg]| -> f64 {
+        segs.iter().map(|g| { let n = (g.length / 0.5).ceil().max(1.0) as usize; (0..n).filter(|i| { let p = g.point(g.length * (*i as f64 + 0.5) / n as f64); bands.iter().map(|b| b.at(p).0).fold(f64::MAX, f64::min) > -0.9 }).count() as f64 * g.length / n as f64 }).sum()
+    };
+    const STEPS: usize = 12;
+    let mut best: Option<(f64, Vec<Seg>)> = None;
+    for i in 0..=STEPS {
+        let a = lf * i as f64 / STEPS as f64;
+        let (p, hp) = station(from, a);
+        for j in 0..=STEPS {
+            let b = lt * j as f64 / STEPS as f64;
+            let (q, hq) = station(to, b);
+            let Some(curve) = roads::biarc(p, roads::norm_deg(hp), q, roads::norm_deg(hq)) else { continue };
+            // (no loops, and nothing tighter than a car turns)
+            if curve.iter().any(|g| g.radius != 0.0 && (g.radius.abs() < 3.5 || g.length / g.radius.abs() > 3.0)) {
+                continue;
+            }
+            let tight = curve.iter().filter(|g| g.radius != 0.0).map(|g| 6.0 / g.radius.abs()).fold(0.0, f64::max);
+            let cost = over(&curve) * 1.5 + tight + roads::total_length(&curve) * 0.02;
+            if best.as_ref().is_none_or(|x| cost < x.0) {
+                let mut all = stretch(from, 0.0, a, 0.0);
+                all.extend(curve);
+                all.extend(stretch(to, b, lt, 0.0));
+                best = Some((cost, all));
+            }
+        }
+    }
+    best.map(|b| b.1).filter(|b| kink(b) < 5.0 && over(b) < over(was) + 3.0)
 }
 
 /// A convex polygon cut by a value given at its corners: the part where it is no more than

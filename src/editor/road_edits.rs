@@ -391,6 +391,7 @@ impl Editor {
 
     pub(super) fn plan_road(&mut self, assets: &mut Assets) {
         self.road_plan = None;
+        self.plate_hint = None;
         self.bay_plan = None;
         if self.bus_pocket && !self.drawing_paths() {
             return self.plan_bay(assets);
@@ -444,6 +445,12 @@ impl Editor {
         // (the start end itself is not a target)
         let snap = snap.filter(|a| self.road_start.as_ref().map(|(s, _)| (s.pos - a.pos).length() > 1.0).unwrap_or(true));
         self.road_snap = snap;
+        // (over a junction: where on it a click joins, its middle or the place under the cursor)
+        self.plate_hint = if snap.is_none() && joins && !self.drawing_paths() && !self.drawing_track(assets) {
+            self.plate_at(assets, c.truncate()).map(|p| (p.1, self.place_on_plate(assets, p, c.truncate()).unwrap_or(p.1)))
+        } else {
+            None
+        };
         let Some((mut start, fixed)) = self.road_start else { return };
         // (the face of an object under the cursor: a road laid over a bridge's deck, a platform
         // or a ramp takes its height there, and the face its edge. A road end or a junction it
@@ -475,12 +482,21 @@ impl Editor {
         // an arm of its own off the middle: streets that meet a road a little apart are not
         // bent round into one crossing (#142)
         self.road_plate_end = None;
+        self.plate_beside[1] = None;
         if snap.is_none() && !self.drawing_paths() && joins {
             if let Some(q) = self.on_merged(assets, c.truncate()) {
                 target = q.truncate();
             } else if let Some(p) = self.plate_at(assets, c.truncate()) {
-                target = plate_entry(start.pos.truncate(), c.truncate(), p.1.truncate(), p.2);
-                self.road_plate_end = Some(p);
+                match self.place_on_plate(assets, p, c.truncate()) {
+                    Some(q) => {
+                        target = q.truncate();
+                        self.plate_beside[1] = Some(p.0);
+                    }
+                    None => {
+                        target = p.1.truncate();
+                        self.road_plate_end = Some(p);
+                    }
+                }
             }
         }
         // tracks branch off and run into one another as switches: along the track, not
@@ -576,6 +592,7 @@ impl Editor {
         };
         let Some(c) = self.cursor else { return };
         if self.road_start.is_none() {
+            self.plate_beside = [None; 2];
             self.road_bends.clear();
             // a road started from another one goes on with its type
             if self.inherit_type && !self.drawing_paths() {
@@ -602,7 +619,13 @@ impl Editor {
                         }
                     };
                     let on = if self.joins(assets) && self.road_plate_start.is_none() { self.on_merged(assets, c.truncate()) } else { None };
-                    let pos = self.road_plate_start.map(|p| p.1).or(on).unwrap_or(DVec3::new(q.x, q.y, z));
+                    // (away from its middle: from the place clicked on its roads)
+                    let place = self.road_plate_start.and_then(|p| self.place_on_plate(assets, p, c.truncate()).map(|q| (p, q)));
+                    if let Some((p, _)) = place {
+                        self.plate_beside[0] = Some(p.0);
+                        self.road_plate_start = None;
+                    }
+                    let pos = place.map(|p| p.1).or(self.road_plate_start.map(|p| p.1)).or(on).unwrap_or(DVec3::new(q.x, q.y, z));
                     self.road_start = Some((Anchor { pos, ..Default::default() }, false));
                 }
             }
@@ -660,6 +683,7 @@ impl Editor {
                 self.fold_now = self.road_plate_start.is_none() && self.road_plate_end.is_none();
                 let n = self.make_junctions(assets, made, half as f64, start_mid, end_mid);
                 self.fold_now = false;
+                self.plate_beside = [None; 2];
                 // (a street whose end now lies under a new plate, a little off its middle)
                 self.take_in_loose_ends(assets, Some((made, &plates)));
                 if n > 0 {
@@ -727,6 +751,15 @@ impl Editor {
     /// [`Editor::adapt_joints`] with the taper `ratio` as metres cut back per metre of
     /// difference in half width (5: 1:10 over both sides; a bus pocket's is steeper).
     pub(super) fn adapt_joints_by(&mut self, assets: &mut Assets, ends: Vec<(TileKey, i64, bool)>, ratio: f64) -> usize {
+        self.adapt_joints_as(assets, ends, &|step| { let back = taper_back_by(step, ratio); (back, back) })
+    }
+
+    /// [`Editor::adapt_joints`] with tapers of `length` metres, where the roads have the room.
+    pub(super) fn adapt_joints_over(&mut self, assets: &mut Assets, ends: Vec<(TileKey, i64, bool)>, length: f64) -> usize {
+        self.adapt_joints_as(assets, ends, &|_| (length * 0.5, 3.0))
+    }
+
+    fn adapt_joints_as(&mut self, assets: &mut Assets, ends: Vec<(TileKey, i64, bool)>, back_of: &dyn Fn(f64) -> (f64, f64)) -> usize {
         let (Some(content), asphalt) = (self.content_dir.clone(), self.asphalt.clone()) else { return 0 };
         let follow = self.follow_ground;
         let Some(doc) = self.doc.as_mut() else { return 0 };
@@ -738,9 +771,11 @@ impl Editor {
             let n_end = n.next_id == id && n.prev_id != id;
             let (a, b) = (crate::junction::Arm { key: k, id, at_end }, crate::junction::Arm { key: nk, id: n.id, at_end: n_end });
             let Some(step) = width_step(doc, assets, &a, &b) else { continue };
-            let back = taper_back_by(step, ratio);
-            // (a road too short for the taper stays joined as it is)
-            if reach_along(doc, k, id, at_end) < back + 1.0 || reach_along(doc, nk, n.id, n_end) < back + 1.0 {
+            // (how far each road is cut back, and the least worth it: too short for that, they stay
+            // joined as they are)
+            let (want, least) = back_of(step);
+            let back = want.min(reach_along(doc, k, id, at_end) - 1.0).min(reach_along(doc, nk, n.id, n_end) - 1.0);
+            if back < least {
                 continue;
             }
             self.history.touch_tile(doc, k);

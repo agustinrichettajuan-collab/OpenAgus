@@ -127,6 +127,7 @@ mod signal_conflicts;
 mod signal_plan;
 mod sli;
 mod stops;
+mod pole_model;
 mod stop_model;
 mod street_model;
 #[allow(dead_code)]
@@ -167,6 +168,7 @@ mod ui_crossing_insert;
 mod busway;
 mod ui_busway;
 mod ui_level_crossing;
+mod ui_pole_tool;
 mod ui_stop_tool;
 mod ui_signal_wizard;
 mod ui_cjunction;

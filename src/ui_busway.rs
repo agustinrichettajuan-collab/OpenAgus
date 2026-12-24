@@ -45,11 +45,11 @@ pub fn row(ui: &mut egui::Ui, ed: &mut Editor, through: bool, actions: &mut Vec<
 
 /// The station tool, among the Roads tool's.
 pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
-    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.stops.on;
+    let others = |ed: &Editor| ed.bus_pocket || ed.fork_tool || ed.roundabout || ed.multi.on || ed.insert_crossing.on || ed.level.on || ed.stops.on || ed.poles.on;
     let r = check(ui, &mut ed.busway.on, icons::labelled(Icon::Bus, tr("Bus corridor station", "Bus corridor station")));
     let r = r.on_hover_text(tr("Tick it, then press on a road with a bus corridor (a road gets one with a button in its properties). The platforms are thin and the lanes shift round them: none is lost. A button in the properties of the road there takes the station away", "Tick it, then press on a road with a bus corridor (a road gets one with a button in its properties). The platforms are thin and the lanes shift round them: none is lost. A button in the properties of the road there takes the station away"));
     if r.changed() && ed.busway.on {
-        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.stops.on) = (false, false, false, false, false, false);
+        (ed.bus_pocket, ed.fork_tool, ed.roundabout, ed.insert_crossing.on, ed.level.on, ed.stops.on, ed.poles.on) = (false, false, false, false, false, false, false);
         if ed.multi.on {
             ed.multi.on = false;
             ed.multi.stop();

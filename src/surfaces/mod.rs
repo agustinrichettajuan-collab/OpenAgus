@@ -121,6 +121,27 @@ pub fn kerbstone(seed: u32) -> RgbaImage {
     })
 }
 
+/// An old wooden post, a metre of it, once round: grey-brown grain with cracks along it.
+pub fn pole_wood(seed: u32) -> RgbaImage {
+    paint(256, 512, |u, v| {
+        let grain = blots(u, v, 60, 5, seed) * 0.6 + blots(u, v, 120, 9, seed + 1) * 0.4;
+        let big = cloud(u, v, 3, 4, seed + 2);
+        let k = 0.86 + (grain - 0.5) * 0.42 + (big - 0.5) * 0.24;
+        let crack = blots(u, v, 34, 2, seed + 3);
+        (mix(shade([0.42, 0.33, 0.25], k), [0.12, 0.09, 0.07], ((crack - 0.86) * 7.0).max(0.0)), 1.0)
+    })
+}
+
+/// A post of cast concrete, a metre of it, once round: the mould's two seams and stains
+/// running down.
+pub fn pole_concrete(seed: u32) -> RgbaImage {
+    paint(256, 512, |u, v| {
+        let run = blots(u, v, 26, 2, seed + 5);
+        let seam = near(u * 2.0, 0.25, 0.02);
+        (shade(concrete_at(u, v, seed), 1.08 - (run - 0.55).max(0.0) * 0.35 - seam * 0.18), 1.0)
+    })
+}
+
 /// Brushed steel, the grain running down the picture.
 pub fn steel(seed: u32) -> RgbaImage {
     paint(512, 512, |u, v| {

@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.8 - 2026-12-24
+
+### Added
+- Street lights and cable posts along roads (Roads tool): one click sets out an even row from junction to junction, or on through them. Five models of openMapper's own (a light with one arm or two, a lantern, wooden and concrete cable posts), on one side, both, taking turns or in the middle, with their height, distance and light to choose. Cables hang from post to post, over junctions too, and follow a post that is moved or taken away.
+
 ## 0.6.7 - 2026-12-24
 
 ### Added

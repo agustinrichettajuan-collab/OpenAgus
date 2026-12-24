@@ -148,7 +148,7 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
                 }
             }
         }
-        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings") || o.file.contains("\\Stops\\") || o.file.contains("\\Busway\\") || o.file.contains("\\Signals\\")) {
+        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings") || o.file.contains("\\Stops\\") || o.file.contains("\\Poles\\") || o.file.contains("\\Busway\\") || o.file.contains("\\Signals\\")) {
             let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
             let src = crate::editable::load(&roots, &o.file).unwrap();
             let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);

@@ -3,6 +3,23 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.8 - 2026-12-24
+
+### Nuevo
+- **Postes de luz y postes con cables a lo largo de las calles**, con un clic. Herramienta Calles > **Postes de luz y de cables**: elegís el modelo, hacés clic de un lado de la calle y pone la fila pareja de cruce a cruce.
+  - **Cinco modelos propios**: luminaria con brazo, luminaria con dos brazos (para bulevares), farol, poste de madera con cables y poste de hormigón con cables.
+  - Los cables **cuelgan solos de poste a poste**, cruzan la esquina y **siguen al poste** cuando lo movés. Si borrás uno, se unen los vecinos.
+  - Pueden ir del lado donde hacés clic, de los dos lados, alternados o en el medio.
+  - Se elige la altura, la distancia entre postes, la distancia al cordón, el largo del brazo y la luz: **blanca (LED) o naranja (sodio)**. De noche iluminan la calle.
+  - Los postes de cables pueden llevar luminaria y un transformador.
+  - Con **Seguir a través de los cruces** hace toda la avenida de una sola vez.
+  - Con **Sacarlos**, un clic quita los de ese tramo. Poner otra fila en el mismo lugar reemplaza la anterior.
+  - Con dos o más postes de cables seleccionados aparece el botón **Colgar cables entre los postes seleccionados**.
+- Esquivan bocacalles y paradas de colectivo de openMapper, y no se ponen dentro de los túneles. Los postes de cables tampoco van sobre los puentes.
+
+### A tener en cuenta
+- Cada fila se deshace en un solo paso.
+
 ## 0.6.7 - 2026-12-24
 
 ### Nuevo

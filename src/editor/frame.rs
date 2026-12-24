@@ -155,6 +155,7 @@ impl Editor {
             self.medians.asked_chamfer.clear();
         }
         self.bridges_tick(assets);
+        self.poles_tick();
         // (numbers typed or Shift changed: the road drawn follows at once)
         if self.replan && self.acts_as() == Tool::Roads {
             self.plan_road(assets);

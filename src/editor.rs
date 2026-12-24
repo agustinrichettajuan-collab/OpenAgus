@@ -636,6 +636,8 @@ pub struct Editor {
     pub busway: busway_tool::Tool,
     /// The bus stop tool.
     pub stops: stop_tool::Tool,
+    /// Street lights and cable posts along the roads (`pole_tool`).
+    pub poles: pole_tool::Tool,
     /// The level crossing tool.
     pub level: level_crossings::Tool,
     /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
@@ -1028,6 +1030,7 @@ impl Default for Editor {
             insert_crossing: Default::default(),
             level: Default::default(),
             stops: Default::default(),
+            poles: Default::default(),
             busway: Default::default(),
             multi: Default::default(),
             pocket_len: 20.0,
@@ -2064,9 +2067,12 @@ pub mod bridges;
 pub mod level_crossings;
 pub mod stop_tool;
 pub mod busway_tool;
+pub mod pole_tool;
 pub mod under;
 #[cfg(test)]
 mod busway_tests;
+#[cfg(test)]
+mod pole_tests;
 #[cfg(test)]
 mod stop_tests;
 #[cfg(test)]

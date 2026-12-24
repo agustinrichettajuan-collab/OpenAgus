@@ -4477,6 +4477,13 @@ Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
+Cutting with walls	ทางลอดมีกำแพง
+Tunnel	อุโมงค์
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	ถนนที่กำลังวาดจบที่ความสูงเท่าใด ต่ำกว่า 0 จะลงใต้ดิน Page Up และ Page Down เปลี่ยนค่านี้ขณะวาด
+A tunnel from	เป็นอุโมงค์ตั้งแต่
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	ถนนลึกเท่าใดจึงเริ่มเป็นอุโมงค์ ก่อนถึงตรงนั้นถนนอยู่ระหว่างกำแพง เปิดโล่งด้านบน
+Bring this piece to that height	นำช่วงนี้ไปที่ความสูงนั้น
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	ช่วงที่เลือกอยู่ที่ความสูงนั้น มีทางลาดจากถนนทั้งสองด้าน บนคันดินหรือสะพาน หรือถ้าต่ำกว่า 0 จะอยู่ระหว่างกำแพงหรือในอุโมงค์ มีด (K) ใช้ตัดช่วงถนน
 Install it by itself	ติดตั้งเองอัตโนมัติ
 Restart now	เริ่มใหม่ตอนนี้
 It is there the next time you open the program.	จะใช้เมื่อเปิดโปรแกรมครั้งถัดไป

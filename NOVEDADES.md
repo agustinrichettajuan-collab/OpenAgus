@@ -3,6 +3,24 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.0 - 2026-12-23
+
+### Nuevo
+- **Bajo nivel y túneles.** Con la herramienta de calles, Av Pág baja el final de la calle por debajo del suelo, con las mismas rampas que los puentes.
+  - Hasta 6,4 m de profundidad la calle va entre muros, a cielo abierto y con barandas arriba. Más abajo es un túnel, con bocas, azulejos y luces. Podés cambiar esa profundidad.
+  - El terreno se abre solo donde la calle va entre muros. Arriba del túnel queda como estaba, para poner calles y edificios.
+  - Donde otra calle o una vía pasa por arriba del bajo nivel, se le arma sola la losa con barandas.
+  - Mientras dibujás ves la profundidad, la pendiente y la altura libre bajo lo que pasa por arriba, en rojo si no entra un colectivo.
+- También sirve con una calle que ya está hecha: en "Altura y puente" poné un número menor que 0 y tocá "Llevar este tramo a esa altura".
+
+### Arreglado
+- Al mover o doblar un puente, el terreno subía con él y lo tapaba por debajo.
+- Al seguir dibujando desde la punta de un puente recién hecho, la calle podía arrancar desde un corte del medio.
+
+### A tener en cuenta
+- Un cruce adentro de un bajo nivel o de un túnel todavía no se arma con muros: conviene hacerlo a nivel del suelo.
+- Si después cambiás la altura del terreno al lado de los muros, tocá "Rehacer las columnas" y los muros se acomodan.
+
 ## 0.5.9 - 2026-12-23
 
 ### Arreglado

@@ -4475,6 +4475,13 @@ Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
+Cutting with walls	Виїмка зі стінами
+Tunnel	Тунель
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Де закінчується дорога, яку ви малюєте; нижче 0 вона йде під землю. Page Up і Page Down змінюють її під час малювання
+A tunnel from	Тунель із глибини
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	Глибина дороги, з якої починається тунель. До неї дорога йде між стінами, зверху відкрита
+Bring this piece to that height	Привести шматок на цю висоту
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	Виділений шматок на цій висоті, з ухилами до нього від дороги з обох боків: на насипі чи мосту, а нижче 0 між стінами чи в тунелі. Ніж (K) вирізає шматок
 Install it by itself	Встановлювати самостійно
 Restart now	Перезапустити зараз
 It is there the next time you open the program.	Вона відкриється під час наступного запуску програми.

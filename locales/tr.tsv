@@ -4477,6 +4477,13 @@ Make a junction here	Burada kavşak yap
 Make the junctions round here again	Buradaki kavşakları yeniden yap
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMapper'ın tıklamanın 60 m çevresindeki kavşakları hep birlikte yeniden yapılır; birbirine çok yakın olanlar tek kavşak olur. Eskilerin trafik ışıkları ve diğer ayarları kaybolur
 Junctions made again	Kavşaklar yeniden yapıldı
+Cutting with walls	Duvarlı alt geçit
+Tunnel	Tünel
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Çizilen yolun bittiği yükseklik; 0'ın altında yerin altına iner. Page Up ve Page Down çizerken değiştirir
+A tunnel from	Tünel başlangıcı
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	Tünelin başladığı yerde yolun derinliği. Oraya kadar yol duvarlar arasında, üstü açık gider
+Bring this piece to that height	Bu parçayı o yüksekliğe getir
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	Seçili parça o yükseklikte, iki yandaki yoldan rampalarla: dolgu ya da köprü üzerinde, 0'ın altında duvarlar arasında ya da tünelde. Bıçak (K) parçayı keser
 Install it by itself	Kendiliğinden kur
 Restart now	Şimdi yeniden başlat
 It is there the next time you open the program.	Programı bir sonraki açışınızda kullanılır.

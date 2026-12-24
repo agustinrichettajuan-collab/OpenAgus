@@ -2356,7 +2356,7 @@ pub(crate) fn make_with_surface(doc: &mut Document, assets: &mut Assets, content
         turn_lane::add_mesh(&mut mesh, a, period, along);
     }
     // (all its roads on bridges: closed underneath as they are)
-    if !files.is_empty() && let Some(under) = files.iter().map(|f| crate::bridge::info(content, f).map(|i| i.style)).collect::<Option<Vec<_>>>() {
+    if !files.is_empty() && let Some(under) = files.iter().map(|f| crate::bridge::info(content, f).map(|i| i.style).filter(|s| s.is_bridge())).collect::<Option<Vec<_>>>() {
         let mat = mesh.material(Some(under[0].underside(content)));
         for [a, b, c] in mesh.roadway.clone() {
             let down = DVec3::Z * under[0].slab();

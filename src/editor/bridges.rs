@@ -1,7 +1,9 @@
-//! Roads over the ground: a road drawn at a height (Page Up / Page Down), its low stretches on
-//! an embankment and its high ones on a bridge, a stretch of a road there is lifted with ramps
-//! up to it, and the piers and abutments under every bridge, kept in step with it as it moves
-//! or as other roads come under it.
+//! Roads over and under the ground: a road drawn at a height (Page Up / Page Down), its low
+//! stretches on an embankment and its high ones on a bridge, or down in a cutting between walls
+//! and, deeper, in a tunnel; a stretch of a road there is lifted or sunk with ramps to it. What
+//! stands with them - piers and abutments, a cutting's walls, a tunnel's front and its lamps, the
+//! slab a road needs that passes over a cutting - is kept in step with them as they move or as
+//! other roads cross them.
 
 use super::*;
 use crate::bridge::{self, Style, Support};
@@ -10,9 +12,11 @@ use crate::pocket;
 /// What a road over the ground is put on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Build {
-    /// An embankment while it is low, a bridge above.
+    /// An embankment while it is low, a bridge above; a cutting with walls below, a tunnel where
+    /// it is deep.
     #[default]
     Auto,
+    /// Earth only: an embankment, a cutting with slopes.
     Embankment,
     Bridge,
     /// Nothing: the road alone.
@@ -29,6 +33,8 @@ pub struct Settings {
     pub style: Style,
     /// From how high up a bridge is built.
     pub from: f64,
+    /// From how deep down a tunnel is.
+    pub deep: f64,
     /// Between two piers.
     pub span: f64,
     /// The room a bus needs under a bridge, and the steepest a road should climb (%).
@@ -38,11 +44,16 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { raise: 0.0, step: 2.5, build: Build::Auto, style: Style::Beams, from: 3.0, span: 25.0, clear: 5.1, steep: 6.0 }
+        Settings { raise: 0.0, step: 2.5, build: Build::Auto, style: Style::Beams, from: 3.0, deep: 6.4, span: 25.0, clear: 5.1, steep: 6.0 }
     }
 }
 
 pub const HIGHEST: f64 = 40.0;
+pub const DEEPEST: f64 = -25.0;
+/// How deep a road lies before it is in a cutting (m).
+const SUNK: f64 = 0.35;
+/// Between two lamps in a tunnel (m).
+const LAMPS: f64 = 12.0;
 /// A junction this far over the ground is one of bridges (m).
 pub(super) const IN_THE_AIR: f64 = 3.0;
 
@@ -62,19 +73,36 @@ pub(super) struct Stood {
     hash: u64,
     line: Vec<DVec3>,
     wide: f64,
+    kind: u8,
 }
 
-/// One bridge: the road's pieces that have a deck, on end.
+/// One bridge, one cutting or one tunnel: the road's pieces of that kind, on end.
 struct Run {
     pieces: Vec<(omsi_geometry::SplineCurve, bridge::Info, bool, i64)>,
     len: f64,
-    /// Whether the road goes on past its start and end without a deck (an abutment there).
+    /// Whether the road goes on past its start and end as something else: an abutment there, or a
+    /// tunnel's front.
     lands: [bool; 2],
+    /// It goes on there as a tunnel.
+    into: [bool; 2],
     /// Whether it ends at a junction there.
     open: [bool; 2],
 }
 
+/// 0 a bridge, 1 a cutting, 2 a tunnel.
+fn kind(i: &bridge::Info) -> u8 {
+    match i.style {
+        Style::Trench => 1,
+        Style::Tunnel => 2,
+        _ => 0,
+    }
+}
+
 impl Run {
+    fn kind(&self) -> u8 {
+        kind(&self.pieces[0].1)
+    }
+
     /// (the road's line there, its heading, the deck's middle and half width across it, right of
     /// the line, its surface over the line, its style)
     fn at(&self, s: f64) -> (DVec3, f64, f64, f64, f64, Style) {
@@ -118,7 +146,7 @@ impl Editor {
     pub fn raise_road(&mut self, steps: f64) {
         let b = &mut self.bridges;
         b.raise = ((b.raise + steps * b.step) * 100.0).round() / 100.0;
-        b.raise = b.raise.clamp(0.0, HIGHEST);
+        b.raise = b.raise.clamp(DEEPEST, HIGHEST);
         self.replan = true;
     }
 
@@ -141,12 +169,13 @@ impl Editor {
 
     /// Whether what a road would join there lies on another level than the road's end.
     pub(super) fn other_level(&self, z: f64, p: DVec2) -> bool {
-        self.bridges.raise > 0.05 && !self.keep_height && (z - self.end_height(z, p)).abs() > 2.0
+        self.bridges.raise.abs() > 0.05 && !self.keep_height && (z - self.end_height(z, p)).abs() > 2.0
     }
 
-    /// A road drawn from `start` is one over the ground: it is to end high, or begins there.
+    /// A road drawn from `start` is one over (or under) the ground: it is to end there, or begins
+    /// there.
     pub(super) fn is_raised(&self, assets: &mut Assets, start: Option<DVec3>) -> bool {
-        !self.keep_height && self.auto_terrain && !self.snap_surface && !self.drawing_paths() && !self.drawing_track(assets) && self.road_type.as_deref().and_then(|r| assets.spline(r)).map(|m| m.joinable()).unwrap_or(false) && (self.bridges.raise > 0.05 || start.is_some_and(|p| self.over_ground(p) > 0.8))
+        !self.keep_height && self.auto_terrain && !self.snap_surface && !self.drawing_paths() && !self.drawing_track(assets) && self.road_type.as_deref().and_then(|r| assets.spline(r)).map(|m| m.joinable()).unwrap_or(false) && (self.bridges.raise.abs() > 0.05 || start.is_some_and(|p| self.over_ground(p).abs() > 0.8))
     }
 
     /// The slopes at the ends of the road planned, and what is told of it while it is drawn.
@@ -160,14 +189,14 @@ impl Editor {
         // (on from a road in the air: the bend in height is shared by the two; on from one on the
         // ground: all of it is the new one's)
         let g0 = match start.and_then(|a| self.slope_out(&a).map(|g| (a, g))) {
-            Some((a, g)) if self.over_ground(a.pos) > 0.8 => (g + even) * 0.5,
+            Some((a, g)) if self.over_ground(a.pos).abs() > 0.8 => (g + even) * 0.5,
             Some((_, g)) => g,
-            None if start.is_some_and(|a| self.over_ground(a.pos) > 0.8) => even,
+            None if start.is_some_and(|a| self.over_ground(a.pos).abs() > 0.8) => even,
             None => 0.0,
         };
         let g1 = match end.and_then(|a| self.slope_out(&a)) {
             Some(g) => -g,
-            None if self.bridges.raise > 0.05 => even,
+            None if self.bridges.raise.abs() > 0.05 => even,
             None => 0.0,
         };
         self.raise_ends = (g0, g1);
@@ -179,7 +208,8 @@ impl Editor {
         self.raise_facts = Some(Facts { height, steep, clear });
     }
 
-    /// The least room over a road that a line of the given heights passes over.
+    /// The least room over a road that a line of the given heights passes over, or over that line
+    /// where it passes under one.
     fn room_under(&self, assets: &mut Assets, segs: &[Seg], z: &dyn Fn(f64) -> f64) -> Option<f64> {
         let doc = self.doc.as_ref()?;
         let depth = self.bridges.style.depth();
@@ -212,9 +242,8 @@ impl Editor {
                 for (_, a, b) in crate::junction::crossings(&line, &crate::junction::polyline(&c)) {
                     let gap = z(a) - c.point_at(b).z;
                     // (at one level they make a junction)
-                    if gap > 2.5 {
-                        best = Some(best.unwrap_or(f64::MAX).min(gap - depth));
-                    }
+                    let room = if gap > 2.5 { gap - depth } else if gap < -2.5 { -gap - bridge::SLAB } else { continue };
+                    best = Some(best.unwrap_or(f64::MAX).min(room));
                 }
             }
         }
@@ -228,7 +257,7 @@ impl Editor {
         let Some(s) = doc.spline(k, id).cloned() else { return };
         let c = omsi_geometry::SplineCurve::from_map(&s, tile_origin(k));
         let p = if at_end { c.end_point() } else { c.point_at(0.0) };
-        if p.z - doc.ground(p.truncate()) < 0.8 {
+        if (p.z - doc.ground(p.truncate())).abs() < 0.8 {
             return;
         }
         let rise = c.end_point().z - c.point_at(0.0).z;
@@ -245,18 +274,20 @@ impl Editor {
         self.doc.iter().flat_map(|d| d.tiles.values()).flat_map(|t| t.tile.splines.iter().map(|s| s.id)).collect()
     }
 
-    /// The pieces of road `ids` put on what holds them up: a deck where they run high, the ground
-    /// brought up to them where they do not. Inside an open step that keeps every tile. False:
+    /// The pieces of road `ids` put on what holds them up: a deck where they run high, walls where
+    /// they run low and a tunnel where they run deep, the ground brought to them between. Inside an open step that keeps every tile. False:
     /// the bridge's road type could not be made.
     pub(super) fn dress(&mut self, assets: &mut Assets, ids: &std::collections::HashSet<i64>) -> bool {
         let set = self.bridges;
         let roots = assets.roots();
         let from = match set.build { Build::Bare => return true, Build::Embankment => f64::MAX, Build::Bridge => 0.8, Build::Auto => set.from.max(0.8) };
+        // (with earth only, a road that lies low has slopes beside it)
+        let (sunk, deep) = if set.build == Build::Embankment { (f64::MAX, f64::MAX) } else { (SUNK, set.deep.max(bridge::CEILING + 0.6)) };
         let Some(doc) = self.doc.as_mut() else { return true };
         let road = |assets: &mut Assets, file: &str| assets.spline(file).is_some_and(|m| m.joinable() && !m.is_track());
         // each road of them once, cut where the bridge begins and ends
         let mut done: std::collections::HashSet<i64> = Default::default();
-        let mut high: std::collections::HashSet<i64> = Default::default();
+        let mut high: std::collections::HashMap<i64, Style> = Default::default();
         let mut all: Vec<(TileKey, i64)> = Vec::new();
         let firsts: Vec<(TileKey, i64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && ids.contains(&s.id)).map(move |s| (*k, s.id))).collect();
         for (k, id) in firsts {
@@ -265,26 +296,33 @@ impl Editor {
             }
             let chain = pocket::chain_of(doc, k, id);
             done.extend(chain.iter().map(|c| c.1));
-            // (place along the road, whether it is to have a deck)
-            let mut at: Vec<(f64, bool)> = Vec::new();
+            // (place along the road, how far over the ground)
+            let mut at: Vec<(f64, f64)> = Vec::new();
             for (k, id, s0) in chain.iter().filter(|c| ids.contains(&c.1)) {
                 let Some(s) = doc.spline(*k, *id) else { continue };
                 let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
                 let n = s.length.ceil().max(1.0) as usize;
-                at.extend((0..=n).map(|i| { let t = s.length * i as f64 / n as f64; let p = c.point_at(t); (s0 + t, p.z - doc.ground(p.truncate()) > from) }));
+                at.extend((0..=n).map(|i| { let t = s.length * i as f64 / n as f64; let p = c.point_at(t); (s0 + t, p.z - doc.ground(p.truncate())) }));
             }
-            let mut runs: Vec<(f64, f64)> = Vec::new();
-            for (s, up) in &at {
-                match runs.last_mut() {
-                    _ if !*up => {}
-                    // (a short dip under the height is bridged too)
-                    Some(r) if s - r.1 < 12.0 => r.1 = *s,
-                    _ => runs.push((*s, *s)),
+            // (short gaps are taken in, and what is too short for its kind is none)
+            let runs_of = |is: &dyn Fn(f64) -> bool, gap: f64, least: f64| -> Vec<(f64, f64)> {
+                let mut runs: Vec<(f64, f64)> = Vec::new();
+                for (s, over) in at.iter().filter(|a| is(a.1)) {
+                    let _ = over;
+                    match runs.last_mut() {
+                        Some(r) if s - r.1 < gap => r.1 = *s,
+                        _ => runs.push((*s, *s)),
+                    }
                 }
-            }
-            runs.retain(|r| r.1 - r.0 >= 6.0);
-            let mut cuts: Vec<f64> = runs.iter().flat_map(|r| [r.0, r.1]).collect();
+                runs.retain(|r| r.1 - r.0 >= least);
+                runs
+            };
+            let runs = runs_of(&|o| o > from, 12.0, 6.0);
+            let tunnels = runs_of(&|o| o < -deep, 14.0, 10.0);
+            let low = runs_of(&|o| o < -sunk, 6.0, 4.0);
+            let mut cuts: Vec<f64> = runs.iter().chain(&tunnels).chain(&low).flat_map(|r| [r.0, r.1]).collect();
             cuts.sort_by(f64::total_cmp);
+            cuts.dedup_by(|a, b| *a - *b < 1.5);
             // (from the far end back, so that the places before a cut hold)
             for c in cuts.iter().rev() {
                 if let Some((k, id, s0)) = chain.iter().rev().find(|x| x.2 <= *c) {
@@ -301,8 +339,13 @@ impl Editor {
                 if !ids.contains(&id) && !at.iter().any(|a| (a.0 - mid).abs() < 1.0) {
                     continue;
                 }
-                if runs.iter().any(|r| r.0 <= mid && mid <= r.1) {
-                    high.insert(id);
+                let within = |v: &[(f64, f64)]| v.iter().any(|r| r.0 <= mid && mid <= r.1);
+                if within(&runs) {
+                    high.insert(id, set.style);
+                } else if within(&tunnels) {
+                    high.insert(id, Style::Tunnel);
+                } else if within(&low) {
+                    high.insert(id, Style::Trench);
                 }
                 done.insert(id);
                 all.push((k, id));
@@ -310,16 +353,22 @@ impl Editor {
         }
         // their road types
         let mut fine = true;
-        let mut types: std::collections::HashMap<(String, bool), String> = Default::default();
+        let mut types: std::collections::HashMap<(String, Option<Style>), String> = Default::default();
         let mut retyped: Vec<i64> = Vec::new();
         for (k, id) in &all {
             let Some(file) = doc.spline(*k, *id).map(|s| s.file.clone()) else { continue };
-            let up = high.contains(id);
+            let up = high.get(id).copied();
+            // (the ground is open over a cutting, and only there)
+            let hole = up == Some(Style::Trench);
+            if doc.spline(*k, *id).is_some_and(|s| s.terrain_align_flag != hole && (hole || bridge::info(&roots.content, &file).is_some())) && let Some(t) = doc.tiles.get_mut(k) {
+                if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == *id) { s.terrain_align_flag = hole }
+                t.touch_content();
+            }
             // (a deck there already keeps its style)
-            if up && bridge::info(&roots.content, &file).is_some() {
+            if up.is_some_and(Style::is_bridge) && bridge::info(&roots.content, &file).is_some_and(|i| i.style.is_bridge()) {
                 continue;
             }
-            let new = types.entry((file.to_lowercase(), up)).or_insert_with(|| match bridge::made(&roots, &file, up.then_some(set.style)) {
+            let new = types.entry((file.to_lowercase(), up)).or_insert_with(|| match bridge::made(&roots, &file, up) {
                 Ok(r) if assets.spline_wait(&r, 5000).is_some() => r,
                 Ok(_) => { fine = false; file.clone() }
                 Err(e) => { log::warn!("bridge: {e}"); fine = false; file.clone() }
@@ -341,7 +390,7 @@ impl Editor {
         let Some(doc) = self.doc.as_mut() else { return fine };
         // the ground up to the low stretches, never over a road beside them
         let mut by_width: std::collections::BTreeMap<i64, Vec<omsi_geometry::SplineCurve>> = Default::default();
-        for (k, id) in all.iter().filter(|x| !high.contains(&x.1)) {
+        for (k, id) in all.iter().filter(|x| !high.contains_key(&x.1)) {
             let Some(s) = doc.spline(*k, *id) else { continue };
             let half = assets.spline(&s.file).map(|m| m.half_width).unwrap_or(4.0);
             by_width.entry((half * 100.0) as i64).or_default().push(omsi_geometry::SplineCurve::from_map(s, tile_origin(*k)));
@@ -371,7 +420,11 @@ impl Editor {
                 Ok(new) if !new.eq_ignore_ascii_case(&file) && assets.spline_wait(&new, 5000).is_some() => {
                     self.history.touch_tile(doc, k);
                     if let Some(t) = doc.tiles.get_mut(&k) {
-                        if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == id) { s.file = new.clone() }
+                        if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == id) {
+                            s.file = new.clone();
+                            // (a hole in the ground goes with the cutting)
+                            if bridge::info(&roots.content, &file).is_some_and(|i| i.style == Style::Trench) { s.terrain_align_flag = false }
+                        }
                         t.touch_content();
                     }
                     made.push((file, new));
@@ -529,25 +582,26 @@ impl Editor {
                 let chain = pocket::chain_of(doc, *k, s.id);
                 let ends = [chain.first(), chain.last()].map(|c| c.map(|c| c.1));
                 let mut run: Option<Run> = None;
-                let mut before = false;
+                // (what the piece before was: a kind, or a plain road)
+                let mut before: Option<Option<u8>> = None;
                 for (k, id, _) in &chain {
                     let Some(s) = doc.spline(*k, *id) else { continue };
-                    match bridge::info(content, &s.file) {
-                        Some(i) => {
-                            seen.insert(*id);
-                            let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
-                            let r = run.get_or_insert(Run { pieces: Vec::new(), len: 0.0, lands: [before, false], open: [false; 2] });
-                            r.len += c.length;
-                            r.pieces.push((c, i, s.mirror, *id));
-                        }
-                        None => {
-                            before = true;
-                            if let Some(mut r) = run.take() {
-                                r.lands[1] = true;
-                                out.push(r);
-                            }
-                        }
+                    let i = bridge::info(content, &s.file);
+                    let now = i.as_ref().map(kind);
+                    if run.as_ref().is_some_and(|r| Some(r.kind()) != now) {
+                        let mut r = run.take().unwrap();
+                        r.lands[1] = true;
+                        r.into[1] = now == Some(2);
+                        out.push(r);
                     }
+                    if let Some(i) = i {
+                        seen.insert(*id);
+                        let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
+                        let r = run.get_or_insert(Run { pieces: Vec::new(), len: 0.0, lands: [before.is_some(), false], into: [before == Some(Some(2)), false], open: [false; 2] });
+                        r.len += c.length;
+                        r.pieces.push((c, i, s.mirror, *id));
+                    }
+                    before = Some(now);
                 }
                 if let Some(r) = run {
                     out.push(r);
@@ -575,16 +629,21 @@ impl Editor {
         let first = self.bridges_at.is_none();
         self.bridges_at = Some(now);
         let runs = self.bridge_runs();
+        // (a road over a cutting gets a slab of its own there: a change of its own first)
+        if !first && self.slabs_over(assets, &runs, now) {
+            self.bridges_at = Some(u64::MAX);
+            return;
+        }
         if runs.is_empty() && self.bridges_stood.is_empty() {
             return;
         }
-        let mine: std::collections::HashSet<i64> = runs.iter().flat_map(|r| r.pieces.iter().map(|p| p.3)).collect();
         let mut stood: std::collections::HashMap<i64, Stood> = Default::default();
         let mut work: Vec<(Run, Vec<(DVec2, f64, f64)>)> = Vec::new();
         let mut old: Vec<Stood> = Vec::new();
         for r in runs {
             let Some(doc) = self.doc.as_ref() else { return };
             let curves: Vec<omsi_geometry::SplineCurve> = r.pieces.iter().map(|p| p.0.clone()).collect();
+            let mine: std::collections::HashSet<i64> = r.pieces.iter().map(|p| p.3).collect();
             let under: Vec<(DVec2, f64, f64)> = others_near(doc, assets, &curves, &mine, 12.0);
             let n = (r.len / 3.0).ceil().max(1.0) as usize;
             let line: Vec<DVec3> = (0..=n).map(|i| r.at(r.len * i as f64 / n as f64).0).collect();
@@ -601,11 +660,11 @@ impl Editor {
                 for p in &r.pieces {
                     put(p.1.lo); put(p.1.hi); put(p.1.style.depth());
                 }
-                put(r.lands[0] as i32 as f64); put(r.lands[1] as i32 as f64); put(r.open[0] as i32 as f64); put(r.open[1] as i32 as f64);
+                put(r.lands[0] as i32 as f64); put(r.lands[1] as i32 as f64); put(r.open[0] as i32 as f64); put(r.open[1] as i32 as f64); put(r.into[0] as i32 as f64); put(r.into[1] as i32 as f64); put(r.kind() as f64);
                 h.finish()
             };
             let key = r.pieces.iter().map(|p| p.3).min().unwrap();
-            let is = Stood { hash, line, wide: r.pieces[0].1.hi - r.pieces[0].1.lo };
+            let is = Stood { hash, kind: r.kind(), line, wide: r.pieces[0].1.hi - r.pieces[0].1.lo };
             let was = self.bridges_stood.remove(&key);
             if was.as_ref().map(|w| w.hash) != Some(hash) {
                 old.extend(was);
@@ -632,6 +691,97 @@ impl Editor {
         self.bridges_at = Some(self.history.count());
     }
 
+    /// The roads that pass over a cutting given a slab where they do, in a step made one with the
+    /// last. Whether there were any.
+    fn slabs_over(&mut self, assets: &mut Assets, runs: &[Run], now: u64) -> bool {
+        let Some(doc) = self.doc.as_ref() else { return false };
+        let roots = assets.roots();
+        let mut todo: Vec<(TileKey, i64, f64, f64, String)> = Vec::new();
+        for r in runs.iter().filter(|r| r.kind() == 1) {
+            let mine: std::collections::HashSet<i64> = r.pieces.iter().map(|p| p.3).collect();
+            let n = r.len.ceil().max(1.0) as usize;
+            let line: Vec<(DVec3, f64)> = (0..=n).map(|i| { let (p, h, mid, half, ..) = r.at(r.len * i as f64 / n as f64); ((p.truncate() + roads::right(h) * mid).extend(p.z), half) }).collect();
+            let (lo, hi) = line.iter().fold((DVec2::splat(f64::MAX), DVec2::splat(f64::MIN)), |a, p| (a.0.min(p.0.truncate()), a.1.max(p.0.truncate())));
+            for (k, t) in &doc.tiles {
+                let org = tile_origin(*k);
+                for s in t.tile.splines.iter().filter(|s| !s.deleted && !mine.contains(&s.id)) {
+                    let p = org + DVec2::new(s.pos[0], s.pos[1]);
+                    let far = s.length + 20.0;
+                    if p.x < lo.x - far || p.y < lo.y - far || p.x > hi.x + far || p.y > hi.y + far || todo.iter().any(|t| t.1 == s.id) {
+                        continue;
+                    }
+                    if bridge::info(&roots.content, &s.file).is_some() || !assets.spline(&s.file).is_some_and(|m| m.joinable()) {
+                        continue;
+                    }
+                    let c = omsi_geometry::SplineCurve::from_map(s, org);
+                    let n = (s.length / 0.5).ceil().max(1.0) as usize;
+                    let half = assets.spline(&s.file).map(|m| m.half_width as f64).unwrap_or(3.0);
+                    // (as wide as its outer edges need, on a road that crosses at a slant)
+                    let mut span: Option<(f64, f64)> = None;
+                    for i in 0..=n {
+                        let at = s.length * i as f64 / n as f64;
+                        let (q, side) = (c.point_at(at), roads::right(c.heading_at(at)));
+                        let over = [-half, 0.0, half].iter().any(|x| { let e = q.truncate() + side * *x; line.windows(2).any(|w| q.z - w[0].0.z > 2.0 && roads::dist_to_segment(e, w[0].0.truncate(), w[1].0.truncate()) < w[0].1 + 0.6) });
+                        if over {
+                            span = Some((span.map_or(at, |s| s.0), at));
+                        }
+                    }
+                    // (one that only touches it with its end lies beside a slab there already)
+                    if let Some((a, b)) = span.filter(|x| x.1 - x.0 > 1.0) {
+                        todo.push((*k, s.id, a - 0.6, b + 0.6, s.file.clone()));
+                    }
+                }
+            }
+        }
+        let mut made: Vec<(TileKey, i64, f64, f64, String, String)> = Vec::new();
+        for (k, id, a, b, file) in todo {
+            match bridge::made(&roots, &file, Some(Style::Slab)) {
+                Ok(new) if assets.spline_wait(&new, 5000).is_some() => made.push((k, id, a, b, file, new)),
+                Ok(_) => {}
+                Err(e) => log::warn!("slab over a cutting: {e}"),
+            }
+        }
+        if made.is_empty() {
+            return false;
+        }
+        let label = self.history.undo_label().unwrap_or(tr("Bridge", "Мост")).to_string();
+        self.history.begin(&label);
+        let mut roads_: Vec<i64> = Vec::new();
+        for (k, id, a, b, old, new) in made {
+            let Some(doc) = self.doc.as_mut() else { break };
+            self.history.touch_tile(doc, k);
+            self.history.touch_global(doc);
+            // (its next piece may lie on another tile)
+            for n in doc.spline(k, id).map(|s| [s.prev_id, s.next_id]).into_iter().flatten() {
+                if let Some((nk, _)) = doc.find_spline(n) { self.history.touch_tile(doc, nk) }
+            }
+            let len = doc.spline(k, id).map(|s| s.length).unwrap_or(0.0);
+            let (a, b) = (if a < 1.5 { 0.0 } else { a }, if b > len - 1.5 { len } else { b });
+            let c = doc.spline(k, id).map(|s| omsi_geometry::SplineCurve::from_map(s, tile_origin(k)));
+            if b < len { doc.split_spline(k, id, b); }
+            let mut mid = (k, id);
+            if a > 0.0 && let Some(n) = doc.split_spline(k, id, a) {
+                mid = doc.find_spline(n).map(|x| (x.0, n)).unwrap_or((k, n));
+            }
+            let _ = c;
+            self.history.touch_tile(doc, mid.0);
+            if let Some(t) = doc.tiles.get_mut(&mid.0) {
+                if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == mid.1) { s.file = new.clone() }
+                t.touch_content();
+            }
+            roads_.push(mid.1);
+            self.like(assets, &old, &new);
+        }
+        self.history.commit();
+        self.history.merge_since(now.saturating_sub(1), &label);
+        self.junctions_follow(assets, &roads_);
+        if !self.pending_rebuild.is_empty() {
+            // (made again in a step of their own at the next tick)
+            self.history.begin(&label);
+        }
+        true
+    }
+
     /// Those of all the map's bridges put anew.
     pub fn stand_all(&mut self) {
         for s in self.bridges_stood.values_mut() {
@@ -643,19 +793,33 @@ impl Editor {
     fn stand(&mut self, _assets: &mut Assets, work: &[(Run, Vec<(DVec2, f64, f64)>)], old: &[Stood]) -> bool {
         let (Some(doc), Some(content)) = (self.doc.as_mut(), self.content_dir.clone()) else { return false };
         let folder = bridge::FOLDER.to_lowercase();
+        let walls = bridge::WALL.to_lowercase();
         // what stood under them
         let mut gone: Vec<(TileKey, i64)> = Vec::new();
         for (k, t) in &doc.tiles {
             for o in t.tile.objects.iter().filter(|o| o.file.to_lowercase().starts_with(&folder)) {
                 let p = tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]);
-                if old.iter().any(|s| s.line.windows(2).any(|w| (w[0].z - o.pos[2]).abs() < 3.0 && roads::dist_to_segment(p, w[0].truncate(), w[1].truncate()) < 1.0 + s.wide * 0.25)) {
+                let name = o.file.to_lowercase();
+                let of = if name.contains("portal") { 1 } else if name.contains("lamp") { 2 } else { 0 };
+                if old.iter().any(|s| s.kind == of && s.line.windows(2).any(|w| (w[0].z - o.pos[2]).abs() < 3.0 && roads::dist_to_segment(p, w[0].truncate(), w[1].truncate()) < 1.0 + s.wide * 0.25)) {
                     gone.push((*k, o.id));
                 }
             }
         }
+        // (a cutting's walls, beside it)
+        let old_walls: Vec<(TileKey, i64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && s.file.to_lowercase().starts_with(&walls)).map(move |s| (*k, s))).filter(|(k, s)| {
+            let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));
+            let p = c.point_at(s.length * 0.5);
+            old.iter().any(|o| o.kind == 1 && o.line.windows(2).any(|w| (w[0].z - p.z).abs() < 14.0 && roads::dist_to_segment(p.truncate(), w[0].truncate(), w[1].truncate()) < 1.0 + o.wide * 0.5 + 0.5))
+        }).map(|(k, s)| (k, s.id)).collect();
+        let mut new_walls: Vec<(TileKey, MapSpline)> = Vec::new();
         // what is to stand there
         let mut new: Vec<(TileKey, String, DVec3, f64)> = Vec::new();
         for (r, under) in work {
+            if r.kind() > 0 {
+                stand_low(doc, &content, r, under, &mut new, &mut new_walls);
+                continue;
+            }
             let mut put = |doc: &Document, s: f64, end: Option<bool>| {
                 let (p, h, mid, half, top, style) = r.at(s);
                 let at = p.truncate() + roads::right(h) * mid;
@@ -671,7 +835,9 @@ impl Editor {
                 }
             };
             for (n, s) in [0.0, r.len].into_iter().enumerate() {
-                if r.lands[n] {
+                // (a slab over a cutting lies on the cutting's walls)
+                let mid = r.at(r.len * 0.5).0;
+                if r.lands[n] && !(r.len < 60.0 && mid.z - doc.ground(mid.truncate()) < 0.6) {
                     put(doc, s, Some(n == 1));
                 }
             }
@@ -708,10 +874,20 @@ impl Editor {
         // (those that stand right already are left)
         let same = |o: &MapObject, k: TileKey, n: &(TileKey, String, DVec3, f64)| k == n.0 && o.file.eq_ignore_ascii_case(&n.1) && (tile_origin(k).extend(0.0) + DVec3::from(o.pos) - n.2).length() < 0.02 && roads::signed_deg(o.rot[0] - n.3).abs() < 0.1;
         gone.retain(|(k, id)| { let Some(o) = doc.object(*k, *id) else { return false }; match new.iter().position(|n| same(o, *k, n)) { Some(i) => { new.remove(i); false } None => true } });
-        if gone.is_empty() && new.is_empty() {
+        if gone.is_empty() && new.is_empty() && old_walls.is_empty() && new_walls.is_empty() {
             return false;
         }
         self.history.touch_global(doc);
+        for (k, id) in old_walls {
+            self.history.touch_tile(doc, k);
+            doc.delete_spline(k, id);
+        }
+        for (k, s) in new_walls {
+            self.history.touch_tile(doc, k);
+            let t = doc.tiles.get_mut(&k).unwrap();
+            t.tile.splines.push(s);
+            t.touch_content();
+        }
         for (k, id) in gone {
             self.history.touch_tile(doc, k);
             doc.delete_object(k, id);
@@ -724,6 +900,78 @@ impl Editor {
             t.touch_content();
         }
         true
+    }
+}
+
+/// What stands with a cutting (its walls, the front of a tunnel it runs into) or a tunnel (lamps).
+fn stand_low(doc: &mut Document, content: &std::path::Path, r: &Run, over: &[(DVec2, f64, f64)], new: &mut Vec<(TileKey, String, DVec3, f64)>, walls: &mut Vec<(TileKey, MapSpline)>) {
+    let mut put = |doc: &Document, file: anyhow::Result<String>, at: DVec3, h: f64| {
+        let k = tile_of(at.truncate());
+        match file {
+            Ok(f) if doc.tiles.contains_key(&k) => new.push((k, f, at, h)),
+            Ok(_) => {}
+            Err(e) => log::warn!("tunnel: {e}"),
+        }
+    };
+    let middle = |s: f64| { let (p, h, mid, half, top, _) = r.at(s); ((p.truncate() + roads::right(h) * mid).extend(p.z + top), h, half) };
+    if r.kind() == 2 {
+        let n = (r.len / LAMPS).round().max(1.0) as usize;
+        for i in 0..n {
+            let (at, h, _) = middle(r.len * (i as f64 + 0.5) / n as f64);
+            put(doc, bridge::lamp(content), at, h);
+        }
+        return;
+    }
+    for (n, s) in [0.0, r.len].into_iter().enumerate() {
+        if r.into[n] {
+            // (looking out of the tunnel, into the cutting)
+            let (at, h, half) = middle(s);
+            let up = doc.ground(at.truncate()) - at.z;
+            put(doc, bridge::portal(content, half * 2.0, up), at, if n == 0 { h } else { h + 180.0 });
+        }
+    }
+    // the walls: along the ground's edge on both sides, in pieces no longer than the ground needs
+    let (Ok(full), Ok(low)) = (bridge::wall(content, false), bridge::wall(content, true)) else { return };
+    for right in [true, false] {
+        let mut line: Vec<(Seg, f64, f64, bool)> = Vec::new();
+        for (c, i, mirror, _) in &r.pieces {
+            // (how far right of the road's line the wall's face stands, as the road runs)
+            let off = match (right, *mirror) { (true, false) => i.hi, (true, true) => -i.lo, (false, false) => i.lo, (false, true) => -i.hi };
+            let out = if right { 0.3 } else { -0.3 };
+            let n = c.length.ceil().max(1.0) as usize;
+            let at = |s: f64| { let h = c.heading_at(s); (c.point_at(s).truncate() + roads::right(h) * off, h) };
+            // (another road over it: its slab lies there)
+            let covered = |s: f64| { let (p, _) = at(s); let z = c.point_at(s).z; over.iter().find(|(q, oz, hw)| *oz - z > 2.0 && (*q - p).length() < hw + 0.8).map(|o| o.1) };
+            let mut from = 0usize;
+            let mut was = covered(0.5 * c.length / n as f64).is_some();
+            for j in 1..=n {
+                let now = if j < n { covered((j as f64 + 0.5) * c.length / n as f64).is_some() } else { !was };
+                if now == was && (j - from) < 8 {
+                    continue;
+                }
+                let (a, b) = (c.length * from as f64 / n as f64, c.length * j as f64 / n as f64);
+                let (p, h) = at(a);
+                let radius = if c.radius == 0.0 { 0.0 } else { c.radius - off };
+                let g = Seg { start: p, heading: roads::norm_deg(h), length: if c.radius == 0.0 { b - a } else { (b - a) * radius / c.radius }, radius };
+                let top = |s: f64| { let (p, h) = at(s); let road = c.point_at(s).z; let ground = doc.ground(p + roads::right(h) * out); if was { covered((a + b) * 0.5).unwrap_or(ground).max(road) } else { ground.max(road + 0.1) } };
+                line.push((g, top(a), top(b), was));
+                (from, was) = (j, now);
+            }
+        }
+        if !right {
+            // (the road on its left: the other way along)
+            line = line.iter().rev().map(|(g, a, b, u)| (roads::reverse(g), *b, *a, *u)).collect();
+        }
+        let ids: Vec<i64> = line.iter().map(|_| doc.new_id()).collect();
+        for (i, (g, z0, z1, under)) in line.iter().enumerate() {
+            let k = tile_of(g.start);
+            if !doc.tiles.contains_key(&k) || g.length < 0.05 {
+                continue;
+            }
+            let org = tile_origin(k);
+            let slope = (z1 - z0) / g.length * 100.0;
+            walls.push((k, MapSpline { file: if *under { low.clone() } else { full.clone() }, id: ids[i], prev_id: if i > 0 { ids[i - 1] } else { 0 }, next_id: ids.get(i + 1).copied().unwrap_or(0), pos: [g.start.x - org.x, g.start.y - org.y, *z0], heading: g.heading, length: g.length, radius: g.radius, grad_start: slope, grad_end: slope, delta_h: Some(z1 - z0), is_h: true, ..Default::default() }));
+        }
     }
 }
 

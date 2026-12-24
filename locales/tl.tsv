@@ -4477,6 +4477,13 @@ Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
+Cutting with walls	Hukay na may pader
+Tunnel	Tunnel
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Kung saan nagtatapos ang iginuguhit na kalsada; sa ibaba ng 0 pumapasok ito sa ilalim ng lupa. Binabago ito ng Page Up at Page Down habang gumuguhit
+A tunnel from	Tunnel mula sa
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	Gaano kalalim ang kalsada kung saan nagsisimula ang tunnel. Hanggang doon nasa pagitan ito ng mga pader, bukas sa itaas
+Bring this piece to that height	Dalhin ang piraso sa taas na iyon
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	Ang napiling piraso sa taas na iyon, may mga rampa mula sa kalsada sa magkabilang panig: sa tambak o tulay, o sa ibaba ng 0 sa pagitan ng mga pader o sa tunnel. Pinuputol ng kutsilyo (K) ang piraso
 Install it by itself	Kusang i-install
 Restart now	I-restart ngayon
 It is there the next time you open the program.	Gagamitin ito sa susunod na pagbukas ng programa.

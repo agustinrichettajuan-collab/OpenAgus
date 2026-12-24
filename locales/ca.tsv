@@ -4477,6 +4477,13 @@ Make a junction here	Fes un creuament aquí
 Make the junctions round here again	Refés els creuaments d'aquesta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Els creuaments d'openMapper a menys de 60 m del clic es refan tots alhora; els que són massa a prop es converteixen en un de sol. Es perden els semàfors i altres ajustos dels anteriors
 Junctions made again	Creuaments refets
+Cutting with walls	Pas inferior amb murs
+Tunnel	Túnel
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	On acaba la carretera que dibuixes; per sota de 0 va sota terra. Re Pàg i Av Pàg la canvien mentre dibuixes
+A tunnel from	Túnel des de
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	A quina fondària comença el túnel. Fins allà la carretera va entre murs, a cel obert
+Bring this piece to that height	Porta aquest tram a aquesta alçada
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	El tram seleccionat a aquesta alçada, amb rampes des de la carretera a banda i banda: sobre un terraplè o un pont, o per sota de 0 entre murs o en un túnel. El ganivet (K) talla el tram
 Install it by itself	Instal·la-la sola
 Restart now	Reinicia ara
 It is there the next time you open the program.	S'utilitza la propera vegada que obris el programa.

@@ -1215,8 +1215,8 @@ pub fn road_options(ui: &mut egui::Ui, ed: &mut Editor) {
     // (heights over the ground, by the keys too)
     ui.horizontal(|ui| {
         ui.label(tr("Height over the ground", "Высота над землёй"));
-        let r = ui.add(egui::DragValue::new(&mut ed.bridges.raise).speed(0.1).range(0.0..=crate::editor::bridges::HIGHEST).suffix(" m"));
-        if r.on_hover_text(tr("Where the road being drawn ends. Page Up and Page Down change it while drawing", "Где заканчивается рисуемая дорога. Page Up и Page Down меняют её при рисовании")).changed() {
+        let r = ui.add(egui::DragValue::new(&mut ed.bridges.raise).speed(0.1).range(crate::editor::bridges::DEEPEST..=crate::editor::bridges::HIGHEST).suffix(" m"));
+        if r.on_hover_text(tr("Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing", "Где заканчивается рисуемая дорога; ниже 0 она уходит под землю. Page Up и Page Down меняют её при рисовании")).changed() {
             ed.replan = true;
         }
     });
@@ -1521,6 +1521,11 @@ fn bridge_rows(ui: &mut egui::Ui, ed: &mut Editor) {
                 ui.add(egui::DragValue::new(&mut b.from).speed(0.1).range(1.0..=15.0).suffix(" m"));
             });
         }
+        if matches!(b.build, Build::Auto | Build::Bridge) {
+            prop_row(ui, tr("A tunnel from", "Тоннель с глубины"), |ui| {
+                ui.add(egui::DragValue::new(&mut b.deep).speed(0.1).range(6.0..=15.0).suffix(" m")).on_hover_text(tr("How deep the road lies where the tunnel begins. Up to there it runs between walls, open above", "Глубина дороги, с которой начинается тоннель. До неё дорога идёт между стенами, сверху открыта"));
+            });
+        }
         prop_row(ui, tr("Bridge", "Мост"), |ui| bridge_style(ui, &mut b.style));
         prop_row(ui, tr("Between piers", "Между опорами"), |ui| {
             ui.add(egui::DragValue::new(&mut b.span).speed(0.2).range(8.0..=80.0).suffix(" m"));
@@ -1542,11 +1547,11 @@ fn height_rows(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<crate::ui::
         let mut to: f64 = ui.data_mut(|d| *d.get_temp_mut_or_insert_with(tid, || 7.0));
         ui.horizontal(|ui| {
             ui.label(tr("Over the ground", "Над землёй"));
-            ui.add(egui::DragValue::new(&mut to).speed(0.1).range(0.0..=crate::editor::bridges::HIGHEST).suffix(" m"));
+            ui.add(egui::DragValue::new(&mut to).speed(0.1).range(crate::editor::bridges::DEEPEST..=crate::editor::bridges::HIGHEST).suffix(" m"));
         });
         ui.data_mut(|d| d.insert_temp(tid, to));
         ui.horizontal_wrapped(|ui| {
-            if ui.button(icons::labelled(Icon::Slope, tr("Lift this piece", "Поднять этот кусок"))).on_hover_text(tr("The selected piece at that height, with ramps up to it from the road on both sides, an embankment or a bridge under it. The knife (K) cuts out the piece", "Выделенный кусок на этой высоте, с подъёмами к нему от дороги с обеих сторон, на насыпи или мосту. Нож (K) вырезает кусок")).clicked() {
+            if ui.button(icons::labelled(Icon::Slope, tr("Bring this piece to that height", "Привести кусок на эту высоту"))).on_hover_text(tr("The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece", "Выделенный кусок на этой высоте, с уклонами к нему от дороги с обеих сторон: на насыпи или мосту, а ниже 0 между стенами или в тоннеле. Нож (K) вырезает кусок")).clicked() {
                 actions.push(crate::ui::Action::LiftRoad(to, ed.bridges.steep));
             }
             if ui.button(tr("Back to the ground", "Обратно на землю")).clicked() {

@@ -154,7 +154,7 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
             let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
             let m = object_matrix(DVec3::ZERO, o.rot);
             let mesh = &src.model.parts[0].mesh;
-            let tex = pic(f.parent().unwrap(), "om_bridge_concrete.png");
+            let tex = pic(f.parent().unwrap(), src.model.materials[0].texture.as_deref().unwrap());
             for face in &mesh.faces {
                 let q = |i: usize| { let p = m.transform_point3(mesh.positions[face.verts[i] as usize]).as_dvec3() + org.extend(0.0) + DVec3::from(o.pos); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, p.z, face.uvs[i].x, face.uvs[i].y) };
                 for i in 1..face.verts.len() - 1 {
@@ -163,9 +163,22 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
             }
         }
     }
-    // the ground
+    // the ground, open where a road cuts it
+    let holes: Vec<Vec<DVec2>> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && s.terrain_align_flag).map(move |s| (*k, s))).flat_map(|(k, s)| {
+        let def = omsi_scenery::Spline::load(&omsi_cfg::resolve_path(&d.join("content"), &s.file)).unwrap();
+        omsi_geometry::spline_hole_outlines(&def, &omsi_geometry::SplineCurve::from_map(s, tile_origin(k)), s.mirror, 1)
+    }).collect();
+    let inside = |p: DVec2| holes.iter().any(|h| { let mut c = false; for i in 0..h.len() { let (a, b) = (h[i], h[(i + 1) % h.len()]); if (a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x { c = !c } } c });
     for x in 0..120 {
         for y in 20..40 {
+            let mid = DVec2::new(x as f64 * 5.0 + 2.5, y as f64 * 5.0 + 2.5);
+            if holes.iter().flatten().any(|q| (*q - mid).length() < 60.0) && (mid.y - 150.0).abs() < 20.0 {
+                for i in 0..20 { for j in 0..20 {
+                    let g = |a: i32, b: i32| { let p = DVec2::new(x as f64 * 5.0 + (i + a) as f64 * 0.25, y as f64 * 5.0 + (j + b) as f64 * 0.25); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, doc.ground(p), p.x / 5.0, p.y / 5.0) };
+                    if !inside(DVec2::new(x as f64 * 5.0 + i as f64 * 0.25 + 0.125, y as f64 * 5.0 + j as f64 * 0.25 + 0.125)) { s += &format!("T ground {} {} {}\nT ground {} {} {}\n", g(0, 0), g(1, 0), g(1, 1), g(0, 0), g(1, 1), g(0, 1)); }
+                } }
+                continue;
+            }
             let g = |i: i32, j: i32| { let p = DVec2::new((x + i) as f64 * 5.0, (y + j) as f64 * 5.0); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, doc.ground(p), p.x / 5.0, p.y / 5.0) };
             s += &format!("T ground {} {} {}\nT ground {} {} {}\n", g(0, 0), g(1, 0), g(1, 1), g(0, 0), g(1, 1), g(0, 1));
         }
@@ -237,5 +250,149 @@ fn a_junction_in_the_air_and_a_street_put_under_a_bridge() {
     ed.undo();
     settle(&mut ed, &mut a);
     assert_eq!(supports(&ed, "pier"), before);
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// Down under a street and up again, `deep` metres.
+fn under_a_street(tag: &str, deep: f64) -> (Editor, Assets, std::path::PathBuf) {
+    let (mut ed, mut a, d) = net(tag, &[(true, [(300., 40.), (300., 260.)])]);
+    ed.keep_drawing = true;
+    click(&mut ed, &mut a, (60., 150.));
+    ed.bridges.raise = -deep;
+    click(&mut ed, &mut a, (240., 150.));
+    ed.cursor = Some(DVec3::new(360., 150., 0.));
+    ed.plan_road(&mut a);
+    let f = ed.raise_facts.unwrap();
+    assert!((f.height + deep).abs() < 0.01 && (f.clear.unwrap() - (deep - bridge::SLAB)).abs() < 0.8, "{f:?}");
+    click(&mut ed, &mut a, (360., 150.));
+    ed.bridges.raise = 0.0;
+    click(&mut ed, &mut a, (540., 150.));
+    ed.right_click();
+    settle(&mut ed, &mut a);
+    ready(&mut ed, &mut a);
+    settle(&mut ed, &mut a);
+    (ed, a, d)
+}
+
+fn styles(ed: &Editor, d: &std::path::Path, file: &str) -> Vec<(DVec3, DVec3, Option<Style>, bool)> {
+    let doc = ed.doc.as_ref().unwrap();
+    doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted && s.file.contains(file)).map(move |s| (*k, s))).map(|(k, s)| { let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(k)); (c.point_at(0.0), c.end_point(), bridge::info(&d.join("content"), &s.file).map(|i| i.style), s.terrain_align_flag) }).collect()
+}
+
+/// An underpass: walls to the ground on both sides, the street on a slab over it, the ground
+/// open where the road lies low and nowhere else; moved ground and all undone.
+#[test]
+fn a_road_goes_under_a_street() {
+    let (mut ed, mut a, d) = under_a_street("under", 6.0);
+    assert!(ed.own_plates().is_empty());
+    let v: Vec<_> = styles(&ed, &d, "").into_iter().filter(|p| (p.0.y - 150.0).abs() < 0.1 && (p.1.y - 150.0).abs() < 0.1).collect();
+    assert!(v.iter().any(|p| p.2 == Some(Style::Trench)) && !v.iter().any(|p| p.2 == Some(Style::Tunnel)));
+    assert!(v.iter().all(|p| p.3 == (p.2 == Some(Style::Trench))), "the hole goes with the cutting");
+    assert!(v.iter().filter(|p| p.2.is_none()).all(|p| p.0.z > -0.6 && p.1.z > -0.6), "{v:?}");
+    // the street: whole, with a slab over the cutting
+    let mut st: Vec<_> = styles(&ed, &d, "").into_iter().filter(|p| (p.0.x - 300.0).abs() < 0.1 && (p.1.x - 300.0).abs() < 0.1).map(|p| (p.0.y.min(p.1.y), p.0.y.max(p.1.y), p.2)).collect();
+    st.sort_by(|a, b| a.0.total_cmp(&b.0));
+    assert!((st[0].0 - 40.0).abs() < 0.1 && (st.last().unwrap().1 - 260.0).abs() < 0.1 && st.windows(2).all(|w| (w[0].1 - w[1].0).abs() < 0.01), "{st:?}");
+    let slab: Vec<_> = st.iter().filter(|s| s.2.is_some()).collect();
+    assert!(slab.len() == 1 && slab[0].2 == Some(Style::Slab) && slab[0].0 < 144.5 && slab[0].1 > 155.5 && slab[0].1 - slab[0].0 < 20.0, "{st:?}");
+    assert!(supports(&ed, "Bridges").is_empty(), "nothing but walls: {:?}", supports(&ed, "Bridges"));
+    // the walls: at the ground's height, both sides, low under the street
+    let walls = styles(&ed, &d, "om_cutting_wall");
+    let low = styles(&ed, &d, "om_cutting_wall_low");
+    let cut: f64 = v.iter().filter(|p| p.2.is_some()).map(|p| (p.1 - p.0).truncate().length()).sum();
+    let len: f64 = walls.iter().map(|p| (p.1 - p.0).truncate().length()).sum();
+    assert!((len - cut * 2.0).abs() < 1.0, "{len} {cut}");
+    assert!(walls.iter().all(|p| p.0.z.abs() < 0.6 && (p.0.y - 150.0).abs() > 3.0), "{walls:?}");
+    assert!(!low.is_empty() && low.iter().all(|p| (p.0.x - 300.0).abs() < 9.0));
+    let n = ed.history.steps().0.len();
+    for _ in 0..3 { ed.undo(); settle(&mut ed, &mut a); }
+    assert_eq!(n, ed.history.steps().0.len() + 3, "one step a click");
+    assert!(styles(&ed, &d, "om_cutting_wall").is_empty());
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// Deeper: a tunnel in the middle, a front at both ends of it, lamps; the street untouched.
+#[test]
+fn a_road_goes_through_a_tunnel() {
+    let (mut ed, mut a, d) = under_a_street("tunnel", 9.0);
+    assert!(ed.own_plates().is_empty());
+    let v: Vec<_> = styles(&ed, &d, "").into_iter().filter(|p| (p.0.y - 150.0).abs() < 0.1 && (p.1.y - 150.0).abs() < 0.1).collect();
+    let deep: Vec<_> = v.iter().filter(|p| p.2 == Some(Style::Tunnel)).collect();
+    assert!(!deep.is_empty() && deep.iter().all(|p| p.0.z < -5.5 && p.1.z < -5.5 && !p.3), "{v:?}");
+    let (x0, x1) = (deep.iter().map(|p| p.0.x.min(p.1.x)).fold(f64::MAX, f64::min), deep.iter().map(|p| p.0.x.max(p.1.x)).fold(f64::MIN, f64::max));
+    assert!(x0 < 260.0 && x1 > 340.0);
+    let fronts = supports(&ed, "portal");
+    assert!(fronts.len() == 2 && (fronts[0].x - x0).abs() < 0.1 && (fronts[1].x - x1).abs() < 0.1, "{fronts:?}");
+    assert!((supports(&ed, "tunnel-lamp").len() as f64 - (x1 - x0) / 12.0).abs() < 4.0);
+    assert!(styles(&ed, &d, "").iter().filter(|p| (p.0.x - 300.0).abs() < 0.1 && (p.1.x - 300.0).abs() < 0.1).all(|p| p.2.is_none()));
+    // moved up to the ground again: nothing of it is left
+    let at = ed.road_at(DVec2::new(300.0, 150.0)).unwrap();
+    let ids: Vec<Sel> = v.iter().filter_map(|p| ed.road_at(((p.0 + p.1) * 0.5).truncate())).map(|r| Sel::Spline(r.0, r.1)).collect();
+    let _ = at;
+    ed.set_selection(ids);
+    assert!(ed.lift_road(&mut a, 0.0, 6.0));
+    settle(&mut ed, &mut a);
+    assert!(supports(&ed, "Bridges").is_empty() && styles(&ed, &d, "om_cutting_wall").is_empty());
+    assert!(styles(&ed, &d, "").iter().all(|p| p.2.is_none() && !p.3), "{:?}", styles(&ed, &d, ""));
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// A bridge bent leaves the ground under it alone.
+#[test]
+fn the_ground_stays_under_a_bridge_that_is_moved() {
+    let (mut ed, mut a, d) = over_a_street("moved", Style::Beams);
+    let g = |ed: &Editor| ed.doc.as_ref().unwrap().ground(DVec2::new(330.0, 150.0));
+    let before = g(&ed);
+    ed.follow_ground = true;
+    let (k, id, _) = ed.road_at(DVec2::new(330.0, 150.0)).unwrap();
+    ed.known_half.insert(ed.doc.as_ref().unwrap().spline(k, id).unwrap().file.to_lowercase(), 5.0);
+    ed.history.begin("x");
+    let half = |_: &str| 5.0;
+    ed.ground_to(&[(k, id)], &half);
+    ed.history.commit();
+    assert_eq!(before, g(&ed));
+    let _ = (std::fs::remove_dir_all(d), &mut a);
+}
+
+/// `BRIDGE_OUT=dir`: under a street, and through a tunnel, to look at.
+#[test]
+fn tunnels_to_look_at() {
+    let Ok(out) = std::env::var("BRIDGE_OUT") else { return };
+    for (name, deep) in [("under", 6.0), ("tunnel", 9.0)] {
+        let (ed, _a, d) = under_a_street(&format!("look{name}"), deep);
+        dump3(&ed, &d, &out, name);
+        let _ = std::fs::remove_dir_all(d);
+    }
+}
+
+/// Under a railway: the track runs on over the cutting on a slab, still a track.
+#[test]
+fn a_road_goes_under_a_track() {
+    let (mut ed, mut a, d) = net("undertrack", &[]);
+    let plain = ed.road_type.clone().unwrap();
+    // (a track: the plain road's shape with rails for lanes)
+    let from = [d.join("content"), d.join("omsi")].iter().map(|r| omsi_cfg::resolve_path(r, &plain)).find(|p| p.is_file()).unwrap();
+    let mut s = crate::sli::Sli::from_bytes(&std::fs::read(&from).unwrap());
+    for p in &mut s.paths { p.v.kind = 2 }
+    let rel = "Splines\\openMapper\\Via.sli";
+    std::fs::create_dir_all(d.join("content/Splines/openMapper")).unwrap();
+    std::fs::write(omsi_cfg::resolve_path(&d.join("content"), rel), omsi_cfg::encode_text(&s.to_text())).unwrap();
+    assert!(a.spline_wait(rel, 5000).unwrap().is_track());
+    let doc = ed.doc.as_mut().unwrap();
+    let id = doc.new_id();
+    doc.tiles.get_mut(&(1, 0)).unwrap().tile.splines.push(MapSpline { file: rel.into(), id, pos: [30.0, 40.0, 0.0], heading: 0.0, length: 220.0, delta_h: Some(0.0), is_h: true, ..Default::default() });
+    ed.keep_drawing = true;
+    click(&mut ed, &mut a, (90., 150.));
+    ed.bridges.raise = -6.0;
+    click(&mut ed, &mut a, (270., 150.));
+    click(&mut ed, &mut a, (390., 150.));
+    ed.right_click();
+    settle(&mut ed, &mut a);
+    settle(&mut ed, &mut a);
+    let mut st: Vec<_> = styles(&ed, &d, "Via").into_iter().map(|p| (p.0.y.min(p.1.y), p.0.y.max(p.1.y), p.2)).collect();
+    st.sort_by(|a, b| a.0.total_cmp(&b.0));
+    assert!(st.len() == 3 && st[1].2 == Some(Style::Slab) && st[0].2.is_none() && st[2].2.is_none(), "{st:?}");
+    let over = ed.doc.as_ref().unwrap().tiles.values().flat_map(|t| &t.tile.splines).find(|s| s.file.contains("Via_bridge")).unwrap().file.clone();
+    assert!(a.spline(&over).unwrap().is_track());
     let _ = std::fs::remove_dir_all(d);
 }

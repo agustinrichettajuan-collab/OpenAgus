@@ -738,6 +738,10 @@ impl Editor {
                 if !self.dress(assets, &new) {
                     self.error(tr("The bridge could not be made for this road type", "Для этого типа дороги мост построить не удалось"));
                 }
+                // (cut where a bridge or a tunnel begins: the piece at its end is another now)
+                if last.is_some() && let (Some(doc), Some(s)) = (self.doc.as_ref(), segs.last()) {
+                    last = selection::free_end_at(doc, s.end()).filter(|e| e.2).map(|e| (e.0, e.1)).or(last);
+                }
             }
             self.finish_step();
         }

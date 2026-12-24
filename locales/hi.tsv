@@ -4477,6 +4477,13 @@ Make a junction here	यहाँ जंक्शन बनाएँ
 Make the junctions round here again	आसपास के जंक्शन फिर से बनाएँ
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर openMapper के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
 Junctions made again	जंक्शन फिर से बनाए गए
+Cutting with walls	दीवारों वाली कटाई
+Tunnel	सुरंग
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	बनाई जा रही सड़क कहाँ ख़त्म होती है; 0 से नीचे यह ज़मीन के नीचे जाती है। Page Up और Page Down इसे बनाते समय बदलते हैं
+A tunnel from	सुरंग इतनी गहराई से
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	सड़क कितनी गहरी हो तो सुरंग शुरू होती है। वहाँ तक वह दीवारों के बीच चलती है, ऊपर से खुली
+Bring this piece to that height	टुकड़े को इस ऊँचाई पर लाएँ
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	चुना हुआ टुकड़ा उस ऊँचाई पर, दोनों ओर की सड़क से ढलानों के साथ: तटबंध या पुल पर, या 0 से नीचे दीवारों के बीच या सुरंग में। चाकू (K) टुकड़ा काटता है
 Install it by itself	अपने आप इंस्टॉल करे
 Restart now	अभी फिर से चालू करें
 It is there the next time you open the program.	अगली बार प्रोग्राम खोलने पर यही चलेगा।

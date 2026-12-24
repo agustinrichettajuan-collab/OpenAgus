@@ -1,10 +1,12 @@
-//! Bridges: a road type given a deck - its edge beams, underside and parapets or railings - and
+//! Bridges, and the cuttings and tunnels that go the other way: a road type given a deck - its edge beams, underside and parapets or railings - and
 //! the piers and abutments it stands on.
 //!
 //! The deck is part of the road type itself (a type of its own in the content folder, made from
 //! the road's), so a road on a bridge is still one road: bent, moved, given a lane more, its deck
 //! goes with it. Its faces are the ones drawn with openMapper's bridge textures; without them it
-//! is the plain road again.
+//! is the plain road again. A road in a cutting has a gutter each side and a hole in the ground as
+//! wide as itself; one in a tunnel its walls and ceiling. The cutting's own walls stand apart from
+//! the road, as they follow the ground's height and not the road's (see `Wall`).
 
 use std::path::{Path, PathBuf};
 
@@ -36,16 +38,33 @@ pub enum Style {
     Slab,
     /// Steel girders standing up on both sides of the road: an old railway town's.
     Steel,
+    /// No bridge: the road in a cutting between walls, open above.
+    Trench,
+    /// No bridge: the road in a tunnel.
+    Tunnel,
 }
+
+/// The ceiling of a tunnel over its road (m).
+pub const CEILING: f64 = 5.4;
+/// How thick what lies over a road in a cutting is where another passes over it (m).
+pub const SLAB: f64 = 0.6;
 
 impl Style {
     pub const ALL: [Style; 3] = [Style::Beams, Style::Slab, Style::Steel];
+    const EVERY: [Style; 5] = [Style::Beams, Style::Slab, Style::Steel, Style::Trench, Style::Tunnel];
+
+    /// A bridge, not a road under the ground.
+    pub fn is_bridge(self) -> bool {
+        !matches!(self, Style::Trench | Style::Tunnel)
+    }
 
     pub fn name(self) -> &'static str {
         match self {
             Style::Beams => tr("Concrete girders", "Бетонные балки"),
             Style::Slab => tr("Thin slab with railings", "Тонкая плита с перилами"),
             Style::Steel => tr("Steel girders", "Стальные балки"),
+            Style::Trench => tr("Cutting with walls", "Выемка со стенами"),
+            Style::Tunnel => tr("Tunnel", "Тоннель"),
         }
     }
 
@@ -54,11 +73,13 @@ impl Style {
             Style::Beams => "beams",
             Style::Slab => "slab",
             Style::Steel => "steel",
+            Style::Trench => "cutting",
+            Style::Tunnel => "tunnel",
         }
     }
 
     fn of_key(s: &str) -> Option<Style> {
-        Style::ALL.into_iter().find(|x| x.key() == s.trim())
+        Style::EVERY.into_iter().find(|x| x.key() == s.trim())
     }
 
     /// How far under the road's surface its lowest part hangs (m).
@@ -67,6 +88,7 @@ impl Style {
             Style::Beams => 1.55,
             Style::Slab => 0.6,
             Style::Steel => 0.95,
+            Style::Trench | Style::Tunnel => 0.3,
         }
     }
 
@@ -76,6 +98,7 @@ impl Style {
             Style::Beams => 0.55,
             Style::Slab => 0.6,
             Style::Steel => 0.5,
+            Style::Trench | Style::Tunnel => 0.3,
         }
     }
 
@@ -90,6 +113,7 @@ impl Style {
             Style::Beams => 0.3,
             Style::Slab => 0.18,
             Style::Steel => 0.4,
+            Style::Trench | Style::Tunnel => 0.25,
         }
     }
 }
@@ -122,6 +146,7 @@ pub fn info(content: &Path, rel: &str) -> Option<Info> {
     let out = style_of(&s.to_text()).map(|style| {
         let x = || s.profiles.iter().filter(|p| is_deck(&s, p)).flat_map(|p| p.pts.iter().map(|q| q.x));
         let low = s.profiles.iter().filter(|p| is_deck(&s, p)).flat_map(|p| p.pts.iter().map(|q| q.h)).fold(f64::MAX, f64::min);
+        // (a tunnel's walls and ceiling stand over its road: its foot is its lowest all the same)
         Info { style, top: low + style.depth(), lo: x().fold(f64::MAX, f64::min), hi: x().fold(f64::MIN, f64::max) }
     });
     if let Ok(mut m) = seen.lock() {
@@ -217,12 +242,37 @@ fn add_deck(s: &mut Sli, style: Style) -> anyhow::Result<()> {
             face(s, "plate", 2.0, &[(hi, hr + top), (hi + b, hr + top)]);
             face(s, "plate", 2.0, &[(hi + b, bottom), (hi - 0.1, bottom), (hi - 0.1, slab), (lo + 0.1, slab), (lo + 0.1, bottom), (lo - b, bottom)]);
         }
+        Style::Trench | Style::Tunnel => {
+            // a gutter each side, down to the foot of the wall
+            face(s, "concrete", 4.0, &[(lo - b, hl), (lo, hl)]);
+            face(s, "concrete", 4.0, &[(hi, hr), (hi + b, hr)]);
+            if style == Style::Trench {
+                face(s, "concrete", 4.0, &[(lo - b, bottom), (lo - b, hl)]);
+                face(s, "concrete", 4.0, &[(hi + b, hr), (hi + b, bottom)]);
+                // (as far as the backs of its walls: their tops cover the ground's edge)
+                s.holes = vec![El::new(crate::sli::Hole { pts: vec![[lo - b - 0.15, road, 0.0], [hi + b + 0.15, road, 0.0]] })];
+            } else {
+                let top = road + CEILING;
+                let t = tex(s, "tiles");
+                for (x, way) in [(lo - b, true), (hi + b, false)] {
+                    // (seen from the road; the picture across: from the foot up, 2.7 m twice)
+                    let (p, q) = (Pnt { x, h: bottom, u: 0.0, v: 0.25 }, Pnt { x, h: top, u: (top - bottom) / (CEILING + 0.3), v: 0.25 });
+                    s.profiles.push(El::new(Profile { tex: t, pts: if way { vec![q, p] } else { vec![p, q] } }));
+                }
+                let t = tex(s, "ceiling");
+                let w = hi - lo + b * 2.0;
+                s.profiles.push(El::new(Profile { tex: t, pts: vec![Pnt { x: hi + b, h: top, u: 0.0, v: 0.25 }, Pnt { x: lo - b, h: top, u: w / 4.0, v: 0.25 }] }));
+            }
+        }
     }
     Ok(())
 }
 
 /// The road type without its deck.
 fn without(s: &mut Sli) {
+    if style_of(&s.to_text()) == Some(Style::Trench) {
+        s.holes.clear();
+    }
     let deck: Vec<bool> = s.profiles.iter().map(|p| is_deck(s, p)).collect();
     let mut it = deck.into_iter();
     s.profiles.retain(|_| !it.next().unwrap_or(false));
@@ -259,7 +309,7 @@ pub fn made(roots: &Roots, rel: &str, style: Option<Style>) -> anyhow::Result<St
     let plain_name = Path::new(&rel.replace('\\', "/")).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "road".into());
     // (its name: the road's own, and the style)
     let mut base = plain_name;
-    for x in Style::ALL {
+    for x in Style::EVERY {
         base = base.replace(&format!("_bridge_{}", x.key()), "");
     }
     let base = crate::editable::safe_name(&base);
@@ -302,6 +352,108 @@ pub fn made(roots: &Roots, rel: &str, style: Option<Style>) -> anyhow::Result<St
 
 // ------------------------------------------------------------------ what it stands on
 
+/// The wall of a cutting: a spline along the ground's edge, the road on its left, as high as the
+/// ground there and hanging down past the road. `under`: where another road passes over, no
+/// railing and no coping, up to that one's slab only.
+pub fn wall(content: &Path, under: bool) -> anyhow::Result<String> {
+    let rel = format!("{WALL}{}.sli", if under { "_low" } else { "" });
+    let path = omsi_cfg::resolve_path(content, &rel);
+    if path.is_file() {
+        return Ok(rel);
+    }
+    let dir = path.parent().unwrap_or(content).join("texture");
+    std::fs::create_dir_all(&dir)?;
+    pictures(&dir)?;
+    let mut s = Sli::from_bytes(format!("Wall of a cutting, made by openMapper\r\n\r\n[friendlyname]\r\nCutting wall{}\r\n\r\n", if under { ", under a road" } else { "" }).as_bytes());
+    s.textures.push(El::new(Texture::new(&format!("{PICTURE}concrete.png"))));
+    let mut face = |a: (f64, f64), b: (f64, f64)| {
+        let l = ((b.0 - a.0).powi(2) + (b.1 - a.1).powi(2)).sqrt();
+        s.profiles.push(El::new(Profile { tex: 0, pts: vec![Pnt { x: a.0, h: a.1, u: 0.0, v: 0.25 }, Pnt { x: b.0, h: b.1, u: l / 4.0, v: 0.25 }] }));
+    };
+    let top = if under { -SLAB - 0.02 } else { 0.14 };
+    face((0.0, -9.0), (0.0, top));
+    face((0.0, top), (0.35, top));
+    if !under {
+        face((0.35, top), (0.35, -0.4));
+        let mut t = Texture::new(&format!("{PICTURE}rail.png"));
+        t.alpha = Some(1);
+        s.textures.push(El::new(t));
+        let (a, c) = (Pnt { x: 0.17, h: top, u: 0.0, v: 0.5 }, Pnt { x: 0.17, h: top + 1.05, u: 1.0, v: 0.5 });
+        s.profiles.push(El::new(Profile { tex: 1, pts: vec![a, c] }));
+        s.profiles.push(El::new(Profile { tex: 1, pts: vec![c, a] }));
+    }
+    crate::doc::safe::write_atomic(&path, &omsi_cfg::encode_text(&s.to_text().replace("\r\n", "\n").replace('\n', "\r\n")))?;
+    Ok(rel)
+}
+
+/// What the walls' files are called.
+pub const WALL: &str = "Splines\\openMapper\\om_cutting_wall";
+
+/// The front of a tunnel, over its mouth: as wide as the road between its walls, up to the ground
+/// above (`up` over the road, m) and a parapet. Its middle on the road's line, y out of the tunnel.
+pub fn portal(content: &Path, wide: f64, up: f64) -> anyhow::Result<String> {
+    let (w, h) = (((wide * 5.0).round() * 2.0).clamp(20.0, 600.0) as u16, ((up * 5.0).ceil() * 2.0).clamp(56.0, 250.0) as u16);
+    let rel = format!("{FOLDER}\\portal-{w}-{h}.sco");
+    make(content, &rel, || {
+        let (half, top) = (w as f32 / 20.0 + 0.35, h as f32 / 10.0);
+        let mut m = Mesh::default();
+        let c = CEILING as f32 - 0.05;
+        block(&mut m, Vec3::new(-half, -0.45, c), Vec3::new(half, 0.12, top + 0.95));
+        // (a band over the mouth)
+        block(&mut m, Vec3::new(-half, 0.12, c), Vec3::new(half, 0.24, c + 0.5));
+        concrete_object(format!("Tunnel front {:.1} m", w as f32 / 10.0), m)
+    })
+}
+
+/// A lamp under a tunnel's ceiling, lit day and night.
+pub fn lamp(content: &Path) -> anyhow::Result<String> {
+    let rel = format!("{FOLDER}\\tunnel-lamp.sco");
+    make(content, &rel, || {
+        use crate::editable::{Light, LightKind, When};
+        let mut m = Mesh::default();
+        let c = CEILING as f32;
+        block(&mut m, Vec3::new(-0.16, -0.65, c - 0.14), Vec3::new(0.16, 0.65, c + 0.02));
+        let mut s = concrete_object("Tunnel lamp".into(), m);
+        s.collision = false;
+        s.model.materials[0] = Material { name: "Lamp".into(), color: [1.0; 4], texture: Some(format!("{PICTURE}lamp.png")), specular: [0.0; 3], ..Default::default() };
+        let light = |kind: LightKind, size: f32, range: f32| Light { kind, pos: Vec3::new(0.0, 0.0, c - 0.2), dir: Vec3::new(0.0, 0.0, -1.0), color: [255, 224, 178], size, range, cone: None, when: When::Always, star: false, brightness: 0.8 };
+        s.lights = vec![light(LightKind::Glow, 0.5, 0.0), light(LightKind::Ground, 0.0, 11.0)];
+        s
+    })
+}
+
+fn make(content: &Path, rel: &str, source: impl FnOnce() -> Source) -> anyhow::Result<String> {
+    let path = omsi_cfg::resolve_path(content, rel);
+    if !path.is_file() {
+        let dir = path.parent().unwrap_or(content).join("texture");
+        std::fs::create_dir_all(&dir)?;
+        pictures(&dir)?;
+        let roots = Roots { omsi: content.to_path_buf(), content: content.to_path_buf() };
+        crate::editable::save(&roots, rel, &source())?;
+    }
+    Ok(rel.to_string())
+}
+
+fn concrete_object(name: String, m: Mesh) -> Source {
+    let material = Material { name: "Concrete".into(), color: [1.0; 4], texture: Some(format!("{PICTURE}concrete.png")), specular: [0.02; 3], ..Default::default() };
+    Source { name, model: Model { parts: vec![Part::new("Body", m)], materials: vec![material] }, abs_height: true, collision: true, ..Default::default() }
+}
+
+/// A box, 4 m of concrete to the picture.
+fn block(m: &mut Mesh, lo: Vec3, hi: Vec3) {
+    let c = |x: bool, y: bool, z: bool| Vec3::new(if x { hi.x } else { lo.x }, if y { hi.y } else { lo.y }, if z { hi.z } else { lo.z });
+    let mut face = |p: [Vec3; 4], flat: bool| {
+        let v: Vec<u32> = p.iter().map(|p| m.add_vertex(*p)).collect();
+        m.add_face(v, p.iter().map(|p| if flat { Vec2::new(p.x / 4.0, p.y / 4.0) } else { Vec2::new((p.x + p.y) / 4.0, p.z / 4.0) }).collect(), 0);
+    };
+    face([c(false, false, false), c(true, false, false), c(true, false, true), c(false, false, true)], false);
+    face([c(true, true, false), c(false, true, false), c(false, true, true), c(true, true, true)], false);
+    face([c(true, false, false), c(true, true, false), c(true, true, true), c(true, false, true)], false);
+    face([c(false, true, false), c(false, false, false), c(false, false, true), c(false, true, true)], false);
+    face([c(false, false, true), c(true, false, true), c(true, true, true), c(false, true, true)], true);
+    face([c(false, true, false), c(true, true, false), c(true, false, false), c(false, false, false)], true);
+}
+
 /// A pier or an abutment, in whole steps so that a map's bridges share a few files.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Support {
@@ -329,16 +481,7 @@ impl Support {
     }
 
     pub fn file(&self, content: &Path) -> anyhow::Result<String> {
-        let rel = format!("{FOLDER}\\{}-{}-{}.sco", if self.end { "abutment" } else { "pier" }, self.style.key(), self.wide);
-        let path = omsi_cfg::resolve_path(content, &rel);
-        if !path.is_file() {
-            let dir = path.parent().unwrap_or(content).join("texture");
-            std::fs::create_dir_all(&dir)?;
-            pictures(&dir)?;
-            let roots = Roots { omsi: content.to_path_buf(), content: content.to_path_buf() };
-            crate::editable::save(&roots, &rel, &self.source())?;
-        }
-        Ok(rel)
+        make(content, &format!("{FOLDER}\\{}-{}-{}.sco", if self.end { "abutment" } else { "pier" }, self.style.key(), self.wide), || self.source())
     }
 
     /// The model: its middle on the road's line at the road's height, x across the road, y along
@@ -347,34 +490,18 @@ impl Support {
         let half = self.wide as f32 / 20.0;
         let under = -(self.style.depth() as f32) + 0.02;
         let mut m = Mesh::default();
-        let mut face = |p: &[Vec3], uv: &dyn Fn(Vec3) -> Vec2| {
-            let v: Vec<u32> = p.iter().map(|p| m.add_vertex(*p)).collect();
-            m.add_face(v, p.iter().map(|p| uv(*p)).collect(), 0);
-        };
-        // (4 m of concrete to the picture)
-        let side = |p: Vec3| Vec2::new((p.x + p.y) / 4.0, p.z / 4.0);
-        let flat = |p: Vec3| Vec2::new(p.x / 4.0, p.y / 4.0);
-        let mut block = |lo: Vec3, hi: Vec3| {
-            let c = |x: bool, y: bool, z: bool| Vec3::new(if x { hi.x } else { lo.x }, if y { hi.y } else { lo.y }, if z { hi.z } else { lo.z });
-            face(&[c(false, false, false), c(true, false, false), c(true, false, true), c(false, false, true)], &side);
-            face(&[c(true, true, false), c(false, true, false), c(false, true, true), c(true, true, true)], &side);
-            face(&[c(true, false, false), c(true, true, false), c(true, true, true), c(true, false, true)], &side);
-            face(&[c(false, true, false), c(false, false, false), c(false, false, true), c(false, true, true)], &side);
-            face(&[c(false, false, true), c(true, false, true), c(true, true, true), c(false, true, true)], &flat);
-            face(&[c(false, true, false), c(true, true, false), c(true, false, false), c(false, false, false)], &flat);
-        };
         if self.end {
             // the wall the deck lies on, and the two wings that hold the ramp's earth
-            block(Vec3::new(-half, -0.9, -DOWN * 0.5), Vec3::new(half, 0.1, under));
+            block(&mut m, Vec3::new(-half, -0.9, -DOWN * 0.5), Vec3::new(half, 0.1, under));
             for s in [-1.0f32, 1.0] {
                 let (a, b) = (s * half, s * (half - 0.3));
-                block(Vec3::new(a.min(b), -0.2, -DOWN * 0.5), Vec3::new(a.max(b), 5.0, 0.12));
+                block(&mut m, Vec3::new(a.min(b), -0.2, -DOWN * 0.5), Vec3::new(a.max(b), 5.0, 0.12));
             }
         } else {
             // the beam under the deck, and its columns
             let (cols, r) = self.columns();
             let (cap, reach) = if self.style == Style::Slab { (0.5, half - 0.3) } else { (0.9, half - 0.5) };
-            block(Vec3::new(-reach, -0.6, under - cap), Vec3::new(reach, 0.6, under));
+            block(&mut m, Vec3::new(-reach, -0.6, under - cap), Vec3::new(reach, 0.6, under));
             for x in cols {
                 let on = |i: usize, z: f32| { let a = i as f32 / 12.0 * std::f32::consts::TAU; Vec3::new(x as f32 + a.cos() * r as f32, a.sin() * r as f32, z) };
                 let round = std::f32::consts::TAU * r as f32;
@@ -396,7 +523,7 @@ impl Support {
 
 /// The bridges' pictures, in `dir`, those not there yet.
 fn pictures(dir: &Path) -> anyhow::Result<()> {
-    for (name, make) in [("concrete", concrete as fn() -> image::RgbaImage), ("steel", || steel(true)), ("plate", || steel(false)), ("rail", rail)] {
+    for (name, make) in [("concrete", concrete as fn() -> image::RgbaImage), ("steel", || steel(true)), ("plate", || steel(false)), ("rail", rail), ("tiles", tiles), ("ceiling", ceiling), ("lamp", lit)] {
         let p = dir.join(format!("{PICTURE}{name}.png"));
         if !p.is_file() {
             make().save(&p)?;
@@ -456,6 +583,36 @@ fn steel(web: bool) -> image::RgbaImage {
         let mix = |a: f32, b: f32| (((a * (1.0 - rust) + b * rust) * k).clamp(0.0, 1.0) * 255.0) as u8;
         image::Rgba([mix(0.33, 0.42), mix(0.41, 0.27), mix(0.38, 0.17), 255])
     })
+}
+
+/// A tunnel's wall: a dark foot, tiles grown grey and a band of colour. Across the picture: from
+/// the foot up (5.7 m); down it: 4 m along the road.
+fn tiles() -> image::RgbaImage {
+    image::RgbaImage::from_fn(512, 512, |x, y| {
+        let (fx, fy) = (x as f32, y as f32);
+        let up = fx / 512.0 * (CEILING as f32 + 0.3) - 0.3;
+        let dirt = (soft(fx, fy, 128.0) - 0.5) * 0.14 + (soft(fx, fy, 32.0) - 0.5) * 0.07 + (noise(x as i32, y as i32) - 0.5) * 0.03;
+        let joint = x % 27 < 1 || y % 26 < 1;
+        let (c, tint) = if up < 0.9 { (0.36, [1.0, 1.0, 0.98]) } else if up < 3.4 { (0.74 - (1.6 - up).max(0.0) * 0.12, [1.0, 0.99, 0.94]) } else if up < 3.65 { (0.52, [0.62, 0.86, 1.0]) } else { (0.58, [1.0, 0.99, 0.96]) };
+        let c = c + dirt - if joint && (0.9..3.65).contains(&up) { 0.12 } else { 0.0 };
+        let p = |k: f32| ((c * k).clamp(0.0, 1.0) * 255.0) as u8;
+        image::Rgba([p(tint[0]), p(tint[1]), p(tint[2]), 255])
+    })
+}
+
+/// A tunnel's ceiling: darker concrete, a joint every 4 m.
+fn ceiling() -> image::RgbaImage {
+    image::RgbaImage::from_fn(512, 512, |x, y| {
+        let (fx, fy) = (x as f32, y as f32);
+        let c = 0.40 + (soft(fx, fy, 128.0) - 0.5) * 0.12 + (soft(fx, fy, 32.0) - 0.5) * 0.06 + (noise(x as i32, y as i32) - 0.5) * 0.04 - if y < 4 { 0.14 } else { 0.0 };
+        let p = |k: f32| ((c * k).clamp(0.0, 1.0) * 255.0) as u8;
+        image::Rgba([p(1.0), p(0.98), p(0.94), 255])
+    })
+}
+
+/// A lit lamp's glass.
+fn lit() -> image::RgbaImage {
+    image::RgbaImage::from_fn(32, 32, |x, y| { let e = x.min(y).min(31 - x).min(31 - y) < 3; image::Rgba(if e { [120, 122, 120, 255] } else { [255, 244, 214, 255] }) })
 }
 
 /// A railing: a post every two metres, a rail on top, one halfway and thin bars between.

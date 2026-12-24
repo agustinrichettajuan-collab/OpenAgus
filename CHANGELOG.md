@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.0 - 2026-12-23
+
+### Added
+- Roads under the ground: down to 6.4 m in a cutting between walls with railings, the ground open over it, and deeper in a tunnel with a front at both ends, tiled walls and lamps. A road or a track that passes over a cutting gets a slab there. A stretch of a road there can be sunk the same way.
+### Fixed
+- The ground no longer rises with a bridge that is moved or bent.
+- A road drawn on from a bridge just made starts at its end, not where the bridge was cut.
+
 ## 0.5.9 - 2026-12-23
 
 ### Fixed

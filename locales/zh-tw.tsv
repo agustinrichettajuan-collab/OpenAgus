@@ -4472,6 +4472,13 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Cutting with walls	設圍牆的下沉道路
+Tunnel	隧道
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	正在繪畫的道路的終點高度，低於 0 時會進入地下。繪畫時可用 Page Up 和 Page Down 更改
+A tunnel from	隧道起始深度
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	道路到達此深度時開始成為隧道。在此之前道路位於兩牆之間，上方開敞
+Bring this piece to that height	把這一段調到該高度
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	把所選的一段調到該高度，兩邊由道路以斜路連接：在路堤或橋上，低於 0 時則在兩牆之間或隧道內。刀 (K) 可切出該段
 Install it by itself	自動安裝
 Restart now	立即重新啟動
 It is there the next time you open the program.	下次開啟程式時就會使用。

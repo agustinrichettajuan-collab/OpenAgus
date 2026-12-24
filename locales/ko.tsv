@@ -4477,6 +4477,13 @@ Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
+Cutting with walls	벽이 있는 지하차도
+Tunnel	터널
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	그리고 있는 도로가 끝나는 높이. 0보다 낮으면 지하로 들어갑니다. 그리는 동안 Page Up과 Page Down으로 바뀝니다
+A tunnel from	터널 시작 깊이
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	터널이 시작되는 도로 깊이. 거기까지는 벽 사이로 지나며 위가 열려 있습니다
+Bring this piece to that height	이 구간을 그 높이로
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	선택한 구간을 그 높이로 하고 양쪽 도로에서 경사로로 잇습니다. 성토나 다리 위, 0보다 낮으면 벽 사이나 터널 안입니다. 칼(K)로 구간을 자릅니다
 Install it by itself	자동으로 설치
 Restart now	지금 다시 시작
 It is there the next time you open the program.	다음에 프로그램을 열 때 적용됩니다.

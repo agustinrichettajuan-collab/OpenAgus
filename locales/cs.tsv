@@ -4477,6 +4477,13 @@ Make a junction here	Vytvořit zde křižovatku
 Make the junctions round here again	Znovu vytvořit křižovatky v okolí
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Křižovatky openMapper do 60 m od kliknutí se vytvoří znovu všechny najednou; ty příliš blízko u sebe se spojí v jednu. Semafory a další nastavení původních se ztratí
 Junctions made again	Křižovatky vytvořeny znovu
+Cutting with walls	Zářez se zdmi
+Tunnel	Tunel
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Kde končí kreslená silnice; pod 0 vede pod zem. Page Up a Page Down ji při kreslení mění
+A tunnel from	Tunel od
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	Jak hluboko silnice leží, kde začíná tunel. Do té hloubky vede mezi zdmi, nahoře otevřená
+Bring this piece to that height	Přesunout kus do této výšky
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	Vybraný kus v této výšce, s rampami od silnice z obou stran: na náspu nebo na mostě, pod 0 mezi zdmi nebo v tunelu. Nůž (K) kus vyřízne
 Install it by itself	Instalovat samo
 Restart now	Restartovat teď
 It is there the next time you open the program.	Použije se při příštím spuštění programu.

@@ -4477,6 +4477,13 @@ Make a junction here	Tạo nút giao tại đây
 Make the junctions round here again	Tạo lại các nút giao quanh đây
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của openMapper trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
 Junctions made again	Đã tạo lại các nút giao
+Cutting with walls	Hầm chui có tường
+Tunnel	Hầm
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Nơi con đường đang vẽ kết thúc; dưới 0 thì đi xuống lòng đất. Page Up và Page Down thay đổi nó khi vẽ
+A tunnel from	Hầm từ
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	Đường sâu bao nhiêu thì bắt đầu là hầm. Đến đó đường chạy giữa hai tường, phía trên để hở
+Bring this piece to that height	Đưa đoạn này tới độ cao đó
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	Đoạn được chọn ở độ cao đó, có dốc từ đường ở hai phía: trên nền đắp hoặc cầu, hoặc dưới 0 thì giữa hai tường hay trong hầm. Dao (K) cắt đoạn ra
 Install it by itself	Tự cài đặt
 Restart now	Khởi động lại ngay
 It is there the next time you open the program.	Bản mới sẽ dùng khi bạn mở chương trình lần sau.

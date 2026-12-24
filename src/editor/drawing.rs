@@ -517,6 +517,11 @@ impl Editor {
                                 for j in 0..=n {
                                     let q = c.point_at(p.length * j as f64 / n as f64);
                                     let g = doc.ground(q.truncate());
+                                    // (under it: up to the ground, violet where a tunnel goes)
+                                    if g - q.z > 0.35 {
+                                        let deep = b.build != bridges::Build::Embankment && g - q.z > b.deep;
+                                        line(&mut x.overlay, cam, q, q.truncate().extend(g), w * 0.7, if bad { [0.95, 0.25, 0.2, 0.9] } else if deep { [0.7, 0.45, 1.0, 0.9] } else { [0.85, 0.65, 0.35, 0.9] });
+                                    }
                                     if q.z - g > 0.3 {
                                         let high = b.build != bridges::Build::Embankment && q.z - g > if b.build == bridges::Build::Bridge { 0.8 } else { b.from };
                                         line(&mut x.overlay, cam, q, q.truncate().extend(g), w * 0.7, if bad { [0.95, 0.25, 0.2, 0.9] } else if high { [0.3, 0.7, 1.0, 0.9] } else { [0.85, 0.65, 0.35, 0.9] });

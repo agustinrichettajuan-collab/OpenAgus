@@ -4477,6 +4477,13 @@ Make a junction here	Criar um cruzamento aqui
 Make the junctions round here again	Refazer os cruzamentos desta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Os cruzamentos do openMapper a menos de 60 m do clique são refeitos todos em conjunto; os que estão demasiado próximos passam a ser um só. Os semáforos e outras definições dos anteriores perdem-se
 Junctions made again	Cruzamentos refeitos
+Cutting with walls	Passagem inferior com muros
+Tunnel	Túnel
+Where the road being drawn ends; below 0 it goes under the ground. Page Up and Page Down change it while drawing	Onde acaba a estrada que está a desenhar; abaixo de 0 vai por baixo da terra. Page Up e Page Down mudam-na enquanto desenha
+A tunnel from	Túnel a partir de
+How deep the road lies where the tunnel begins. Up to there it runs between walls, open above	A que profundidade começa o túnel. Até aí a estrada vai entre muros, a céu aberto
+Bring this piece to that height	Levar este troço a essa altura
+The selected piece at that height, with ramps to it from the road on both sides: on an embankment or a bridge, or below 0 between walls or in a tunnel. The knife (K) cuts out the piece	O troço selecionado a essa altura, com rampas a partir da estrada dos dois lados: sobre um aterro ou uma ponte, ou abaixo de 0 entre muros ou num túnel. A faca (K) corta o troço
 Install it by itself	Instalar sozinho
 Restart now	Reiniciar agora
 It is there the next time you open the program.	Fica ativa da próxima vez que abrir o programa.

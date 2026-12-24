@@ -494,7 +494,10 @@ impl Editor {
         }
         self.history.touch_global(doc);
         let half = plan.pieces.first().and_then(|p| doc.spline(p.key, p.id)).map(|s| self.half_of(&s.file)).unwrap_or(0.0);
-        let curves: Vec<omsi_geometry::SplineCurve> = reshape::preview(doc, plan).iter().map(|s| omsi_geometry::SplineCurve::from_map(s, DVec2::ZERO)).collect();
+        // (a road on a bridge, in a cutting or a tunnel leaves the ground where it is)
+        let content = self.content_dir.clone();
+        let held = |f: &str| content.as_deref().is_some_and(|c| crate::bridge::info(c, f).is_some());
+        let curves: Vec<omsi_geometry::SplineCurve> = reshape::preview(doc, plan).iter().filter(|s| !held(&s.file)).map(|s| omsi_geometry::SplineCurve::from_map(s, DVec2::ZERO)).collect();
         let follow = self.follow_ground && half > 0.0;
         if follow {
             let pts: Vec<DVec2> = curves.iter().flat_map(|c| (0..=8).map(move |i| c.point_at(c.length * i as f64 / 8.0).truncate())).collect();
@@ -518,7 +521,7 @@ impl Editor {
         for (k, id) in splines {
             let Some(s) = doc.spline(*k, *id) else { continue };
             let h = half(&s.file);
-            if h <= 0.0 {
+            if h <= 0.0 || self.content_dir.as_deref().is_some_and(|c| crate::bridge::info(c, &s.file).is_some()) {
                 continue;
             }
             let c = omsi_geometry::SplineCurve::from_map(s, tile_origin(*k));

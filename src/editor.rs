@@ -632,6 +632,8 @@ pub struct Editor {
     /// The Roads tool's crossing tool: a click on a road cuts a pedestrian crossing into it
     /// (`crate::crossing_insert`), until it is switched off; and how.
     pub insert_crossing: crate::crossing_insert::Params,
+    /// The level crossing tool.
+    pub level: level_crossings::Tool,
     /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
     /// and the selected splines made parallel to one of them.
     pub multi: multi_tool::Multi,
@@ -1018,6 +1020,7 @@ impl Default for Editor {
             fork_tool: false,
             fork: Default::default(),
             insert_crossing: Default::default(),
+            level: Default::default(),
             multi: Default::default(),
             pocket_len: 20.0,
             pocket_alike: true,
@@ -2049,6 +2052,9 @@ mod frame;
 mod grab;
 mod junctions;
 pub mod bridges;
+pub mod level_crossings;
+#[cfg(test)]
+mod level_crossing_tests;
 pub mod lane_buttons;
 mod dead_ends;
 pub use dead_ends::BULB;

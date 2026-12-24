@@ -4491,6 +4491,31 @@ The download was cut short.	A letöltés megszakadt.
 Concrete girders	Betongerendák
 Thin slab with railings	Vékony lemez korláttal
 Steel girders	Acélgerendák
+The track crosses the road at too flat an angle for a level crossing	A vágány túl lapos szögben keresztezi az utat egy vasúti átjáróhoz
+The track ends on the road: it has to run on past it on both sides	A vágány az úton ér véget: mindkét oldalon tovább kell mennie
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Túl közel az út végéhez vagy egy csomóponthoz: az átjárónak a vágány mindkét oldalán kell néhány méter út
+The road changes its type on the track: lay the crossing where it is all one type	Az út a vágányon típust vált: oda tedd az átjárót, ahol végig egyféle
+The road is on a bridge or in a cutting there	Az út ott hídon vagy bevágásban van
+The road or the track bends too tightly there	Az út vagy a vágány ott túl élesen kanyarodik
+The crossing would reach off the map's tiles	Az átjáró túllógna a térkép csempéin
+Level crossing	Vasúti átjáró
+Point at a place where a road and a track cross on the ground	Mutass olyan helyre, ahol út és vágány szintben keresztezi egymást
+Level crossings laid:	Elkészült átjárók:
+no room for:	nincs hely ennyinek:
+The road or the track could not be cut at the crossing	Az utat vagy a vágányt nem sikerült elvágni az átjárónál
+Half barriers	Félsorompó
+Full barriers	Teljes sorompó
+Lights and bell only	Csak fény és csengő
+Warning cross only	Csak andráskereszt
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Pipáld be, majd kattints oda, ahol út és vágány keresztezi egymást. Az út felemelkedik a sínekhez, közéjük lapok kerülnek, a fények és a sorompók pedig maguktól működnek, ha vonat jön. Egy készre kattintva az itteni beállításokkal készül újra; a Del eltávolítja a kijelöltet
+Train announced from	Vonat jelzése innen
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Milyen messziről zárja le a vonat az átjárót. 90 km/h-nál kb. 400 m kell; a lassúra tovább kell várni
+Lights before the barrier	Fények a sorompó előtt
+Bell	Csengő
+Bring the road to the rails	Út a sínekhez igazítása
+The road rises or sinks to the top of the rails over some metres before and after them	Az út a sínek előtt és után néhány méteren a sínkorona szintjére emelkedik vagy süllyed
+Lay them all over the map	Készítés az egész térképen
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Ilyen átjáró mindenhol, ahol út és vágány szintben keresztezi egymást. Egy visszavonás mindet eltávolítja
 Concrete box	Beton szekrénytartó
 Steel lattice	Acél rácsos tartó
 Brick	Tégla

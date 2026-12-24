@@ -4491,6 +4491,31 @@ The download was cut short.	İndirme yarıda kesildi.
 Concrete girders	Beton kirişler
 Thin slab with railings	Korkuluklu ince döşeme
 Steel girders	Çelik kirişler
+The track crosses the road at too flat an angle for a level crossing	Ray yolu hemzemin geçit için fazla dar açıyla kesiyor
+The track ends on the road: it has to run on past it on both sides	Ray yolda bitiyor: iki yanda da devam etmeli
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Yolun sonuna ya da bir kavşağa çok yakın: geçit için rayın iki yanında birkaç metre yol gerekir
+The road changes its type on the track: lay the crossing where it is all one type	Yolun türü ray üzerinde değişiyor: geçidi tek tür olduğu yere yapın
+The road is on a bridge or in a cutting there	Yol orada köprüde ya da yarmada
+The road or the track bends too tightly there	Yol ya da ray orada fazla keskin dönüyor
+The crossing would reach off the map's tiles	Geçit haritanın karolarının dışına taşar
+Level crossing	Hemzemin geçit
+Point at a place where a road and a track cross on the ground	Bir yolla bir rayın yer seviyesinde kesiştiği yeri gösterin
+Level crossings laid:	Yapılan geçitler:
+no room for:	yer olmayan:
+The road or the track could not be cut at the crossing	Yol ya da ray geçitte kesilemedi
+Half barriers	Yarım bariyer
+Full barriers	Tam bariyer
+Lights and bell only	Yalnız ışık ve zil
+Warning cross only	Yalnız uyarı çarpısı
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	İşaretleyin, sonra yolla rayın kesiştiği yere tıklayın. Yol raylara yükselir, aralarına plakalar döşenir; tren gelince ışıklar ve bariyerler kendiliğinden çalışır. Yapılmış birine tıklayınca bu ayarlarla yeniden yapılır; Del seçileni kaldırır
+Train announced from	Tren şu mesafeden bildirilir
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Tren geçidi kaç metre kala kapattırır. 90 km/sa için yaklaşık 400 m gerekir; yavaş tren daha uzun beklenir
+Lights before the barrier	Bariyerden önce ışık
+Bell	Zil
+Bring the road to the rails	Yolu raylara getir
+The road rises or sinks to the top of the rails over some metres before and after them	Yol, rayların öncesinde ve sonrasında birkaç metrede ray üstüne çıkar ya da iner
+Lay them all over the map	Bütün haritaya yap
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Yolla rayın yer seviyesinde kesiştiği her yere böyle bir geçit. Tek geri alma hepsini kaldırır
 Concrete box	Beton kutu kiriş
 Steel lattice	Çelik kafes kiriş
 Brick	Tuğla

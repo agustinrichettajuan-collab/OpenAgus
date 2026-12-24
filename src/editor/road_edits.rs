@@ -403,6 +403,9 @@ impl Editor {
         if self.bus_pocket && !self.drawing_paths() {
             return self.plan_bay(assets);
         }
+        if self.level.on && !self.drawing_paths() {
+            return self.plan_level_crossing(assets);
+        }
         // (the crossing tool lays no road: a click cuts its crossing in)
         if self.insert_crossing.on && !self.drawing_paths() {
             return;

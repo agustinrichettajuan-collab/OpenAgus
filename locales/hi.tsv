@@ -4491,6 +4491,31 @@ The download was cut short.	डाउनलोड बीच में रुक 
 Concrete girders	कंक्रीट की बीम
 Thin slab with railings	रेलिंग वाली पतली स्लैब
 Steel girders	स्टील की बीम
+The track crosses the road at too flat an angle for a level crossing	पटरी सड़क को रेल फाटक के लिए बहुत तिरछे कोण पर काटती है
+The track ends on the road: it has to run on past it on both sides	पटरी सड़क पर ही समाप्त होती है: उसे दोनों ओर आगे जाना चाहिए
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	सड़क के छोर या चौराहे के बहुत पास: फाटक को पटरी के दोनों ओर कुछ मीटर सड़क चाहिए
+The road changes its type on the track: lay the crossing where it is all one type	पटरी पर सड़क का प्रकार बदलता है: फाटक वहाँ बनाएँ जहाँ पूरी सड़क एक ही प्रकार की हो
+The road is on a bridge or in a cutting there	वहाँ सड़क पुल पर या कटाई में है
+The road or the track bends too tightly there	वहाँ सड़क या पटरी बहुत तेज़ मुड़ती है
+The crossing would reach off the map's tiles	फाटक नक्शे की टाइलों से बाहर चला जाएगा
+Level crossing	रेल फाटक
+Point at a place where a road and a track cross on the ground	वहाँ इंगित करें जहाँ सड़क और पटरी ज़मीन पर एक-दूसरे को काटती हैं
+Level crossings laid:	बनाए गए रेल फाटक:
+no room for:	जगह नहीं मिली:
+The road or the track could not be cut at the crossing	फाटक पर सड़क या पटरी काटी नहीं जा सकी
+Half barriers	आधे अवरोध
+Full barriers	पूरे अवरोध
+Lights and bell only	केवल बत्तियाँ और घंटी
+Warning cross only	केवल चेतावनी क्रॉस
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	इसे चुनें, फिर वहाँ क्लिक करें जहाँ सड़क और पटरी मिलती हैं। सड़क पटरी तक उठती है, बीच में स्लैब बिछते हैं, और ट्रेन आने पर बत्तियाँ व अवरोध अपने आप चलते हैं। बने हुए पर फिर क्लिक करने से वह इन सेटिंग से दोबारा बनता है; Del चुने हुए को हटाता है
+Train announced from	ट्रेन की सूचना
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	ट्रेन फाटक से कितनी दूर रहते उसे बंद कराती है। 90 किमी/घं की ट्रेन को लगभग 400 मी चाहिए; धीमी ट्रेन का इंतज़ार लंबा होता है
+Lights before the barrier	अवरोध से पहले बत्तियाँ
+Bell	घंटी
+Bring the road to the rails	सड़क को पटरी तक लाएँ
+The road rises or sinks to the top of the rails over some metres before and after them	सड़क पटरी के पहले और बाद कुछ मीटर में उसके ऊपरी सिरे तक उठती या उतरती है
+Lay them all over the map	पूरे नक्शे पर बनाएँ
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	जहाँ भी सड़क और पटरी ज़मीन पर मिलती हैं वहाँ ऐसा फाटक। एक बार पूर्ववत करने से सब हट जाते हैं
 Concrete box	कंक्रीट बॉक्स
 Steel lattice	इस्पात की जाली
 Brick	ईंट

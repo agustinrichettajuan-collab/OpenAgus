@@ -4489,6 +4489,31 @@ The download was cut short.	Le téléchargement a été interrompu.
 Concrete girders	Poutres en béton
 Thin slab with railings	Dalle mince avec garde-corps
 Steel girders	Poutres en acier
+The track crosses the road at too flat an angle for a level crossing	La voie croise la route avec un angle trop faible pour un passage à niveau
+The track ends on the road: it has to run on past it on both sides	La voie s'arrête sur la route : elle doit continuer des deux côtés
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Trop près du bout de la route ou d'un carrefour : le passage à niveau a besoin de quelques mètres de route de chaque côté de la voie
+The road changes its type on the track: lay the crossing where it is all one type	La route change de type sur la voie : placez le passage là où elle est d'un seul type
+The road is on a bridge or in a cutting there	La route y est sur un pont ou en tranchée
+The road or the track bends too tightly there	La route ou la voie y tourne trop serré
+The crossing would reach off the map's tiles	Le passage à niveau dépasserait des tuiles de la carte
+Level crossing	Passage à niveau
+Point at a place where a road and a track cross on the ground	Pointez un endroit où une route et une voie se croisent au sol
+Level crossings laid:	Passages à niveau posés :
+no room for:	pas de place pour :
+The road or the track could not be cut at the crossing	La route ou la voie n'a pas pu être coupée au passage à niveau
+Half barriers	Demi-barrières
+Full barriers	Barrières complètes
+Lights and bell only	Feux et sonnerie seulement
+Warning cross only	Croix seulement
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Cochez, puis cliquez où une route et une voie se croisent. La route monte jusqu'aux rails, des dalles sont posées entre eux, et les feux et barrières fonctionnent seuls quand un train arrive. Cliquez sur un passage existant pour le refaire selon ces réglages ; Suppr enlève celui qui est sélectionné
+Train announced from	Train annoncé à
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	À quelle distance du passage un train le fait fermer. À 90 km/h il faut environ 400 m ; on attend plus longtemps un train lent
+Lights before the barrier	Feux avant la barrière
+Bell	Sonnerie
+Bring the road to the rails	Amener la route aux rails
+The road rises or sinks to the top of the rails over some metres before and after them	La route monte ou descend au niveau des rails sur quelques mètres avant et après
+Lay them all over the map	En poser sur toute la carte
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Un passage à niveau comme celui-ci partout où une route et une voie se croisent au sol. Une seule annulation les enlève tous
 Concrete box	Caisson en béton
 Steel lattice	Treillis en acier
 Brick	Brique

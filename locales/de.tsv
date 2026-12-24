@@ -4489,6 +4489,31 @@ The download was cut short.	Der Download wurde abgebrochen.
 Concrete girders	Betonträger
 Thin slab with railings	Dünne Platte mit Geländern
 Steel girders	Stahlträger
+The track crosses the road at too flat an angle for a level crossing	Das Gleis kreuzt die Straße zu flach für einen Bahnübergang
+The track ends on the road: it has to run on past it on both sides	Das Gleis endet auf der Straße: Es muss auf beiden Seiten weiterführen
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Zu nah am Straßenende oder an einer Kreuzung: Der Übergang braucht einige Meter Straße auf beiden Seiten des Gleises
+The road changes its type on the track: lay the crossing where it is all one type	Die Straße wechselt auf dem Gleis ihren Typ: Legen Sie den Übergang dorthin, wo sie durchgehend einen Typ hat
+The road is on a bridge or in a cutting there	Die Straße liegt dort auf einer Brücke oder im Einschnitt
+The road or the track bends too tightly there	Die Straße oder das Gleis ist dort zu eng gekrümmt
+The crossing would reach off the map's tiles	Der Übergang würde über die Kacheln der Karte hinausreichen
+Level crossing	Bahnübergang
+Point at a place where a road and a track cross on the ground	Zeigen Sie auf eine Stelle, an der sich Straße und Gleis auf einer Ebene kreuzen
+Level crossings laid:	Bahnübergänge gebaut:
+no room for:	kein Platz für:
+The road or the track could not be cut at the crossing	Straße oder Gleis konnte am Übergang nicht geschnitten werden
+Half barriers	Halbschranken
+Full barriers	Vollschranken
+Lights and bell only	Nur Lichter und Glocke
+Warning cross only	Nur Andreaskreuz
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Anhaken und dort klicken, wo sich Straße und Gleis kreuzen. Die Straße wird an die Schienen angehoben, Platten kommen dazwischen, und Lichter und Schranken arbeiten von selbst, wenn ein Zug kommt. Ein Klick auf einen fertigen baut ihn nach diesen Einstellungen neu; Entf entfernt den gewählten
+Train announced from	Zug gemeldet ab
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Wie weit vor dem Übergang ein Zug ihn schließen lässt. Ein Zug mit 90 km/h braucht etwa 400 m; auf einen langsamen wird länger gewartet
+Lights before the barrier	Lichter vor der Schranke
+Bell	Glocke
+Bring the road to the rails	Straße an die Schienen führen
+The road rises or sinks to the top of the rails over some metres before and after them	Die Straße steigt oder fällt auf einigen Metern davor und danach zur Schienenoberkante
+Lay them all over the map	Auf der ganzen Karte bauen
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Ein solcher Bahnübergang überall, wo sich Straße und Gleis auf einer Ebene kreuzen. Einmal Rückgängig entfernt alle
 Concrete box	Betonkasten
 Steel lattice	Stahlfachwerk
 Brick	Ziegel

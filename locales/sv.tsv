@@ -4491,6 +4491,31 @@ The download was cut short.	Nedladdningen avbröts.
 Concrete girders	Betongbalkar
 Thin slab with railings	Tunn platta med räcken
 Steel girders	Stålbalkar
+The track crosses the road at too flat an angle for a level crossing	Spåret korsar vägen i för flack vinkel för en plankorsning
+The track ends on the road: it has to run on past it on both sides	Spåret slutar på vägen: det måste fortsätta på båda sidor
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	För nära vägens slut eller en korsning: plankorsningen behöver några meter väg på båda sidor om spåret
+The road changes its type on the track: lay the crossing where it is all one type	Vägen byter typ på spåret: lägg plankorsningen där den är av en och samma typ
+The road is on a bridge or in a cutting there	Vägen ligger där på en bro eller i en skärning
+The road or the track bends too tightly there	Vägen eller spåret svänger för tvärt där
+The crossing would reach off the map's tiles	Plankorsningen skulle nå utanför kartans rutor
+Level crossing	Plankorsning
+Point at a place where a road and a track cross on the ground	Peka där en väg och ett spår korsas i plan
+Level crossings laid:	Plankorsningar lagda:
+no room for:	ingen plats för:
+The road or the track could not be cut at the crossing	Vägen eller spåret kunde inte kapas vid plankorsningen
+Half barriers	Halvbommar
+Full barriers	Helbommar
+Lights and bell only	Bara ljus och klocka
+Warning cross only	Bara kryssmärke
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Kryssa i och klicka där en väg och ett spår korsas. Vägen höjs till rälsen, plattor läggs emellan, och ljus och bommar fungerar av sig själva när ett tåg kommer. Klicka på en färdig för att göra om den enligt dessa inställningar; Del tar bort den valda
+Train announced from	Tåget anmäls från
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Hur långt före plankorsningen ett tåg stänger den. Ett tåg i 90 km/h behöver cirka 400 m; på ett långsamt väntar man längre
+Lights before the barrier	Ljus före bommen
+Bell	Klocka
+Bring the road to the rails	För vägen till rälsen
+The road rises or sinks to the top of the rails over some metres before and after them	Vägen stiger eller sjunker till rälsens överkant på några meter före och efter
+Lay them all over the map	Lägg över hela kartan
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	En sådan plankorsning överallt där en väg och ett spår korsas i plan. En ångra tar bort alla
 Concrete box	Betonglåda
 Steel lattice	Stålfackverk
 Brick	Tegel

@@ -4491,6 +4491,31 @@ The download was cut short.	La descarga se cortó.
 Concrete girders	Vigas de hormigón
 Thin slab with railings	Losa fina con barandas
 Steel girders	Vigas de acero
+The track crosses the road at too flat an angle for a level crossing	La vía cruza la calle demasiado en diagonal para un paso a nivel
+The track ends on the road: it has to run on past it on both sides	La vía termina en la calle: tiene que seguir de los dos lados
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Muy cerca del final de la calle o de un cruce: el paso a nivel necesita unos metros de calle a cada lado de la vía
+The road changes its type on the track: lay the crossing where it is all one type	La calle cambia de tipo sobre la vía: hacé el paso a nivel donde sea toda de un mismo tipo
+The road is on a bridge or in a cutting there	La calle ahí va por un puente o un bajo nivel
+The road or the track bends too tightly there	La calle o la vía tiene una curva demasiado cerrada ahí
+The crossing would reach off the map's tiles	El paso a nivel se saldría de los tiles del mapa
+Level crossing	Paso a nivel
+Point at a place where a road and a track cross on the ground	Apuntá a un lugar donde se crucen una calle y una vía a nivel del suelo
+Level crossings laid:	Pasos a nivel hechos:
+no room for:	sin lugar para:
+The road or the track could not be cut at the crossing	No se pudo cortar la calle o la vía en el paso a nivel
+Half barriers	Media barrera
+Full barriers	Barrera completa
+Lights and bell only	Solo luces y campana
+Warning cross only	Solo la cruz
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Tildalo y hacé clic donde se cruzan una calle y una vía. La calle sube hasta los rieles, se ponen losas entre ellos, y las luces y las barreras funcionan solas cuando viene un tren. Otro clic sobre uno hecho lo rehace con lo que elegiste acá; Supr quita el seleccionado
+Train announced from	El tren avisa desde
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	A cuántos metros del paso a nivel el tren hace que se cierre. A 90 km/h hacen falta unos 400 m; a uno lento se lo espera más
+Lights before the barrier	Luces antes de la barrera
+Bell	Campana
+Bring the road to the rails	Llevar la calle a los rieles
+The road rises or sinks to the top of the rails over some metres before and after them	La calle sube o baja hasta la altura de los rieles en unos metros antes y después
+Lay them all over the map	Ponerlos en todo el mapa
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Un paso a nivel como este en cada lugar donde una calle y una vía se cruzan a nivel del suelo. Un deshacer los quita a todos
 Concrete box	Cajón de hormigón
 Steel lattice	Reticulado de acero
 Brick	Ladrillo

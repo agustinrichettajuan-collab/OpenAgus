@@ -4491,6 +4491,31 @@ The download was cut short.	A transferência foi interrompida.
 Concrete girders	Vigas de betão
 Thin slab with railings	Laje fina com guardas
 Steel girders	Vigas de aço
+The track crosses the road at too flat an angle for a level crossing	A via cruza a estrada num ângulo demasiado fechado para uma passagem de nível
+The track ends on the road: it has to run on past it on both sides	A via termina na estrada: tem de continuar dos dois lados
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Demasiado perto do fim da estrada ou de um cruzamento: a passagem precisa de alguns metros de estrada de cada lado da via
+The road changes its type on the track: lay the crossing where it is all one type	A estrada muda de tipo sobre a via: faça a passagem onde for toda do mesmo tipo
+The road is on a bridge or in a cutting there	A estrada está ali numa ponte ou em trincheira
+The road or the track bends too tightly there	A estrada ou a via faz ali uma curva demasiado apertada
+The crossing would reach off the map's tiles	A passagem de nível sairia dos mosaicos do mapa
+Level crossing	Passagem de nível
+Point at a place where a road and a track cross on the ground	Aponte para um local onde uma estrada e uma via se cruzem ao nível do chão
+Level crossings laid:	Passagens de nível feitas:
+no room for:	sem espaço para:
+The road or the track could not be cut at the crossing	Não foi possível cortar a estrada ou a via na passagem de nível
+Half barriers	Meias barreiras
+Full barriers	Barreiras completas
+Lights and bell only	Só luzes e campainha
+Warning cross only	Só a cruz
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Assinale e clique onde uma estrada e uma via se cruzam. A estrada sobe até aos carris, são postas lajes entre eles, e as luzes e barreiras funcionam sozinhas quando vem um comboio. Clique numa já feita para a refazer com estas definições; Del retira a selecionada
+Train announced from	Comboio anunciado a
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	A que distância da passagem um comboio a faz fechar. A 90 km/h são precisos cerca de 400 m; por um lento espera-se mais
+Lights before the barrier	Luzes antes da barreira
+Bell	Campainha
+Bring the road to the rails	Levar a estrada aos carris
+The road rises or sinks to the top of the rails over some metres before and after them	A estrada sobe ou desce até ao topo dos carris em alguns metros antes e depois
+Lay them all over the map	Fazer em todo o mapa
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Uma passagem de nível como esta onde quer que uma estrada e uma via se cruzem ao nível do chão. Um só anular retira todas
 Concrete box	Caixão de betão
 Steel lattice	Treliça de aço
 Brick	Tijolo

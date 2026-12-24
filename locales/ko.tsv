@@ -4491,6 +4491,31 @@ The download was cut short.	다운로드가 중간에 끊겼습니다.
 Concrete girders	콘크리트 거더
 Thin slab with railings	난간이 있는 얇은 슬래브
 Steel girders	강철 거더
+The track crosses the road at too flat an angle for a level crossing	선로가 도로와 너무 비스듬히 만나 건널목을 만들 수 없습니다
+The track ends on the road: it has to run on past it on both sides	선로가 도로 위에서 끝납니다: 양쪽으로 이어져야 합니다
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	도로 끝이나 교차로에 너무 가깝습니다: 선로 양쪽에 도로가 몇 미터 필요합니다
+The road changes its type on the track: lay the crossing where it is all one type	선로 위에서 도로 종류가 바뀝니다: 종류가 같은 곳에 건널목을 놓으세요
+The road is on a bridge or in a cutting there	그곳의 도로는 다리 위나 절토부에 있습니다
+The road or the track bends too tightly there	그곳은 도로나 선로가 너무 급하게 굽습니다
+The crossing would reach off the map's tiles	건널목이 지도 타일 밖으로 나갑니다
+Level crossing	철도 건널목
+Point at a place where a road and a track cross on the ground	도로와 선로가 지면에서 만나는 곳을 가리키세요
+Level crossings laid:	만든 건널목:
+no room for:	자리가 없는 곳:
+The road or the track could not be cut at the crossing	건널목에서 도로나 선로를 자를 수 없습니다
+Half barriers	반차단기
+Full barriers	전차단기
+Lights and bell only	경보등과 종만
+Warning cross only	경고 표지만
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	체크하고 도로와 선로가 만나는 곳을 클릭하세요. 도로가 레일 높이로 올라가고 사이에 판이 깔리며, 열차가 오면 경보등과 차단기가 저절로 작동합니다. 만든 것을 다시 클릭하면 이 설정으로 다시 만들고, Del은 선택한 것을 없앱니다
+Train announced from	열차 감지 거리
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	열차가 건널목 몇 미터 앞에서 닫게 하는지. 시속 90 km는 약 400 m가 필요하고, 느린 열차는 더 오래 기다립니다
+Lights before the barrier	차단기 전 경보등
+Bell	종
+Bring the road to the rails	도로를 레일에 맞추기
+The road rises or sinks to the top of the rails over some metres before and after them	도로가 레일 앞뒤 몇 미터에서 레일 윗면까지 오르내립니다
+Lay them all over the map	지도 전체에 놓기
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	도로와 선로가 지면에서 만나는 모든 곳에 이런 건널목을 놓습니다. 한 번 실행 취소하면 모두 없어집니다
 Concrete box	콘크리트 박스
 Steel lattice	강철 트러스
 Brick	벽돌

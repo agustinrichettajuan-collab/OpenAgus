@@ -4491,6 +4491,31 @@ The download was cut short.	O download foi interrompido.
 Concrete girders	Vigas de concreto
 Thin slab with railings	Laje fina com guarda-corpos
 Steel girders	Vigas de aço
+The track crosses the road at too flat an angle for a level crossing	O trilho cruza a rua em um ângulo fechado demais para uma passagem de nível
+The track ends on the road: it has to run on past it on both sides	O trilho termina na rua: ele precisa continuar dos dois lados
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Muito perto do fim da rua ou de um cruzamento: a passagem precisa de alguns metros de rua de cada lado do trilho
+The road changes its type on the track: lay the crossing where it is all one type	A rua muda de tipo sobre o trilho: faça a passagem onde ela for toda do mesmo tipo
+The road is on a bridge or in a cutting there	A rua está ali em uma ponte ou em um corte
+The road or the track bends too tightly there	A rua ou o trilho faz ali uma curva fechada demais
+The crossing would reach off the map's tiles	A passagem de nível sairia dos blocos do mapa
+Level crossing	Passagem de nível
+Point at a place where a road and a track cross on the ground	Aponte para um lugar onde uma rua e um trilho se cruzem no nível do chão
+Level crossings laid:	Passagens de nível feitas:
+no room for:	sem espaço para:
+The road or the track could not be cut at the crossing	Não foi possível cortar a rua ou o trilho na passagem de nível
+Half barriers	Meia cancela
+Full barriers	Cancela completa
+Lights and bell only	Só luzes e sino
+Warning cross only	Só a cruz
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Marque e clique onde uma rua e um trilho se cruzam. A rua sobe até os trilhos, placas são colocadas entre eles, e as luzes e cancelas funcionam sozinhas quando vem um trem. Clique em uma pronta para refazê-la com estas opções; Del remove a selecionada
+Train announced from	Trem anunciado a
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	A que distância da passagem um trem a faz fechar. A 90 km/h são precisos uns 400 m; por um lento se espera mais
+Lights before the barrier	Luzes antes da cancela
+Bell	Sino
+Bring the road to the rails	Levar a rua aos trilhos
+The road rises or sinks to the top of the rails over some metres before and after them	A rua sobe ou desce até o topo dos trilhos em alguns metros antes e depois
+Lay them all over the map	Fazer no mapa todo
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Uma passagem de nível como esta em todo lugar onde uma rua e um trilho se cruzam no nível do chão. Um desfazer remove todas
 Concrete box	Caixão de concreto
 Steel lattice	Treliça de aço
 Brick	Tijolo

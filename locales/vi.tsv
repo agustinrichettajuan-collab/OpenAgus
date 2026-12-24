@@ -4491,6 +4491,31 @@ The download was cut short.	Tải xuống bị ngắt giữa chừng.
 Concrete girders	Dầm bê tông
 Thin slab with railings	Bản mỏng có lan can
 Steel girders	Dầm thép
+The track crosses the road at too flat an angle for a level crossing	Đường ray cắt đường quá xiên để làm chỗ giao đường sắt
+The track ends on the road: it has to run on past it on both sides	Đường ray kết thúc trên đường: nó phải chạy tiếp ở cả hai bên
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Quá gần cuối đường hoặc nút giao: chỗ giao cần vài mét đường ở mỗi bên đường ray
+The road changes its type on the track: lay the crossing where it is all one type	Đường đổi loại ngay trên đường ray: hãy đặt chỗ giao nơi đường cùng một loại
+The road is on a bridge or in a cutting there	Đường ở đó nằm trên cầu hoặc trong hào
+The road or the track bends too tightly there	Đường hoặc đường ray ở đó cong quá gắt
+The crossing would reach off the map's tiles	Chỗ giao sẽ vượt ra ngoài các ô bản đồ
+Level crossing	Chỗ giao đường sắt
+Point at a place where a road and a track cross on the ground	Trỏ vào nơi đường và đường ray cắt nhau trên mặt đất
+Level crossings laid:	Chỗ giao đã làm:
+no room for:	không đủ chỗ cho:
+The road or the track could not be cut at the crossing	Không cắt được đường hoặc đường ray tại chỗ giao
+Half barriers	Rào chắn nửa đường
+Full barriers	Rào chắn cả đường
+Lights and bell only	Chỉ đèn và chuông
+Warning cross only	Chỉ biển chữ thập
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Đánh dấu rồi bấm vào nơi đường và đường ray cắt nhau. Đường được nâng lên ngang ray, các tấm lát được đặt giữa ray, đèn và rào chắn tự hoạt động khi tàu đến. Bấm lại vào chỗ đã làm để làm lại theo thiết lập này; Del gỡ chỗ đang chọn
+Train announced from	Báo tàu từ
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Tàu còn cách bao xa thì chỗ giao đóng lại. Ở 90 km/h cần khoảng 400 m; tàu chậm phải chờ lâu hơn
+Lights before the barrier	Đèn trước khi hạ rào
+Bell	Chuông
+Bring the road to the rails	Đưa đường lên ngang ray
+The road rises or sinks to the top of the rails over some metres before and after them	Đường lên hoặc xuống tới mặt ray trong vài mét trước và sau
+Lay them all over the map	Đặt trên toàn bản đồ
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Chỗ giao như thế này ở mọi nơi đường và đường ray cắt nhau trên mặt đất. Một lần hoàn tác gỡ tất cả
 Concrete box	Dầm hộp bê tông
 Steel lattice	Giàn thép
 Brick	Gạch

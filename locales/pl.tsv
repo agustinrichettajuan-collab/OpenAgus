@@ -4491,6 +4491,31 @@ The download was cut short.	Pobieranie zostało przerwane.
 Concrete girders	Belki betonowe
 Thin slab with railings	Cienka płyta z barierkami
 Steel girders	Belki stalowe
+The track crosses the road at too flat an angle for a level crossing	Tor przecina drogę pod zbyt ostrym kątem na przejazd
+The track ends on the road: it has to run on past it on both sides	Tor kończy się na drodze: musi biec dalej po obu stronach
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Zbyt blisko końca drogi lub skrzyżowania: przejazd potrzebuje kilku metrów drogi po obu stronach toru
+The road changes its type on the track: lay the crossing where it is all one type	Droga zmienia typ na torze: zrób przejazd tam, gdzie jest jednego typu
+The road is on a bridge or in a cutting there	Droga jest tam na moście albo w wykopie
+The road or the track bends too tightly there	Droga lub tor skręca tam zbyt ostro
+The crossing would reach off the map's tiles	Przejazd wyszedłby poza kafle mapy
+Level crossing	Przejazd kolejowy
+Point at a place where a road and a track cross on the ground	Wskaż miejsce, gdzie droga i tor krzyżują się w poziomie
+Level crossings laid:	Zrobione przejazdy:
+no room for:	brak miejsca dla:
+The road or the track could not be cut at the crossing	Nie udało się przeciąć drogi lub toru na przejeździe
+Half barriers	Półrogatki
+Full barriers	Pełne rogatki
+Lights and bell only	Tylko światła i dzwonek
+Warning cross only	Tylko krzyż
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Zaznacz, a potem kliknij tam, gdzie krzyżują się droga i tor. Droga podnosi się do szyn, między nimi układane są płyty, a światła i rogatki działają same, gdy jedzie pociąg. Kliknięcie gotowego robi go od nowa według tych ustawień; Del usuwa zaznaczony
+Train announced from	Pociąg zgłaszany od
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Jak daleko przed przejazdem pociąg go zamyka. Przy 90 km/h potrzeba około 400 m; na wolny czeka się dłużej
+Lights before the barrier	Światła przed rogatką
+Bell	Dzwonek
+Bring the road to the rails	Doprowadź drogę do szyn
+The road rises or sinks to the top of the rails over some metres before and after them	Droga wznosi się lub opada do główki szyn na kilku metrach przed nimi i za nimi
+Lay them all over the map	Zrób na całej mapie
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Taki przejazd wszędzie, gdzie droga i tor krzyżują się w poziomie. Jedno cofnięcie usuwa wszystkie
 Concrete box	Betonowa skrzynka
 Steel lattice	Stalowa kratownica
 Brick	Cegła

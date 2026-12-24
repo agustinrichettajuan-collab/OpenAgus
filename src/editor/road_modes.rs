@@ -89,7 +89,7 @@ fn turned_round(segs: &[Seg]) -> Vec<Seg> {
 impl Editor {
     /// The mode in force: the other road tools and paths have their own ways.
     pub fn drawing_mode(&self) -> RoadMode {
-        let other = self.drawing_paths() || self.multi.on || self.bus_pocket || self.fork_tool || self.roundabout || self.insert_crossing.on;
+        let other = self.drawing_paths() || self.multi.on || self.bus_pocket || self.fork_tool || self.roundabout || self.insert_crossing.on || self.level.on;
         if other { RoadMode::Auto } else { self.road_mode }
     }
 
@@ -102,6 +102,7 @@ impl Editor {
         if m != RoadMode::Auto {
             (self.bus_pocket, self.fork_tool, self.roundabout) = (false, false, false);
             self.insert_crossing.on = false;
+            self.level.on = false;
             self.multi.on = false;
             self.multi.stop();
         }

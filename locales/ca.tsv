@@ -4491,6 +4491,31 @@ The download was cut short.	La baixada s'ha tallat.
 Concrete girders	Bigues de formigó
 Thin slab with railings	Llosa prima amb baranes
 Steel girders	Bigues d'acer
+The track crosses the road at too flat an angle for a level crossing	La via travessa el carrer amb un angle massa tancat per a un pas a nivell
+The track ends on the road: it has to run on past it on both sides	La via acaba al carrer: ha de continuar pels dos costats
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Massa a prop del final del carrer o d'una cruïlla: el pas a nivell necessita uns metres de carrer a cada costat de la via
+The road changes its type on the track: lay the crossing where it is all one type	El carrer canvia de tipus sobre la via: feu el pas a nivell on sigui tot d'un mateix tipus
+The road is on a bridge or in a cutting there	Allà el carrer va per un pont o una trinxera
+The road or the track bends too tightly there	El carrer o la via fa una corba massa tancada allà
+The crossing would reach off the map's tiles	El pas a nivell sortiria de les tessel·les del mapa
+Level crossing	Pas a nivell
+Point at a place where a road and a track cross on the ground	Apunteu a un lloc on un carrer i una via es creuin a nivell del terra
+Level crossings laid:	Passos a nivell fets:
+no room for:	sense lloc per a:
+The road or the track could not be cut at the crossing	No s'ha pogut tallar el carrer o la via al pas a nivell
+Half barriers	Mitja barrera
+Full barriers	Barrera completa
+Lights and bell only	Només llums i campana
+Warning cross only	Només la creu
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Marqueu-ho i premeu on es creuen un carrer i una via. El carrer puja fins als rails, s'hi posen lloses entremig, i els llums i les barreres funcionen sols quan ve un tren. Premeu-ne un de fet per refer-lo com heu triat aquí; Supr treu el seleccionat
+Train announced from	El tren avisa des de
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	A quants metres del pas a nivell el tren el fa tancar. A 90 km/h calen uns 400 m; un de lent s'espera més
+Lights before the barrier	Llums abans de la barrera
+Bell	Campana
+Bring the road to the rails	Portar el carrer als rails
+The road rises or sinks to the top of the rails over some metres before and after them	El carrer puja o baixa fins al cap dels rails en uns metres abans i després
+Lay them all over the map	Posar-los a tot el mapa
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Un pas a nivell com aquest a cada lloc on un carrer i una via es creuen a nivell del terra. Un sol desfer els treu tots
 Concrete box	Caixó de formigó
 Steel lattice	Gelosia d'acer
 Brick	Maó

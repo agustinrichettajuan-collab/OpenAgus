@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.2 - 2026-12-24
+
+### Added
+- Level crossings: a click where a road and a track cross brings the road up to the rails, lays panels between them and sets up barriers, flashing lights and a bell that work by themselves when a train comes, with the cars waiting. Half or full barriers, lights only or the cross alone; one track or several, on a slant or in a bend; one at a time or all over the map. Pressing on one makes it again, deleting it leaves the road and the tracks whole.
+
 ## 0.6.1 - 2026-12-24
 
 ### Added

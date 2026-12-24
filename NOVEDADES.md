@@ -3,6 +3,23 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.2 - 2026-12-24
+
+### Nuevo
+- **Pasos a nivel con barreras, luces y campana.** En la herramienta de calles, tildá "Paso a nivel" y hacé clic donde se cruzan una calle y una vía.
+  - La calle sube sola hasta los rieles, se ponen losas entre ellos y se pintan las líneas de detención.
+  - Cuando viene un tren titilan las luces, suena la campana, bajan las barreras y los autos esperan. Se abre cuando terminó de pasar.
+  - Hay cuatro tipos: media barrera, barrera completa, solo luces y campana, o solo la cruz.
+  - Sirve con vía simple o doble, en diagonal y en curva.
+  - Podés elegir desde cuántos metros avisa el tren y cuántos segundos titilan las luces antes de que baje la barrera.
+- "Ponerlos en todo el mapa" hace uno en cada lugar donde una calle y una vía se cruzan a nivel del suelo.
+- Otro clic sobre uno hecho lo rehace con lo que elegiste. Con Supr se quita, y la calle y la vía vuelven a quedar enteras.
+
+### A tener en cuenta
+- Hace falta que pasen trenes por esa vía (con horario o manejados por vos): sin trenes queda siempre abierto.
+- Si después movés la calle o la vía, quitá el paso a nivel antes y volvé a ponerlo.
+- No se puede donde la vía corta la calle a menos de 30 grados, ni pegado a un cruce.
+
 ## 0.6.1 - 2026-12-24
 
 ### Nuevo

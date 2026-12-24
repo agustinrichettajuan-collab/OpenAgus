@@ -4491,6 +4491,31 @@ The download was cut short.	Il download si è interrotto.
 Concrete girders	Travi in calcestruzzo
 Thin slab with railings	Soletta sottile con ringhiere
 Steel girders	Travi in acciaio
+The track crosses the road at too flat an angle for a level crossing	Il binario incrocia la strada con un angolo troppo stretto per un passaggio a livello
+The track ends on the road: it has to run on past it on both sides	Il binario finisce sulla strada: deve proseguire da entrambi i lati
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Troppo vicino alla fine della strada o a un incrocio: servono alcuni metri di strada da entrambi i lati del binario
+The road changes its type on the track: lay the crossing where it is all one type	La strada cambia tipo sul binario: metti il passaggio dove è tutta dello stesso tipo
+The road is on a bridge or in a cutting there	Lì la strada è su un ponte o in trincea
+The road or the track bends too tightly there	La strada o il binario lì curva troppo stretto
+The crossing would reach off the map's tiles	Il passaggio a livello uscirebbe dai riquadri della mappa
+Level crossing	Passaggio a livello
+Point at a place where a road and a track cross on the ground	Punta dove una strada e un binario si incrociano a raso
+Level crossings laid:	Passaggi a livello fatti:
+no room for:	senza spazio per:
+The road or the track could not be cut at the crossing	Non è stato possibile tagliare la strada o il binario al passaggio a livello
+Half barriers	Semibarriere
+Full barriers	Barriere complete
+Lights and bell only	Solo luci e campana
+Warning cross only	Solo la croce
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Spunta, poi clicca dove una strada e un binario si incrociano. La strada sale alle rotaie, tra di esse vengono posate lastre, e luci e barriere funzionano da sole quando arriva un treno. Clicca su uno già fatto per rifarlo con queste impostazioni; Canc toglie quello selezionato
+Train announced from	Treno annunciato da
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	A che distanza dal passaggio un treno lo fa chiudere. A 90 km/h servono circa 400 m; uno lento si aspetta di più
+Lights before the barrier	Luci prima della barriera
+Bell	Campana
+Bring the road to the rails	Porta la strada alle rotaie
+The road rises or sinks to the top of the rails over some metres before and after them	La strada sale o scende al piano delle rotaie in alcuni metri prima e dopo
+Lay them all over the map	Mettili su tutta la mappa
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Un passaggio a livello così ovunque una strada e un binario si incrociano a raso. Un solo annulla li toglie tutti
 Concrete box	Cassone in calcestruzzo
 Steel lattice	Traliccio d'acciaio
 Brick	Mattoni

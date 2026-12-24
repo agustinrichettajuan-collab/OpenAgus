@@ -449,6 +449,9 @@ impl Editor {
                 if self.multi.on && !self.drawing_paths() {
                     self.multi_extras(&mut x, cam, w, dw);
                 }
+                if self.level.on && !self.drawing_paths() {
+                    self.level_extras(&mut x, cam, w);
+                }
                 // a bus bay where it would go
                 if self.bus_pocket && !self.drawing_paths() {
                     self.bay_extras(&mut x, cam, w);

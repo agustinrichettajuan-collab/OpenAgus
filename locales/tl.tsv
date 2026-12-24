@@ -4491,6 +4491,31 @@ The download was cut short.	Naputol ang pag-download.
 Concrete girders	Mga kongkretong biga
 Thin slab with railings	Manipis na slab na may barandilya
 Steel girders	Mga bakal na biga
+The track crosses the road at too flat an angle for a level crossing	Masyadong pahilis ang tawid ng riles sa kalsada para sa tawiran ng tren
+The track ends on the road: it has to run on past it on both sides	Nagtatapos ang riles sa kalsada: dapat itong tumuloy sa magkabilang gilid
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Masyadong malapit sa dulo ng kalsada o sangandaan: kailangan ng tawiran ang ilang metrong kalsada sa magkabilang gilid ng riles
+The road changes its type on the track: lay the crossing where it is all one type	Nagbabago ang uri ng kalsada sa riles: ilagay ang tawiran kung saan iisa ang uri nito
+The road is on a bridge or in a cutting there	Nasa tulay o hukay ang kalsada roon
+The road or the track bends too tightly there	Masyadong matalim ang kurba ng kalsada o riles doon
+The crossing would reach off the map's tiles	Lalampas ang tawiran sa mga tile ng mapa
+Level crossing	Tawiran ng tren
+Point at a place where a road and a track cross on the ground	Ituro ang lugar kung saan nagtatagpo sa lupa ang kalsada at riles
+Level crossings laid:	Mga tawirang nagawa:
+no room for:	walang puwang para sa:
+The road or the track could not be cut at the crossing	Hindi maputol ang kalsada o riles sa tawiran
+Half barriers	Kalahating harang
+Full barriers	Buong harang
+Lights and bell only	Ilaw at kampana lang
+Warning cross only	Krus na babala lang
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Lagyan ng tsek, saka i-click kung saan nagtatagpo ang kalsada at riles. Umaangat ang kalsada hanggang sa riles, nilalagyan ng mga plaka ang pagitan, at kusang gumagana ang mga ilaw at harang kapag may tren. I-click muli ang nagawa na para gawin ayon sa mga setting dito; inaalis ng Del ang napili
+Train announced from	Tren na iniuulat mula
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Gaano kalayo bago ang tawiran ito pinasasara ng tren. Sa 90 km/h kailangan ng mga 400 m; mas matagal ang hintay sa mabagal
+Lights before the barrier	Ilaw bago ang harang
+Bell	Kampana
+Bring the road to the rails	Ipantay ang kalsada sa riles
+The road rises or sinks to the top of the rails over some metres before and after them	Tumataas o bumababa ang kalsada sa ibabaw ng riles sa loob ng ilang metro bago at pagkatapos nito
+Lay them all over the map	Ilagay sa buong mapa
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Ganitong tawiran saanman nagtatagpo sa lupa ang kalsada at riles. Isang pag-undo ang nag-aalis sa lahat
 Concrete box	Kahong kongkreto
 Steel lattice	Salang bakal
 Brick	Ladrilyo

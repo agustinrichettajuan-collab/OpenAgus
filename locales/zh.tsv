@@ -4487,6 +4487,31 @@ The download was cut short.	下载中途中断。
 Concrete girders	混凝土梁
 Thin slab with railings	带栏杆的薄桥板
 Steel girders	钢梁
+The track crosses the road at too flat an angle for a level crossing	铁轨与道路相交的角度太斜，无法设道口
+The track ends on the road: it has to run on past it on both sides	铁轨在道路上终止：必须向两侧延伸
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	离道路尽头或路口太近：铁轨两侧需要几米道路
+The road changes its type on the track: lay the crossing where it is all one type	道路在铁轨上改变类型：请在同一类型的位置设道口
+The road is on a bridge or in a cutting there	该处道路在桥上或路堑中
+The road or the track bends too tightly there	该处道路或铁轨弯得太急
+The crossing would reach off the map's tiles	道口会超出地图的图块
+Level crossing	铁路道口
+Point at a place where a road and a track cross on the ground	请指向道路与铁轨在地面相交的位置
+Level crossings laid:	已设道口：
+no room for:	位置不足：
+The road or the track could not be cut at the crossing	无法在道口切开道路或铁轨
+Half barriers	半幅栏杆
+Full barriers	全幅栏杆
+Lights and bell only	只有灯光和铃声
+Warning cross only	只有警示标志
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	勾选后点击道路与铁轨相交处。道路会升到铁轨高度，轨间铺上铺板，列车驶近时灯光和栏杆自动工作。再点击已有的道口可按此处设置重做；Del 移除所选的
+Train announced from	列车提前侦测
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	列车在道口前多远使其关闭。时速 90 公里约需 400 米；慢车要等更久
+Lights before the barrier	栏杆放下前的灯光
+Bell	铃声
+Bring the road to the rails	使道路与铁轨齐平
+The road rises or sinks to the top of the rails over some metres before and after them	道路在铁轨前后几米内升降到轨面
+Lay them all over the map	在整张地图设置
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	在所有道路与铁轨于地面相交处设置这种道口。撤销一次即全部移除
 Concrete box	混凝土箱梁
 Steel lattice	钢桁架
 Brick	砖

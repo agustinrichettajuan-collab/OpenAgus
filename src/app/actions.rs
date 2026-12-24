@@ -1582,6 +1582,11 @@ impl App {
                     }
                 }
             }
+            Action::LevelCrossings => {
+                if let Some(assets) = self.assets.as_mut() {
+                    self.ed.level_crossings_everywhere(assets);
+                }
+            }
             Action::RoadTypes => self.road_types.open = !self.road_types.open,
             Action::SplineNew => self.spline_ed.new_spline(),
             Action::SplineEditor(rel) => {

@@ -4489,6 +4489,31 @@ The download was cut short.	Завантаження перервалося.
 Concrete girders	Бетонні балки
 Thin slab with railings	Тонка плита з поручнями
 Steel girders	Сталеві балки
+The track crosses the road at too flat an angle for a level crossing	Колія перетинає дорогу під надто гострим кутом для переїзду
+The track ends on the road: it has to run on past it on both sides	Колія закінчується на дорозі: вона має йти далі з обох боків
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Надто близько до кінця дороги або перехрестя: переїзду потрібно кілька метрів дороги з обох боків колії
+The road changes its type on the track: lay the crossing where it is all one type	Дорога змінює тип на колії: зробіть переїзд там, де тип один
+The road is on a bridge or in a cutting there	Дорога там на мосту або у виїмці
+The road or the track bends too tightly there	Дорога або колія там вигинається надто круто
+The crossing would reach off the map's tiles	Переїзд вийшов би за плитки карти
+Level crossing	Залізничний переїзд
+Point at a place where a road and a track cross on the ground	Наведіть на місце, де дорога й колія перетинаються на одному рівні
+Level crossings laid:	Зроблено переїздів:
+no room for:	немає місця для:
+The road or the track could not be cut at the crossing	Не вдалося розрізати дорогу або колію біля переїзду
+Half barriers	Напівшлагбауми
+Full barriers	Шлагбауми на всю дорогу
+Lights and bell only	Лише вогні та дзвінок
+Warning cross only	Лише хрест
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Увімкніть і натисніть там, де дорога перетинає колію. Дорога піднімається до рейок, між ними кладуться плити, а вогні та шлагбауми самі спрацьовують, коли йде поїзд. Натисніть на готовий ще раз, щоб зробити його за цими налаштуваннями; Del прибирає вибраний
+Train announced from	Поїзд помічено за
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	За скільки метрів до переїзду поїзд його закриває. Поїзду на 90 км/год треба близько 400 м; повільного чекають довше
+Lights before the barrier	Вогні перед шлагбаумом
+Bell	Дзвінок
+Bring the road to the rails	Підняти дорогу до рейок
+The road rises or sinks to the top of the rails over some metres before and after them	Дорога піднімається або опускається до верху рейок на кількох метрах до і після них
+Lay them all over the map	Зробити по всій карті
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Такий переїзд усюди, де дорога й колія перетинаються на одному рівні. Одне скасування прибирає всі
 Concrete box	Бетонна коробка
 Steel lattice	Сталеві ферми
 Brick	Цегла

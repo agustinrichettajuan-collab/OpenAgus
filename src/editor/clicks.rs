@@ -246,6 +246,7 @@ impl Editor {
                 });
                 self.drag = Drag::Brush;
             }
+            Tool::Roads if self.level.on && !self.drawing_paths() => self.level_crossing_click(assets),
             Tool::Roads if self.insert_crossing.on && !self.drawing_paths() => self.insert_crossing_click(assets),
             Tool::Roads if self.multi.on && !self.drawing_paths() => self.multi_click(assets),
             Tool::Roads if self.bus_pocket && !self.drawing_paths() => self.bay_click(assets, lib),
@@ -867,8 +868,14 @@ impl Editor {
             [Sel::Attached(..)] => tr("Delete object along a road", "Удаление объекта вдоль дороги"),
             _ => tr("Delete selection", "Удаление выделенного"),
         });
+        // (a level crossing taken away leaves its road and tracks whole)
+        let crossings: Vec<(TileKey, i64)> = sels.iter().filter_map(|s| if let Sel::Object(k, id) = s { Some((*k, *id)) } else { None }).filter(|(k, id)| self.doc.as_ref().and_then(|d| d.object(*k, *id)).is_some_and(|o| crate::level_crossing::is_crossing(&o.file))).collect();
+        for (k, id) in &crossings {
+            self.take_level_crossing(*k, *id);
+        }
         // a junction's signal heads go with it
         let mut sels = sels;
+        sels.retain(|s| !matches!(s, Sel::Object(k, id) if crossings.contains(&(*k, *id))));
         if let Some(doc) = self.doc.as_ref() {
             let kids: Vec<Sel> = sels.iter().filter_map(|s| if let Sel::Object(_, id) = s { Some(*id) } else { None }).flat_map(|id| crate::junction::children(doc, id)).map(|(k, c)| Sel::Object(k, c)).collect();
             sels.extend(kids.into_iter().filter(|k| !sels.contains(k)).collect::<Vec<_>>());

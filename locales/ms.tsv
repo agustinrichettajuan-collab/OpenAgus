@@ -4491,6 +4491,31 @@ The download was cut short.	Muat turun terputus.
 Concrete girders	Galang konkrit
 Thin slab with railings	Papak nipis berpagar
 Steel girders	Galang keluli
+The track crosses the road at too flat an angle for a level crossing	Landasan melintasi jalan pada sudut terlalu landai untuk lintasan aras
+The track ends on the road: it has to run on past it on both sides	Landasan berakhir di atas jalan: ia mesti bersambung di kedua-dua belah
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Terlalu dekat dengan hujung jalan atau simpang: lintasan perlukan beberapa meter jalan di kedua-dua belah landasan
+The road changes its type on the track: lay the crossing where it is all one type	Jenis jalan berubah di atas landasan: buat lintasan di tempat yang jenisnya sama
+The road is on a bridge or in a cutting there	Jalan di situ berada di atas jambatan atau dalam potongan
+The road or the track bends too tightly there	Jalan atau landasan di situ membelok terlalu tajam
+The crossing would reach off the map's tiles	Lintasan akan melebihi jubin peta
+Level crossing	Lintasan kereta api
+Point at a place where a road and a track cross on the ground	Tuding ke tempat jalan dan landasan bersilang di atas tanah
+Level crossings laid:	Lintasan dibuat:
+no room for:	tiada ruang untuk:
+The road or the track could not be cut at the crossing	Jalan atau landasan tidak dapat dipotong di lintasan
+Half barriers	Palang separuh
+Full barriers	Palang penuh
+Lights and bell only	Lampu dan loceng sahaja
+Warning cross only	Tanda pangkah sahaja
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Tandakan, kemudian klik di tempat jalan dan landasan bersilang. Jalan dinaikkan ke rel, panel diletakkan di antaranya, dan lampu serta palang berfungsi sendiri apabila kereta api datang. Klik pada yang sudah ada untuk membuatnya semula mengikut tetapan ini; Del membuang yang dipilih
+Train announced from	Kereta api dikesan dari
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Berapa jauh sebelum lintasan kereta api menyebabkannya ditutup. Pada 90 km/j perlu kira-kira 400 m; yang perlahan ditunggu lebih lama
+Lights before the barrier	Lampu sebelum palang
+Bell	Loceng
+Bring the road to the rails	Samakan jalan dengan rel
+The road rises or sinks to the top of the rails over some metres before and after them	Jalan naik atau turun ke atas rel dalam beberapa meter sebelum dan selepasnya
+Lay them all over the map	Buat di seluruh peta
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Lintasan seperti ini di setiap tempat jalan dan landasan bersilang di atas tanah. Satu buat asal membuang semuanya
 Concrete box	Kotak konkrit
 Steel lattice	Kekisi keluli
 Brick	Bata

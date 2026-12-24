@@ -4491,6 +4491,31 @@ The download was cut short.	ダウンロードが途中で切れました。
 Concrete girders	コンクリート桁
 Thin slab with railings	手すり付きの薄い床版
 Steel girders	鋼桁
+The track crosses the road at too flat an angle for a level crossing	線路と道路の交わる角度が浅すぎて踏切を作れません
+The track ends on the road: it has to run on past it on both sides	線路が道路上で終わっています：両側へ続いている必要があります
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	道路の端か交差点に近すぎます：踏切には線路の両側に数メートルの道路が必要です
+The road changes its type on the track: lay the crossing where it is all one type	線路上で道路の種類が変わります：同じ種類が続く所に踏切を置いてください
+The road is on a bridge or in a cutting there	そこでは道路が橋の上か掘割の中です
+The road or the track bends too tightly there	そこは道路か線路の曲がりがきつすぎます
+The crossing would reach off the map's tiles	踏切が地図のタイルからはみ出します
+Level crossing	踏切
+Point at a place where a road and a track cross on the ground	道路と線路が地上で交わる所を指してください
+Level crossings laid:	作った踏切：
+no room for:	場所が足りない：
+The road or the track could not be cut at the crossing	踏切の所で道路か線路を切れませんでした
+Half barriers	半遮断機
+Full barriers	全遮断機
+Lights and bell only	警報灯と警報音のみ
+Warning cross only	踏切警標のみ
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	チェックして、道路と線路が交わる所をクリックします。道路がレールの高さまで上がり、間に舗装板が敷かれ、列車が来ると警報灯と遮断機が自動で動きます。既にある踏切をクリックするとこの設定で作り直し、Delで選んだものを取り除きます
+Train announced from	列車を検知する距離
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	列車が踏切の何メートル手前で閉じさせるか。時速90 kmでは約400 m必要で、遅い列車ほど長く待ちます
+Lights before the barrier	遮断機の前の警報
+Bell	警報音
+Bring the road to the rails	道路をレールに合わせる
+The road rises or sinks to the top of the rails over some metres before and after them	道路が線路の前後数メートルでレールの上面まで上下します
+Lay them all over the map	地図全体に置く
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	道路と線路が地上で交わるすべての所にこの踏切を置きます。一度の取り消しで全部なくなります
 Concrete box	コンクリート箱桁
 Steel lattice	鋼トラス
 Brick	れんが

@@ -4491,6 +4491,31 @@ The download was cut short.	Жүктеу үзіліп қалды.
 Concrete girders	Бетон арқалықтар
 Thin slab with railings	Сүйенішті жұқа тақта
 Steel girders	Болат арқалықтар
+The track crosses the road at too flat an angle for a level crossing	Жол теміржолды өткел үшін тым сүйір бұрышпен қиып өтеді
+The track ends on the road: it has to run on past it on both sides	Теміржол автожолда аяқталады: ол екі жаққа да жалғасуы керек
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Жолдың шетіне немесе қиылысқа тым жақын: өткелге рельстің екі жағынан бірнеше метр жол керек
+The road changes its type on the track: lay the crossing where it is all one type	Рельс үстінде жолдың түрі өзгереді: өткелді түрі бірдей жерде жасаңыз
+The road is on a bridge or in a cutting there	Жол ол жерде көпірде немесе ойықта
+The road or the track bends too tightly there	Жол немесе рельс ол жерде тым күрт бұрылады
+The crossing would reach off the map's tiles	Өткел карта тақталарынан шығып кетеді
+Level crossing	Теміржол өткелі
+Point at a place where a road and a track cross on the ground	Жол мен рельс жер деңгейінде қиылысатын жерді көрсетіңіз
+Level crossings laid:	Жасалған өткелдер:
+no room for:	орын жетпеді:
+The road or the track could not be cut at the crossing	Өткелде жолды немесе рельсті кесу мүмкін болмады
+Half barriers	Жартылай шлагбаумдар
+Full barriers	Толық шлагбаумдар
+Lights and bell only	Тек шамдар мен қоңырау
+Warning cross only	Тек крест белгісі
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Белгілеп, жол мен рельс қиылысатын жерді басыңыз. Жол рельске дейін көтеріледі, арасына плиталар төселеді, поезд келгенде шамдар мен шлагбаумдар өздігінен жұмыс істейді. Дайынын қайта бассаңыз, осы баптаумен қайта жасалады; Del таңдалғанын алып тастайды
+Train announced from	Поезд хабары
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Поезд өткелді қанша метр бұрын жапқызады. 90 км/сағ үшін шамамен 400 м керек; баяуын ұзағырақ күтеді
+Lights before the barrier	Шлагбаум алдындағы шамдар
+Bell	Қоңырау
+Bring the road to the rails	Жолды рельске жеткізу
+The road rises or sinks to the top of the rails over some metres before and after them	Жол рельстің алдында және кейін бірнеше метрде оның үстіне дейін көтеріледі не түседі
+Lay them all over the map	Бүкіл картаға жасау
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Жол мен рельс жер деңгейінде қиылысатын барлық жерде осындай өткел. Бір рет болдырмау бәрін алып тастайды
 Concrete box	Бетон қорап
 Steel lattice	Болат фермалар
 Brick	Кірпіш

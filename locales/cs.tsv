@@ -4491,6 +4491,31 @@ The download was cut short.	Stahování se přerušilo.
 Concrete girders	Betonové nosníky
 Thin slab with railings	Tenká deska se zábradlím
 Steel girders	Ocelové nosníky
+The track crosses the road at too flat an angle for a level crossing	Kolej kříží silnici v příliš ostrém úhlu pro přejezd
+The track ends on the road: it has to run on past it on both sides	Kolej končí na silnici: musí pokračovat na obou stranách
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Příliš blízko konce silnice nebo křižovatky: přejezd potřebuje pár metrů silnice na obou stranách koleje
+The road changes its type on the track: lay the crossing where it is all one type	Silnice mění na koleji typ: udělejte přejezd tam, kde je celá jednoho typu
+The road is on a bridge or in a cutting there	Silnice je tam na mostě nebo v zářezu
+The road or the track bends too tightly there	Silnice nebo kolej se tam ohýbá příliš ostře
+The crossing would reach off the map's tiles	Přejezd by přesahoval dlaždice mapy
+Level crossing	Železniční přejezd
+Point at a place where a road and a track cross on the ground	Ukažte na místo, kde se silnice a kolej kříží v úrovni
+Level crossings laid:	Vytvořeno přejezdů:
+no room for:	není místo pro:
+The road or the track could not be cut at the crossing	Silnici nebo kolej se u přejezdu nepodařilo rozříznout
+Half barriers	Poloviční závory
+Full barriers	Celé závory
+Lights and bell only	Jen světla a zvonek
+Warning cross only	Jen výstražný kříž
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Zaškrtněte a klikněte tam, kde se kříží silnice a kolej. Silnice se zvedne ke kolejnicím, mezi ně se položí panely a světla i závory fungují samy, když jede vlak. Kliknutím na hotový ho předěláte podle nastavení zde; Del odstraní vybraný
+Train announced from	Vlak hlášen od
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Jak daleko před přejezdem ho vlak uzavře. Vlak na 90 km/h potřebuje asi 400 m; na pomalý se čeká déle
+Lights before the barrier	Světla před závorou
+Bell	Zvonek
+Bring the road to the rails	Přivést silnici ke kolejnicím
+The road rises or sinks to the top of the rails over some metres before and after them	Silnice stoupne nebo klesne k temeni kolejnic na pár metrech před nimi a za nimi
+Lay them all over the map	Udělat po celé mapě
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Takový přejezd všude, kde se silnice a kolej kříží v úrovni. Jedno zpět je odstraní všechny
 Concrete box	Betonový komorový nosník
 Steel lattice	Ocelová příhrada
 Brick	Cihla

@@ -4491,6 +4491,31 @@ The download was cut short.	การดาวน์โหลดหยุดก�
 Concrete girders	คานคอนกรีต
 Thin slab with railings	แผ่นพื้นบางพร้อมราวกันตก
 Steel girders	คานเหล็ก
+The track crosses the road at too flat an angle for a level crossing	รางตัดถนนในมุมแหลมเกินไปสำหรับทางผ่าน
+The track ends on the road: it has to run on past it on both sides	รางสิ้นสุดบนถนน: ต้องต่อไปทั้งสองข้าง
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	ใกล้ปลายถนนหรือทางแยกเกินไป: ทางผ่านต้องมีถนนสองข้างรางอีกหลายเมตร
+The road changes its type on the track: lay the crossing where it is all one type	ถนนเปลี่ยนชนิดบนราง: ให้วางทางผ่านตรงที่ถนนเป็นชนิดเดียวกัน
+The road is on a bridge or in a cutting there	ถนนตรงนั้นอยู่บนสะพานหรือในทางลอด
+The road or the track bends too tightly there	ถนนหรือรางตรงนั้นโค้งแคบเกินไป
+The crossing would reach off the map's tiles	ทางผ่านจะเลยออกนอกช่องแผนที่
+Level crossing	ทางรถไฟผ่านเสมอระดับ
+Point at a place where a road and a track cross on the ground	ชี้ตรงที่ถนนกับรางตัดกันบนพื้น
+Level crossings laid:	ทางผ่านที่สร้าง:
+no room for:	ไม่มีที่สำหรับ:
+The road or the track could not be cut at the crossing	ตัดถนนหรือรางที่ทางผ่านไม่ได้
+Half barriers	ไม้กั้นครึ่งถนน
+Full barriers	ไม้กั้นเต็มถนน
+Lights and bell only	เฉพาะไฟและระฆัง
+Warning cross only	เฉพาะป้ายกากบาท
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	เลือกแล้วคลิกตรงที่ถนนกับรางตัดกัน ถนนจะยกขึ้นถึงราง ปูแผ่นระหว่างราง และไฟกับไม้กั้นทำงานเองเมื่อรถไฟมา คลิกอันที่มีอยู่เพื่อทำใหม่ตามค่าที่ตั้งไว้ Del เอาอันที่เลือกออก
+Train announced from	เริ่มเตือนรถไฟที่
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	รถไฟทำให้ทางผ่านปิดก่อนถึงกี่เมตร ที่ 90 กม./ชม. ต้องใช้ราว 400 ม. ขบวนช้าจะรอนานกว่า
+Lights before the barrier	ไฟก่อนไม้กั้นลง
+Bell	ระฆัง
+Bring the road to the rails	ปรับถนนให้เสมอราง
+The road rises or sinks to the top of the rails over some metres before and after them	ถนนจะขึ้นหรือลงถึงหัวรางในระยะไม่กี่เมตรก่อนและหลัง
+Lay them all over the map	วางทั้งแผนที่
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	ทางผ่านแบบนี้ทุกที่ที่ถนนกับรางตัดกันบนพื้น เลิกทำครั้งเดียวเอาออกทั้งหมด
 Concrete box	คานกล่องคอนกรีต
 Steel lattice	โครงถักเหล็ก
 Brick	อิฐ

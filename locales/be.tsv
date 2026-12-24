@@ -4491,6 +4491,31 @@ The download was cut short.	Спампоўванне перарвалася.
 Concrete girders	Бетонныя бэлькі
 Thin slab with railings	Тонкая пліта з парэнчамі
 Steel girders	Сталёвыя бэлькі
+The track crosses the road at too flat an angle for a level crossing	Пуць перасякае дарогу пад занадта вострым вуглом для пераезда
+The track ends on the road: it has to run on past it on both sides	Пуць канчаецца на дарозе: ён павінен ісці далей з абодвух бакоў
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Занадта блізка да канца дарогі або скрыжавання: пераезду патрэбна некалькі метраў дарогі з абодвух бакоў пуці
+The road changes its type on the track: lay the crossing where it is all one type	Дарога мяняе тып на пуці: зрабіце пераезд там, дзе тып адзін
+The road is on a bridge or in a cutting there	Дарога там на мосце або ў выемцы
+The road or the track bends too tightly there	Дарога або пуць там выгінаецца занадта крута
+The crossing would reach off the map's tiles	Пераезд выйшаў бы за пліткі карты
+Level crossing	Чыгуначны пераезд
+Point at a place where a road and a track cross on the ground	Навядзіце на месца, дзе дарога і пуць перасякаюцца на адным узроўні
+Level crossings laid:	Зроблена пераездаў:
+no room for:	няма месца для:
+The road or the track could not be cut at the crossing	Не ўдалося разрэзаць дарогу або пуць каля пераезда
+Half barriers	Паўшлагбаўмы
+Full barriers	Шлагбаўмы на ўсю дарогу
+Lights and bell only	Толькі агні і званок
+Warning cross only	Толькі крыж
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Уключыце і націсніце там, дзе дарога перасякае пуць. Дарога падымаецца да рэек, паміж імі кладуцца пліты, а агні і шлагбаўмы самі спрацоўваюць, калі ідзе поезд. Націсніце на гатовы яшчэ раз, каб зрабіць яго па гэтых наладах; Del прыбірае выбраны
+Train announced from	Поезд заўважаны за
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	За колькі метраў да пераезда поезд яго закрывае. Поезду на 90 км/г трэба каля 400 м; павольнага чакаюць даўжэй
+Lights before the barrier	Агні да шлагбаўма
+Bell	Званок
+Bring the road to the rails	Падняць дарогу да рэек
+The road rises or sinks to the top of the rails over some metres before and after them	Дарога падымаецца або апускаецца да верху рэек на некалькіх метрах да і пасля іх
+Lay them all over the map	Зрабіць па ўсёй карце
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Такі пераезд усюды, дзе дарога і пуць перасякаюцца на адным узроўні. Адна адмена прыбірае ўсе
 Concrete box	Бетонная каробка
 Steel lattice	Стальныя фермы
 Brick	Цэгла

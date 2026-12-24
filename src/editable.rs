@@ -134,6 +134,29 @@ pub struct PartVar {
     pub value: f32,
 }
 
+/// A part a script variable turns (`[newanim]`, `anim_rot`): about the line through `at` that
+/// runs forward (y), `degrees` for the variable's 1, clockwise seen from behind (-y).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PartTurn {
+    pub part: String,
+    pub var: String,
+    pub at: Vec3,
+    pub degrees: f32,
+}
+
+/// A script of its own, with its variables and sounds.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Script {
+    /// Its files' name in the object's `script` folder.
+    pub name: String,
+    pub osc: String,
+    pub vars: Vec<String>,
+    /// The sound file (`sound\x.cfg`; empty: none).
+    pub sound: String,
+    /// It follows a light of the crossing it is linked to (`[trafficlight]`).
+    pub light_head: bool,
+}
+
 /// Everything an openMapper object is made of.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Source {
@@ -145,6 +168,10 @@ pub struct Source {
     pub signal: Option<Signal>,
     #[serde(default)]
     pub part_vars: Vec<PartVar>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub turns: Vec<PartTurn>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub script: Option<Script>,
     /// Its height is above sea level, not above the ground under it.
     #[serde(default)]
     pub abs_height: bool,
@@ -218,7 +245,7 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
     if src.abs_height {
         sco.push_str("[absheight]\n\n");
     }
-    if src.signal.is_some() {
+    if src.signal.is_some() || src.script.as_ref().is_some_and(|s| s.light_head) {
         sco.push_str("[trafficlight]\n\n");
     }
     // the old meshes go: a part renamed or removed must not leave its file behind
@@ -244,6 +271,10 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
         let _ = write!(sco, "[mesh]\n{file}\n\n");
         if let Some(v) = src.part_vars.iter().find(|v| v.part == part.name) {
             let _ = write!(sco, "[visible]\n{}\n{}\n\n", v.var, v.value);
+        }
+        // (a turn is about the x axis of its own frame: that one laid along the object's y)
+        for t in src.turns.iter().filter(|t| t.part == part.name) {
+            let _ = write!(sco, "[newanim]\norigin_trans\n{}\n{}\n{}\norigin_rot_z\n90\nanim_rot\n{}\n{}\n\n", t.at.x, t.at.y, t.at.z, t.var, t.degrees);
         }
         // a material's settings: by its texture and the how-many-th use of it in the mesh
         let mut seen: HashMap<String, i32> = HashMap::new();
@@ -300,6 +331,16 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
     if let Some(sig) = &src.signal {
         write_signal_script(&dir, sig)?;
         sco.push_str("[script]\n1\nscript\\signal.osc\n\n[varnamelist]\n1\nscript\\signal_varlist.txt\n\n");
+    }
+    if let Some(s) = src.script.as_ref().filter(|_| src.signal.is_none()) {
+        std::fs::create_dir_all(dir.join("script"))?;
+        let lines = |t: &str| omsi_cfg::encode_text(&t.replace("\r\n", "\n").replace('\n', "\r\n"));
+        std::fs::write(dir.join("script").join(format!("{}.osc", s.name)), lines(&s.osc))?;
+        std::fs::write(dir.join("script").join(format!("{}_varlist.txt", s.name)), lines(&(s.vars.join("\n") + "\n")))?;
+        let _ = write!(sco, "[script]\n1\nscript\\{0}.osc\n\n[varnamelist]\n1\nscript\\{0}_varlist.txt\n\n", s.name);
+        if !s.sound.is_empty() {
+            let _ = write!(sco, "[sound]\n{}\n\n", s.sound);
+        }
     }
     if !src.extra.trim().is_empty() {
         sco.push_str(src.extra.trim_end());

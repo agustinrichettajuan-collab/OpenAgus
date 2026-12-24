@@ -4492,6 +4492,31 @@ The download was cut short.	De download is afgebroken.
 Concrete girders	Betonnen liggers
 Thin slab with railings	Dunne plaat met leuningen
 Steel girders	Stalen liggers
+The track crosses the road at too flat an angle for a level crossing	Het spoor kruist de weg te schuin voor een overweg
+The track ends on the road: it has to run on past it on both sides	Het spoor eindigt op de weg: het moet aan beide kanten doorlopen
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Te dicht bij het einde van de weg of een kruispunt: de overweg heeft aan beide kanten van het spoor enkele meters weg nodig
+The road changes its type on the track: lay the crossing where it is all one type	De weg verandert op het spoor van type: leg de overweg waar hij helemaal van één type is
+The road is on a bridge or in a cutting there	De weg ligt daar op een brug of in een uitgraving
+The road or the track bends too tightly there	De weg of het spoor buigt daar te scherp
+The crossing would reach off the map's tiles	De overweg zou buiten de tegels van de kaart komen
+Level crossing	Overweg
+Point at a place where a road and a track cross on the ground	Wijs een plek aan waar een weg en een spoor gelijkvloers kruisen
+Level crossings laid:	Overwegen gelegd:
+no room for:	geen plaats voor:
+The road or the track could not be cut at the crossing	De weg of het spoor kon bij de overweg niet worden doorgesneden
+Half barriers	Halve bomen
+Full barriers	Hele bomen
+Lights and bell only	Alleen lichten en bel
+Warning cross only	Alleen het andreaskruis
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	Vink aan en klik waar een weg en een spoor elkaar kruisen. De weg komt omhoog tot de rails, er komen platen tussen, en de lichten en bomen werken vanzelf als er een trein komt. Klik op een bestaande om hem volgens deze instellingen opnieuw te maken; Del haalt de gekozen weg
+Train announced from	Trein gemeld vanaf
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	Hoe ver voor de overweg een trein hem laat sluiten. Bij 90 km/u is ongeveer 400 m nodig; op een langzame wordt langer gewacht
+Lights before the barrier	Lichten vóór de boom
+Bell	Bel
+Bring the road to the rails	Weg op railhoogte brengen
+The road rises or sinks to the top of the rails over some metres before and after them	De weg stijgt of daalt in enkele meters ervoor en erna tot de bovenkant van de rails
+Lay them all over the map	Over de hele kaart leggen
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	Zo'n overweg overal waar een weg en een spoor gelijkvloers kruisen. Eén keer ongedaan maken haalt ze allemaal weg
 Concrete box	Betonnen koker
 Steel lattice	Stalen vakwerk
 Brick	Baksteen

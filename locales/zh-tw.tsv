@@ -4486,6 +4486,31 @@ The download was cut short.	下載中途中斷。
 Concrete girders	混凝土樑
 Thin slab with railings	設欄杆的薄橋板
 Steel girders	鋼樑
+The track crosses the road at too flat an angle for a level crossing	路軌與道路相交的角度太斜，無法設平交道
+The track ends on the road: it has to run on past it on both sides	路軌在道路上終止：必須向兩側延伸
+Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	太接近道路盡頭或路口：路軌兩側需要有幾米道路
+The road changes its type on the track: lay the crossing where it is all one type	道路在路軌上改變類型：請在同一類型的位置設平交道
+The road is on a bridge or in a cutting there	該處道路在橋上或路塹中
+The road or the track bends too tightly there	該處道路或路軌彎度太急
+The crossing would reach off the map's tiles	平交道會超出地圖的圖塊
+Level crossing	鐵路平交道
+Point at a place where a road and a track cross on the ground	請指向道路與路軌在地面相交的位置
+Level crossings laid:	已設平交道：
+no room for:	位置不足：
+The road or the track could not be cut at the crossing	無法在平交道切開道路或路軌
+Half barriers	半幅欄杆
+Full barriers	全幅欄杆
+Lights and bell only	只有燈號和鐘聲
+Warning cross only	只有警告標誌
+Tick it, then press where a road and a track cross. The road comes up to the rails, panels are laid between them, and the lights and barriers work by themselves when a train comes. Press on one again to make it as set here; Del takes a selected one away	勾選後點擊道路與路軌相交之處。道路會升至路軌高度，軌間鋪上鋪板，列車駛近時燈號和欄杆會自動運作。再點擊已有的平交道可按此處設定重做；Del 移除所選的
+Train announced from	列車提前偵測
+How far before the crossing a train makes it close. A train at 90 km/h needs about 400 m; a slow one is waited for longer	列車在平交道前多遠令其關閉。時速 90 公里約需 400 米；慢車要等更久
+Lights before the barrier	欄杆放下前的燈號
+Bell	鐘聲
+Bring the road to the rails	使道路與路軌齊平
+The road rises or sinks to the top of the rails over some metres before and after them	道路在路軌前後幾米內升降至軌面
+Lay them all over the map	在整張地圖設置
+A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away	在所有道路與路軌於地面相交之處設置這種平交道。復原一次即全部移除
 Concrete box	混凝土箱樑
 Steel lattice	鋼桁架
 Brick	磚

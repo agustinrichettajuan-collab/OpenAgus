@@ -4472,6 +4472,10 @@ Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
+Install it by itself	自動安裝
+Restart now	立即重新啟動
+It is there the next time you open the program.	下次開啟程式時就會使用。
+The download was cut short.	下載中途中斷。
 Concrete girders	混凝土樑
 Thin slab with railings	設欄杆的薄橋板
 Steel girders	鋼樑

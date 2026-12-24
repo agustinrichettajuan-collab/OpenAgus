@@ -457,7 +457,7 @@ impl App {
             }
             sync_answer = crate::ui_sync::window(&ctx, &self.sync);
             let unsaved = self.ed.doc.as_ref().map(|d| d.is_dirty()).unwrap_or(false) || self.crossing.unsaved();
-            restart_now = self.updater.frame(&ctx, &mut self.prefs, unsaved) && self.recover.is_none();
+            restart_now = self.updater.frame(&ctx, &mut self.prefs, unsaved, self.ed.doc.is_some()) && self.recover.is_none();
         });
         match view {
             Some((rect, hovered)) => {

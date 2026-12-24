@@ -4,6 +4,13 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.5.9 - 2026-12-23
+
+### Fixed
+- Updates: looked for at start and every half hour, tried again after a failure, by the releases' page when GitHub's API refuses, and with the system's certificates where an antivirus puts its own; slow downloads are no longer cut off after five minutes.
+### Changed
+- New versions are installed by themselves by default. With a map open the program is not restarted: the new one is there the next time, or with Restart now.
+
 ## 0.5.8 - 2026-12-23
 
 ### Added

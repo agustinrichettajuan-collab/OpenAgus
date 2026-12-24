@@ -113,8 +113,8 @@ pub struct Prefs {
     /// Keyboard commands moved to another key (command id → key as text; empty: no key).
     #[serde(default)]
     pub keys: std::collections::BTreeMap<String, String>,
-    /// New versions from GitHub: "ask" (offered; the default), "auto" (installed and the
-    /// program restarted by itself) or "off" (not looked for).
+    /// New versions from GitHub: "ask" (offered), "off" (not looked for), else installed by
+    /// itself.
     #[serde(default)]
     pub update_mode: String,
     /// The user agreed that test drives in OMSI 2 itself copy the map into its folder.

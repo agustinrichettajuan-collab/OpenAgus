@@ -1,12 +1,16 @@
-//! Updates from GitHub: the newest release is looked for at start; depending on the setting
-//! it is offered (install, not now, or never again), or installed and the program restarted
-//! by itself. The packages are the ones the release workflow publishes; the download is
+//! Updates from GitHub: the newest release is looked for at start and every half hour while the
+//! program is open; depending on the setting it is installed by itself (the program restarted
+//! at once while no map is open, else the next time it is started or when asked to), or offered
+//! (install, not now, or never again). GitHub's API answers an address only so often, and one
+//! address is shared by many at some providers: refused there, the releases' web page is asked. The packages are the ones the release workflow publishes; the download is
 //! checked against the release's SHA256SUMS before the program's file is replaced.
 
 use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU8, Ordering};
 use std::sync::mpsc::{channel, Receiver};
-use std::time::Duration;
+use std::sync::Arc;
+use std::time::{Duration, Instant};
 
 use egui::RichText;
 use sha2::{Digest, Sha256};
@@ -18,13 +22,18 @@ use crate::theme::pal;
 
 const LATEST: &str = "https://api.github.com/repos/agustinrichettajuan-collab/OpenAgus/releases/latest";
 const PAGE: &str = "https://github.com/agustinrichettajuan-collab/OpenAgus/releases/latest";
+const FILES: &str = "https://github.com/agustinrichettajuan-collab/OpenAgus/releases/download";
+const NOTES: &str = "https://raw.githubusercontent.com/agustinrichettajuan-collab/OpenAgus";
+/// How long after a look the next one is, and after one that failed.
+const AGAIN: Duration = Duration::from_secs(30 * 60);
+const AGAIN_FAILED: Duration = Duration::from_secs(5 * 60);
 
 /// What to do about new versions (`Prefs::update_mode`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mode {
-    /// Offer each new version (the default).
+    /// Offer each new version.
     Ask,
-    /// Install it and restart, without asking.
+    /// Install it without asking (the default).
     Auto,
     /// Never look.
     Off,
@@ -33,9 +42,9 @@ pub enum Mode {
 impl Mode {
     pub fn from_code(s: &str) -> Mode {
         match s {
-            "auto" => Mode::Auto,
+            "ask" => Mode::Ask,
             "off" => Mode::Off,
-            _ => Mode::Ask,
+            _ => Mode::Auto,
         }
     }
     pub fn code(self) -> &'static str {
@@ -60,7 +69,8 @@ enum State {
     Idle,
     Checking(Receiver<Result<Option<Release>, String>>),
     Available(Release),
-    Installing(Release, Receiver<Result<(), String>>),
+    /// (how many hundredths of it have come)
+    Installing(Release, Receiver<Result<(), String>>, Arc<AtomicU8>),
     /// Installed; the restart waits for the map to be saved.
     Installed(String),
     UpToDate,
@@ -69,9 +79,15 @@ enum State {
 
 pub struct Updater {
     state: State,
-    started: Option<std::time::Instant>,
-    /// The offer was answered "not now" (until the next start).
-    declined: bool,
+    /// When to look next.
+    next: Option<Instant>,
+    /// The version whose offer was answered "not now" (until the next start).
+    declined: Option<String>,
+    /// The person asked for it to be installed, or to restart: the program restarts as soon as
+    /// nothing is unsaved.
+    asked: bool,
+    /// The note that it is installed was put away.
+    hushed: bool,
     /// The Updates window (settings and "check now").
     pub window: bool,
     manual: bool,
@@ -79,7 +95,7 @@ pub struct Updater {
 
 impl Updater {
     pub fn new() -> Updater {
-        Updater { state: State::Idle, started: Some(std::time::Instant::now()), declined: false, window: false, manual: false }
+        Updater { state: State::Idle, next: Some(Instant::now() + Duration::from_secs(4)), declined: None, asked: false, hushed: false, window: false, manual: false }
     }
 
     /// Whether this run looks for updates by itself: not a development build, not a
@@ -99,27 +115,34 @@ impl Updater {
     fn install(&mut self, r: Release) {
         let (tx, rx) = channel();
         let job = r.clone();
+        let come = Arc::new(AtomicU8::new(0));
+        let count = come.clone();
         std::thread::spawn(move || {
-            let _ = tx.send(download_and_replace(&job));
+            let _ = tx.send(download_and_replace(&job, &count));
         });
         // (a failure of an install is shown, whatever started it)
         self.manual = true;
-        self.state = State::Installing(r, rx);
+        self.state = State::Installing(r, rx, come);
     }
 
-    /// One frame: the look at start, the offer or the window. True when the program should
-    /// be restarted now (the new one is in place and nothing is unsaved).
-    pub fn frame(&mut self, ctx: &egui::Context, prefs: &mut Prefs, unsaved: bool) -> bool {
+    /// One frame: the looks, the offer or the window. `working`: a map is open. True when the
+    /// program should be restarted now (the new one is in place, nothing is unsaved, and nobody
+    /// is interrupted by it).
+    pub fn frame(&mut self, ctx: &egui::Context, prefs: &mut Prefs, unsaved: bool, working: bool) -> bool {
         let mode = Mode::from_code(&prefs.update_mode);
-        if let Some(t) = self.started {
-            if t.elapsed() > Duration::from_secs(4) {
-                self.started = None;
-                if mode != Mode::Off && Self::automatic() {
-                    self.check();
-                }
-            } else {
-                ctx.request_repaint_after(Duration::from_secs(1));
+        if self.next.is_some_and(|t| Instant::now() >= t) {
+            self.next = Some(Instant::now() + AGAIN);
+            // (an offer still open, or one on its way, is left)
+            let free = match &self.state {
+                State::Idle | State::UpToDate | State::Failed(_) => !self.window && !self.manual,
+                State::Available(r) => self.declined.as_ref() == Some(&r.version),
+                _ => false,
+            };
+            if mode != Mode::Off && Self::automatic() && free {
+                self.check();
             }
+        } else {
+            ctx.request_repaint_after(Duration::from_secs(1));
         }
         let mut next = None;
         match &mut self.state {
@@ -129,17 +152,24 @@ impl Updater {
                     next = Some(match r {
                         Ok(Some(rel)) => State::Available(rel),
                         Ok(None) => State::UpToDate,
-                        // (a failed look at start is not worth a message)
-                        Err(e) => State::Failed(e),
+                        // (a failed look by itself is not worth a message: tried again soon)
+                        Err(e) => {
+                            log::warn!("looking for a new version: {e}");
+                            self.next = Some(Instant::now() + AGAIN_FAILED);
+                            State::Failed(e)
+                        }
                     });
                 }
             }
-            State::Installing(rel, rx) => {
+            State::Installing(rel, rx, _) => {
                 ctx.request_repaint_after(Duration::from_millis(300));
                 if let Ok(r) = rx.try_recv() {
                     next = Some(match r {
                         Ok(()) => State::Installed(rel.version.clone()),
-                        Err(e) => State::Failed(e),
+                        Err(e) => {
+                            log::warn!("installing {}: {e}", rel.version);
+                            State::Failed(e)
+                        }
                     });
                 }
             }
@@ -156,7 +186,7 @@ impl Updater {
             }
         }
         if let State::Installed(_) = self.state {
-            if !unsaved {
+            if !unsaved && (self.asked || !working) {
                 return true;
             }
         }
@@ -165,7 +195,12 @@ impl Updater {
     }
 
     fn ui(&mut self, ctx: &egui::Context, prefs: &mut Prefs, mode: Mode, unsaved: bool) {
-        let offer = matches!(self.state, State::Available(_)) && mode == Mode::Ask && !self.declined;
+        let offer = matches!(&self.state, State::Available(r) if self.declined.as_ref() != Some(&r.version)) && mode == Mode::Ask;
+        // (by itself: a small note in the corner, nobody's work covered up)
+        if !self.window && !self.asked && matches!(self.state, State::Installing(..) | State::Installed(_)) {
+            self.note(ctx);
+            return;
+        }
         let busy = matches!(self.state, State::Installing(..)) || matches!(self.state, State::Installed(_));
         let failed_shown = matches!(self.state, State::Failed(_)) && self.manual && !self.window;
         if !(offer || self.window || busy || failed_shown) {
@@ -176,6 +211,7 @@ impl Updater {
         let mut set_mode = mode;
         let mut check = false;
         let mut open = true;
+        let mut restart = false;
         egui::Window::new(icons::labelled(Icon::Update, tr("Updates", "Обновления"))).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {
             ui.set_max_width(420.0);
             ui.label(format!("{} {}", tr("This version:", "Эта версия:"), env!("CARGO_PKG_VERSION")));
@@ -197,15 +233,18 @@ impl Updater {
                         ui.hyperlink_to(tr("What changed", "Что нового"), PAGE);
                     });
                 }
-                State::Installing(r, _) => {
+                State::Installing(r, _, come) => {
                     ui.horizontal(|ui| {
                         ui.spinner();
-                        ui.label(format!("{} {}…", tr("Downloading and installing", "Скачивание и установка"), r.version));
+                        ui.label(format!("{} {}… {} %", tr("Downloading and installing", "Скачивание и установка"), r.version, come.load(Ordering::Relaxed)));
                     });
                 }
                 State::Installed(v) => {
                     ui.label(format!("{} {v}", tr("Installed version", "Установлена версия")));
-                    if unsaved {
+                    if !self.asked && ui.button(icons::labelled(Icon::Update, tr("Restart now", "Перезапустить сейчас"))).clicked() {
+                        restart = true;
+                    }
+                    if unsaved && (self.asked || restart) {
                         ui.label(RichText::new(tr("openMapper restarts when you save the map.", "openMapper перезапустится, когда вы сохраните карту.")).color(pal().text_dim));
                     }
                 }
@@ -228,7 +267,7 @@ impl Updater {
                 ui.separator();
                 ui.label(tr("When there is a new version:", "Когда есть новая версия:"));
                 ui.radio_value(&mut set_mode, Mode::Ask, tr("Offer it to me", "Предлагать установить"));
-                ui.radio_value(&mut set_mode, Mode::Auto, tr("Install it and restart by itself", "Ставить и перезапускаться самому"));
+                ui.radio_value(&mut set_mode, Mode::Auto, tr("Install it by itself", "Ставить самому"));
                 ui.radio_value(&mut set_mode, Mode::Off, tr("Never look for updates", "Не проверять обновления"));
                 if ui.add_enabled(!matches!(self.state, State::Checking(_) | State::Installing(..) | State::Installed(_)), egui::Button::new(icons::labelled(Icon::Refresh, tr("Check now", "Проверить сейчас")))).clicked() {
                     check = true;
@@ -249,11 +288,15 @@ impl Updater {
             self.check();
         }
         if let Some(r) = install {
+            self.asked = true;
             self.install(r);
         }
+        if restart {
+            self.asked = true;
+        }
         if !open || close {
-            if offer {
-                self.declined = true;
+            if let (true, State::Available(r)) = (offer, &self.state) {
+                self.declined = Some(r.version.clone());
             }
             self.window = false;
             if matches!(self.state, State::Failed(_) | State::UpToDate) {
@@ -261,16 +304,58 @@ impl Updater {
             }
             self.manual = false;
         }
-        if set_mode == Mode::Off && offer {
-            self.declined = true;
+    }
+
+    /// An update made by itself: how far it is, then that it is there.
+    fn note(&mut self, ctx: &egui::Context) {
+        if self.hushed {
+            return;
         }
+        let (mut restart, mut hush) = (false, false);
+        egui::Window::new("update note").title_bar(false).resizable(false).anchor(egui::Align2::RIGHT_BOTTOM, egui::vec2(-14.0, -44.0)).show(ctx, |ui| match &self.state {
+            State::Installing(r, _, come) => {
+                ui.horizontal(|ui| {
+                    ui.spinner();
+                    ui.label(format!("{} {}… {} %", tr("Downloading and installing", "Скачивание и установка"), r.version, come.load(Ordering::Relaxed)));
+                });
+            }
+            State::Installed(v) => {
+                ui.label(format!("{} {v}", tr("Installed version", "Установлена версия")));
+                ui.label(RichText::new(tr("It is there the next time you open the program.", "Она откроется при следующем запуске программы.")).small().color(pal().text_dim));
+                ui.horizontal(|ui| {
+                    restart = ui.button(icons::labelled(Icon::Update, tr("Restart now", "Перезапустить сейчас"))).clicked();
+                    hush = ui.button(tr("Not now", "Не сейчас")).clicked();
+                });
+            }
+            _ => {}
+        });
+        self.asked |= restart;
+        self.hushed |= hush;
     }
 }
 
 // ---------------------------------------------------------------------------- the network
 
-fn agent() -> ureq::Agent {
-    ureq::Agent::config_builder().user_agent(crate::geo::fetch::USER_AGENT).timeout_global(Some(Duration::from_secs(300))).build().into()
+/// GitHub, by the certificates the program has with it, or by the system's own (`system`): an
+/// antivirus that looks into every connection puts a certificate of its own there, which only the
+/// system knows.
+fn agent(system: bool) -> ureq::Agent {
+    use ureq::tls::{RootCerts, TlsConfig};
+    let roots = if system { RootCerts::PlatformVerifier } else { RootCerts::WebPki };
+    ureq::Agent::config_builder().tls_config(TlsConfig::builder().root_certs(roots).build()).user_agent(crate::geo::fetch::USER_AGENT).timeout_connect(Some(Duration::from_secs(20))).timeout_recv_response(Some(Duration::from_secs(40))).timeout_global(Some(Duration::from_secs(40 * 60))).build().into()
+}
+
+/// The answer at an address, asked again by the system's certificates where the connection is
+/// not trusted by the program's.
+fn get(url: &str) -> Result<ureq::http::Response<ureq::Body>, String> {
+    let ask = |system: bool| agent(system).get(url).header("Accept", if url == LATEST { "application/vnd.github+json" } else { "*/*" }).call();
+    match ask(false) {
+        Err(e) if e.to_string().contains("certificate") => {
+            log::warn!("{url}: {e}; by the system's certificates");
+            ask(true).map_err(net)
+        }
+        r => r.map_err(net),
+    }
 }
 
 /// The platform's name in the package files.
@@ -326,18 +411,73 @@ pub fn pick(body: &str, current: &str, os: &str, arch: &str, ext: &str) -> Resul
 
 fn latest() -> Result<Option<Release>, String> {
     let (os, arch, ext) = platform().ok_or_else(|| tr("No automatic updates for this system.", "Для этой системы нет автообновления.").to_string())?;
-    let mut r = agent().get(LATEST).header("Accept", "application/vnd.github+json").call().map_err(net)?;
-    let body = r.body_mut().read_to_string().map_err(net)?;
-    pick(&body, env!("CARGO_PKG_VERSION"), os, arch, ext)
+    let current = env!("CARGO_PKG_VERSION");
+    let api = get(LATEST).and_then(|mut r| r.body_mut().read_to_string().map_err(net)).and_then(|b| pick(&b, current, os, arch, ext));
+    match api {
+        Ok(r) => Ok(r),
+        // (refused for asking too often, or the answer is not one: by way of the page)
+        Err(e) => {
+            log::warn!("GitHub's API: {e}; asking the releases' page");
+            by_page(current, os, arch, ext).map_err(|_| e)
+        }
+    }
+}
+
+/// The newest release as the releases' web page leads to it.
+fn by_page(current: &str, os: &str, arch: &str, ext: &str) -> Result<Option<Release>, String> {
+    use ureq::ResponseExt;
+    let r = get(PAGE)?;
+    let to = r.get_uri().path().to_string();
+    let Some(mut rel) = by_tag(to.rsplit('/').next().unwrap_or(""), current, os, arch, ext)? else { return Ok(None) };
+    rel.notes = fetch(&format!("{NOTES}/v{}/NOVEDADES.md", rel.version), 4 << 20, None).ok().and_then(|b| notes_of(&String::from_utf8_lossy(&b), &rel.version)).unwrap_or_default();
+    Ok(Some(rel))
+}
+
+/// The release of a tag, its files where the release workflow puts them.
+fn by_tag(tag: &str, current: &str, os: &str, arch: &str, ext: &str) -> Result<Option<Release>, String> {
+    if parse_version(tag).is_none() {
+        return Err(format!("no release: {tag}"));
+    }
+    if !newer(tag, current) {
+        return Ok(None);
+    }
+    let version = tag.trim_start_matches('v').to_string();
+    let asset = format!("openMapper-{version}-{os}-{arch}.{ext}");
+    Ok(Some(Release { url: format!("{FILES}/v{version}/{asset}"), sums_url: Some(format!("{FILES}/v{version}/SHA256SUMS")), asset, version, notes: String::new() }))
+}
+
+/// A version's section of the notes.
+fn notes_of(text: &str, version: &str) -> Option<String> {
+    let mut lines = text.lines().skip_while(|l| !l.starts_with(&format!("## {version} ")));
+    lines.next()?;
+    Some(lines.take_while(|l| !l.starts_with("## ")).collect::<Vec<_>>().join("\n").trim().to_string())
 }
 
 fn net(e: ureq::Error) -> String {
     format!("{} ({e})", tr("No connection to GitHub: are you online?", "Нет связи с GitHub: есть ли интернет?"))
 }
 
-fn fetch(url: &str, limit: u64) -> Result<Vec<u8>, String> {
-    let mut r = agent().get(url).call().map_err(net)?;
-    r.body_mut().with_config().limit(limit).read_to_vec().map_err(net)
+/// A file, `come` told how many hundredths of it are here.
+fn fetch(url: &str, limit: u64, come: Option<&AtomicU8>) -> Result<Vec<u8>, String> {
+    let mut r = get(url)?;
+    let whole = r.body().content_length();
+    let mut reader = r.body_mut().with_config().limit(limit).reader();
+    let mut out = Vec::new();
+    let mut part = vec![0u8; 1 << 16];
+    loop {
+        let n = reader.read(&mut part).map_err(|e| format!("{} ({e})", tr("No connection to GitHub: are you online?", "Нет связи с GitHub: есть ли интернет?")))?;
+        if n == 0 {
+            break;
+        }
+        out.extend_from_slice(&part[..n]);
+        if let (Some(c), Some(w)) = (come, whole.filter(|w| *w > 0)) {
+            c.store((out.len() as u64 * 100 / w).min(100) as u8, Ordering::Relaxed);
+        }
+    }
+    if whole.is_some_and(|w| w != out.len() as u64) {
+        return Err(tr("The download was cut short.", "Скачивание прервалось.").to_string());
+    }
+    Ok(out)
 }
 
 /// The hash a SHA256SUMS file gives for a file name.
@@ -348,11 +488,15 @@ pub fn hash_in(sums: &str, name: &str) -> Option<String> {
     })
 }
 
-fn download_and_replace(r: &Release) -> Result<(), String> {
-    let bytes = fetch(&r.url, 400 << 20)?;
+fn download_and_replace(r: &Release, come: &AtomicU8) -> Result<(), String> {
+    // (a line that drops is tried once more)
+    let bytes = fetch(&r.url, 400 << 20, Some(come)).or_else(|e| {
+        log::warn!("downloading {}: {e}; once more", r.version);
+        fetch(&r.url, 400 << 20, Some(come))
+    })?;
     // the package must be the one the release lists: no sums, no update
     let sums_url = r.sums_url.as_ref().ok_or_else(|| tr("The release has no SHA256SUMS: not installed.", "В релизе нет SHA256SUMS: не устанавливаю.").to_string())?;
-    let sums = String::from_utf8_lossy(&fetch(sums_url, 1 << 20)?).to_string();
+    let sums = String::from_utf8_lossy(&fetch(sums_url, 1 << 20, None)?).to_string();
     let want = hash_in(&sums, &r.asset).ok_or_else(|| tr("The package is not in SHA256SUMS: not installed.", "Пакета нет в SHA256SUMS: не устанавливаю.").to_string())?;
     let got: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     if got != want {
@@ -493,6 +637,57 @@ mod tests {
         assert_eq!(r.sums_url.as_deref(), Some("https://x/sums"));
         assert!(pick(body, "0.1.1", "windows", "x64", "zip").unwrap().is_none());
         assert!(pick(body, "0.1.0", "linux", "x64", "tar.gz").is_err());
+    }
+
+    #[test]
+    fn a_release_by_its_page() {
+        let r = by_tag("v0.5.9", "0.5.8", "windows", "x64", "zip").unwrap().unwrap();
+        assert_eq!(r.url, "https://github.com/agustinrichettajuan-collab/OpenAgus/releases/download/v0.5.9/openMapper-0.5.9-windows-x64.zip");
+        assert!(r.sums_url.unwrap().ends_with("/v0.5.9/SHA256SUMS"));
+        assert!(by_tag("v0.5.8", "0.5.8", "windows", "x64", "zip").unwrap().is_none());
+        assert!(by_tag("latest", "0.5.8", "windows", "x64", "zip").is_err(), "no release there");
+        let text = "# Notes\n\n## 0.5.9 - 2026-12-24\n\n### New\n- One\n\n## 0.5.8 - 2026-12-23\n- Two\n";
+        assert_eq!(notes_of(text, "0.5.9").unwrap(), "### New\n- One");
+        assert_eq!(notes_of(text, "0.5.8").unwrap(), "- Two");
+        assert!(notes_of(text, "0.5.7").is_none());
+    }
+
+    /// Installed by itself, the program restarts at once with no map open; with one, only when
+    /// asked, and never over unsaved work.
+    #[test]
+    fn it_restarts_when_nobody_is_working() {
+        let ctx = egui::Context::default();
+        ctx.set_fonts(crate::icons::fonts());
+        let mut prefs = Prefs::default();
+        assert_eq!(Mode::from_code(&prefs.update_mode), Mode::Auto);
+        let mut run = |u: &mut Updater, unsaved: bool, working: bool| { let mut out = false; let _ = ctx.run_ui(Default::default(), |ui| out = u.frame(&ui.ctx().clone(), &mut prefs, unsaved, working)); out };
+        let mut u = Updater::new();
+        u.state = State::Installed("9.9.9".into());
+        assert!(run(&mut u, false, false));
+        assert!(!run(&mut u, false, true) && !run(&mut u, true, true));
+        u.asked = true;
+        assert!(!run(&mut u, true, true), "not over unsaved work");
+        assert!(run(&mut u, false, true));
+    }
+
+    /// `OPENMAPPER_NET=1`: the real releases, found both ways, and the newest downloaded whole.
+    #[test]
+    fn the_real_releases() {
+        if std::env::var_os("OPENMAPPER_NET").is_none() {
+            return;
+        }
+        let a = get(LATEST).and_then(|mut r| r.body_mut().read_to_string().map_err(net)).and_then(|b| pick(&b, "0.4.0", "windows", "x64", "zip")).unwrap().unwrap();
+        let b = by_page("0.4.0", "windows", "x64", "zip").unwrap().unwrap();
+        println!("SHOW {} {} {} notes {} / {}", a.version, b.version, b.url, a.notes.len(), b.notes.len());
+        assert_eq!((&a.version, &a.url, &a.sums_url), (&b.version, &b.url, &b.sums_url));
+        let come = AtomicU8::new(0);
+        let zip = fetch(&b.url, 400 << 20, Some(&come)).unwrap();
+        let sums = String::from_utf8(fetch(b.sums_url.as_ref().unwrap(), 1 << 20, None).unwrap()).unwrap();
+        let got: String = Sha256::digest(&zip).iter().map(|b| format!("{b:02x}")).collect();
+        assert_eq!(hash_in(&sums, &b.asset).unwrap(), got);
+        assert_eq!(come.load(Ordering::Relaxed), 100);
+        let mut z = zip::ZipArchive::new(std::io::Cursor::new(&zip)).unwrap();
+        assert!((0..z.len()).any(|i| z.by_index(i).unwrap().name().unwrap().replace('\\', "/").ends_with("/openmapper.exe")));
     }
 
     #[test]

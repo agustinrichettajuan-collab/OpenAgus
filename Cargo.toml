@@ -1,6 +1,6 @@
 [package]
 name = "openmapper"
-version = "0.5.8"
+version = "0.5.9"
 edition = "2024"
 rust-version = "1.93"
 license = "AGPL-3.0-only"
@@ -77,7 +77,7 @@ data-url = "0.3"
 # the OpenStreetMap map drawn as a picture (src/osm_map.rs): shapes and the street names
 tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
 ab_glyph = "0.2"
-ureq = { version = "3.4", default-features = false, features = ["rustls"] }
+ureq = { version = "3.4", default-features = false, features = ["rustls", "platform-verifier"] }
 # the Lua syntax check of the map scripts (src/scripting.rs), Lua 5.4 as openOMSI runs
 full_moon = { version = "3.0.0", default-features = false, features = ["lua54"] }
 # the map's scripts run in the editor to test and debug them: Lua 5.4 as openOMSI runs it

@@ -4477,6 +4477,10 @@ Make a junction here	Fes un creuament aquí
 Make the junctions round here again	Refés els creuaments d'aquesta zona
 openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Els creuaments d'openMapper a menys de 60 m del clic es refan tots alhora; els que són massa a prop es converteixen en un de sol. Es perden els semàfors i altres ajustos dels anteriors
 Junctions made again	Creuaments refets
+Install it by itself	Instal·la-la sola
+Restart now	Reinicia ara
+It is there the next time you open the program.	S'utilitza la propera vegada que obris el programa.
+The download was cut short.	La baixada s'ha tallat.
 Concrete girders	Bigues de formigó
 Thin slab with railings	Llosa prima amb baranes
 Steel girders	Bigues d'acer

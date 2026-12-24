@@ -3,6 +3,21 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.5.9 - 2026-12-23
+
+### Arreglado
+- **Las actualizaciones ahora se instalan solas.** Antes el programa buscaba una sola vez, al abrirlo, y si fallaba no avisaba nada.
+  - Busca al abrir y cada media hora mientras esté abierto. Si falla, vuelve a probar a los 5 minutos.
+  - Baja la versión nueva mientras trabajás y te muestra el porcentaje abajo a la derecha. No te corta lo que estás haciendo: se usa la próxima vez que abras el programa, o al tocar "Reiniciar ahora".
+  - Si GitHub no contesta por demasiadas consultas, la busca por otro camino.
+  - Funciona aunque el antivirus revise las conexiones.
+  - Las descargas lentas ya no se cortan a los 5 minutos.
+- En Ayuda, "Actualizaciones…", podés elegir que se instale sola, que te la ofrezca o que no busque nunca.
+
+### A tener en cuenta
+- Esta versión hay que bajarla a mano una vez. Desde acá se actualiza sola.
+- Si alguna vez tocaste "No ofrecer más actualizaciones", eso queda guardado: cambialo en esa ventana.
+
 ## 0.5.8 - 2026-12-23
 
 ### Nuevo

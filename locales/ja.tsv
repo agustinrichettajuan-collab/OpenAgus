@@ -4491,6 +4491,30 @@ The download was cut short.	ダウンロードが途中で切れました。
 Concrete girders	コンクリート桁
 Thin slab with railings	手すり付きの薄い床版
 Steel girders	鋼桁
+Point at a road, on the side the stop is to be	停留所を置く側の道路を指してください
+The road is too short here for a stop of that length	ここの道路はその長さの停留所には短すぎます
+Bus stop laid	停留所を設置しました
+The stop needs a content folder to be written into	停留所を書き込むコンテンツフォルダーが必要です
+The stop would stand off the map's tiles	停留所が地図のタイルの外に出ます
+Pole with a sign	標識付きポール
+Shelter	上屋付き停留所
+Bus corridor platform	バス専用路のホーム
+Blue	青
+White	白
+Only the lines	この路線のみ
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	路線番号をコンマで区切ります (236, 242): OpenStreetMap にあるその路線の経路と停車する停留所だけにします
+from the catalogue	カタログから
+pole or shelter, as OpenStreetMap says	ポールまたは上屋 (OpenStreetMap に従う)
+Only the stops	停留所のみ
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	地図にある道路の脇に停留所を置き、ほかは何も作りません。すでに停留所がある所には置きません
+Bus stop beside the road	道路脇の停留所
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	オンにして、停留所を置く側の道路を押します。ポール、上屋、バス専用路の高いホームが、名前と待つ人付きで丸ごと置かれます
+Room for buses	バスの台数
+A stop of its own for each bus (A, B, C)	バスごとに別の停留所 (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	各乗り場が文字付きの時刻表の停留所になり、路線ごとに乗り場を分けられます
+In a bay, so that others pass	ほかの車が通れるようバスベイに
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	停留所の長さのバスベイを歩道に切り込みます。オフ: バスは車線上に停まります
+One on each side	両側に一つずつ
 The track crosses the road at too flat an angle for a level crossing	線路と道路の交わる角度が浅すぎて踏切を作れません
 The track ends on the road: it has to run on past it on both sides	線路が道路上で終わっています：両側へ続いている必要があります
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	道路の端か交差点に近すぎます：踏切には線路の両側に数メートルの道路が必要です

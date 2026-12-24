@@ -111,6 +111,8 @@ pub fn query(bbox: [f64; 4]) -> String {
 pub struct Stop {
     pub at: (f64, f64),
     pub name: String,
+    /// It is said to have a shelter.
+    pub shelter: bool,
 }
 
 /// The bus stops of an Overpass answer.
@@ -123,7 +125,8 @@ pub fn parse_stops(body: &str) -> Result<Vec<Stop>, String> {
         .filter(|e| e.get("type").and_then(|t| t.as_str()) == Some("node"))
         .filter_map(|e| {
             let name = e.get("tags").and_then(|t| t.get("name")).and_then(|n| n.as_str()).unwrap_or("").to_string();
-            Some(Stop { at: (e.get("lat")?.as_f64()?, e.get("lon")?.as_f64()?), name })
+            let shelter = e.get("tags").and_then(|t| t.get("shelter")).and_then(|n| n.as_str()) == Some("yes");
+            Some(Stop { at: (e.get("lat")?.as_f64()?, e.get("lon")?.as_f64()?), name, shelter })
         })
         .collect())
 }

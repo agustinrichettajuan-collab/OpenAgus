@@ -40,6 +40,11 @@ pub struct OsmUi {
     /// Stops put down too, with this stop object.
     with_stops: bool,
     stop_type: Option<String>,
+    /// openMapper's own stops (a kind, or as OpenStreetMap says), in place of an object's.
+    own_stops: bool,
+    own_kind: Option<crate::stop_model::Kind>,
+    /// Only the stops and routes of these lines (numbers; empty: all).
+    only_lines: String,
     /// The roads made of them for the map as it is (its tiles' count when made).
     roads: Option<(usize, Vec<osm::Road>)>,
     status: Option<(String, bool)>,
@@ -58,7 +63,7 @@ pub struct OsmUi {
 /// The downloaded things within the map, in world coordinates.
 #[derive(Default)]
 struct Derived {
-    stops: Vec<(DVec2, String)>,
+    stops: Vec<(DVec2, String, bool)>,
     lines: Vec<(String, String, Vec<DVec2>)>,
     trees: Vec<DVec2>,
     rows: Vec<Vec<DVec2>>,
@@ -73,13 +78,31 @@ struct Derived {
     water_in: usize,
 }
 
+type Route = (String, String, Vec<DVec2>);
+
+/// The stops and routes of the lines asked for (`236, 242`; nothing asked: all): the routes
+/// with such a number (a branch of it too: `236 R1`), and the stops within 25 m of theirs.
+fn of_lines(only: &str, stops: &[(DVec2, String, bool)], lines: &[Route]) -> (Vec<(DVec2, String, bool)>, Vec<Route>) {
+    let first = |t: &str| t.trim().split(|c: char| !c.is_alphanumeric()).find(|w| !w.is_empty()).unwrap_or("").to_lowercase();
+    let want: Vec<String> = only.split([',', ';']).map(first).filter(|w| !w.is_empty()).collect();
+    if want.is_empty() {
+        return (stops.to_vec(), lines.to_vec());
+    }
+    let digits = |t: &str| t.trim_end_matches(|c: char| c.is_alphabetic()).to_string();
+    let lines: Vec<Route> = lines.iter().filter(|l| { let n = first(&l.0); want.iter().any(|w| *w == n || (!digits(&n).is_empty() && *w == digits(&n))) }).cloned().collect();
+    let stops = stops.iter().filter(|s| lines.iter().any(|l| l.2.iter().any(|p| (*p - s.0).length() < 25.0))).cloned().collect();
+    (stops, lines)
+}
+
 /// Roads with their types, then stops (where, name) with their object.
 pub struct Build {
     pub roads: Vec<osm::Road>,
     pub types: Vec<(Class, String)>,
     pub oneway_type: Option<String>,
-    pub stops: Vec<(DVec2, String)>,
+    pub stops: Vec<(DVec2, String, bool)>,
     pub stop_type: Option<String>,
+    /// Stops of openMapper's own instead: of one kind, or as OpenStreetMap says.
+    pub own_stops: Option<Option<crate::stop_model::Kind>>,
     /// Bus routes: number, name, their stops in order.
     pub lines: Vec<(String, String, Vec<DVec2>)>,
     /// Where trees go, and the plants they are.
@@ -113,6 +136,9 @@ impl Default for OsmUi {
             with_lines: true,
             with_stops: true,
             stop_type: None,
+            own_stops: true,
+            own_kind: None,
+            only_lines: String::new(),
             roads: None,
             status: None,
             types: HashMap::new(),
@@ -299,20 +325,43 @@ impl OsmUi {
                 });
             }
             // the stops, with the stop object chosen in the catalogue
-            let stops_in = &derived.stops;
+            ui.horizontal(|ui| {
+                ui.label(tr("Only the lines", "Только линии"));
+                ui.add(egui::TextEdit::singleline(&mut self.only_lines).desired_width(120.0).hint_text(tr("all", "все"))).on_hover_text(tr("Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them", "Номера линий через запятую (236, 242): только их маршруты и только остановки, на которых они останавливаются, как в OpenStreetMap"));
+            });
+            let (stops_in, lines_in) = &of_lines(&self.only_lines, &derived.stops, &derived.lines);
             ui.horizontal(|ui| {
                 crate::ui::check(ui, &mut self.with_stops, tr("Bus stops", "Остановки"));
                 ui.label(RichText::new(format!("{}", stops_in.len())).small().color(pal().text_dim));
-                let name = self.stop_type.as_ref().map(|t| lib.find(t).map(|a| a.name.clone()).unwrap_or_else(|| t.clone())).unwrap_or_else(|| tr("no stop object", "объект не выбран").into());
-                ui.label(RichText::new(name).color(if self.stop_type.is_some() { pal().text_strong } else { pal().text_dim }));
-                let pick = ed.object_type.clone().filter(|t| lib.find(t).map(|a| a.is_bus_stop).unwrap_or(false));
-                let r = ui.add_enabled(pick.is_some(), egui::Button::new(icons::labelled(Icon::Dropper, tr("Use the chosen", "Взять выбранный"))).small());
-                if r.on_hover_text(tr("The stop chosen in Game logic > Bus stops", "Остановка, выбранная в «Игровая логика > Остановки»")).clicked() {
-                    self.stop_type = pick;
+                let shown = match (self.own_stops, self.own_kind) {
+                    (false, _) => tr("from the catalogue", "из каталога"),
+                    (_, None) => tr("pole or shelter, as OpenStreetMap says", "столб или павильон, как в OpenStreetMap"),
+                    (_, Some(k)) => k.name(),
+                };
+                egui::ComboBox::from_id_salt("osm stops").selected_text(shown).show_ui(ui, |ui| {
+                    if ui.selectable_label(self.own_stops && self.own_kind.is_none(), tr("pole or shelter, as OpenStreetMap says", "столб или павильон, как в OpenStreetMap")).clicked() {
+                        (self.own_stops, self.own_kind) = (true, None);
+                    }
+                    for k in crate::stop_model::Kind::ALL {
+                        if ui.selectable_label(self.own_stops && self.own_kind == Some(k), k.name()).clicked() {
+                            (self.own_stops, self.own_kind) = (true, Some(k));
+                        }
+                    }
+                    if ui.selectable_label(!self.own_stops, tr("from the catalogue", "из каталога")).clicked() {
+                        self.own_stops = false;
+                    }
+                });
+                if !self.own_stops {
+                    let name = self.stop_type.as_ref().map(|t| lib.find(t).map(|a| a.name.clone()).unwrap_or_else(|| t.clone())).unwrap_or_else(|| tr("no stop object", "объект не выбран").into());
+                    ui.label(RichText::new(name).color(if self.stop_type.is_some() { pal().text_strong } else { pal().text_dim }));
+                    let pick = ed.object_type.clone().filter(|t| lib.find(t).map(|a| a.is_bus_stop).unwrap_or(false));
+                    let r = ui.add_enabled(pick.is_some(), egui::Button::new(icons::labelled(Icon::Dropper, tr("Use the chosen", "Взять выбранный"))).small());
+                    if r.on_hover_text(tr("The stop chosen in Game logic > Bus stops", "Остановка, выбранная в «Игровая логика > Остановки»")).clicked() {
+                        self.stop_type = pick;
+                    }
                 }
             });
             // the bus routes through the map's stops: lines and trips
-            let lines_in = &derived.lines;
             ui.horizontal(|ui| {
                 crate::ui::check(ui, &mut self.with_lines, tr("Bus lines", "Автобусные линии")).on_hover_text(tr("Each bus route through two or more of the map's stops a trip of its line, the way found along the roads; a tour from 06:00 to 22:00 for each new line", "Каждый маршрут через две или больше остановок карты: рейс своей линии, путь по дорогам находится сам; для каждой новой линии выход с 06:00 до 22:00"));
                 let mut numbers: Vec<&str> = lines_in.iter().map(|l| l.0.as_str()).collect();
@@ -369,7 +418,7 @@ impl OsmUi {
             let wanted: Vec<(Class, String)> = Class::ALL.iter().filter(|c| self.include.get(c).copied().unwrap_or(false)).filter_map(|c| self.types.get(c).map(|t| (*c, t.clone()))).collect();
             // what is still to choose, each said by name
             let mut wants: Vec<String> = Class::ALL.iter().filter(|c| self.include.get(c).copied().unwrap_or(false) && !self.types.contains_key(c)).map(|c| format!("{}: {}", c.label(), tr("a road type (Roads tool), then \"Use the chosen\"", "тип дороги (инструмент «Дороги»), затем «Взять выбранный»"))).collect();
-            if self.with_stops && !stops_in.is_empty() && self.stop_type.is_none() {
+            if self.with_stops && !stops_in.is_empty() && !self.own_stops && self.stop_type.is_none() {
                 wants.push(format!("{}: {}", tr("Bus stops", "Остановки"), tr("a stop (Game logic > Bus stops), then \"Use the chosen\"", "остановку («Игровая логика > Остановки»), затем «Взять выбранный»")));
             }
             if self.with_trees && mix.is_empty() {
@@ -393,7 +442,11 @@ impl OsmUi {
                 let list: Vec<osm::Road> = roads.iter().filter(|r| wanted.iter().any(|w| w.0 == r.class)).cloned().collect();
                 let mut rng = crate::osm_green::shaker();
                 let spots = if self.with_trees { crate::osm_green::spots(trees, rows, woods, &derived.holes, map_box(ed), self.tree_spacing, &mut rng) } else { Vec::new() };
-                self.build = Some(Build { roads: list, types: wanted, stops: if self.with_stops { stops_in.clone() } else { Vec::new() }, stop_type: self.stop_type.clone(), oneway_type: self.oneway_type.clone(), lines: if self.with_lines { lines_in.clone() } else { Vec::new() }, trees: spots, mix, buildings: if self.with_buildings { outlines.clone() } else { Vec::new() }, pool, water: self.with_water.then(|| (derived.water.clone(), derived.islands.clone(), self.water_depth)) });
+                self.build = Some(Build { roads: list, types: wanted, stops: if self.with_stops { stops_in.clone() } else { Vec::new() }, stop_type: self.stop_type.clone(), own_stops: self.own_stops.then_some(self.own_kind), oneway_type: self.oneway_type.clone(), lines: if self.with_lines { lines_in.clone() } else { Vec::new() }, trees: spots, mix, buildings: if self.with_buildings { outlines.clone() } else { Vec::new() }, pool, water: self.with_water.then(|| (derived.water.clone(), derived.islands.clone(), self.water_depth)) });
+            }
+            // (a town that is laid already: its stops alone)
+            if self.with_stops && !stops_in.is_empty() && (self.own_stops || self.stop_type.is_some()) && ui.button(icons::labelled(Icon::Bus, &format!("{} ({stops_n})", tr("Only the stops", "Только остановки")))).on_hover_text(tr("Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put", "Ставит остановки у дорог, которые уже есть на карте, и больше ничего не строит. Где остановка уже есть, новая не ставится")).clicked() {
+                self.build = Some(Build { roads: Vec::new(), types: Vec::new(), stops: stops_in.clone(), stop_type: self.stop_type.clone(), own_stops: self.own_stops.then_some(self.own_kind), oneway_type: None, lines: Vec::new(), trees: Vec::new(), mix: Vec::new(), buildings: Vec::new(), pool: Vec::new(), water: None });
             }
             ui.add_space(4.0);
             ui.hyperlink_to(RichText::new("© OpenStreetMap contributors (ODbL)").small(), "https://www.openstreetmap.org/copyright");
@@ -412,7 +465,7 @@ impl OsmUi {
         let ha = crate::osm_green::spots(&[], &[], &woods, &holes, map_box(ed), 10.0, &mut none).iter().filter(|p| inside(p)).count() as f64 * 100.0 / 10_000.0;
         let water: Vec<Vec<DVec2>> = self.water.areas.iter().map(w).collect();
         Derived {
-            stops: self.stops.iter().map(|st| (g.world(st.at.0, st.at.1), st.name.clone())).filter(|(p, _)| inside(p)).collect(),
+            stops: self.stops.iter().map(|st| (g.world(st.at.0, st.at.1), st.name.clone(), st.shelter)).filter(|(p, ..)| inside(p)).collect(),
             lines: self.lines.iter().map(|r| (r.number.clone(), r.name.clone(), w(&r.stops))).filter(|r| r.2.iter().filter(|p| inside(p)).count() >= 2).collect(),
             trees: self.green.trees.iter().map(|p| g.world(p.0, p.1)).filter(inside).collect(),
             rows: self.green.rows.iter().map(w).collect(),
@@ -469,7 +522,7 @@ impl OsmUi {
                 let roads = osm::roads(&w, |la, lo| g.world(la, lo), |p| doc.tiles.contains_key(&tile_of(p)));
                 log::info!("osm: {} ways, {} roads", w.len(), roads.len());
                 let wanted: Vec<(Class, String)> = [Class::Main, Class::Street, Class::Tram, Class::Rail].iter().filter_map(|c| self.types.get(c).map(|t| (*c, t.clone()))).collect();
-                let stops: Vec<(DVec2, String)> = osm::parse_stops(&body).unwrap_or_default().into_iter().map(|st| (g.world(st.at.0, st.at.1), st.name)).collect();
+                let stops: Vec<(DVec2, String, bool)> = osm::parse_stops(&body).unwrap_or_default().into_iter().map(|st| (g.world(st.at.0, st.at.1), st.name, st.shelter)).collect();
                 let trees = match &tree {
                     Some(_) => {
                         let gr = crate::geo::fetch::overpass(&crate::osm_green::query(b)).and_then(|body| crate::osm_green::parse(&body)).unwrap_or_else(|e| {
@@ -498,10 +551,26 @@ impl OsmUi {
                 });
                 let lines = crate::geo::fetch::overpass(&crate::osm_lines::query(b)).and_then(|body| crate::osm_lines::parse(&body)).unwrap_or_default();
                 let lines = lines.into_iter().map(|r| (r.number, r.name, r.stops.iter().map(|p| g.world(p.0, p.1)).collect())).collect();
-                self.build = Some(Build { roads: roads.into_iter().filter(|r| wanted.iter().any(|w| w.0 == r.class)).collect(), types: wanted, stops, stop_type: stop.clone(), oneway_type: oneway.clone(), lines, trees, mix: tree.iter().cloned().collect(), buildings, pool, water });
+                self.build = Some(Build { roads: roads.into_iter().filter(|r| wanted.iter().any(|w| w.0 == r.class)).collect(), types: wanted, stops, stop_type: stop.clone(), own_stops: None, oneway_type: oneway.clone(), lines, trees, mix: tree.iter().cloned().collect(), buildings, pool, water });
                 self.ways = Some(w);
             }
             Err(e) => log::warn!("osm: {e}"),
         }
+    }
+}
+
+#[cfg(test)]
+mod line_tests {
+    use super::*;
+
+    #[test]
+    fn only_the_lines_asked_for() {
+        let at = |x: f64| DVec2::new(x, 0.0);
+        let stops: Vec<_> = (0..5).map(|i| (at(i as f64 * 200.0), format!("P{i}"), false)).collect();
+        let lines = vec![("236".to_string(), "Morón".to_string(), vec![at(3.0), at(203.0)]), ("236B".into(), "Ramal".into(), vec![at(400.0)]), ("2360".into(), "Otra".into(), vec![at(600.0)])];
+        assert_eq!(of_lines("", &stops, &lines).0.len(), 5);
+        let (s, l) = of_lines(" 236 ", &stops, &lines);
+        assert!(s.len() == 3 && l.len() == 2, "{s:?} {l:?}");
+        assert!(of_lines("2360; 5", &stops, &lines).0.len() == 1);
     }
 }

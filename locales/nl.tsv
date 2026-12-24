@@ -4492,6 +4492,30 @@ The download was cut short.	De download is afgebroken.
 Concrete girders	Betonnen liggers
 Thin slab with railings	Dunne plaat met leuningen
 Steel girders	Stalen liggers
+Point at a road, on the side the stop is to be	Wijs een weg aan, aan de kant waar de halte moet komen
+The road is too short here for a stop of that length	De weg is hier te kort voor een halte van die lengte
+Bus stop laid	Halte geplaatst
+The stop needs a content folder to be written into	De halte heeft een inhoudsmap nodig om in te schrijven
+The stop would stand off the map's tiles	De halte zou buiten de tegels van de kaart staan
+Pole with a sign	Paal met bord
+Shelter	Abri
+Bus corridor platform	Perron van een busbaan
+Blue	Blauw
+White	Wit
+Only the lines	Alleen de lijnen
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Lijnnummers met komma's ertussen (236, 242): alleen hun routes en alleen de haltes die ze aandoen, zoals in OpenStreetMap
+from the catalogue	uit de catalogus
+pole or shelter, as OpenStreetMap says	paal of abri, volgens OpenStreetMap
+Only the stops	Alleen de haltes
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Zet de haltes langs de wegen die de kaart al heeft en bouwt verder niets. Waar al een halte staat, komt er geen
+Bus stop beside the road	Bushalte langs de weg
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Vink aan en klik op de kant van de weg waar de halte moet komen: een paal, een abri of het verhoogde perron van een busbaan, compleet, met de naam erop en wachtende mensen
+Room for buses	Plaats voor bussen
+A stop of its own for each bus (A, B, C)	Een eigen halte voor elke bus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Elke plaats is een halte van de dienstregeling met zijn letter, zo kunnen lijnen elk hun eigen plaats hebben
+In a bay, so that others pass	In een haltekom, zodat anderen kunnen passeren
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Snijdt een haltekom zo lang als de halte uit de stoep. Uit: de bus stopt op zijn rijstrook
+One on each side	Eén aan elke kant
 The track crosses the road at too flat an angle for a level crossing	Het spoor kruist de weg te schuin voor een overweg
 The track ends on the road: it has to run on past it on both sides	Het spoor eindigt op de weg: het moet aan beide kanten doorlopen
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Te dicht bij het einde van de weg of een kruispunt: de overweg heeft aan beide kanten van het spoor enkele meters weg nodig

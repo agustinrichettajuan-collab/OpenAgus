@@ -4491,6 +4491,30 @@ The download was cut short.	A transferência foi interrompida.
 Concrete girders	Vigas de betão
 Thin slab with railings	Laje fina com guardas
 Steel girders	Vigas de aço
+Point at a road, on the side the stop is to be	Aponte para uma estrada, do lado onde fica a paragem
+The road is too short here for a stop of that length	A estrada é demasiado curta aqui para uma paragem desse comprimento
+Bus stop laid	Paragem colocada
+The stop needs a content folder to be written into	A paragem precisa de uma pasta de conteúdo onde ser escrita
+The stop would stand off the map's tiles	A paragem ficaria fora dos quadros do mapa
+Pole with a sign	Poste com placa
+Shelter	Abrigo
+Bus corridor platform	Plataforma de corredor de autocarros
+Blue	Azul
+White	Branco
+Only the lines	Só as linhas
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Números de linha separados por vírgulas (236, 242): só os seus percursos e só as paragens que servem, segundo o OpenStreetMap
+from the catalogue	do catálogo
+pole or shelter, as OpenStreetMap says	poste ou abrigo, segundo o OpenStreetMap
+Only the stops	Só as paragens
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Põe as paragens junto às estradas que o mapa já tem e não constrói mais nada. Onde já existe uma paragem não põe outra
+Bus stop beside the road	Paragem ao lado da estrada
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Assinale e clique no lado da estrada onde fica a paragem: um poste, um abrigo ou a plataforma elevada de um corredor de autocarros, completa, com o nome e pessoas à espera
+Room for buses	Lugares para autocarros
+A stop of its own for each bus (A, B, C)	Uma paragem própria para cada autocarro (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Cada lugar é uma paragem do horário com a sua letra, assim cada linha pode ter o seu
+In a bay, so that others pass	Numa baía, para os outros passarem
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Corta no passeio uma baía do comprimento da paragem. Desligado: o autocarro pára na sua via
+One on each side	Uma de cada lado
 The track crosses the road at too flat an angle for a level crossing	A via cruza a estrada num ângulo demasiado fechado para uma passagem de nível
 The track ends on the road: it has to run on past it on both sides	A via termina na estrada: tem de continuar dos dois lados
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Demasiado perto do fim da estrada ou de um cruzamento: a passagem precisa de alguns metros de estrada de cada lado da via

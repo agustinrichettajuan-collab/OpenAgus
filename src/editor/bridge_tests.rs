@@ -148,13 +148,35 @@ pub(super) fn dump3(ed: &Editor, d: &std::path::Path, out: &str, name: &str) {
                 }
             }
         }
-        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings")) {
+        for o in t.tile.objects.iter().filter(|o| o.file.contains("Bridges") || o.file.contains("LevelCrossings") || o.file.contains("\\Stops\\")) {
             let roots = crate::install::Roots { omsi: d.join("omsi"), content: d.join("content") };
             let src = crate::editable::load(&roots, &o.file).unwrap();
             let f = omsi_cfg::resolve_path(&d.join("content"), &o.file);
             let m = object_matrix(DVec3::ZERO, o.rot);
             for (mesh, face) in src.model.parts.iter().flat_map(|p| p.mesh.faces.iter().map(move |f| (&p.mesh, f))) {
-                let tex = pic(f.parent().unwrap(), src.model.materials[face.material as usize].texture.as_deref().unwrap());
+                let mat = &src.model.materials[face.material as usize];
+                let own = pic(f.parent().unwrap(), mat.texture.as_deref().unwrap());
+                let writing = src.writings.iter().find(|w| Some(&w.picture) == mat.texture.as_ref());
+                // (a tinted picture, a name written: drawn as the game shows them)
+                let tex = if mat.color[..3] == [1.0; 3] && writing.is_none() { own } else {
+                    let label = writing.map(|w| o.extra[w.label].clone()).unwrap_or_default();
+                    let to = std::path::Path::new(out).join(format!("tint_{}_{}.png", mat.color[..3].iter().map(|c| ((c * 255.0) as u8).to_string()).collect::<Vec<_>>().join("_"), crate::editable::safe_name(&label)));
+                    if !to.is_file() {
+                        let _ = std::fs::create_dir_all(out);
+                        let img = match writing {
+                            Some(w) => {
+                                let tt = omsi_model::TextTexture { variable: w.label.to_string(), font: w.font.clone(), width: w.size[0] as i32, height: w.size[1] as i32, full_color: false, color: w.color.map(|c| c as f32), orientation: 0, grid: 1 };
+                                let c = d.join("content");
+                                let i = crate::texts::draw(&crate::texts::path(&tt, &label), &c, &c).unwrap();
+                                image::RgbaImage::from_raw(i.width as u32, i.height as u32, i.rgba.to_vec()).unwrap()
+                            }
+                            None => image::open(&own).unwrap().to_rgba8(),
+                        };
+                        let c = if writing.is_some() { [1.0; 4] } else { mat.color };
+                        image::RgbaImage::from_fn(img.width(), img.height(), |x, y| { let p = img.get_pixel(x, y).0; image::Rgba([0, 1, 2, 3].map(|i| if i == 3 { p[3] } else { (p[i] as f32 * c[i]) as u8 })) }).save(&to).unwrap();
+                    }
+                    to.display().to_string()
+                };
                 let q = |i: usize| { let p = m.transform_point3(mesh.positions[face.verts[i] as usize]).as_dvec3() + org.extend(0.0) + DVec3::from(o.pos); format!("{:.3} {:.3} {:.3} {:.3} {:.3}", p.x, p.y, p.z, face.uvs[i].x, face.uvs[i].y) };
                 for i in 1..face.verts.len() - 1 {
                     s += &format!("T {tex} {} {} {}\n", q(0), q(i), q(i + 1));

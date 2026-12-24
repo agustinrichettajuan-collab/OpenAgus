@@ -4489,6 +4489,30 @@ The download was cut short.	Der Download wurde abgebrochen.
 Concrete girders	Betonträger
 Thin slab with railings	Dünne Platte mit Geländern
 Steel girders	Stahlträger
+Point at a road, on the side the stop is to be	Zeigen Sie auf eine Straße, auf der Seite, wo die Haltestelle hin soll
+The road is too short here for a stop of that length	Die Straße ist hier zu kurz für eine Haltestelle dieser Länge
+Bus stop laid	Haltestelle gesetzt
+The stop needs a content folder to be written into	Die Haltestelle braucht einen Inhaltsordner, in den sie geschrieben wird
+The stop would stand off the map's tiles	Die Haltestelle stünde außerhalb der Kacheln der Karte
+Pole with a sign	Mast mit Schild
+Shelter	Wartehäuschen
+Bus corridor platform	Bahnsteig einer Bustrasse
+Blue	Blau
+White	Weiß
+Only the lines	Nur die Linien
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Liniennummern mit Kommas dazwischen (236, 242): nur ihre Routen und nur die Haltestellen, die sie anfahren, wie in OpenStreetMap
+from the catalogue	aus dem Katalog
+pole or shelter, as OpenStreetMap says	Mast oder Wartehäuschen, wie in OpenStreetMap
+Only the stops	Nur die Haltestellen
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Setzt die Haltestellen an die Straßen, die die Karte schon hat, und baut sonst nichts. Wo schon eine steht, kommt keine hin
+Bus stop beside the road	Haltestelle an der Straße
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Ankreuzen und auf die Straßenseite klicken, wo die Haltestelle hin soll: ein Mast, ein Wartehäuschen oder der erhöhte Bahnsteig einer Bustrasse, fertig, mit Namen und wartenden Leuten
+Room for buses	Platz für Busse
+A stop of its own for each bus (A, B, C)	Eine eigene Haltestelle für jeden Bus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Jeder Platz ist eine Haltestelle des Fahrplans mit seinem Buchstaben, so können verschiedene Linien verschiedene Plätze haben
+In a bay, so that others pass	In einer Bucht, damit andere vorbeikommen
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Schneidet eine Bucht so lang wie die Haltestelle in den Gehweg. Aus: Der Bus hält auf seiner Spur
+One on each side	Eine auf jeder Seite
 The track crosses the road at too flat an angle for a level crossing	Das Gleis kreuzt die Straße zu flach für einen Bahnübergang
 The track ends on the road: it has to run on past it on both sides	Das Gleis endet auf der Straße: Es muss auf beiden Seiten weiterführen
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Zu nah am Straßenende oder an einer Kreuzung: Der Übergang braucht einige Meter Straße auf beiden Seiten des Gleises

@@ -403,6 +403,9 @@ impl Editor {
         if self.bus_pocket && !self.drawing_paths() {
             return self.plan_bay(assets);
         }
+        if self.stops.on && !self.drawing_paths() {
+            return self.plan_stop(assets);
+        }
         if self.level.on && !self.drawing_paths() {
             return self.plan_level_crossing(assets);
         }

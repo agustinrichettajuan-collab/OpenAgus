@@ -4491,6 +4491,30 @@ The download was cut short.	Stahování se přerušilo.
 Concrete girders	Betonové nosníky
 Thin slab with railings	Tenká deska se zábradlím
 Steel girders	Ocelové nosníky
+Point at a road, on the side the stop is to be	Ukažte na silnici, na stranu, kde má být zastávka
+The road is too short here for a stop of that length	Silnice je tu na zastávku této délky příliš krátká
+Bus stop laid	Zastávka položena
+The stop needs a content folder to be written into	Zastávka potřebuje složku obsahu, do které se zapíše
+The stop would stand off the map's tiles	Zastávka by stála mimo dlaždice mapy
+Pole with a sign	Sloupek s cedulí
+Shelter	Přístřešek
+Bus corridor platform	Nástupiště autobusového koridoru
+Blue	Modrá
+White	Bílá
+Only the lines	Jen linky
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Čísla linek oddělená čárkami (236, 242): jen jejich trasy a jen zastávky, kde staví, podle OpenStreetMap
+from the catalogue	z katalogu
+pole or shelter, as OpenStreetMap says	sloupek nebo přístřešek podle OpenStreetMap
+Only the stops	Jen zastávky
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Postaví zastávky u silnic, které mapa už má, a nic jiného. Kde už zastávka stojí, nová se nedává
+Bus stop beside the road	Zastávka u silnice
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Zaškrtněte a klikněte na stranu silnice, kde má být zastávka: sloupek, přístřešek nebo zvýšené nástupiště autobusového koridoru, celé, s názvem a čekajícími lidmi
+Room for buses	Místo pro autobusy
+A stop of its own for each bus (A, B, C)	Vlastní zastávka pro každý autobus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Každé místo je zastávkou jízdního řádu se svým písmenem, takže různé linky mohou mít různá místa
+In a bay, so that others pass	V zálivu, aby ostatní projeli
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Vyřízne do chodníku záliv dlouhý jako zastávka. Vypnuto: autobus staví ve svém pruhu
+One on each side	Po jedné na každé straně
 The track crosses the road at too flat an angle for a level crossing	Kolej kříží silnici v příliš ostrém úhlu pro přejezd
 The track ends on the road: it has to run on past it on both sides	Kolej končí na silnici: musí pokračovat na obou stranách
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Příliš blízko konce silnice nebo křižovatky: přejezd potřebuje pár metrů silnice na obou stranách koleje

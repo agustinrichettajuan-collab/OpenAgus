@@ -4491,6 +4491,30 @@ The download was cut short.	Tải xuống bị ngắt giữa chừng.
 Concrete girders	Dầm bê tông
 Thin slab with railings	Bản mỏng có lan can
 Steel girders	Dầm thép
+Point at a road, on the side the stop is to be	Chỉ vào đường, ở phía sẽ đặt trạm dừng
+The road is too short here for a stop of that length	Đường ở đây quá ngắn cho trạm dừng dài như vậy
+Bus stop laid	Đã đặt trạm dừng
+The stop needs a content folder to be written into	Trạm dừng cần một thư mục nội dung để ghi vào
+The stop would stand off the map's tiles	Trạm dừng sẽ nằm ngoài các ô của bản đồ
+Pole with a sign	Cột có biển
+Shelter	Nhà chờ
+Bus corridor platform	Sân ga hành lang xe buýt
+Blue	Xanh dương
+White	Trắng
+Only the lines	Chỉ các tuyến
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Số tuyến cách nhau bằng dấu phẩy (236, 242): chỉ lộ trình của chúng và chỉ các trạm chúng dừng, theo OpenStreetMap
+from the catalogue	từ danh mục
+pole or shelter, as OpenStreetMap says	cột hoặc nhà chờ, theo OpenStreetMap
+Only the stops	Chỉ trạm dừng
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Đặt trạm dừng cạnh các đường bản đồ đã có và không xây gì khác. Nơi đã có trạm thì không đặt thêm
+Bus stop beside the road	Trạm dừng bên đường
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Đánh dấu rồi nhấn vào phía đường sẽ đặt trạm: cột, nhà chờ hoặc sân ga cao của hành lang xe buýt, trọn bộ, có tên và người đang chờ
+Room for buses	Chỗ cho xe buýt
+A stop of its own for each bus (A, B, C)	Mỗi xe buýt một trạm riêng (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Mỗi chỗ là một trạm trong lịch trình với chữ cái riêng, nên các tuyến có thể có chỗ khác nhau
+In a bay, so that others pass	Trong vịnh dừng, để xe khác đi qua
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Khoét vào vỉa hè một vịnh dài bằng trạm. Tắt: xe buýt dừng trên làn của mình
+One on each side	Mỗi bên một trạm
 The track crosses the road at too flat an angle for a level crossing	Đường ray cắt đường quá xiên để làm chỗ giao đường sắt
 The track ends on the road: it has to run on past it on both sides	Đường ray kết thúc trên đường: nó phải chạy tiếp ở cả hai bên
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Quá gần cuối đường hoặc nút giao: chỗ giao cần vài mét đường ở mỗi bên đường ray

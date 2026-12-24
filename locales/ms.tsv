@@ -4491,6 +4491,30 @@ The download was cut short.	Muat turun terputus.
 Concrete girders	Galang konkrit
 Thin slab with railings	Papak nipis berpagar
 Steel girders	Galang keluli
+Point at a road, on the side the stop is to be	Tuding ke jalan, di sisi tempat hentian akan berada
+The road is too short here for a stop of that length	Jalan di sini terlalu pendek untuk hentian sepanjang itu
+Bus stop laid	Hentian dipasang
+The stop needs a content folder to be written into	Hentian memerlukan folder kandungan untuk ditulis
+The stop would stand off the map's tiles	Hentian akan berada di luar petak peta
+Pole with a sign	Tiang dengan papan tanda
+Shelter	Hentian berbumbung
+Bus corridor platform	Platform koridor bas
+Blue	Biru
+White	Putih
+Only the lines	Hanya laluan
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Nombor laluan dipisahkan koma (236, 242): hanya perjalanannya, dan hanya hentian tempat ia berhenti, menurut OpenStreetMap
+from the catalogue	daripada katalog
+pole or shelter, as OpenStreetMap says	tiang atau hentian berbumbung, menurut OpenStreetMap
+Only the stops	Hanya hentian
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Meletakkan hentian di tepi jalan yang sudah ada pada peta dan tidak membina yang lain. Di tempat yang sudah ada hentian, tiada yang diletakkan
+Bus stop beside the road	Hentian bas di tepi jalan
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Tandakan, kemudian klik sisi jalan tempat hentian akan berada: tiang, hentian berbumbung atau platform tinggi koridor bas, lengkap, dengan nama dan orang menunggu
+Room for buses	Tempat untuk bas
+A stop of its own for each bus (A, B, C)	Hentian sendiri bagi setiap bas (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Setiap tempat ialah hentian jadual dengan hurufnya, jadi laluan berbeza boleh mempunyai tempat berbeza
+In a bay, so that others pass	Di teluk, supaya yang lain boleh lalu
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Memotong teluk sepanjang hentian ke dalam kaki lima. Mati: bas berhenti di lorongnya
+One on each side	Satu di setiap sisi
 The track crosses the road at too flat an angle for a level crossing	Landasan melintasi jalan pada sudut terlalu landai untuk lintasan aras
 The track ends on the road: it has to run on past it on both sides	Landasan berakhir di atas jalan: ia mesti bersambung di kedua-dua belah
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Terlalu dekat dengan hujung jalan atau simpang: lintasan perlukan beberapa meter jalan di kedua-dua belah landasan

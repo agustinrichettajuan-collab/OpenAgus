@@ -4489,6 +4489,30 @@ The download was cut short.	Le téléchargement a été interrompu.
 Concrete girders	Poutres en béton
 Thin slab with railings	Dalle mince avec garde-corps
 Steel girders	Poutres en acier
+Point at a road, on the side the stop is to be	Pointez une route, du côté où doit être l'arrêt
+The road is too short here for a stop of that length	La route est trop courte ici pour un arrêt de cette longueur
+Bus stop laid	Arrêt posé
+The stop needs a content folder to be written into	L'arrêt a besoin d'un dossier de contenu où être écrit
+The stop would stand off the map's tiles	L'arrêt serait hors des tuiles de la carte
+Pole with a sign	Poteau avec panneau
+Shelter	Abribus
+Bus corridor platform	Quai de couloir de bus
+Blue	Bleu
+White	Blanc
+Only the lines	Seulement les lignes
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Numéros de ligne séparés par des virgules (236, 242) : seulement leurs trajets et les arrêts qu'elles desservent, d'après OpenStreetMap
+from the catalogue	du catalogue
+pole or shelter, as OpenStreetMap says	poteau ou abribus, selon OpenStreetMap
+Only the stops	Seulement les arrêts
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Pose les arrêts au bord des routes que la carte a déjà, et ne construit rien d'autre. Là où un arrêt existe déjà, aucun n'est posé
+Bus stop beside the road	Arrêt au bord de la route
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Cochez, puis cliquez du côté de la route où doit être l'arrêt : un poteau, un abribus ou le quai surélevé d'un couloir de bus, complet, avec son nom et des gens qui attendent
+Room for buses	Places pour les bus
+A stop of its own for each bus (A, B, C)	Un arrêt propre à chaque bus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Chaque place est un arrêt de l'horaire avec sa lettre, ainsi chaque ligne peut avoir la sienne
+In a bay, so that others pass	Dans une encoche, pour que les autres passent
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Découpe dans le trottoir une encoche de la longueur de l'arrêt. Désactivé : le bus s'arrête sur sa voie
+One on each side	Un de chaque côté
 The track crosses the road at too flat an angle for a level crossing	La voie croise la route avec un angle trop faible pour un passage à niveau
 The track ends on the road: it has to run on past it on both sides	La voie s'arrête sur la route : elle doit continuer des deux côtés
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Trop près du bout de la route ou d'un carrefour : le passage à niveau a besoin de quelques mètres de route de chaque côté de la voie

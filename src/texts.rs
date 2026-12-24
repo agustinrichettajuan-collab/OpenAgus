@@ -83,6 +83,13 @@ fn fonts(omsi: &Path, content: &Path) -> &'static Mutex<Fonts> {
     f
 }
 
+/// The fonts are looked for again: one was written.
+pub fn fonts_changed(omsi: &Path, content: &Path) {
+    if let Ok(mut g) = fonts(omsi, content).lock() {
+        g.roots.clear();
+    }
+}
+
 fn index(roots: &[PathBuf]) -> Vec<Font> {
     let mut index: Vec<Font> = Vec::new();
     for root in roots {

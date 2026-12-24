@@ -1,0 +1,102 @@
+//! Bus stops of openMapper's own beside roads: with the tool, in a bay, from OpenStreetMap.
+
+use super::aim_tests::net;
+use super::median_tests::settle;
+use super::*;
+use crate::stop_model::{Kind, Tint};
+use crate::stops::StopSettings;
+
+fn press(ed: &mut Editor, a: &mut Assets, p: (f64, f64)) {
+    ed.stops.on = true;
+    ed.cursor = Some(DVec3::new(p.0, p.1, 0.0));
+    ed.plan_road(a);
+    ed.stop_click(a, &Library::default());
+    ed.stops.on = false;
+    settle(ed, a);
+}
+
+fn stops(ed: &Editor) -> Vec<(DVec3, f64, StopSettings, String)> {
+    let mut v: Vec<_> = ed.doc.as_ref().unwrap().tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| crate::stop_model::is_own(&o.file)).map(move |o| (DVec3::new(tile_origin(*k).x + o.pos[0], tile_origin(*k).y + o.pos[1], o.pos[2]), o.rot[0], StopSettings::read(&o.extra), o.file.clone()))).collect();
+    v.sort_by(|a, b| a.2.name.cmp(&b.2.name));
+    v
+}
+
+fn road(tag: &str) -> (Editor, Assets, std::path::PathBuf) {
+    net(tag, &[(true, [(20., 150.), (580., 150.)])])
+}
+
+#[test]
+fn a_platform_stands_at_the_kerb_the_way_its_buses_go() {
+    let (mut ed, mut a, d) = road("stopone");
+    ed.stops.settings.name = "Morón".into();
+    for (y, heading) in [(144.0, 90.0), (156.0, 270.0)] {
+        press(&mut ed, &mut a, (300., y));
+        let s = stops(&ed);
+        assert_eq!(s.len(), 1, "{:?}", ed.toasts.iter().map(|t| &t.text).collect::<Vec<_>>());
+        assert!((s[0].1.rem_euclid(360.0) - heading).abs() < 0.1 && s[0].2.name == "Morón" && s[0].2.side == crate::stops::Side::Right, "{s:?}");
+        assert!((s[0].0.y - 150.0) * (y - 150.0) > 0.0 && (2.5..5.0).contains(&(s[0].0.y - 150.0).abs()), "at the kerb: {:?}", s[0].0);
+        // the game reads it as a stop, with places to wait on its top, off the roadway
+        let f = omsi_cfg::resolve_path(&d.join("content"), &s[0].3);
+        let sco = omsi_scenery::sco::SceneryObject::load(&f).unwrap();
+        assert!(sco.is_bus_stop && sco.model.text_textures.len() == 2 && sco.passenger_cabin.is_some());
+        let cabin = std::fs::read_to_string(f.with_file_name(sco.passenger_cabin.unwrap().replace('\\', "/"))).unwrap();
+        let places: Vec<Vec<f64>> = cabin.split("[passpos]").skip(1).map(|b| b.split_whitespace().map(|v| v.parse().unwrap()).collect()).collect();
+        assert!(places.len() > 20 && places.iter().all(|p| p[0] > 0.8 && p[0] < 3.0 && (p[2] - 0.28).abs() < 0.01 && p[4] == 270.0), "{places:?}");
+        assert!(places.iter().filter(|p| p[3] > 0.4).count() >= 6, "some sit");
+        ed.undo();
+        assert!(stops(&ed).is_empty());
+    }
+    // left of a one-way road's buses; and both sides at once, three berths apart
+    ed.stops.settings.apart = true;
+    ed.stops.settings.buses = 3;
+    ed.stops.settings.both = true;
+    press(&mut ed, &mut a, (300., 145.));
+    let s = stops(&ed);
+    assert_eq!(s.len(), 6);
+    assert!(s.iter().all(|s| s.2.length == 12.0) && s[0].2.name == "Morón A");
+    // (A is the front one)
+    let front = |c: &str, h: f64| s.iter().find(|s| s.2.name.ends_with(c) && (s.1.rem_euclid(360.0) - h).abs() < 1.0).unwrap().0.x;
+    assert!(front("A", 90.0) > front("B", 90.0) && front("A", 270.0) < front("B", 270.0));
+    let _ = std::fs::remove_dir_all(d);
+}
+
+#[test]
+fn a_stop_in_a_bay_is_one_step() {
+    let (mut ed, mut a, d) = road("stopbay");
+    ed.stops.settings.bay = true;
+    let was = (ed.pocket_len, ed.pocket_width, ed.pocket_stop);
+    press(&mut ed, &mut a, (300., 145.));
+    let s = stops(&ed);
+    assert_eq!(s.len(), 1, "{:?}", ed.toasts.iter().map(|t| &t.text).collect::<Vec<_>>());
+    assert!((s[0].0.y - 150.0).abs() > 6.0, "back at the bay's kerb: {:?}", s[0].0);
+    assert!(ed.doc.as_ref().unwrap().tiles.values().any(|t| t.tile.splines.iter().any(|s| s.file.contains("_bay_"))));
+    assert_eq!(was, (ed.pocket_len, ed.pocket_width, ed.pocket_stop));
+    ed.undo();
+    assert!(stops(&ed).is_empty() && ed.doc.as_ref().unwrap().tiles.values().all(|t| t.tile.splines.iter().all(|s| !s.file.contains("_bay_"))));
+    let _ = std::fs::remove_dir_all(d);
+}
+
+#[test]
+fn stops_of_openstreetmap_as_poles_and_shelters() {
+    let (mut ed, mut a, d) = road("stoposm");
+    let at = [(DVec2::new(200., 143.), "Cruce".to_string(), true), (DVec2::new(204., 143.), "Cruce".to_string(), false), (DVec2::new(400., 158.), String::new(), false), (DVec2::new(400., 230.), "Lejos".to_string(), false)];
+    assert_eq!(ed.place_own_osm_stops(&mut a, &at, None), 2);
+    let s = stops(&ed);
+    assert!(s.iter().any(|s| s.2.name == "Cruce" && s.3.contains("shelter_") && s.0.y < 150.0) && s.iter().any(|s| s.3.contains("pole_") && s.0.y > 150.0), "{s:?}");
+    ed.undo();
+    assert_eq!(ed.place_own_osm_stops(&mut a, &at, Some(Kind::Platform)), 2);
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// `BRIDGE_OUT=dir`: to look at.
+#[test]
+fn stops_to_look_at() {
+    let Ok(out) = std::env::var("BRIDGE_OUT") else { return };
+    for (name, kind, bay, tint) in [("stplat", Kind::Platform, false, Tint::Yellow), ("stbay", Kind::Platform, true, Tint::Blue), ("stshel", Kind::Shelter, false, Tint::Green), ("stpole", Kind::Pole, false, Tint::Red)] {
+        let (mut ed, mut a, d) = road(name);
+        ed.stops.settings = super::stop_tool::Settings { kind, bay, tint, name: "Av. Eva Perón y Oro".into(), apart: bay, ..Default::default() };
+        press(&mut ed, &mut a, (300., 145.));
+        super::bridge_tests::dump3(&ed, &d, &out, name);
+        let _ = std::fs::remove_dir_all(d);
+    }
+}

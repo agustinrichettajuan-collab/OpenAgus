@@ -2,15 +2,16 @@
 //! where a road and tracks cross and lays it).
 //!
 //! The road and the tracks are cut where they cross and the pieces between given types of their
-//! own: the road's without its lanes, the track's with nothing at all. In their place stands one
-//! object with the lanes and rails through it, the panels the rails lie in and the light program,
+//! own with nothing to see and no lanes. In their place stands one object with the road's own
+//! surface - its kerbs and footways let down to the roadway - the lanes and rails through it, the
+//! panels the rails lie in and the light program,
 //! so that the road waits while a train is announced: the clock rests with the road green until
 //! something asks for the track's light, [`Settings::ask`] metres before the crossing; then the
 //! lights flash, the arms come down, the train gets its green, and they go up again once it is
 //! gone. The barriers are objects apart that follow the program's third light.
 
 use std::fmt::Write as _;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use glam::{Mat4, Vec2, Vec3};
 use openmapper_mesh::{Material, Mesh, Model, Part};
@@ -442,9 +443,14 @@ pub enum Band {
     Paint,
 }
 
-/// The panels and the paint, a strip at a time.
+/// The panels and the paint, a strip at a time, and the road they lie on: its own strips, with
+/// its own pictures (each: the file, and how it treats transparency).
 #[derive(Default)]
-pub struct Panels(Mesh);
+pub struct Panels {
+    mesh: Mesh,
+    road: Mesh,
+    skins: Vec<(PathBuf, u8)>,
+}
 
 impl Panels {
     /// A patch between two cross lines (left and right of each, along the way it runs), `s0` and
@@ -452,14 +458,34 @@ impl Panels {
     pub fn patch(&mut self, [l0, r0, l1, r1]: [Vec3; 4], band: Band, s0: f32, s1: f32) {
         let b = band as u32 as f32;
         let u = |t: f32| (b + 0.03 + t * 0.94) / 4.0;
-        let v = [l0, r0, r1, l1].map(|p| self.0.add_vertex(p)).to_vec();
-        self.0.add_face(v, vec![Vec2::new(u(0.0), s0 / 2.0), Vec2::new(u(1.0), s0 / 2.0), Vec2::new(u(1.0), s1 / 2.0), Vec2::new(u(0.0), s1 / 2.0)], 0);
+        let v = [l0, r0, r1, l1].map(|p| self.mesh.add_vertex(p)).to_vec();
+        self.mesh.add_face(v, vec![Vec2::new(u(0.0), s0 / 2.0), Vec2::new(u(1.0), s0 / 2.0), Vec2::new(u(1.0), s1 / 2.0), Vec2::new(u(0.0), s1 / 2.0)], 0);
+    }
+
+    /// A strip of the road drawn with `skin`: its cross lines one after another, each point with
+    /// its place on the picture.
+    pub fn strip(&mut self, skin: (PathBuf, u8), rows: &[Vec<(Vec3, Vec2)>]) {
+        let at = self.skins.iter().position(|s| *s == skin).unwrap_or_else(|| {
+            self.skins.push(skin);
+            self.skins.len() - 1
+        });
+        let ids: Vec<Vec<u32>> = rows.iter().map(|r| r.iter().map(|p| self.road.add_vertex(p.0)).collect()).collect();
+        for (i, w) in rows.windows(2).enumerate() {
+            for j in 0..w[0].len().saturating_sub(1) {
+                let v = vec![ids[i][j], ids[i][j + 1], ids[i + 1][j + 1], ids[i + 1][j]];
+                // (a kerb pressed flat has no face left)
+                if (w[0][j].0.distance(w[0][j + 1].0)) < 1e-3 && w[1][j].0.distance(w[1][j + 1].0) < 1e-3 {
+                    continue;
+                }
+                self.road.add_face(v, vec![w[0][j].1, w[0][j + 1].1, w[1][j + 1].1, w[1][j].1], at as u32 + 1);
+            }
+        }
     }
 }
 
 /// Write a crossing's object: its relative path. Those that come out alike share it.
 pub fn write(content: &Path, set: &Settings, panels: Panels, ways: &[Way]) -> anyhow::Result<String> {
-    let mut extra = format!("{SETTINGS}{}\n\n[rendertype]\non_surface\n\n[nocollision]\n\n", serde_json::to_string(set)?);
+    let mut extra = format!("{SETTINGS}{}\n\n[surface]\n\n[nocollision]\n\n", serde_json::to_string(set)?);
     if set.kind != Kind::Cross {
         extra.push_str(&program(set));
     }
@@ -471,7 +497,14 @@ pub fn write(content: &Path, set: &Settings, panels: Panels, ways: &[Way]) -> an
         }
     }
     let material = Material { name: "Panels".into(), color: [1.0; 4], texture: Some(PANEL.into()), specular: [0.03; 3], ..Default::default() };
-    let src = Source { name: "Level crossing".into(), model: Model { parts: vec![Part::new("Panels", panels.0)], materials: vec![material] }, abs_height: true, extra, ..Default::default() };
+    let tex = omsi_cfg::resolve_path(content, &format!("{FOLDER}\\Crossings")).join("texture");
+    std::fs::create_dir_all(&tex)?;
+    let mut materials = vec![material];
+    for (file, alpha) in &panels.skins {
+        materials.push(Material { name: "Road".into(), color: [1.0; 4], texture: crate::junction::place_texture(file, &tex), alpha: *alpha, specular: [0.03; 3], ..Default::default() });
+    }
+    // (the road first: what lies on it is drawn over it)
+    let src = Source { name: "Level crossing".into(), model: Model { parts: vec![Part::new("Road", panels.road), Part::new("Panels", panels.mesh)], materials }, abs_height: true, extra, ..Default::default() };
     let hash = {
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -481,8 +514,6 @@ pub fn write(content: &Path, set: &Settings, panels: Panels, ways: &[Way]) -> an
     let rel = format!("{FOLDER}\\Crossings\\crossing_{hash:016x}.sco");
     let path = omsi_cfg::resolve_path(content, &rel);
     if !path.is_file() {
-        let tex = path.parent().unwrap_or(content).join("texture");
-        std::fs::create_dir_all(&tex)?;
         if !tex.join(PANEL).is_file() {
             panel_picture().save(tex.join(PANEL))?;
         }
@@ -502,26 +533,15 @@ fn find(roots: &Roots, rel: &str) -> anyhow::Result<std::path::PathBuf> {
     [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file()).ok_or_else(|| anyhow::anyhow!("{rel} is not installed"))
 }
 
-/// The road type `rel` as it lies in a crossing: as it is but for its lanes, which the crossing
-/// has; a track's with nothing to see either.
-pub fn made(roots: &Roots, rel: &str, track: bool) -> anyhow::Result<String> {
-    let from = find(roots, rel)?;
+/// The road or track type `rel` as it lies in a crossing: nothing to see and no lanes, as the
+/// crossing has both. It keeps the place, and says what lay there.
+pub fn made(roots: &Roots, rel: &str) -> anyhow::Result<String> {
+    find(roots, rel)?;
     let stem = crate::editable::safe_name(&Path::new(&rel.replace('\\', "/")).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default());
     let dir = roots.content.join("Splines").join("openMapper");
-    std::fs::create_dir_all(dir.join("texture"))?;
-    let body = if track {
-        "[friendlyname]\nTrack in a level crossing\n\n[onlyeditor]\n".to_string()
-    } else {
-        let mut s = crate::sli::Sli::from_bytes(&std::fs::read(&from)?);
-        s.paths.clear();
-        let textures = crate::lane_count::Textures::of(roots, &from);
-        for t in &s.textures {
-            textures.bring(t.name(), &dir.join("texture"));
-        }
-        // (what it was made from by another tool stays said by the plain road alone)
-        s.to_text().replace("\r\n", "\n").lines().filter(|l| !l.trim().starts_with("openMapper ")).collect::<Vec<_>>().join("\n")
-    };
-    let bytes = omsi_cfg::encode_text(&format!("{TAG}{rel}\n\n{}\n", body.trim_start_matches('\n')).replace('\n', "\r\n"));
+    std::fs::create_dir_all(&dir)?;
+    let body = "[friendlyname]\nIn a level crossing\n\n[onlyeditor]\n";
+    let bytes = omsi_cfg::encode_text(&format!("{TAG}{rel}\n\n{}\n", body).replace('\n', "\r\n"));
     for n in 0..60u8 {
         let name = format!("{stem}_crossing{}", if n == 0 { String::new() } else { format!("_{n}") });
         let path = dir.join(format!("{name}.sli"));

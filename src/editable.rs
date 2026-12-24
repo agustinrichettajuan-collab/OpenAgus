@@ -157,6 +157,19 @@ pub struct Script {
     pub light_head: bool,
 }
 
+/// A label of the object the game writes on it in the place of a picture (`[texttexture]`).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Writing {
+    /// The picture (its name in the `texture` folder) that gives way to it.
+    pub picture: String,
+    /// Which of the object's labels (0: a stop's name).
+    pub label: usize,
+    pub font: String,
+    /// The writing's own picture (pixels).
+    pub size: [u32; 2],
+    pub color: [u8; 3],
+}
+
 /// Everything an openMapper object is made of.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Source {
@@ -172,6 +185,8 @@ pub struct Source {
     pub turns: Vec<PartTurn>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub script: Option<Script>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub writings: Vec<Writing>,
     /// Its height is above sea level, not above the ground under it.
     #[serde(default)]
     pub abs_height: bool,
@@ -257,6 +272,9 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
             }
         }
     }
+    for w in &src.writings {
+        let _ = write!(sco, "[texttexture]\n{}\n{}\n{}\n{}\n1\n{}\n{}\n{}\n\n", w.label, w.font, w.size[0], w.size[1], w.color[0], w.color[1], w.color[2]);
+    }
     let evaluated = src.model.evaluated(ground);
     let mut first = true;
     let mut collision = Mesh::default();
@@ -286,6 +304,9 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
             let mut block = String::new();
             if mat.alpha > 0 {
                 let _ = write!(block, "[matl_alpha]\n{}\n", mat.alpha);
+            }
+            if let Some(i) = src.writings.iter().position(|w| w.picture.eq_ignore_ascii_case(tex)) {
+                let _ = write!(block, "[useTextTexture]\n{i}\n");
             }
             if let Some(nm) = &mat.night_map {
                 let _ = write!(block, "[matl_nightmap]\n{nm}\n");

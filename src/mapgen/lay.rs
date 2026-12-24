@@ -197,6 +197,9 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
         let tram: Vec<(DVec2, String)> = plan.stops.iter().filter(|s| s.tram).map(|s| (s.at, s.name.clone())).collect();
         if let Some(rel) = &cat.bus_stop {
             rep.stops += ed.place_osm_stops(assets, &bus, rel);
+        } else {
+            // (none in the catalogue: a pole of openMapper's own)
+            rep.stops += ed.place_own_osm_stops(assets, &bus.iter().map(|s| (s.0, s.1.clone(), false)).collect::<Vec<_>>(), None);
         }
         if let Some(rel) = &cat.tram_stop {
             rep.stops += ed.place_osm_stops(assets, &tram, rel);

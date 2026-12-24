@@ -4491,6 +4491,30 @@ The download was cut short.	La descarga se cortó.
 Concrete girders	Vigas de hormigón
 Thin slab with railings	Losa fina con barandas
 Steel girders	Vigas de acero
+Point at a road, on the side the stop is to be	Apuntá a una calle, del lado donde va la parada
+The road is too short here for a stop of that length	La calle es muy corta acá para una parada de ese largo
+Bus stop laid	Parada puesta
+The stop needs a content folder to be written into	La parada necesita una carpeta de contenido donde guardarse
+The stop would stand off the map's tiles	La parada quedaría fuera de los cuadros del mapa
+Pole with a sign	Poste con cartel
+Shelter	Refugio
+Bus corridor platform	Parador de Metrobus
+Blue	Azul
+White	Blanco
+Only the lines	Solo las líneas
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Números de línea separados por comas (236, 242): solo sus recorridos y solo las paradas donde se detienen, según OpenStreetMap
+from the catalogue	del catálogo
+pole or shelter, as OpenStreetMap says	poste o refugio, según OpenStreetMap
+Only the stops	Solo las paradas
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Pone las paradas al costado de las calles que ya tiene el mapa y no construye nada más. Donde ya hay una parada no pone otra
+Bus stop beside the road	Parada al costado de la calle
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Marcalo y tocá el lado de la calle donde va la parada: un poste, un refugio o un parador elevado de Metrobus, completo, con su nombre y gente esperando
+Room for buses	Lugar para colectivos
+A stop of its own for each bus (A, B, C)	Una parada propia para cada colectivo (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Cada lugar es una parada del horario con su letra, así cada línea puede tener el suyo
+In a bay, so that others pass	En una dársena, para que los demás pasen
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Corta en la vereda una dársena del largo de la parada. Apagado: el colectivo para sobre su carril
+One on each side	Una de cada lado
 The track crosses the road at too flat an angle for a level crossing	La vía cruza la calle demasiado en diagonal para un paso a nivel
 The track ends on the road: it has to run on past it on both sides	La vía termina en la calle: tiene que seguir de los dos lados
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Muy cerca del final de la calle o de un cruce: el paso a nivel necesita unos metros de calle a cada lado de la vía

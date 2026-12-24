@@ -4491,6 +4491,30 @@ The download was cut short.	Il download si è interrotto.
 Concrete girders	Travi in calcestruzzo
 Thin slab with railings	Soletta sottile con ringhiere
 Steel girders	Travi in acciaio
+Point at a road, on the side the stop is to be	Punta a una strada, dal lato dove va la fermata
+The road is too short here for a stop of that length	La strada qui è troppo corta per una fermata di quella lunghezza
+Bus stop laid	Fermata posata
+The stop needs a content folder to be written into	La fermata ha bisogno di una cartella di contenuti in cui essere scritta
+The stop would stand off the map's tiles	La fermata starebbe fuori dai riquadri della mappa
+Pole with a sign	Palo con cartello
+Shelter	Pensilina
+Bus corridor platform	Banchina di corridoio bus
+Blue	Blu
+White	Bianco
+Only the lines	Solo le linee
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Numeri di linea separati da virgole (236, 242): solo i loro percorsi e solo le fermate che servono, secondo OpenStreetMap
+from the catalogue	dal catalogo
+pole or shelter, as OpenStreetMap says	palo o pensilina, secondo OpenStreetMap
+Only the stops	Solo le fermate
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Mette le fermate accanto alle strade che la mappa ha già e non costruisce altro. Dove c'è già una fermata non ne mette
+Bus stop beside the road	Fermata a lato della strada
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Spunta, poi clicca il lato della strada dove va la fermata: un palo, una pensilina o la banchina rialzata di un corridoio bus, completa, con il nome e la gente in attesa
+Room for buses	Posti per autobus
+A stop of its own for each bus (A, B, C)	Una fermata propria per ogni autobus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Ogni posto è una fermata dell'orario con la sua lettera, così linee diverse possono avere posti diversi
+In a bay, so that others pass	In una piazzola, così gli altri passano
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Taglia nel marciapiede una piazzola lunga quanto la fermata. Disattivato: l'autobus si ferma sulla sua corsia
+One on each side	Una per lato
 The track crosses the road at too flat an angle for a level crossing	Il binario incrocia la strada con un angolo troppo stretto per un passaggio a livello
 The track ends on the road: it has to run on past it on both sides	Il binario finisce sulla strada: deve proseguire da entrambi i lati
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Troppo vicino alla fine della strada o a un incrocio: servono alcuni metri di strada da entrambi i lati del binario

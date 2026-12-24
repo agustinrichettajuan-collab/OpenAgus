@@ -62,6 +62,8 @@ struct Plan {
 
 /// Nearer than this along the road, two tracks are one crossing (m).
 const TOGETHER: f64 = 12.0;
+/// The road's kerbs come down to the roadway over this much at each end of a crossing (m).
+const LET_DOWN: f64 = 2.0;
 /// The least angle a track may cross a road at (degrees).
 const LEAST_ANGLE: f64 = 30.0;
 
@@ -74,6 +76,11 @@ impl Plan {
     /// How much of the lift the road has at `s`.
     fn share(&self, s: f64) -> f64 {
         if s < self.from { smooth((s - self.from + self.before) / self.before.max(0.01)) } else if s > self.to { smooth((self.to + self.after - s) / self.after.max(0.01)) } else { 1.0 }
+    }
+
+    /// How far the kerbs are let down at `s`: 0 as they are, 1 level with the roadway.
+    fn flat(&self, s: f64) -> f64 {
+        smooth((s - self.from).min(self.to - s) / LET_DOWN)
     }
 
     fn height(&self, s: f64) -> f64 {
@@ -190,6 +197,11 @@ impl Editor {
         let (lo, hi) = if ms > 0.0 { (a as f64, b as f64) } else { (-b as f64, -a as f64) };
         let (lo, hi) = (lo.max(-14.0), hi.min(14.0));
         let top = |lat: f64| surface(&model.def, lat * ms);
+        // (the roadway's own height near a place across the road: what stands over it by more
+        // than its markings is let down in the crossing)
+        let beds: Vec<(f64, f64, f64)> = model.def.paths.iter().filter(|p| p.kind == 0).map(|p| (p.start[0] as f64 * ms, p.width as f64 / 2.0, surface(&model.def, p.start[0] as f64))).collect();
+        let bed = |lat: f64| beds.iter().min_by(|a, b| ((a.0 - lat).abs() - a.1).max(0.0).total_cmp(&((b.0 - lat).abs() - b.1).max(0.0))).map_or(0.0, |b| b.2);
+        let down = |lat: f64, h: f64, w: f64| { let r = bed(lat); if h > r + 0.03 { r + (h - r) * (1.0 - w) } else { h } };
         // the lanes: across, over the line, how wide, which way (along the line forward)
         let lanes: Vec<(f64, f64, f64, i32, i32)> = model.def.paths.iter().map(|p| (p.start[0] as f64 * ms, p.start[1] as f64, p.width as f64, p.kind, if ms < 0.0 && p.direction < 2 { 1 - p.direction } else { p.direction })).collect();
         // the tracks, and how much of the road each takes
@@ -213,8 +225,8 @@ impl Editor {
             let band = rails.iter().map(|r| r.x.abs() + r.half + 0.75).fold(1.5, f64::max);
             // (as far along the road as the posts at its edges stand clear of a train)
             let reach = ((lo.abs().max(hi.abs()) + 0.9) * cos + band + 1.3) / sin;
-            from = from.min(s - reach - 1.6);
-            to = to.max(s + reach + 1.6);
+            from = from.min(s - reach - 2.2);
+            to = to.max(s + reach + 2.2);
             // the track's stretch: where it lies on the road
             let near = line.around(s - 45.0, s + 45.0, 0.0);
             let on = |t: f64| [-band, 0.0, band].iter().any(|x| { let (_, lat) = near.project(tline.offset(t, *x)); lat > lo - 0.1 && lat < hi + 0.1 });
@@ -262,8 +274,14 @@ impl Editor {
         let lit = set.kind != Kind::Cross;
         for &(x, h, width, kind, dir) in &lanes {
             let segs = plan.line.parallel(from, to, x).ok_or_else(|| tr("The road or the track bends too tightly there", "Дорога или путь там изгибается слишком круто").to_string())?;
+            // (a footway goes down with its kerb: cut where the slopes end)
+            let segs = if kind == 1 && h > bed(x) + 0.03 {
+                [(from, from + LET_DOWN), (from + LET_DOWN, to - LET_DOWN), (to - LET_DOWN, to)].iter().filter_map(|(a, b)| plan.line.parallel(*a, *b, x)).flatten().collect()
+            } else {
+                segs
+            };
             let segs = if dir == 1 { crate::bay::reversed(&segs) } else { segs };
-            let z = |p: DVec2| plan.height(plan.line.project(p).0) + h;
+            let z = |p: DVec2| { let s = plan.line.project(p).0; plan.height(s) + down(x, h, plan.flat(s)) };
             let ways: Vec<Way> = segs.iter().enumerate().map(|(i, g)| {
                 let (p, q) = (g.start, g.end());
                 let l = plan.local(p.extend(z(p)));
@@ -287,8 +305,26 @@ impl Editor {
         }
         plan.ways.extend(ways);
 
-        // the panels the rails lie in, on the road's own surface
+        // the road itself, its kerbs let down
         let mut panels = Panels::default();
+        let n = ((to - from) / 0.5).ceil() as usize;
+        let rows: Vec<f64> = (0..=n).map(|i| from + (to - from) * i as f64 / n as f64).collect();
+        let along = chain.iter().rev().find(|c| c.2 <= from + 1e-6).and_then(|c| doc.spline(c.0, c.1).map(|s| s.tex_offset + from - c.2)).unwrap_or(0.0);
+        for p in model.def.profiles.iter().filter(|p| p.points.len() >= 2) {
+            let Some(file) = model.materials.get(p.texture).and_then(|m| m.texture.clone()) else { continue };
+            let mut pts: Vec<_> = p.points.iter().collect();
+            if ms < 0.0 { pts.reverse() }
+            let strip: Vec<Vec<(Vec3, glam::Vec2)>> = rows.iter().map(|s| {
+                let w = plan.flat(*s);
+                pts.iter().map(|q| {
+                    let x = q.x as f64 * ms;
+                    let at = plan.line.offset(*s, x).extend(plan.height(*s) + down(x, q.z as f64, w));
+                    (plan.local(at), glam::Vec2::new(q.u, q.v_scale * (along + s - from) as f32))
+                }).collect()
+            }).collect();
+            panels.strip((file, model.def.textures.get(p.texture).map_or(0, |t| t.alpha.clamp(0, 2)) as u8), &strip);
+        }
+        // the panels the rails lie in, on it
         let near = plan.line.around(from, to, 10.0);
         for t in &plan.tracks {
             for r in &t.rails {
@@ -301,7 +337,7 @@ impl Editor {
                     let p = t.line.offset(s, r.x + x);
                     let (along, lat) = near.project(p);
                     // (past the road's edge on a slant: level with the edge)
-                    plan.local(p.extend(plan.height(along) + top(lat.clamp(lo + 0.01, hi - 0.01)) + up))
+                    plan.local(p.extend(plan.height(along) + { let x = lat.clamp(lo + 0.01, hi - 0.01); down(x, top(x), plan.flat(along)) } + up))
                 };
                 for w in cuts.windows(2) {
                     let up = if w[0].1 == Band::Rail { 0.02 } else { 0.014 };
@@ -342,8 +378,8 @@ impl Editor {
                 // (one lane each way in a narrow street: an arm over the whole of a one-way one)
                 let end = if two || own.0 <= own.1 && other.0 <= other.1 { middle } else if side > 0.0 { all.0 } else { all.1 };
                 let reach = ((((lat - end).abs() - 0.2) * 2.0).floor()).clamp(3.0, 20.0) as u8;
-                let s = edge + way * 1.5;
-                let z = plan.height(s) + if (lo..=hi).contains(&lat) { top(lat) } else { 0.0 };
+                let s = edge + way * 2.1;
+                let z = plan.height(s) + if (lo..=hi).contains(&lat) { down(lat, top(lat), plan.flat(s)) } else { 0.0 };
                 let heading = plan.line.heading(s) + if way > 0.0 { 0.0 } else { 180.0 };
                 // (seen as the traffic comes, the arm runs in towards the road's middle)
                 let post = Post { reach: if set.kind.arms() { reach } else { 0 }, right: side * way < 0.0, lit, bell: set.bell && lit && side == near_side };
@@ -458,11 +494,11 @@ impl Editor {
         let fail = |e: anyhow::Error| e.to_string();
         let doc = self.doc.as_ref().ok_or_else(String::new)?;
         let road_file = doc.spline(plan.road.0, plan.road.1).map(|s| s.file.clone()).ok_or_else(String::new)?;
-        let road_type = lc::made(&roots, &road_file, false).map_err(fail)?;
+        let road_type = lc::made(&roots, &road_file).map_err(fail)?;
         let mut track_types = Vec::new();
         for t in &plan.tracks {
             let file = doc.spline(t.piece.0, t.piece.1).map(|s| s.file.clone()).ok_or_else(String::new)?;
-            track_types.push(lc::made(&roots, &file, true).map_err(fail)?);
+            track_types.push(lc::made(&roots, &file).map_err(fail)?);
         }
         let mut posts = Vec::new();
         for (p, at, h) in &plan.posts {
@@ -497,7 +533,7 @@ impl Editor {
                 t.touch_content();
             }
         }
-        // the road without its lanes, the tracks out of sight
+        // the road and the tracks out of sight there
         let mut inner = vec![(plan.road, plan.from, plan.to, road_type)];
         inner.extend(plan.tracks.iter().zip(track_types).map(|(t, f)| (t.piece, t.from, t.to, f)));
         for ((k, id), from, to, file) in inner {

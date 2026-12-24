@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.3 - 2026-12-24
+
+### Added
+- Bus stops of openMapper's own beside a road with one click: a pole, a shelter or a bus corridor's raised platform for one to four buses, with roof, benches, railings, tactile strip, lights and totem; the stop's name is written on it and passengers stand and sit there. On the lane or in a bay cut for it, a stop for each bus (A, B, C) if wanted, one on each side at once, in five colours, along bends and slopes.
+- Stops from OpenStreetMap as these: a pole or a shelter as the data says, or all of one kind; only the stops and routes of the lines asked for; and the stops alone for a town that is laid already.
+
+### Changed
+- Level crossings: footways, kerbs and medians come down level with the road and the panels. Pressing on one laid before makes it so.
+
 ## 0.6.2 - 2026-12-24
 
 ### Added

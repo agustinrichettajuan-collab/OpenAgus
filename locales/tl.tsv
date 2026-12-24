@@ -4491,6 +4491,30 @@ The download was cut short.	Naputol ang pag-download.
 Concrete girders	Mga kongkretong biga
 Thin slab with railings	Manipis na slab na may barandilya
 Steel girders	Mga bakal na biga
+Point at a road, on the side the stop is to be	Ituro ang kalsada, sa gilid kung saan ilalagay ang hintuan
+The road is too short here for a stop of that length	Masyadong maikli ang kalsada rito para sa ganoong kahabang hintuan
+Bus stop laid	Nailagay ang hintuan
+The stop needs a content folder to be written into	Kailangan ng hintuan ang folder ng content na pagsusulatan
+The stop would stand off the map's tiles	Lalabas ang hintuan sa mga tile ng mapa
+Pole with a sign	Poste na may karatula
+Shelter	Silungan
+Bus corridor platform	Plataporma ng koridor ng bus
+Blue	Asul
+White	Puti
+Only the lines	Mga linyang ito lang
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Mga numero ng linya na may kuwit sa pagitan (236, 242): mga ruta lang nila, at mga hintuan lang na hinihintuan nila, ayon sa OpenStreetMap
+from the catalogue	mula sa katalogo
+pole or shelter, as OpenStreetMap says	poste o silungan, ayon sa OpenStreetMap
+Only the stops	Mga hintuan lang
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Inilalagay ang mga hintuan sa tabi ng mga kalsadang nasa mapa na, at walang ibang itinatayo. Kung may hintuan na, hindi na naglalagay
+Bus stop beside the road	Hintuan sa tabi ng kalsada
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Lagyan ng tsek, saka pindutin ang gilid ng kalsada kung saan ilalagay ang hintuan: poste, silungan o mataas na plataporma ng koridor ng bus, buo, may pangalan at mga taong naghihintay
+Room for buses	Puwesto para sa mga bus
+A stop of its own for each bus (A, B, C)	Sariling hintuan para sa bawat bus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Bawat puwesto ay hintuan sa iskedyul na may sariling titik, kaya puwedeng magkakaiba ang puwesto ng mga linya
+In a bay, so that others pass	Sa loob ng bay, para makadaan ang iba
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Umuukit sa bangketa ng bay na kasinghaba ng hintuan. Naka-off: humihinto ang bus sa linya nito
+One on each side	Isa sa bawat gilid
 The track crosses the road at too flat an angle for a level crossing	Masyadong pahilis ang tawid ng riles sa kalsada para sa tawiran ng tren
 The track ends on the road: it has to run on past it on both sides	Nagtatapos ang riles sa kalsada: dapat itong tumuloy sa magkabilang gilid
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Masyadong malapit sa dulo ng kalsada o sangandaan: kailangan ng tawiran ang ilang metrong kalsada sa magkabilang gilid ng riles

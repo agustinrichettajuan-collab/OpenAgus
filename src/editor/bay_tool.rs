@@ -38,6 +38,8 @@ pub(super) struct BayPlan {
     pieces: Vec<(Part, MapSpline)>,
     /// A stop in the bay: where, the way it faces, how long it is.
     stop: Option<(DVec3, f64, f64)>,
+    /// The same place for a stop of openMapper's own.
+    spot: super::stop_tool::Spot,
     /// The new kerb's line and the bus lane's, drawn over the view.
     lines: Vec<Vec<DVec3>>,
     /// The tiles it changes.
@@ -274,6 +276,7 @@ impl Editor {
             let p = road.offset(mid, out + side.sign() * 1.0);
             (DVec3::new(p.x, p.y, road.point(mid).z + sec.top as f64), (road.heading(mid) + flow).rem_euclid(360.0), sz.stop)
         });
+        let spot = super::stop_tool::Spot { line: road.clone(), mid: from + sz.taper_in + sz.stop / 2.0, kerb: out, out: side.sign(), along: flow == 0.0, road: sec.road_h as f64, walk: (sec.top - sec.road_h) as f64 };
         let doc = self.doc.as_ref().ok_or_else(String::new)?;
         let mut tiles: Vec<TileKey> = chain.iter().map(|c| c.0).collect();
         tiles.extend(pieces.iter().filter(|p| p.0 != Part::Stretch).map(|(_, p)| tile_of(DVec2::new(p.pos[0], p.pos[1]))));
@@ -283,7 +286,7 @@ impl Editor {
         if tiles.iter().any(|t| !doc.tiles.contains_key(t)) {
             return Err(tr("The bay would reach off the map's tiles", "Карман вышел бы за плитки карты").into());
         }
-        Ok(BayPlan { road: (k, id), from, to, side, stretch: types.stretch.clone(), gone_paths: sec.gone_paths.clone(), pieces, stop, lines, tiles, footway_w: sec.footway as f64 })
+        Ok(BayPlan { road: (k, id), from, to, side, stretch: types.stretch.clone(), gone_paths: sec.gone_paths.clone(), pieces, stop, spot, lines, tiles, footway_w: sec.footway as f64 })
     }
 
     /// A press with the bus bay tool: the bay shown under the cursor is laid, in one step.
@@ -326,7 +329,8 @@ impl Editor {
             // (the bay's road and footway selected: what was laid is seen)
             Ok(laid) => {
                 let mut note = None;
-                if let Some((pos, heading, length)) = plan.stop {
+                let own = self.stops.on && plan.stop.is_some();
+                if let Some((pos, heading, length)) = plan.stop.filter(|_| !own) {
                     match &stop_file {
                         Some(file) => add_stop(doc, file, pos, heading, length, self.stop_kind),
                         None => note = Some(tr("No bus stop in the catalogue: the bay is laid without one", "В каталоге нет остановки: карман сделан без неё")),
@@ -336,6 +340,15 @@ impl Editor {
                     // (the ground under the moved footway: as high as the road beside it)
                     if !curves.is_empty() {
                         conform_ground(doc, &curves, plan.footway_w);
+                    }
+                }
+                if own {
+                    let set = self.stops.settings.clone();
+                    if let Err(e) = self.put_stop(&plan.spot, &set, None) {
+                        if let Some(d) = self.doc.as_mut() {
+                            self.history.rollback(d);
+                        }
+                        return self.error(e);
                     }
                 }
                 self.history.commit();

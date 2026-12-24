@@ -4491,6 +4491,30 @@ The download was cut short.	डाउनलोड बीच में रुक 
 Concrete girders	कंक्रीट की बीम
 Thin slab with railings	रेलिंग वाली पतली स्लैब
 Steel girders	स्टील की बीम
+Point at a road, on the side the stop is to be	सड़क पर उस ओर इंगित करें जहाँ स्टॉप होना है
+The road is too short here for a stop of that length	यहाँ सड़क इतने लंबे स्टॉप के लिए बहुत छोटी है
+Bus stop laid	बस स्टॉप रखा गया
+The stop needs a content folder to be written into	स्टॉप को लिखे जाने के लिए सामग्री फ़ोल्डर चाहिए
+The stop would stand off the map's tiles	स्टॉप मानचित्र की टाइलों के बाहर होगा
+Pole with a sign	संकेत वाला खंभा
+Shelter	प्रतीक्षालय
+Bus corridor platform	बस गलियारे का प्लेटफ़ॉर्म
+Blue	नीला
+White	सफ़ेद
+Only the lines	केवल ये लाइनें
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	अल्पविराम से अलग लाइन संख्याएँ (236, 242): केवल उनके मार्ग और केवल वे स्टॉप जहाँ वे रुकती हैं, जैसा OpenStreetMap में है
+from the catalogue	सूची से
+pole or shelter, as OpenStreetMap says	खंभा या प्रतीक्षालय, जैसा OpenStreetMap कहे
+Only the stops	केवल स्टॉप
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	मानचित्र की मौजूदा सड़कों के किनारे स्टॉप रखता है और कुछ नहीं बनाता। जहाँ स्टॉप पहले से है वहाँ नया नहीं रखा जाता
+Bus stop beside the road	सड़क किनारे बस स्टॉप
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	इसे चुनें, फिर सड़क के उस ओर दबाएँ जहाँ स्टॉप होना है: खंभा, प्रतीक्षालय या बस गलियारे का ऊँचा प्लेटफ़ॉर्म, पूरा, नाम और प्रतीक्षा करते लोगों सहित
+Room for buses	बसों की जगह
+A stop of its own for each bus (A, B, C)	हर बस के लिए अलग स्टॉप (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	हर जगह अपने अक्षर के साथ समय-सारणी का स्टॉप है, इसलिए अलग लाइनों की अलग जगहें हो सकती हैं
+In a bay, so that others pass	बस-बे में, ताकि दूसरे निकल सकें
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	फ़ुटपाथ में स्टॉप जितना लंबा बस-बे काटता है। बंद: बस अपनी लेन पर रुकती है
+One on each side	दोनों ओर एक-एक
 The track crosses the road at too flat an angle for a level crossing	पटरी सड़क को रेल फाटक के लिए बहुत तिरछे कोण पर काटती है
 The track ends on the road: it has to run on past it on both sides	पटरी सड़क पर ही समाप्त होती है: उसे दोनों ओर आगे जाना चाहिए
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	सड़क के छोर या चौराहे के बहुत पास: फाटक को पटरी के दोनों ओर कुछ मीटर सड़क चाहिए

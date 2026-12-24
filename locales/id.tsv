@@ -4491,6 +4491,30 @@ The download was cut short.	Unduhan terputus.
 Concrete girders	Gelagar beton
 Thin slab with railings	Pelat tipis berpagar
 Steel girders	Gelagar baja
+Point at a road, on the side the stop is to be	Arahkan ke jalan, di sisi tempat halte akan berada
+The road is too short here for a stop of that length	Jalan di sini terlalu pendek untuk halte sepanjang itu
+Bus stop laid	Halte dipasang
+The stop needs a content folder to be written into	Halte memerlukan folder konten untuk ditulis
+The stop would stand off the map's tiles	Halte akan berada di luar petak peta
+Pole with a sign	Tiang dengan papan
+Shelter	Halte beratap
+Bus corridor platform	Peron koridor bus
+Blue	Biru
+White	Putih
+Only the lines	Hanya jalur
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Nomor jalur dipisah koma (236, 242): hanya rutenya, dan hanya halte tempat mereka berhenti, menurut OpenStreetMap
+from the catalogue	dari katalog
+pole or shelter, as OpenStreetMap says	tiang atau halte beratap, menurut OpenStreetMap
+Only the stops	Hanya halte
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Menaruh halte di tepi jalan yang sudah ada di peta dan tidak membangun yang lain. Di tempat yang sudah ada halte tidak ditaruh lagi
+Bus stop beside the road	Halte di tepi jalan
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Centang, lalu klik sisi jalan tempat halte akan berada: tiang, halte beratap, atau peron tinggi koridor bus, lengkap, dengan nama dan orang yang menunggu
+Room for buses	Tempat untuk bus
+A stop of its own for each bus (A, B, C)	Halte tersendiri untuk tiap bus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Tiap tempat adalah halte jadwal dengan hurufnya, jadi jalur berbeda bisa punya tempat berbeda
+In a bay, so that others pass	Di teluk, agar yang lain bisa lewat
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Memotong teluk sepanjang halte ke trotoar. Mati: bus berhenti di lajurnya
+One on each side	Satu di tiap sisi
 The track crosses the road at too flat an angle for a level crossing	Rel memotong jalan dengan sudut terlalu landai untuk perlintasan
 The track ends on the road: it has to run on past it on both sides	Rel berakhir di jalan: rel harus berlanjut di kedua sisi
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Terlalu dekat dengan ujung jalan atau persimpangan: perlintasan butuh beberapa meter jalan di kedua sisi rel

@@ -515,7 +515,11 @@ impl App {
             if let (Some((areas, islands, depth)), Some(doc)) = (&b.water, self.ed.doc.as_mut()) {
                 crate::osm_water::apply(doc, &mut self.ed.history, areas, islands, *depth);
             }
-            let stops = b.stop_type.map(|t| self.ed.place_osm_stops(assets, &b.stops, &t)).unwrap_or(0);
+            let stops = match (b.own_stops, &b.stop_type) {
+                (Some(kind), _) => self.ed.place_own_osm_stops(assets, &b.stops, kind),
+                (_, Some(t)) => self.ed.place_osm_stops(assets, &b.stops.iter().map(|s| (s.0, s.1.clone())).collect::<Vec<_>>(), t),
+                _ => 0,
+            };
             let mut text = format!("{} {roads} · {} {junctions} · {} {stops}", tr("Roads built:", "Дорог построено:"), tr("junctions:", "перекрёстков:"), tr("stops:", "остановок:"));
             if let (false, Some(doc), Some(roots)) = (b.lines.is_empty(), self.ed.doc.as_mut(), &self.roots) {
                 let before = crate::history::Snapshot { timetable: Some(doc.timetable.clone()), traffic: Some(doc.traffic.clone()), ..Default::default() };

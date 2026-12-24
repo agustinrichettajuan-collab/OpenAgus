@@ -4491,6 +4491,30 @@ The download was cut short.	O download foi interrompido.
 Concrete girders	Vigas de concreto
 Thin slab with railings	Laje fina com guarda-corpos
 Steel girders	Vigas de aço
+Point at a road, on the side the stop is to be	Aponte para uma rua, do lado onde fica o ponto
+The road is too short here for a stop of that length	A rua é curta demais aqui para um ponto desse comprimento
+Bus stop laid	Ponto colocado
+The stop needs a content folder to be written into	O ponto precisa de uma pasta de conteúdo onde ser gravado
+The stop would stand off the map's tiles	O ponto ficaria fora dos quadros do mapa
+Pole with a sign	Poste com placa
+Shelter	Abrigo
+Bus corridor platform	Plataforma de corredor de ônibus
+Blue	Azul
+White	Branco
+Only the lines	Só as linhas
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Números de linha separados por vírgulas (236, 242): só os seus trajetos e só os pontos em que param, segundo o OpenStreetMap
+from the catalogue	do catálogo
+pole or shelter, as OpenStreetMap says	poste ou abrigo, segundo o OpenStreetMap
+Only the stops	Só os pontos
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Põe os pontos ao lado das ruas que o mapa já tem e não constrói mais nada. Onde já existe um ponto não põe outro
+Bus stop beside the road	Ponto ao lado da rua
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Marque e clique no lado da rua onde fica o ponto: um poste, um abrigo ou a plataforma elevada de um corredor de ônibus, completa, com o nome e pessoas esperando
+Room for buses	Vagas para ônibus
+A stop of its own for each bus (A, B, C)	Um ponto próprio para cada ônibus (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Cada vaga é um ponto do horário com a sua letra, assim cada linha pode ter a sua
+In a bay, so that others pass	Em uma baia, para os outros passarem
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Corta na calçada uma baia do comprimento do ponto. Desligado: o ônibus para na sua faixa
+One on each side	Um de cada lado
 The track crosses the road at too flat an angle for a level crossing	O trilho cruza a rua em um ângulo fechado demais para uma passagem de nível
 The track ends on the road: it has to run on past it on both sides	O trilho termina na rua: ele precisa continuar dos dois lados
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Muito perto do fim da rua ou de um cruzamento: a passagem precisa de alguns metros de rua de cada lado do trilho

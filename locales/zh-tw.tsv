@@ -4486,6 +4486,30 @@ The download was cut short.	下載中途中斷。
 Concrete girders	混凝土樑
 Thin slab with railings	設欄杆的薄橋板
 Steel girders	鋼樑
+Point at a road, on the side the stop is to be	請指向道路要設巴士站的一側
+The road is too short here for a stop of that length	此處道路太短，容不下這個長度的巴士站
+Bus stop laid	已設置巴士站
+The stop needs a content folder to be written into	巴士站需要可寫入的內容資料夾
+The stop would stand off the map's tiles	巴士站會超出地圖的圖塊
+Pole with a sign	站牌柱
+Shelter	候車亭
+Bus corridor platform	巴士走廊月台
+Blue	藍色
+White	白色
+Only the lines	只限路線
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	以逗號分隔的路線號碼（236, 242）：只取 OpenStreetMap 上這些路線的走線及其停靠的巴士站
+from the catalogue	取自目錄
+pole or shelter, as OpenStreetMap says	按 OpenStreetMap 選站牌柱或候車亭
+Only the stops	只設巴士站
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	在地圖已有的道路旁設置巴士站，不建造其他東西。已有巴士站的地方不再設置
+Bus stop beside the road	路旁巴士站
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	勾選後點擊道路要設巴士站的一側：站牌柱、候車亭或巴士走廊的高月台，整座連站名和候車的人
+Room for buses	巴士泊位
+A stop of its own for each bus (A, B, C)	每輛巴士各有一個站（A、B、C）
+Each place is a stop of the timetable with its letter, so different lines can have different places	每個泊位都是時間表上帶字母的巴士站，不同路線可用不同泊位
+In a bay, so that others pass	設於停車灣，讓其他車通過
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	在行人路切出與巴士站等長的停車灣。關閉：巴士停在行車線上
+One on each side	兩側各一個
 The track crosses the road at too flat an angle for a level crossing	路軌與道路相交的角度太斜，無法設平交道
 The track ends on the road: it has to run on past it on both sides	路軌在道路上終止：必須向兩側延伸
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	太接近道路盡頭或路口：路軌兩側需要有幾米道路

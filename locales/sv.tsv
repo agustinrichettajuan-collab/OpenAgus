@@ -4491,6 +4491,30 @@ The download was cut short.	Nedladdningen avbröts.
 Concrete girders	Betongbalkar
 Thin slab with railings	Tunn platta med räcken
 Steel girders	Stålbalkar
+Point at a road, on the side the stop is to be	Peka på en väg, på den sida där hållplatsen ska vara
+The road is too short here for a stop of that length	Vägen är för kort här för en så lång hållplats
+Bus stop laid	Hållplats lagd
+The stop needs a content folder to be written into	Hållplatsen behöver en innehållsmapp att skrivas i
+The stop would stand off the map's tiles	Hållplatsen skulle stå utanför kartans rutor
+Pole with a sign	Stolpe med skylt
+Shelter	Väntkur
+Bus corridor platform	Plattform i busstråk
+Blue	Blå
+White	Vit
+Only the lines	Bara linjerna
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Linjenummer med kommatecken emellan (236, 242): bara deras rutter och bara hållplatserna de stannar vid, enligt OpenStreetMap
+from the catalogue	ur katalogen
+pole or shelter, as OpenStreetMap says	stolpe eller väntkur, enligt OpenStreetMap
+Only the stops	Bara hållplatserna
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Sätter hållplatserna vid vägarna som kartan redan har och bygger inget annat. Där en redan står sätts ingen
+Bus stop beside the road	Hållplats vid vägen
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Kryssa i och klicka på den sida av vägen där hållplatsen ska vara: en stolpe, en väntkur eller ett busstråks upphöjda plattform, komplett, med namn och väntande folk
+Room for buses	Plats för bussar
+A stop of its own for each bus (A, B, C)	En egen hållplats för varje buss (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Varje plats är en hållplats i tidtabellen med sin bokstav, så olika linjer kan ha olika platser
+In a bay, so that others pass	I en ficka, så att andra kommer förbi
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Skär en ficka lika lång som hållplatsen ur trottoaren. Av: bussen stannar i sitt körfält
+One on each side	En på varje sida
 The track crosses the road at too flat an angle for a level crossing	Spåret korsar vägen i för flack vinkel för en plankorsning
 The track ends on the road: it has to run on past it on both sides	Spåret slutar på vägen: det måste fortsätta på båda sidor
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	För nära vägens slut eller en korsning: plankorsningen behöver några meter väg på båda sidor om spåret

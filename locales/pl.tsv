@@ -4491,6 +4491,30 @@ The download was cut short.	Pobieranie zostało przerwane.
 Concrete girders	Belki betonowe
 Thin slab with railings	Cienka płyta z barierkami
 Steel girders	Belki stalowe
+Point at a road, on the side the stop is to be	Wskaż drogę po stronie, gdzie ma być przystanek
+The road is too short here for a stop of that length	Droga jest tu za krótka na przystanek tej długości
+Bus stop laid	Przystanek ustawiony
+The stop needs a content folder to be written into	Przystanek potrzebuje folderu zawartości, w którym zostanie zapisany
+The stop would stand off the map's tiles	Przystanek stałby poza kaflami mapy
+Pole with a sign	Słupek z tablicą
+Shelter	Wiata
+Bus corridor platform	Peron korytarza autobusowego
+Blue	Niebieski
+White	Biały
+Only the lines	Tylko linie
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Numery linii oddzielone przecinkami (236, 242): tylko ich trasy i tylko przystanki, na których stają, według OpenStreetMap
+from the catalogue	z katalogu
+pole or shelter, as OpenStreetMap says	słupek lub wiata, według OpenStreetMap
+Only the stops	Tylko przystanki
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Stawia przystanki przy drogach, które mapa już ma, i nic więcej nie buduje. Gdzie przystanek już stoi, nowy nie powstaje
+Bus stop beside the road	Przystanek przy drodze
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Zaznacz i kliknij stronę drogi, gdzie ma być przystanek: słupek, wiata lub podwyższony peron korytarza autobusowego, w całości, z nazwą i czekającymi ludźmi
+Room for buses	Miejsc dla autobusów
+A stop of its own for each bus (A, B, C)	Osobny przystanek dla każdego autobusu (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Każde miejsce to przystanek rozkładu ze swoją literą, więc różne linie mogą mieć różne miejsca
+In a bay, so that others pass	W zatoce, by inni przejechali
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Wycina w chodniku zatokę o długości przystanku. Wyłączone: autobus staje na swoim pasie
+One on each side	Po jednym z każdej strony
 The track crosses the road at too flat an angle for a level crossing	Tor przecina drogę pod zbyt ostrym kątem na przejazd
 The track ends on the road: it has to run on past it on both sides	Tor kończy się na drodze: musi biec dalej po obu stronach
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Zbyt blisko końca drogi lub skrzyżowania: przejazd potrzebuje kilku metrów drogi po obu stronach toru

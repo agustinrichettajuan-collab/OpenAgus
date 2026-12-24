@@ -4491,6 +4491,30 @@ The download was cut short.	La baixada s'ha tallat.
 Concrete girders	Bigues de formigó
 Thin slab with railings	Llosa prima amb baranes
 Steel girders	Bigues d'acer
+Point at a road, on the side the stop is to be	Apunteu a una carretera, al costat on ha d'anar la parada
+The road is too short here for a stop of that length	La carretera és massa curta aquí per a una parada d'aquesta llargada
+Bus stop laid	Parada col·locada
+The stop needs a content folder to be written into	La parada necessita una carpeta de contingut on desar-se
+The stop would stand off the map's tiles	La parada quedaria fora de les cel·les del mapa
+Pole with a sign	Pal amb rètol
+Shelter	Marquesina
+Bus corridor platform	Andana de corredor de bus
+Blue	Blau
+White	Blanc
+Only the lines	Només les línies
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Números de línia separats per comes (236, 242): només els seus recorreguts i només les parades on s'aturen, segons OpenStreetMap
+from the catalogue	del catàleg
+pole or shelter, as OpenStreetMap says	pal o marquesina, segons OpenStreetMap
+Only the stops	Només les parades
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Posa les parades al costat de les carreteres que ja té el mapa i no construeix res més. On ja hi ha una parada no se'n posa cap altra
+Bus stop beside the road	Parada al costat de la carretera
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Marqueu-ho i premeu al costat de la carretera on ha d'anar la parada: un pal, una marquesina o una andana elevada de corredor de bus, sencera, amb el nom i gent esperant
+Room for buses	Lloc per a autobusos
+A stop of its own for each bus (A, B, C)	Una parada pròpia per a cada autobús (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Cada lloc és una parada de l'horari amb la seva lletra, i així cada línia pot tenir el seu
+In a bay, so that others pass	En un apartador, perquè els altres passin
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Talla a la vorera un apartador de la llargada de la parada. Desactivat: l'autobús s'atura al seu carril
+One on each side	Una a cada costat
 The track crosses the road at too flat an angle for a level crossing	La via travessa el carrer amb un angle massa tancat per a un pas a nivell
 The track ends on the road: it has to run on past it on both sides	La via acaba al carrer: ha de continuar pels dos costats
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Massa a prop del final del carrer o d'una cruïlla: el pas a nivell necessita uns metres de carrer a cada costat de la via

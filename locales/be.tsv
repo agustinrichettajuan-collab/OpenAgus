@@ -4491,6 +4491,30 @@ The download was cut short.	Спампоўванне перарвалася.
 Concrete girders	Бетонныя бэлькі
 Thin slab with railings	Тонкая пліта з парэнчамі
 Steel girders	Сталёвыя бэлькі
+Point at a road, on the side the stop is to be	Навядзіце на дарогу з таго боку, дзе патрэбны прыпынак
+The road is too short here for a stop of that length	Дарога тут закароткая для прыпынку такой даўжыні
+Bus stop laid	Прыпынак зроблены
+The stop needs a content folder to be written into	Для прыпынку патрэбна папка кантэнту
+The stop would stand off the map's tiles	Прыпынак апынуўся б за пліткамі карты
+Pole with a sign	Слуп з таблічкай
+Shelter	Павільён
+Bus corridor platform	Платформа аўтобуснага калідора
+Blue	Сіні
+White	Белы
+Only the lines	Толькі лініі
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Нумары ліній праз коску (236, 242): толькі іх маршруты і толькі прыпынкі, на якіх яны спыняюцца, як у OpenStreetMap
+from the catalogue	з каталога
+pole or shelter, as OpenStreetMap says	слуп або павільён, як у OpenStreetMap
+Only the stops	Толькі прыпынкі
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	Ставіць прыпынкі ля дарог, якія ўжо ёсць на карце, і больш нічога не будуе. Дзе прыпынак ужо ёсць, новы не ставіцца
+Bus stop beside the road	Прыпынак ля дарогі
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Уключыце і націсніце з таго боку дарогі, дзе патрэбны прыпынак: слуп, павільён або высокая платформа аўтобуснага калідора, цалкам, з назвай і людзьмі, што чакаюць
+Room for buses	Месцаў для аўтобусаў
+A stop of its own for each bus (A, B, C)	Асобны прыпынак для кожнага аўтобуса (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Кожнае месца становіцца прыпынкам раскладу са сваёй літарай, і розныя лініі могуць стаяць на розных месцах
+In a bay, so that others pass	У кішэні, каб іншыя праязджалі
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	Выразае ў тратуары кішэнь па даўжыні прыпынку. Выключана: аўтобус спыняецца на сваёй паласе
+One on each side	Па адным з кожнага боку
 The track crosses the road at too flat an angle for a level crossing	Пуць перасякае дарогу пад занадта вострым вуглом для пераезда
 The track ends on the road: it has to run on past it on both sides	Пуць канчаецца на дарозе: ён павінен ісці далей з абодвух бакоў
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Занадта блізка да канца дарогі або скрыжавання: пераезду патрэбна некалькі метраў дарогі з абодвух бакоў пуці

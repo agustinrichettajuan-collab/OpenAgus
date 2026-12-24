@@ -3,6 +3,28 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.3 - 2026-12-24
+
+### Nuevo
+- **Paradas propias al costado de la calle.** En la herramienta de calles, tildá "Parada al costado de la calle" y hacé clic del lado donde va. Hay tres:
+  - Poste con cartel.
+  - Refugio con techo, banco, vidrios y plano.
+  - **Parador de Metrobus**: andén elevado con rampas, techo largo, bancos, barandas, franja amarilla, luces y tótem.
+- El nombre que escribís aparece en el techo y en el cartel. La parada ya queda lista para el horario, con lugares donde espera la gente, parada y sentada.
+- El parador puede ser de 1 a 4 colectivos, y cada lugar puede ser una parada aparte (A, B, C) para repartir las líneas.
+- Podés ponerla **sobre el carril** o **en una dársena**, que se corta sola en la vereda para que los demás pasen. También una de cada lado con un solo clic.
+- Cinco colores: amarillo, azul, rojo, verde y blanco. Se adapta a curvas y pendientes.
+- **Paradas desde OpenStreetMap con estos modelos**: poste o refugio según lo que diga el mapa, o todas iguales.
+  - "Solo las líneas": escribí 236 y trae solamente las paradas y los recorridos de esa línea.
+  - "Solo las paradas": las pone en un mapa que ya tiene las calles hechas, sin construir nada más.
+
+### Mejorado
+- **Pasos a nivel**: la vereda, el cordón y el boulevard bajan y quedan a la misma altura que la calle y las losas. Los que ya tenías hechos se arreglan con un clic encima con la misma herramienta.
+
+### A tener en cuenta
+- Las paradas de una línea salen solo si alguien cargó ese recorrido con sus paradas en OpenStreetMap.
+- Si después movés la calle, borrá la parada y volvé a ponerla.
+
 ## 0.6.2 - 2026-12-24
 
 ### Nuevo

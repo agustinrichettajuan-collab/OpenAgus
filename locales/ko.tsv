@@ -4491,6 +4491,30 @@ The download was cut short.	다운로드가 중간에 끊겼습니다.
 Concrete girders	콘크리트 거더
 Thin slab with railings	난간이 있는 얇은 슬래브
 Steel girders	강철 거더
+Point at a road, on the side the stop is to be	정류장을 둘 쪽의 도로를 가리키세요
+The road is too short here for a stop of that length	여기 도로는 그 길이의 정류장에 너무 짧습니다
+Bus stop laid	정류장을 놓았습니다
+The stop needs a content folder to be written into	정류장을 기록할 콘텐츠 폴더가 필요합니다
+The stop would stand off the map's tiles	정류장이 지도 타일 밖에 놓입니다
+Pole with a sign	표지판 기둥
+Shelter	쉘터
+Bus corridor platform	버스 전용 통로 승강장
+Blue	파랑
+White	하양
+Only the lines	이 노선만
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	쉼표로 구분한 노선 번호 (236, 242): OpenStreetMap에 있는 그 노선의 경로와 정차하는 정류장만
+from the catalogue	카탈로그에서
+pole or shelter, as OpenStreetMap says	OpenStreetMap에 따라 기둥 또는 쉘터
+Only the stops	정류장만
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	지도에 이미 있는 도로 옆에 정류장을 놓고 다른 것은 짓지 않습니다. 이미 정류장이 있는 곳에는 놓지 않습니다
+Bus stop beside the road	도로 옆 정류장
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	체크한 뒤 정류장을 둘 도로 쪽을 누르세요. 기둥, 쉘터 또는 버스 전용 통로의 높은 승강장이 이름과 기다리는 사람들까지 통째로 놓입니다
+Room for buses	버스 자리 수
+A stop of its own for each bus (A, B, C)	버스마다 별도의 정류장 (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	각 자리는 글자가 붙은 시간표 정류장이므로 노선마다 다른 자리를 쓸 수 있습니다
+In a bay, so that others pass	다른 차가 지나가도록 정차대에
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	정류장 길이만큼 보도에 정차대를 파냅니다. 끄면 버스가 차로에 정차합니다
+One on each side	양쪽에 하나씩
 The track crosses the road at too flat an angle for a level crossing	선로가 도로와 너무 비스듬히 만나 건널목을 만들 수 없습니다
 The track ends on the road: it has to run on past it on both sides	선로가 도로 위에서 끝납니다: 양쪽으로 이어져야 합니다
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	도로 끝이나 교차로에 너무 가깝습니다: 선로 양쪽에 도로가 몇 미터 필요합니다

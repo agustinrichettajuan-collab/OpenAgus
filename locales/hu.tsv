@@ -4491,6 +4491,30 @@ The download was cut short.	A letöltés megszakadt.
 Concrete girders	Betongerendák
 Thin slab with railings	Vékony lemez korláttal
 Steel girders	Acélgerendák
+Point at a road, on the side the stop is to be	Mutasson egy útra, azon az oldalon, ahová a megálló kerül
+The road is too short here for a stop of that length	Az út itt túl rövid egy ilyen hosszú megállóhoz
+Bus stop laid	Megálló lerakva
+The stop needs a content folder to be written into	A megállóhoz tartalommappa kell, ahová íródik
+The stop would stand off the map's tiles	A megálló a térkép csempéin kívül állna
+Pole with a sign	Oszlop táblával
+Shelter	Váró
+Bus corridor platform	Buszfolyosó peronja
+Blue	Kék
+White	Fehér
+Only the lines	Csak a vonalak
+Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them	Vonalszámok vesszővel elválasztva (236, 242): csak az útvonalaik és csak a megállóik, ahogy az OpenStreetMapben vannak
+from the catalogue	a katalógusból
+pole or shelter, as OpenStreetMap says	oszlop vagy váró, az OpenStreetMap szerint
+Only the stops	Csak a megállók
+Puts the stops beside the roads the map has, and builds nothing else. Where a stop stands already none is put	A megállókat a térkép meglévő útjai mellé teszi, és semmi mást nem épít. Ahol már van megálló, oda nem kerül új
+Bus stop beside the road	Megálló az út mellett
+Tick it, then press on the side of the road where the stop is to be: a pole, a shelter or a bus corridor's raised platform, whole, with its name on it and people waiting	Jelölje be, majd kattintson az útnak arra az oldalára, ahová a megálló kerül: oszlop, váró vagy egy buszfolyosó magasított peronja, egészben, névvel és várakozókkal
+Room for buses	Hely buszoknak
+A stop of its own for each bus (A, B, C)	Külön megálló minden busznak (A, B, C)
+Each place is a stop of the timetable with its letter, so different lines can have different places	Minden hely a menetrend külön megállója a saját betűjével, így a különböző vonalaknak külön helyük lehet
+In a bay, so that others pass	Öbölben, hogy mások elférjenek
+Cuts a bay as long as the stop into the pavement. Off: the bus stops on its lane	A megálló hosszával egyező öblöt vág a járdába. Kikapcsolva: a busz a sávjában áll meg
+One on each side	Egy-egy mindkét oldalon
 The track crosses the road at too flat an angle for a level crossing	A vágány túl lapos szögben keresztezi az utat egy vasúti átjáróhoz
 The track ends on the road: it has to run on past it on both sides	A vágány az úton ér véget: mindkét oldalon tovább kell mennie
 Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track	Túl közel az út végéhez vagy egy csomóponthoz: az átjárónak a vágány mindkét oldalán kell néhány méter út

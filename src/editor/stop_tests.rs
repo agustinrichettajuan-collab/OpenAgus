@@ -126,14 +126,40 @@ fn stops_of_openstreetmap_as_poles_and_shelters() {
     let _ = std::fs::remove_dir_all(d);
 }
 
+/// The post with the bus on it is there or not as asked, on every model; a berth's letter stays
+/// without it.
+#[test]
+fn a_platform_with_and_without_its_totem() {
+    use crate::stop_model::{straight, Look, Style};
+    let d = std::env::temp_dir().join(format!("om-totem-{}", std::process::id()));
+    for style in Style::ALL {
+        let look = |totem: bool, letter: Option<char>| {
+            let l = Look { kind: Kind::Platform, style, tint: Tint::Amber, length: 28.0, width: 2.0, height: 0.28, walk: 0.15, ramps: [true, true], letter, totem, left: false };
+            let rel = l.file(&d, &straight).unwrap();
+            let name = rel.rsplit('\\').next().unwrap().replace(".sco", "");
+            let dir = omsi_cfg::resolve_path(&d, crate::stop_model::FOLDER);
+            let sco = std::fs::read_to_string(dir.join(format!("{name}.sco"))).unwrap();
+            let cfg = std::fs::read_dir(dir.join("model")).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with(&name)).map(|e| String::from_utf8_lossy(&std::fs::read(e.path()).unwrap()).into_owned()).collect::<String>();
+            (rel, sco + &cfg)
+        };
+        let (on, off, lettered) = (look(true, None), look(false, None), look(false, Some('B')));
+        assert_ne!(on.0, off.0, "{style:?}");
+        assert!(on.1.contains("om_bus.png"), "{style:?}");
+        assert!(!off.1.contains("om_bus.png"), "{style:?}");
+        assert!(lettered.1.contains("om_berth_b.png"), "{style:?}");
+        assert_eq!(style.usual().1, !style.framed());
+    }
+    let _ = std::fs::remove_dir_all(d);
+}
+
 /// `BRIDGE_OUT=dir`: to look at.
 #[test]
 fn stops_to_look_at() {
     let Ok(out) = std::env::var("BRIDGE_OUT") else { return };
     use crate::stop_model::Style;
-    for (name, style, bay, tint) in [("starch", Style::Arch, false, Tint::Yellow), ("stumb", Style::Umbrella, true, Tint::Blue), ("stmod", Style::Modules, false, Tint::Red), ("stclosed", Style::Closed, false, Tint::Green), ("stroad", Style::Straight, false, Tint::Yellow)] {
+    for (name, style, bay, tint) in [("starch", Style::Arch, false, Tint::Yellow), ("stumb", Style::Umbrella, true, Tint::Blue), ("stmod", Style::Modules, false, Tint::Red), ("stclosed", Style::Closed, false, Tint::Green), ("stroad", Style::Straight, false, Tint::Yellow), ("stamber", Style::Amber, false, Tint::Amber), ("stscreen", Style::Screened, false, Tint::Amber), ("stmesh", Style::Mesh, false, Tint::Amber), ("stgreen", Style::Green, false, Tint::Amber)] {
         let (mut ed, mut a, d) = if name == "stroad" { super::median_tests::drawn(name, 0.0, false, &[(true, [(20., 150.), (580., 150.)])], false) } else { road(name) };
-        ed.stops.settings = super::stop_tool::Settings { kind: Kind::Platform, road: name == "stroad", style, bay, tint, width: 2.0, name: "Av. Eva Perón y Oro".into(), ..Default::default() };
+        ed.stops.settings = super::stop_tool::Settings { kind: Kind::Platform, road: name == "stroad", style, bay, tint, totem: !style.framed(), apart: style.framed(), width: 2.0, name: "Av. Eva Perón y Oro".into(), ..Default::default() };
         press(&mut ed, &mut a, (300., 145.));
         super::bridge_tests::dump3(&ed, &d, &out, name);
         let _ = std::fs::remove_dir_all(d);

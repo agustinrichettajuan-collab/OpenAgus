@@ -24,12 +24,14 @@ pub struct Settings {
     pub road: bool,
     /// One on the other side of the road as well.
     pub both: bool,
+    /// The post with the bus on it.
+    pub totem: bool,
     pub width: f64,
 }
 
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { kind: Kind::Platform, style: Style::Straight, tint: Tint::Yellow, name: String::new(), buses: 2, apart: false, bay: false, road: false, both: false, width: 3.0 }
+        Settings { kind: Kind::Platform, style: Style::Straight, tint: Tint::Yellow, name: String::new(), buses: 2, apart: false, bay: false, road: false, both: false, totem: true, width: 3.0 }
     }
 }
 
@@ -257,7 +259,7 @@ impl Editor {
                 let r = |v: f64| ((v * 200.0).round() / 200.0) as f32;
                 (Vec3::new(r(q.x), r(q.y), r(p.z - o.z)), (roads::norm_deg(hp - h) * 20.0).round() / 20.0)
             };
-            let look = Look { kind: set.kind, style: if set.kind == Kind::Platform { set.style } else { Style::Straight }, tint: set.tint, length, width: set.width.clamp(1.7, 5.0), height: HEIGHT.max(spot.walk + 0.08), walk: spot.walk, ramps, letter, left: spot.left() };
+            let look = Look { kind: set.kind, style: if set.kind == Kind::Platform { set.style } else { Style::Straight }, tint: set.tint, length, width: set.width.clamp(1.7, 5.0), height: HEIGHT.max(spot.walk + 0.08), walk: spot.walk, ramps, letter, totem: set.totem || set.kind == Kind::Pole, left: spot.left() };
             let file = look.file(&content, &line).map_err(|e| e.to_string())?;
             let k = tile_of(o.truncate());
             let org = tile_origin(k);
@@ -286,7 +288,7 @@ impl Editor {
         self.history.begin(tr("Stops from OpenStreetMap", "Остановки из OpenStreetMap"));
         let mut n = 0;
         for (p, name, shelter) in stops {
-            let set = Settings { kind: kind.unwrap_or(if *shelter { Kind::Shelter } else { Kind::Pole }), tint: self.stops.settings.tint, buses: 1, name: String::new(), ..Default::default() };
+            let set = Settings { kind: kind.unwrap_or(if *shelter { Kind::Shelter } else { Kind::Pole }), tint: self.stops.settings.tint, totem: self.stops.settings.totem, buses: 1, name: String::new(), ..Default::default() };
             let Ok(spot) = self.stop_place(assets, *p, 25.0, set.length(), false) else {
                 log::debug!("osm stop {name} at {p:?}: no road near");
                 continue;

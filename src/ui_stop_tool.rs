@@ -49,12 +49,12 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
             });
             if set.kind == Kind::Platform {
                 prop_row(ui, tr("Model", "Model"), |ui| {
-                egui::ComboBox::from_id_salt("stop style").width(190.0).selected_text(set.style.name()).show_ui(ui, |ui| {
-                    for t in Style::ALL {
-                        ui.selectable_value(&mut set.style, t, t.name());
-                    }
+                    egui::ComboBox::from_id_salt("stop style").width(190.0).selected_text(set.style.name()).show_ui(ui, |ui| {
+                        if let Some(t) = styles(ui, set.style) {
+                            (set.style, (set.tint, set.totem)) = (t, t.usual());
+                        }
+                    });
                 });
-            });
                 prop_row(ui, tr("Room for buses", "Мест для автобусов"), |ui| {
                     ui.add(egui::DragValue::new(&mut set.buses).range(1..=4).speed(0.05));
                 });
@@ -65,6 +65,11 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         });
         if set.kind == Kind::Platform && set.buses > 1 {
             check(ui, &mut set.apart, tr("A stop of its own for each bus (A, B, C)", "Отдельная остановка для каждого автобуса (A, B, C)")).on_hover_text(tr("Each place is a stop of the timetable with its letter, so different lines can have different places", "Каждое место становится остановкой расписания со своей буквой, и разные линии могут стоять на разных местах"));
+        }
+        match set.kind {
+            Kind::Platform => totem(ui, &mut set.totem),
+            Kind::Shelter => { check(ui, &mut set.totem, tr("Pole with the bus sign", "Pole with the bus sign")); }
+            Kind::Pole => {}
         }
         // (where its room comes from)
         let now = if set.bay { 2 } else if set.in_road() { 1 } else { 0 };
@@ -86,4 +91,23 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
     if was != ed.stops.settings {
         ed.replan = true;
     }
+}
+
+/// The platforms' models to choose from, those after Argentina's own first: the one chosen now.
+pub fn styles(ui: &mut egui::Ui, now: Style) -> Option<Style> {
+    let mut chosen = None;
+    for (i, t) in Style::ALL.into_iter().enumerate() {
+        if i > 0 && Style::ALL[i - 1].framed() && !t.framed() {
+            ui.separator();
+        }
+        if ui.selectable_label(t == now, t.name()).clicked() && t != now {
+            chosen = Some(t);
+        }
+    }
+    chosen
+}
+
+/// Whether a platform has its totem.
+pub fn totem(ui: &mut egui::Ui, on: &mut bool) {
+    check(ui, on, tr("Totem with the bus sign and a plan", "Totem with the bus sign and a plan")).on_hover_text(tr("The tall post at the front of the platform. Without it, a berth's letter hangs from the first column", "The tall post at the front of the platform. Without it, a berth's letter hangs from the first column"));
 }

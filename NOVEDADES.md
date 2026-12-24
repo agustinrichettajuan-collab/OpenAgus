@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.6 - 2026-12-24
+
+### Nuevo
+- **Cuatro modelos de parador como los reales**, hechos a partir de fotos. Están primeros en la lista **Modelo**, tanto en la parada de colectivo como en el corredor de Metrobus:
+  - **Tipo Juan B. Justo**: pórticos oscuros que se curvan atrás, techo ámbar, franja con el nombre, vidrio con dibujo, asientos individuales y baranda.
+  - **Tipo Juan B. Justo, cerrado**: lo mismo, con columnas inclinadas al frente, planchuelas onduladas, puertas y molinetes.
+  - **Tipo Gaona (Morón)**: con malla metálica negra atrás.
+  - **Tipo 9 de Julio**: techo y fondo de vidrio verde.
+- Todos llevan el borde de goma amarilla del lado de los colectivos y miden lo mismo que antes: no le sacan carriles a la avenida.
+- **El poste con el dibujo del bus se puede sacar** con una casilla, en cualquier modelo de andén y en el refugio. Los cuatro modelos nuevos vienen sin el poste, como los reales. Si cada colectivo tiene su lugar (A, B, C), la letra pasa a una placa en la columna.
+- Color nuevo: **Ámbar**.
+
+### A tener en cuenta
+- Son modelos propios inspirados en los reales, sin logos ni marcas.
+- Los paradores que ya pusiste quedan como están: para cambiarlos, sacalos y ponelos de nuevo.
+
 ## 0.6.5 - 2026-12-24
 
 ### Mejorado
@@ -15,7 +31,7 @@ programa y publica el release con el texto de su sección.
 - Si a alguna de esas texturas la editaste vos, queda como la dejaste.
 
 ### A tener en cuenta
-- Si ya pasaste el mapa a otra computadora o lo subiste, copiá de nuevo las carpetas `texture` de `Splines\\openMapper` y `Sceneryobjects\\openMapper`.
+- Si ya pasaste el mapa a otra computadora o lo subiste, copiá de nuevo las carpetas `texture` de `Splines\openMapper` y `Sceneryobjects\openMapper`.
 
 ## 0.6.4 - 2026-12-24
 

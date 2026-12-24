@@ -169,6 +169,47 @@ pub fn glass(seed: u32) -> RgbaImage {
     })
 }
 
+/// Black expanded metal: strands round openings longer than high, 90 cm of it.
+pub fn mesh(seed: u32) -> RgbaImage {
+    paint(512, 512, |u, v| {
+        let (x, y) = (u * 6.0, v * 12.0);
+        // (each strand a flat wave, the next one half a turn on)
+        let strand = |k: f32| {
+            let turn = if k.rem_euclid(2.0) < 1.0 { 1.0f32 } else { -1.0 };
+            (y - k - 0.42 * turn * (x * std::f32::consts::TAU).cos()).abs()
+        };
+        let d = strand(y.floor() - 1.0).min(strand(y.floor())).min(strand(y.floor() + 1.0)).min(strand(y.floor() + 2.0));
+        let g = 0.10 + (blots(u, v, 90, 90, seed) - 0.5) * 0.05;
+        // (its colour goes on under the holes, so that no light rim shows)
+        ([g, g * 0.95, g * 0.9], if d < 0.15 { 1.0 } else { 0.0 })
+    })
+}
+
+/// Glass with a film on it: ripples of two depths of a colour over a light ground, half clear.
+pub fn film(seed: u32, light: [f32; 3], deep: [f32; 3]) -> RgbaImage {
+    paint(512, 512, |u, v| {
+        let y = v * 10.0 + 0.30 * (u * 3.0 * std::f32::consts::TAU).sin() * (v * 2.0 * std::f32::consts::TAU).cos();
+        let (i, t) = (y.floor().rem_euclid(10.0) as i32, y.rem_euclid(1.0));
+        let thick = 0.36 + 0.20 * (u * 3.0 * std::f32::consts::TAU + i as f32 * 2.1).sin();
+        let on = ((thick - (t - 0.5).abs() * 2.0) * 9.0).clamp(0.0, 1.0);
+        let own = [0.55, 0.95, 0.75][i.rem_euclid(3) as usize];
+        let g = (cloud(u, v, 3, 4, seed) - 0.5) * 0.08;
+        (mix(light, deep, on * own).map(|c| c + g), 0.50 + on * own * 0.32)
+    })
+}
+
+/// Yellow rubber with bolts along it, a metre of it.
+pub fn bumper(seed: u32) -> RgbaImage {
+    paint(512, 512, |u, v| {
+        let worn = cloud(u, v, 4, 5, seed);
+        let c = mix([0.95, 0.74, 0.06], [0.45, 0.38, 0.20], (worn - 0.56) * 2.2);
+        let (x, y) = ((v * 5.0).fract() - 0.5, (u * 5.0).fract() - 0.5);
+        let r = (x * x + y * y).sqrt();
+        let bolt: f32 = if r < 0.10 { 0.55 } else if r < 0.14 { -0.25 } else { 0.0 };
+        (mix(c, if bolt > 0.0 { [0.86, 0.86, 0.84] } else { [0.35, 0.27, 0.08] }, bolt.abs() * 1.6), 1.0)
+    })
+}
+
 /// A lit panel under a roof: a white diffuser between dark rails, a metre long.
 pub fn diffuser(seed: u32) -> RgbaImage {
     paint(256, 256, |u, v| {

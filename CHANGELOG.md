@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.6 - 2026-12-24
+
+### Added
+- Four bus platform models after Buenos Aires' own: the Juan B. Justo kind (dark bent frames, amber roof, name band, patterned glass), the same closed towards the road, the Gaona (Morón) kind with black mesh, and the 9 de Julio kind under green glass. A new colour, amber.
+- The post with the bus sign can be left out, on platforms and shelters.
+
 ## 0.6.5 - 2026-12-24
 
 ### Changed

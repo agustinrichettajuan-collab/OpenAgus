@@ -8,7 +8,7 @@ use crate::editor::lane_buttons::Span;
 use crate::editor::Editor;
 use crate::i18n::tr;
 use crate::icons::{self, Icon};
-use crate::stop_model::{Style, Tint};
+use crate::stop_model::Tint;
 use crate::theme::pal;
 use crate::ui::{check, prop_row, Action};
 
@@ -82,8 +82,8 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
             });
             prop_row(ui, tr("Model", "Model"), |ui| {
                 egui::ComboBox::from_id_salt("station style").width(190.0).selected_text(set.style.name()).show_ui(ui, |ui| {
-                    for t in Style::ALL {
-                        ui.selectable_value(&mut set.style, t, t.name());
+                    if let Some(t) = crate::ui_stop_tool::styles(ui, set.style) {
+                        (set.style, (set.tint, set.totem)) = (t, t.usual());
                     }
                 });
             });
@@ -107,6 +107,7 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         if set.buses > 1 {
             check(ui, &mut set.apart, tr("A stop of its own for each bus (A, B, C)", "Отдельная остановка для каждого автобуса (A, B, C)"));
         }
+        crate::ui_stop_tool::totem(ui, &mut set.totem);
         if set.place != Place::Central {
             check(ui, &mut set.pass, tr("A second lane, so that other buses pass", "A second lane, so that other buses pass"));
         }

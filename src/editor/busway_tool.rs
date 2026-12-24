@@ -50,6 +50,8 @@ pub struct Settings {
     pub apart: bool,
     /// A second lane beside the platform, so that other buses pass.
     pub pass: bool,
+    /// The post with the bus on it.
+    pub totem: bool,
     pub width: f64,
     /// How long the lanes take to shift at an end that is no junction (m).
     pub taper: f64,
@@ -57,7 +59,7 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { place: Place::Corner, after: false, name: String::new(), style: Style::Straight, tint: Tint::Yellow, buses: 2, apart: true, pass: false, width: 2.0, taper: 20.0 }
+        Settings { place: Place::Corner, after: false, name: String::new(), style: Style::Straight, tint: Tint::Yellow, buses: 2, apart: true, pass: false, totem: true, width: 2.0, taper: 20.0 }
     }
 }
 
@@ -469,7 +471,7 @@ impl Editor {
         self.history.begin(what);
         let mut made = Vec::new();
         for (kerb, out, along) in &p.platforms {
-            let stop = StopSet { kind: Kind::Platform, style: set.style, tint: set.tint, name: set.name.clone(), buses: set.buses, apart: set.apart, bay: false, road: false, both: false, width: match (p.part, p.frame.right.or(p.frame.left)) { (Part::Station { middle, .. }, _) if middle > 0.0 => middle / 2.0 - 0.02, (Part::Bulge { .. }, Some((a, b))) => set.width.min(b - a), _ => set.width } };
+            let stop = StopSet { kind: Kind::Platform, style: set.style, tint: set.tint, name: set.name.clone(), buses: set.buses, apart: set.apart, bay: false, road: false, both: false, totem: set.totem, width: match (p.part, p.frame.right.or(p.frame.left)) { (Part::Station { middle, .. }, _) if middle > 0.0 => middle / 2.0 - 0.02, (Part::Bulge { .. }, Some((a, b))) => set.width.min(b - a), _ => set.width } };
             let spot = Spot { line: p.line.clone(), mid: p.mid, kerb: *kerb, out: *out, along: *along, road: p.frame.road, walk: KERB_HIGH };
             made.extend(self.put_stop(&spot, &stop, None)?);
         }
@@ -493,7 +495,7 @@ impl Editor {
         let line = RoadLine { pieces: chain.iter().filter_map(|c| doc.spline(c.0, c.1).map(|q| (c.2, omsi_geometry::SplineCurve::from_map(q, tile_origin(c.0))))).collect() };
         let (at, lat) = line.project(p);
         let side = if lat >= 0.0 { 1.0 } else { -1.0 };
-        let set = Settings { name: stop.name.clone(), style: stop.style, tint: stop.tint, buses: stop.buses, apart: stop.apart, width: stop.width, pass: false, ..self.busway.settings.clone() };
+        let set = Settings { name: stop.name.clone(), style: stop.style, tint: stop.tint, buses: stop.buses, apart: stop.apart, width: stop.width, totem: stop.totem, pass: false, ..self.busway.settings.clone() };
         let mut out = vec![self.site(&roots, (k, id), Ok(at), &[side], true, &set)?];
         if stop.both {
             // (behind the first: one stretch is of one type)
@@ -520,7 +522,7 @@ impl Editor {
         let mark = self.history.mark();
         let sites = self.bulges(assets, p, &stop)?;
         self.busway.plan = None;
-        let set = Settings { name: stop.name.clone(), style: stop.style, tint: stop.tint, buses: stop.buses, apart: stop.apart, width: stop.width, pass: false, ..self.busway.settings.clone() };
+        let set = Settings { name: stop.name.clone(), style: stop.style, tint: stop.tint, buses: stop.buses, apart: stop.apart, width: stop.width, totem: stop.totem, pass: false, ..self.busway.settings.clone() };
         for (i, s) in sites.iter().enumerate() {
             // (the road's line is another once it is cut: worked out again)
             let s = if i == 0 { s.clone() } else {

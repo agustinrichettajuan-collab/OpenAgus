@@ -292,7 +292,7 @@ fn a_junction_in_the_air_and_a_street_put_under_a_bridge() {
 }
 
 /// Down under a street and up again, `deep` metres.
-fn under_a_street(tag: &str, deep: f64) -> (Editor, Assets, std::path::PathBuf) {
+pub(super) fn under_a_street(tag: &str, deep: f64) -> (Editor, Assets, std::path::PathBuf) {
     let (mut ed, mut a, d) = net(tag, &[(true, [(300., 40.), (300., 260.)])]);
     ed.keep_drawing = true;
     click(&mut ed, &mut a, (60., 150.));

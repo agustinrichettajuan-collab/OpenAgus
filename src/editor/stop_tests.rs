@@ -152,6 +152,41 @@ fn a_platform_with_and_without_its_totem() {
     let _ = std::fs::remove_dir_all(d);
 }
 
+/// The colours are in the pictures (a picture is shown as it is, whatever its material's colour);
+/// a stop built before that is mended where it lies.
+#[test]
+fn colours_are_in_the_pictures_and_old_stops_are_mended() {
+    use crate::stop_model::{straight, Look, Style, FOLDER};
+    let d = std::env::temp_dir().join(format!("om-dye-{}", std::process::id()));
+    let roots = crate::install::Roots { omsi: d.clone(), content: d.clone() };
+    let l = Look { kind: Kind::Platform, style: Style::Arch, tint: Tint::Red, length: 28.0, width: 2.0, height: 0.28, walk: 0.15, ramps: [true, true], letter: None, totem: true, left: false };
+    let rel = l.file(&d, &straight).unwrap();
+    let dir = omsi_cfg::resolve_path(&d, FOLDER);
+    let src = crate::editable::load(&roots, &rel).unwrap();
+    assert!(src.model.materials.iter().all(|m| m.texture.is_none() || m.color[..3] == [1.0; 3]));
+    let red = src.model.materials.iter().find(|m| m.name == "Tint").unwrap().texture.clone().unwrap();
+    let p = image::open(dir.join("texture").join(&red)).unwrap().to_rgba8();
+    let mean = p.pixels().map(|p| p.0[0] as u64).sum::<u64>() / (p.width() * p.height()) as u64;
+    assert!(mean > 140 && p.pixels().all(|p| p.0[1] < 60), "{red} {mean}");
+    // as 0.6.5 wrote one: white pictures, the colours in the materials
+    let old = format!("{FOLDER}\\platform_old.sco");
+    let mut was = src.clone();
+    for m in &mut was.model.materials {
+        if m.name == "Tint" { m.texture = Some("om_coat_tint.png".into()); m.color = [0.76, 0.10, 0.10, 1.0] }
+        if m.name == "Dark" { m.texture = Some("om_coat.png".into()); m.color = [0.17, 0.18, 0.20, 1.0] }
+    }
+    crate::editable::save(&roots, &old, &was).unwrap();
+    let f = dir.join("platform_old.sco");
+    std::fs::write(&f, std::fs::read_to_string(&f).unwrap().replace("\n64\n0\n", "\n64\n1\n").replace("\n64\r\n0\r\n", "\n64\r\n1\r\n")).unwrap();
+    assert_eq!(crate::surfaces::mend_colours(&d), 1);
+    assert_eq!(crate::surfaces::mend_colours(&d), 0, "once");
+    let all: String = std::fs::read_dir(dir.join("model")).unwrap().flatten().filter(|e| e.file_name().to_string_lossy().starts_with("platform_old")).map(|e| std::fs::read_to_string(e.path()).unwrap()).collect();
+    assert!(all.contains(&format!("\"{red}\"")) && !all.contains("\"om_coat_tint.png\"") && !all.contains("\"om_coat.png\""));
+    let sco = omsi_scenery::sco::SceneryObject::load(&dir.join("platform_old.sco")).unwrap();
+    assert!(sco.model.text_textures.iter().all(|t| !t.full_color), "names in their colour");
+    let _ = std::fs::remove_dir_all(d);
+}
+
 /// `BRIDGE_OUT=dir`: to look at.
 #[test]
 fn stops_to_look_at() {

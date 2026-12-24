@@ -9,6 +9,7 @@ use crate::geo::Georef;
 use crate::i18n::tr;
 use crate::icons::{self, Icon};
 use crate::library::Library;
+use crate::route_check::Found;
 use crate::trace::Trace;
 use crate::theme::pal;
 
@@ -25,7 +26,9 @@ pub struct TraceWindow {
     shown_key: Option<(u64, Vec<bool>, usize)>,
     /// A bus line looked for on OpenStreetMap: its number, and the answer to come.
     number: String,
-    asked: Option<std::sync::mpsc::Receiver<Result<Vec<Trace>, String>>>,
+    asked: Option<std::sync::mpsc::Receiver<Result<Vec<(String, Found)>, String>>>,
+    /// Lines that do not run through the map: their number, what there is of them further off.
+    off: Vec<(String, Option<(Vec<Trace>, f64)>)>,
     /// The tracks looked over against the map's roads, by their place in the list.
     reports: Vec<Option<crate::route_check::Report>>,
 }
@@ -82,14 +85,17 @@ impl TraceWindow {
             // a bus line's own routes, by its number
             if let Some(rx) = &self.asked {
                 match rx.try_recv() {
-                    Ok(Ok(t)) if t.is_empty() => {
-                        self.error = Some(tr("OpenStreetMap has no route of that line through this map", "В OpenStreetMap нет маршрута этой линии через эту карту").into());
-                        self.asked = None;
-                    }
-                    Ok(Ok(t)) => {
-                        self.traces.extend(t);
+                    Ok(Ok(found)) => {
                         self.error = None;
                         self.asked = None;
+                        self.off.clear();
+                        for (n, f) in found {
+                            match f {
+                                Found::Here(t) => self.traces.extend(t),
+                                Found::Off(t, km) => self.off.push((n, Some((t, km)))),
+                                Found::Nowhere => self.off.push((n, None)),
+                            }
+                        }
                     }
                     Ok(Err(e)) => {
                         self.error = Some(e);
@@ -103,18 +109,18 @@ impl TraceWindow {
             }
             ui.horizontal(|ui| {
                 ui.label(tr("Bus line", "Автобусная линия"));
-                let typed = ui.add(egui::TextEdit::singleline(&mut self.number).desired_width(60.0));
+                let typed = ui.add(egui::TextEdit::singleline(&mut self.number).desired_width(90.0)).on_hover_text(tr("One or several: 257, 580, 582", "One or several: 257, 580, 582"));
                 let enter = typed.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
                 let place = georef.and_then(|g| crate::ui_osm::bbox(ed, &g));
-                let ready = !self.number.trim().is_empty() && place.is_some() && self.asked.is_none();
+                let lines = crate::route_check::numbers(&self.number);
+                let ready = !lines.is_empty() && place.is_some() && self.asked.is_none();
                 if (ui.add_enabled(ready, egui::Button::new(icons::labelled(Icon::Search, tr("Find its route", "Найти маршрут")))).on_hover_text(tr("Its routes on OpenStreetMap that run through this map, each way", "Её маршруты в OpenStreetMap, проходящие через эту карту, в обе стороны")).clicked() || enter && ready)
                     && let Some(b) = place
                 {
                     let (tx, rx) = std::sync::mpsc::channel();
-                    let q = crate::route_check::query(&self.number, b);
                     let ctx = ui.ctx().clone();
                     std::thread::spawn(move || {
-                        let _ = tx.send(crate::geo::fetch::overpass(&q).and_then(|b| crate::route_check::parse(&b)));
+                        let _ = tx.send(lines.into_iter().map(|n| crate::route_check::look_for(&n, b, |q| crate::geo::fetch::overpass(q)).map(|f| (n, f))).collect());
                         ctx.request_repaint();
                     });
                     self.asked = Some(rx);
@@ -125,6 +131,20 @@ impl TraceWindow {
             });
             if let Some(e) = &self.error {
                 ui.colored_label(pal().error, e);
+            }
+            let mut bring = None;
+            for (i, (n, off)) in self.off.iter().enumerate() {
+                match off {
+                    None => { ui.colored_label(pal().warn, format!("{n}: {}", tr("OpenStreetMap has no route of that line, not through this map nor round it", "OpenStreetMap has no route of that line, not through this map nor round it"))); }
+                    Some((t, km)) => {
+                        ui.colored_label(pal().warn, format!("{n}: {} {km:.0} km", tr("does not run through this map. The nearest it comes to its middle:", "does not run through this map. The nearest it comes to its middle:")));
+                        for t in t.iter().take(4) { ui.label(RichText::new(&t.name).small().color(pal().text_dim)); }
+                        if ui.small_button(icons::labelled(Icon::Gps, tr("Bring its routes all the same", "Bring its routes all the same"))).clicked() { bring = Some(i) }
+                    }
+                }
+            }
+            if let Some((_, Some((t, _)))) = bring.map(|i| self.off.remove(i)) {
+                self.traces.extend(t);
             }
             ui.separator();
             if self.traces.is_empty() {

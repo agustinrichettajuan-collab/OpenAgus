@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.0 - 2026-12-24
+
+### Corregido
+- **Los paradores salían blancos.** Los colores de andenes, refugios, postes de parada y postes de luz (amarillo, ámbar, gris oscuro, marrón) no se veían: ahora están dentro de las texturas y se ven bien.
+- **El nombre de la parada** salía en letra clara y fina. Ahora va en el color que corresponde y con trazo más grueso.
+- **Lo que ya tenés puesto se arregla solo** al abrir el programa, sin mover ni rehacer nada.
+
+### Mejorado
+- **Buscar líneas de colectivo** (Mapa > Tracks GPS para calcar > Línea):
+  - Podés buscar varias juntas: `257 580 582`, o con comas.
+  - Si una línea **no pasa por tu mapa**, te dice a cuántos kilómetros pasa y muestra sus recorridos, en vez de no encontrar nada. Con un botón los podés traer igual.
+- **Traer calles de OpenStreetMap**: en **Solo las líneas** también podés separar los números con espacios, y avisa cuáles no pasan por el mapa.
+
+### A tener en cuenta
+- Si ya pasaste el mapa a otra computadora o lo subiste, copiá de nuevo las carpetas `Stops` y `Poles` de `Sceneryobjects\openMapper` después de abrir esta versión.
+
 ## 0.6.9 - 2026-12-24
 
 ### Nuevo

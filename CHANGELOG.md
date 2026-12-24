@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.0 - 2026-12-24
+
+### Fixed
+- The colours of openMapper's own stops and posts are in their pictures now: neither the game nor the editor colours a picture by its material, so they came out white. A stop's name is written in its colour, with thicker strokes. Those built before are mended by themselves when the program starts.
+
+### Changed
+- A bus line's routes: several numbers at once, and a line that does not run through the map is told with how far off it runs, its routes to bring all the same. The lines asked for when streets are brought from OpenStreetMap may be set apart by spaces, and those not through the map are named.
+
 ## 0.6.9 - 2026-12-24
 
 ### Added

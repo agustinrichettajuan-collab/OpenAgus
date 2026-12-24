@@ -18,7 +18,7 @@ use serde::{Deserialize, Serialize};
 use crate::i18n::tr;
 use crate::install::Roots;
 
-const SUFFIX: &str = ".openmapper.json";
+pub(crate) const SUFFIX: &str = ".openmapper.json";
 
 /// When a light shines.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -273,7 +273,7 @@ pub fn save_on(roots: &Roots, rel: &str, src: &Source, ground: Option<&dyn Fn(gl
         }
     }
     for w in &src.writings {
-        let _ = write!(sco, "[texttexture]\n{}\n{}\n{}\n{}\n1\n{}\n{}\n{}\n\n", w.label, w.font, w.size[0], w.size[1], w.color[0], w.color[1], w.color[2]);
+        let _ = write!(sco, "[texttexture]\n{}\n{}\n{}\n{}\n0\n{}\n{}\n{}\n\n", w.label, w.font, w.size[0], w.size[1], w.color[0], w.color[1], w.color[2]);
     }
     let evaluated = src.model.evaluated(ground);
     let mut first = true;

@@ -387,7 +387,7 @@ impl App {
         // (bridges, lights and crossings built with a former version get the pictures of this one)
         let content = roots.content.clone();
         std::thread::spawn(move || {
-            let n = crate::surfaces::renew_all(&content);
+            let n = crate::surfaces::renew_all(&content) + crate::surfaces::mend_colours(&content);
             if n > 0 { log::info!("pictures of openMapper's own made anew: {n}") }
         });
         self.ed.road_styles = crate::road_maker::Styles::load(&roots.content);

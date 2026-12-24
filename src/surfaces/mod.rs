@@ -274,6 +274,82 @@ pub fn keep(dir: &std::path::Path, name: &str, make: impl FnOnce() -> RgbaImage)
     Ok(())
 }
 
+/// The name of a picture in a colour (`om_coat.png` in dark grey: `om_coat_2b2e33.png`).
+fn dyed_name(picture: &str, rgb: [f32; 3]) -> String {
+    let c = rgb.map(|c| (c.clamp(0.0, 1.0) * 255.0).round() as u8);
+    let (stem, end) = picture.rsplit_once('.').unwrap_or((picture, "png"));
+    format!("{stem}_{:02x}{:02x}{:02x}.{end}", c[0], c[1], c[2])
+}
+
+/// Neither the game nor the editor colours a picture by its material: a material that has both
+/// takes a picture in that colour instead. What pictures that needs: (from, to, the colour).
+pub fn dye(materials: &mut [openmapper_mesh::Material]) -> Vec<(String, String, [f32; 3])> {
+    let mut out: Vec<(String, String, [f32; 3])> = Vec::new();
+    for m in materials {
+        let rgb = [m.color[0], m.color[1], m.color[2]];
+        let Some(t) = m.texture.clone().filter(|_| rgb.iter().any(|c| (c - 1.0).abs() > 0.002)) else { continue };
+        let name = dyed_name(&t, rgb);
+        m.texture = Some(name.clone());
+        m.color = [1.0, 1.0, 1.0, m.color[3]];
+        if !out.iter().any(|o| o.1 == name) { out.push((t, name, rgb)) }
+    }
+    out
+}
+
+/// Those pictures, made from the plain ones beside them.
+pub fn keep_dyed(dir: &std::path::Path, wanted: &[(String, String, [f32; 3])]) -> anyhow::Result<()> {
+    for (from, to, rgb) in wanted {
+        let path = dir.join(to);
+        if path.is_file() { continue }
+        let mut img = image::open(dir.join(from))?.to_rgba8();
+        for p in img.pixels_mut() { for i in 0..3 { p.0[i] = (p.0[i] as f32 * rgb[i] + 0.5) as u8 } }
+        img.save(&path)?;
+    }
+    Ok(())
+}
+
+/// The stops and posts built before their colours were in their pictures (0.6.3 to 0.6.9):
+/// given such pictures, their files otherwise as they are. How many.
+pub fn mend_colours(content: &std::path::Path) -> usize {
+    let mut n = 0;
+    for folder in [crate::stop_model::FOLDER, crate::pole_model::FOLDER] {
+        let dir = omsi_cfg::resolve_path(content, folder);
+        for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+            let name = e.file_name().to_string_lossy().to_string();
+            let Some(stem) = name.strip_suffix(crate::editable::SUFFIX) else { continue };
+            let one = || -> anyhow::Result<bool> {
+                let mut src: crate::editable::Source = serde_json::from_slice(&std::fs::read(e.path())?)?;
+                let wanted = dye(&mut src.model.materials);
+                if wanted.is_empty() { return Ok(false) }
+                keep_dyed(&dir.join("texture"), &wanted)?;
+                for f in std::fs::read_dir(dir.join("model"))?.flatten() {
+                    let file = f.file_name().to_string_lossy().to_lowercase();
+                    if !file.starts_with(&stem.to_lowercase()) || !file.ends_with(".x") { continue }
+                    let text = std::fs::read_to_string(f.path())?;
+                    // (each mesh names its own picture; one material's part has one colour)
+                    let new = wanted.iter().fold(text.clone(), |t, (from, to, _)| t.replace(&format!("\"{from}\""), &format!("\"{to}\"")));
+                    if new != text { std::fs::write(f.path(), new)? }
+                }
+                // (and what the object's own file says of a picture: how it glows, that it is glass)
+                let sco = dir.join(format!("{stem}.sco"));
+                let text = omsi_cfg::vfs::read_text(&sco)?;
+                // (names were written in the lettering's own white: in their colour now)
+                let head: Vec<usize> = text.lines().enumerate().filter(|l| l.1.trim().eq_ignore_ascii_case("[texttexture]")).map(|l| l.0 + 5).collect();
+                let new: Vec<&str> = text.lines().map(|l| wanted.iter().find(|w| w.0.eq_ignore_ascii_case(l.trim())).map_or(l, |w| w.1.as_str())).enumerate().map(|(i, l)| if head.contains(&i) && l.trim() == "1" { "0" } else { l }).collect();
+                std::fs::write(&sco, omsi_cfg::encode_text(&(new.join("\r\n") + "\r\n")))?;
+                std::fs::write(e.path(), serde_json::to_vec_pretty(&src)?)?;
+                Ok(true)
+            };
+            match one() {
+                Ok(true) => n += 1,
+                Ok(false) => {}
+                Err(e) => log::warn!("{name}: {e}"),
+            }
+        }
+    }
+    n
+}
+
 /// The pictures openMapper 0.6.4 and those before it wrote, by their names: how large, and the
 /// mean colour of each of their sixteenths.
 #[rustfmt::skip]

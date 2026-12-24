@@ -218,9 +218,9 @@ fn material(m: usize, glow: Glow) -> Material {
         DARK => Material { color: [0.16, 0.17, 0.18, 1.0], specular: [0.15; 3], ..mat("Dark", "om_coat.png") },
         WOOD => mat("Wood", "om_pole_wood.png"),
         CONCRETE => mat("Concrete", "om_pole_concrete.png"),
-        LIT => Material { color: [g[0], g[1], g[2], 1.0], emissive: g.map(|c| c * 0.55), ..mat("Lit", "om_diffuser.png") },
-        CHINA => Material { color: [0.36, 0.20, 0.13, 1.0], specular: [0.5; 3], power: 40.0, ..mat("China", "om_coat_china.png") },
-        _ => Material { color: [0.55, 0.57, 0.58, 1.0], specular: [0.15; 3], ..mat("Grey", "om_coat_grey.png") },
+        LIT => Material { color: [g[0], g[1], g[2], 1.0], emissive: [0.55; 3], ..mat("Lit", "om_diffuser.png") },
+        CHINA => Material { color: [0.36, 0.20, 0.13, 1.0], specular: [0.5; 3], power: 40.0, ..mat("China", "om_coat.png") },
+        _ => Material { color: [0.55, 0.57, 0.58, 1.0], specular: [0.15; 3], ..mat("Grey", "om_coat.png") },
     }
 }
 
@@ -237,12 +237,14 @@ fn write(content: &Path, stem: &str, make: impl FnOnce() -> Source) -> anyhow::R
     if !path.is_file() {
         let tex = path.parent().unwrap_or(content).join("texture");
         surfaces::keep(&tex, "om_steel.png", || surfaces::steel(14))?;
-        for f in ["om_coat.png", "om_coat_china.png", "om_coat_grey.png"] { surfaces::keep(&tex, f, || surfaces::coat(15))? }
+        surfaces::keep(&tex, "om_coat.png", || surfaces::coat(15))?;
         surfaces::keep(&tex, "om_diffuser.png", || surfaces::diffuser(19))?;
         surfaces::keep(&tex, "om_pole_wood.png", || surfaces::pole_wood(31))?;
         surfaces::keep(&tex, "om_pole_concrete.png", || surfaces::pole_concrete(32))?;
         let roots = Roots { omsi: content.to_path_buf(), content: content.to_path_buf() };
-        crate::editable::save(&roots, &rel, &make())?;
+        let mut src = make();
+        surfaces::keep_dyed(&tex, &surfaces::dye(&mut src.model.materials))?;
+        crate::editable::save(&roots, &rel, &src)?;
     }
     Ok(rel)
 }

@@ -303,6 +303,50 @@ pub fn query(line: &str, bbox: [f64; 4]) -> String {
     format!("[out:json][timeout:60];(rel{kind}[\"ref\"~\"^{n}([^0-9]|$)\",i]({b});rel{kind}[\"name\"~\"(^|[^0-9]){n}([^0-9]|$)\",i]({b}););out geom;")
 }
 
+/// The line numbers in what was typed: with commas between them, or only spaces (`257 580 582`);
+/// a branch stays with its line (`236 R1`).
+pub fn numbers(typed: &str) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for part in typed.split([',', ';', '/', '\n']) {
+        let words: Vec<&str> = part.split_whitespace().collect();
+        if words.len() > 1 && words.iter().all(|w| w.starts_with(|c: char| c.is_ascii_digit())) {
+            out.extend(words.iter().map(|w| w.to_string()));
+        } else if !words.is_empty() {
+            out.push(words.join(" "));
+        }
+    }
+    let mut seen = HashSet::new();
+    out.retain(|n| seen.insert(n.to_lowercase()));
+    out
+}
+
+/// What was found of a line.
+#[derive(Debug, Clone)]
+pub enum Found {
+    /// Its routes through the map.
+    Here(Vec<Trace>),
+    /// None through the map; its routes further off, how far the nearest passes from the middle
+    /// of the map (km).
+    Off(Vec<Trace>, f64),
+    Nowhere,
+}
+
+/// Look for a line through a box, and where there is none in the country round it. `ask`: the
+/// server's answer to a query.
+pub fn look_for(line: &str, b: [f64; 4], ask: impl Fn(&str) -> Result<String, String>) -> Result<Found, String> {
+    let here = parse(&ask(&query(line, b))?)?;
+    if !here.is_empty() {
+        return Ok(Found::Here(here));
+    }
+    // (some 70 km each way: a big city and its outskirts)
+    let (dy, dx) = (0.65, 0.65 / b[0].to_radians().cos().max(0.2));
+    let off = parse(&ask(&query(line, [b[0] - dy, b[1] - dx, b[2] + dy, b[3] + dx]))?)?;
+    let (la, lo) = ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0);
+    let km = |p: &(f64, f64)| (((p.0 - la) * 111.32).powi(2) + ((p.1 - lo) * 111.32 * la.to_radians().cos()).powi(2)).sqrt();
+    let near = off.iter().flat_map(|t| t.points.iter().map(km)).fold(f64::MAX, f64::min);
+    Ok(if off.is_empty() { Found::Nowhere } else { Found::Off(off, near) })
+}
+
 /// The routes of the answer, each its ways end to end in the order they are driven.
 pub fn parse(body: &str) -> Result<Vec<Trace>, String> {
     let v: serde_json::Value = serde_json::from_str(body).map_err(|e| e.to_string())?;
@@ -367,6 +411,24 @@ pub fn parse(body: &str) -> Result<Vec<Trace>, String> {
 mod tests {
     use super::*;
     use crate::editor::line236_tests::{begin, draw};
+
+    #[test]
+    fn lines_are_told_apart_and_looked_for_further_off() {
+        assert_eq!(numbers("257 580 582"), ["257", "580", "582"]);
+        assert_eq!(numbers(" 236, 242;236 "), ["236", "242"]);
+        assert_eq!(numbers("236 R1"), ["236 R1"]);
+        assert!(numbers(" , ").is_empty());
+        // (a map in Morón; the line runs in Quilmes, some 38 km away)
+        let answer = r#"{"elements":[{"type":"relation","tags":{"name":"Línea 582: Ezpeleta → Quilmes"},"members":[{"type":"way","role":"","geometry":[{"lat":-34.7450,"lon":-58.2500},{"lat":-34.7300,"lon":-58.2700}]}]}]}"#;
+        let b = [-34.72, -58.66, -34.62, -58.56];
+        let asked = std::cell::RefCell::new(Vec::new());
+        let near = |q: &str| { asked.borrow_mut().push(q.to_string()); Ok(if q.contains("-34.72") { r#"{"elements":[]}"#.to_string() } else { answer.to_string() }) };
+        let Ok(Found::Off(t, km)) = look_for("582", b, near) else { panic!() };
+        assert!(t.len() == 1 && (28.0..34.0).contains(&km), "{km}");
+        assert_eq!(asked.borrow().len(), 2);
+        assert!(matches!(look_for("582", b, |_| Ok(answer.into())), Ok(Found::Here(_))));
+        assert!(matches!(look_for("582", b, |_| Ok(r#"{"elements":[]}"#.into())), Ok(Found::Nowhere)));
+    }
 
     #[test]
     fn a_line_is_read_from_an_answer() {

@@ -84,7 +84,7 @@ type Route = (String, String, Vec<DVec2>);
 /// with such a number (a branch of it too: `236 R1`), and the stops within 25 m of theirs.
 fn of_lines(only: &str, stops: &[(DVec2, String, bool)], lines: &[Route]) -> (Vec<(DVec2, String, bool)>, Vec<Route>) {
     let first = |t: &str| t.trim().split(|c: char| !c.is_alphanumeric()).find(|w| !w.is_empty()).unwrap_or("").to_lowercase();
-    let want: Vec<String> = only.split([',', ';']).map(first).filter(|w| !w.is_empty()).collect();
+    let want: Vec<String> = crate::route_check::numbers(only).iter().map(|n| first(n)).filter(|w| !w.is_empty()).collect();
     if want.is_empty() {
         return (stops.to_vec(), lines.to_vec());
     }
@@ -330,6 +330,11 @@ impl OsmUi {
                 ui.add(egui::TextEdit::singleline(&mut self.only_lines).desired_width(120.0).hint_text(tr("all", "все"))).on_hover_text(tr("Line numbers with commas between them (236, 242): only their routes, and only the stops they call at, as OpenStreetMap has them", "Номера линий через запятую (236, 242): только их маршруты и только остановки, на которых они останавливаются, как в OpenStreetMap"));
             });
             let (stops_in, lines_in) = &of_lines(&self.only_lines, &derived.stops, &derived.lines);
+            // (a line asked for that is not there: said, not only left out)
+            let gone: Vec<String> = crate::route_check::numbers(&self.only_lines).into_iter().filter(|n| of_lines(n, &[], &derived.lines).1.is_empty()).collect();
+            if !gone.is_empty() {
+                ui.label(RichText::new(format!("{} {}", tr("Not through this map, as OpenStreetMap has it:", "Not through this map, as OpenStreetMap has it:"), gone.join(", "))).small().color(pal().warn)).on_hover_text(tr("Map > GPS tracks > Bus line tells how far from here it runs", "Map > GPS tracks > Bus line tells how far from here it runs"));
+            }
             ui.horizontal(|ui| {
                 crate::ui::check(ui, &mut self.with_stops, tr("Bus stops", "Остановки"));
                 ui.label(RichText::new(format!("{}", stops_in.len())).small().color(pal().text_dim));
@@ -571,6 +576,7 @@ mod line_tests {
         assert_eq!(of_lines("", &stops, &lines).0.len(), 5);
         let (s, l) = of_lines(" 236 ", &stops, &lines);
         assert!(s.len() == 3 && l.len() == 2, "{s:?} {l:?}");
+        assert!(of_lines("2360 236", &stops, &lines).1.len() == 3);
         assert!(of_lines("2360; 5", &stops, &lines).0.len() == 1);
     }
 }

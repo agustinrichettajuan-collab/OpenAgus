@@ -20,8 +20,8 @@ use crate::surfaces;
 
 pub const FOLDER: &str = "Sceneryobjects\\openMapper\\Stops";
 /// The lettering of the signs, made from openMapper's own typeface.
-const FONT: &str = "openMapper Sans 48";
-const SMALL_FONT: &str = "openMapper Sans 34";
+const FONT: &str = "openMapper Sans Bold 48";
+const SMALL_FONT: &str = "openMapper Sans Bold 34";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -805,7 +805,7 @@ impl Look {
         let t = self.tint.rgb();
         // (those bands are lit from behind)
         let lit = if self.kind == Kind::Platform && self.style.framed() { 0.16 } else { 0.0 };
-        mats.push(Material { color: [t[0], t[1], t[2], 1.0], emissive: t.map(|c| c * lit), specular: [0.18; 3], ..mat("Tint", "om_coat_tint.png") });
+        mats.push(Material { color: [t[0], t[1], t[2], 1.0], emissive: [lit; 3], specular: [0.18; 3], ..mat("Tint", "om_coat_tint.png") });
         mats.push(mat("Slats", "om_slats.png"));
         mats.push(Material { alpha: 2, specular: [0.5; 3], power: 40.0, ..mat("Glass", "om_glass.png") });
         mats.push(Material { emissive: [0.35; 3], ..mat("Diffuser", "om_diffuser.png") });
@@ -818,6 +818,7 @@ impl Look {
         mats.push(Material { alpha: 2, specular: [0.4; 3], power: 40.0, ..mat("Film", "om_film.png") });
         mats.push(Material { alpha: 2, specular: [0.4; 3], power: 40.0, ..mat("Leaf", "om_film_green.png") });
         mats.push(Material { specular: [0.15; 3], ..mat("Bumper", "om_bumper.png") });
+        let dyed = surfaces::dye(&mut mats);
         let mut parts: Vec<Part> = Vec::new();
         // (what is seen through last)
         for m in (0..COUNT).filter(|m| ![GLASS, NAME, SMALL, FILM, LEAF].contains(m)).chain([NAME, SMALL, FILM, LEAF, GLASS]) {
@@ -855,6 +856,7 @@ impl Look {
         surfaces::keep(&tex, "om_glass.png", || surfaces::glass(18))?;
         surfaces::keep(&tex, "om_diffuser.png", || surfaces::diffuser(19))?;
         surfaces::keep(&tex, "om_plan.png", || surfaces::plan_sheet(20))?;
+        surfaces::keep_dyed(&tex, &dyed)?;
         if self.kind == Kind::Platform && self.style.framed() {
             surfaces::keep(&tex, "om_mesh.png", || surfaces::mesh(21))?;
             surfaces::keep(&tex, "om_film.png", || surfaces::film(22, [0.93, 0.89, 0.84], [0.45, 0.20, 0.13]))?;
@@ -933,20 +935,22 @@ fn sign_picture(letter: Option<char>) -> image::RgbaImage {
 fn font(content: &Path, name: &str, tall: u32) -> anyhow::Result<()> {
     use ab_glyph::{Font as _, ScaleFont as _};
     let dir = omsi_cfg::resolve_path(content, "Fonts");
-    let (oft, bmp) = (dir.join(format!("openMapper_Sans_{tall}.oft")), dir.join(format!("openMapper_Sans_{tall}.bmp")));
+    let (oft, bmp) = (dir.join(format!("openMapper_Sans_Bold_{tall}.oft")), dir.join(format!("openMapper_Sans_Bold_{tall}.bmp")));
     if oft.is_file() && bmp.is_file() {
         return Ok(());
     }
     std::fs::create_dir_all(&dir)?;
     let f = face();
     let s = f.as_scaled(tall as f32 * 0.98);
+    // (each letter drawn three times, a little on: the strokes of a sign read from a bus)
+    let bold = tall as f32 / 20.0;
     // (every letter of the code page OMSI's western texts are in)
     let letters: Vec<char> = (' '..='~').chain('\u{a1}'..='\u{ff}').filter(|c| *c == ' ' || f.glyph_id(*c).0 != 0).collect();
     const WIDE: u32 = 1024;
     let (mut x, mut row) = (1u32, 0u32);
     let mut spots = Vec::new();
     for c in &letters {
-        let w = s.h_advance(f.glyph_id(*c)).ceil().max(4.0) as u32 + 2;
+        let w = (s.h_advance(f.glyph_id(*c)) + if *c == ' ' { 0.0 } else { bold }).ceil().max(4.0) as u32 + 2;
         if x + w + 1 > WIDE {
             (x, row) = (1, row + 1);
         }
@@ -954,17 +958,19 @@ fn font(content: &Path, name: &str, tall: u32) -> anyhow::Result<()> {
         x += w + 2;
     }
     let mut img = image::RgbImage::new(WIDE, ((row + 1) * (tall + 2)).next_power_of_two());
-    let mut text = format!("Lettering of openMapper's signs, made from the Inter typeface (SIL Open Font License)\n\n[newfont]\n{name}\nopenMapper_Sans_{tall}.bmp\nopenMapper_Sans_{tall}.bmp\n{tall}\n0\n\n");
+    let mut text = format!("Lettering of openMapper's signs, made from the Inter typeface (SIL Open Font License)\n\n[newfont]\n{name}\nopenMapper_Sans_Bold_{tall}.bmp\nopenMapper_Sans_Bold_{tall}.bmp\n{tall}\n0\n\n");
     for (c, x, w, y) in spots {
         let _ = write!(text, "[char]\n{c}\n{x}\n{}\n{y}\n\n", x + w);
-        let g = f.glyph_id(c).with_scale_and_position(tall as f32 * 0.98, ab_glyph::point(x as f32 + 1.0, y as f32 + s.ascent()));
-        if let Some(o) = f.outline_glyph(g) {
+        for on in [0.0, bold / 2.0, bold] {
+            let g = f.glyph_id(c).with_scale_and_position(tall as f32 * 0.98, ab_glyph::point(x as f32 + 1.0 + on, y as f32 + s.ascent()));
+            let Some(o) = f.outline_glyph(g) else { continue };
             let b = o.px_bounds();
             o.draw(|dx, dy, v| {
                 let (px, py) = (b.min.x as i64 + dx as i64, b.min.y as i64 + dy as i64);
                 if px >= x as i64 && px < (x + w) as i64 && py >= y as i64 && py < (y + tall) as i64 {
                     let k = (v.clamp(0.0, 1.0) * 255.0) as u8;
-                    img.put_pixel(px as u32, py as u32, image::Rgb([k; 3]));
+                    let p = img.get_pixel_mut(px as u32, py as u32);
+                    if k > p.0[0] { p.0 = [k; 3] }
                 }
             });
         }

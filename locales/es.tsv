@@ -6416,3 +6416,9 @@ Half of the lanes each way	La mitad de los carriles para cada lado
 Directions of the streets	Sentido de las calles
 Tick it: each section of street, from junction to junction, has a button with the way its cars go. A click changes it: one way, the other way, both ways. The junctions are made again to match	Activalo: cada tramo de calle, de cruce a cruce, tiene un botón con el sentido de los autos. Un clic lo cambia: mano única, al revés, doble mano. Los cruces se rehacen solos
 Blue: both ways. Orange: one way, as the arrow points	Azul: doble mano. Naranja: mano única, hacia donde apunta la flecha
+One or several: 257, 580, 582	Una o varias: 257, 580, 582
+OpenStreetMap has no route of that line, not through this map nor round it	OpenStreetMap no tiene ningún recorrido de esa línea, ni en este mapa ni en los alrededores
+does not run through this map. The nearest it comes to its middle:	no pasa por este mapa. Lo más cerca que llega del centro:
+Bring its routes all the same	Traer sus recorridos igual
+Not through this map, as OpenStreetMap has it:	No pasan por este mapa, según OpenStreetMap:
+Map > GPS tracks > Bus line tells how far from here it runs	En Mapa > Tracks GPS para calcar > Línea te dice a qué distancia pasa

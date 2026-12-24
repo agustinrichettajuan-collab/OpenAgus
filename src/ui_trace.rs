@@ -17,6 +17,14 @@ use crate::theme::pal;
 pub struct TraceWindow {
     pub open: bool,
     traces: Vec<Trace>,
+    /// The same in world metres, and their length.
+    worlds: Vec<(Vec<DVec2>, f64)>,
+    /// In a long list, the one whose buttons are shown.
+    unfolded: Option<usize>,
+    /// Every bus line of Buenos Aires, to choose from.
+    lines: crate::ui_bus_lines::BusLines,
+    /// The map as boxes on the Earth, and the placement and map they are of.
+    boxes: ((u64, usize, u64), Vec<[f64; 4]>),
     error: Option<String>,
     /// A line to build into a road (world points), taken by the app after the interface.
     pub build: Option<(Vec<Vec<DVec2>>, String)>,
@@ -50,15 +58,47 @@ impl TraceWindow {
         self.build_first = Some(road);
     }
 
+    /// Tracks added, but for those that are there already.
+    fn add(&mut self, more: Vec<Trace>) {
+        for t in more {
+            if !self.traces.iter().any(|h| h.name == t.name && h.points == t.points) {
+                self.traces.push(t);
+            }
+        }
+    }
+
+    /// The map as a few boxes on the Earth, found again when it or its placement changes.
+    fn map_boxes(&mut self, ed: &Editor, georef: Option<Georef>) -> Vec<[f64; 4]> {
+        let (Some(doc), Some(g)) = (ed.doc.as_ref(), georef) else { return Vec::new() };
+        // (in whatever order they come)
+        let sum = doc.tiles.keys().fold(0u64, |h, k| h.wrapping_add((((k.0 as u32 as u64) << 32) | k.1 as u32 as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15)));
+        let key = (g.stamp(), doc.tiles.len(), sum);
+        if self.boxes.0 != key {
+            let tiles: Vec<_> = doc.tiles.keys().copied().collect();
+            let size = crate::doc::tile_size();
+            let on_earth = |b: &[i32; 4]| {
+                let (lo, hi) = (crate::doc::tile_origin((b[0], b[1])), crate::doc::tile_origin((b[2], b[3])) + DVec2::splat(size));
+                [lo, hi, DVec2::new(lo.x, hi.y), DVec2::new(hi.x, lo.y)].iter().map(|c| g.lat_lon(*c)).fold([f64::MAX, f64::MAX, f64::MIN, f64::MIN], |b, (la, lo)| [b[0].min(la), b[1].min(lo), b[2].max(la), b[3].max(lo)])
+            };
+            self.boxes = (key, crate::bus_lines::boxes(&tiles, 10).iter().map(on_earth).collect());
+        }
+        self.boxes.1.clone()
+    }
+
     pub fn window(&mut self, ctx: &egui::Context, ed: &mut Editor, lib: &Library, georef: Option<Georef>, assets: Option<&mut crate::assets::Assets>) {
+        let map = self.map_boxes(ed, georef);
+        let more = self.lines.window(ctx, &map);
+        self.add(more);
         self.reports.resize(self.traces.len(), None);
         // the lines shown go to the view in world metres (again only when they change)
         let key = (georef.map(|g| g.stamp()).unwrap_or(0), self.traces.iter().map(|t| t.shown).collect::<Vec<_>>(), self.traces.len());
         if self.shown_key.as_ref() != Some(&key) {
-            ed.trace_lines = match georef {
-                Some(g) => self.traces.iter().zip(&self.reports).filter(|(t, r)| t.shown && r.is_none()).map(|(t, _)| t.points.iter().map(|(la, lo)| g.world(*la, *lo)).collect()).collect(),
-                None => Vec::new(),
-            };
+            self.worlds = self.traces.iter().map(|t| {
+                let w: Vec<DVec2> = georef.map(|g| t.points.iter().map(|(la, lo)| g.world(*la, *lo)).collect()).unwrap_or_default();
+                let len = w.windows(2).map(|w| (w[1] - w[0]).length()).sum();
+                (w, len)
+            }).collect();
+            ed.trace_lines = crate::trace::once_each(self.traces.iter().zip(&self.reports).zip(&self.worlds).filter(|((t, r), _)| t.shown && r.is_none()).map(|(_, (w, _))| w.clone()).collect());
             ed.route_reports = self.traces.iter().zip(&self.reports).filter(|(t, _)| t.shown).filter_map(|(_, r)| r.clone()).collect();
             self.shown_key = Some(key);
         }
@@ -82,6 +122,9 @@ impl TraceWindow {
                     }
                 }
             }
+            if ui.button(icons::labelled(Icon::Bus, tr("All the bus lines of Buenos Aires…", "All the bus lines of Buenos Aires…"))).on_hover_text(tr("The whole list, to look through by number, company or place, and which of them run through this map", "The whole list, to look through by number, company or place, and which of them run through this map")).clicked() {
+                self.lines.show(ctx);
+            }
             // a bus line's own routes, by its number
             if let Some(rx) = &self.asked {
                 match rx.try_recv() {
@@ -91,7 +134,7 @@ impl TraceWindow {
                         self.off.clear();
                         for (n, f) in found {
                             match f {
-                                Found::Here(t) => self.traces.extend(t),
+                                Found::Here(t) => self.add(t),
                                 Found::Off(t, km) => self.off.push((n, Some((t, km)))),
                                 Found::Nowhere => self.off.push((n, None)),
                             }
@@ -144,7 +187,7 @@ impl TraceWindow {
                 }
             }
             if let Some((_, Some((t, _)))) = bring.map(|i| self.off.remove(i)) {
-                self.traces.extend(t);
+                self.add(t);
             }
             ui.separator();
             if self.traces.is_empty() {
@@ -152,15 +195,42 @@ impl TraceWindow {
             }
             let road = ed.road_type.clone();
             let road_name = road.as_deref().map(|r| lib.find(r).map(|a| a.name.clone()).unwrap_or_else(|| r.to_string()));
+            // (a long list: a row each, the buttons of one of them, and all of them at once)
+            let many = self.traces.len() > 6;
+            if many {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new(format!("{} {}", tr("Tracks:", "Tracks:"), self.traces.len())).color(pal().text_dim));
+                    for (name, on) in [(tr("Show all", "Show all"), true), (tr("Hide all", "Hide all"), false)] {
+                        if ui.small_button(name).clicked() {
+                            self.traces.iter_mut().for_each(|t| t.shown = on);
+                        }
+                    }
+                    if ui.small_button(tr("Forget all", "Forget all")).clicked() {
+                        self.traces.clear();
+                        self.reports.clear();
+                        self.worlds.clear();
+                        self.unfolded = None;
+                        self.shown_key = None;
+                    }
+                });
+            }
+            let mut unfold = None;
             let mut remove = None;
             let mut look = None;
             let mut compare: Option<(usize, Vec<DVec2>)> = None;
-            for (i, t) in self.traces.iter_mut().enumerate() {
-                let world: Vec<DVec2> = georef.map(|g| t.points.iter().map(|(la, lo)| g.world(*la, *lo)).collect()).unwrap_or_default();
-                let len: f64 = world.windows(2).map(|w| (w[1] - w[0]).length()).sum();
+            let nothing = (Vec::new(), 0.0);
+            egui::ScrollArea::vertical().id_salt("tracks").max_height(420.0).show(ui, |ui| for (i, t) in self.traces.iter_mut().enumerate() {
+                // (those that came in this frame are measured in the next)
+                let (world, len) = self.worlds.get(i).unwrap_or(&nothing);
                 ui.horizontal(|ui| {
                     crate::ui::check(ui, &mut t.shown, "");
-                    ui.label(RichText::new(&t.name).strong());
+                    if many {
+                        if ui.selectable_label(self.unfolded == Some(i), RichText::new(&t.name).strong()).clicked() {
+                            unfold = Some(i);
+                        }
+                    } else {
+                        ui.label(RichText::new(&t.name).strong());
+                    }
                     ui.label(RichText::new(format!("{:.2} km", len / 1000.0)).small().color(pal().text_dim));
                     if !world.is_empty() && icons::small(ui, Icon::Focus, tr("Go there", "Перейти туда")).clicked() {
                         look = Some(world[world.len() / 2]);
@@ -169,7 +239,7 @@ impl TraceWindow {
                         remove = Some(i);
                     }
                 });
-                if !world.is_empty() {
+                if !world.is_empty() && (!many || self.unfolded == Some(i)) {
                     let label = match &road_name {
                         Some(n) => format!("{} «{n}»", tr("Build a road along it:", "Построить дорогу по нему:")),
                         None => tr("Choose a road type in the Roads tool to build it", "Выберите тип дороги в инструменте «Дороги», чтобы построить").to_string(),
@@ -180,7 +250,7 @@ impl TraceWindow {
                         }
                     }
                     if ui.add(egui::Button::new(icons::labelled(Icon::Check, tr("Compare it with the map's roads", "Сравнить с дорогами карты"))).small()).on_hover_text(tr("Green: a bus can drive it. Red: no road. Orange: only a road the other way. A pink cross: the lanes do not join there", "Зелёный: автобус проедет. Красный: дороги нет. Оранжевый: дорога только в обратную сторону. Розовый крест: полосы там не соединены")).clicked() {
-                        compare = Some((i, world));
+                        compare = Some((i, world.clone()));
                     }
                     if let Some(r) = self.reports.get(i).and_then(|r| r.as_ref()) {
                         report_rows(ui, r, &mut look);
@@ -193,10 +263,17 @@ impl TraceWindow {
                         }
                     }
                 }
+            });
+            if let Some(i) = unfold {
+                self.unfolded = (self.unfolded != Some(i)).then_some(i);
             }
             if let Some(i) = remove {
+                self.unfolded = None;
                 self.traces.remove(i);
-                self.reports.remove(i);
+                self.worlds.truncate(self.traces.len());
+                if i < self.reports.len() {
+                    self.reports.remove(i);
+                }
                 self.shown_key = None;
             }
             if let (Some((i, world)), Some(a), Some(doc)) = (compare, assets, ed.doc.as_ref()) {
@@ -239,4 +316,62 @@ fn report_rows(ui: &mut egui::Ui, r: &crate::route_check::Report, look: &mut Opt
             });
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn track(n: usize) -> Trace {
+        Trace { name: format!("Línea {n}: Morón → Laferrere"), points: (0..40).map(|i| (-34.64 - i as f64 * 0.003, -58.62 + n as f64 * 0.001)).collect(), shown: true }
+    }
+
+    fn frame(ctx: &egui::Context, w: &mut TraceWindow, ed: &mut Editor) {
+        let lib = Library::default();
+        let g = Georef::Local { at: DVec2::ZERO, lat: -34.64, lon: -58.62, rot: 0.0 };
+        w.window(ctx, ed, &lib, Some(g), None);
+    }
+
+    /// Tracks that come are drawn in the view, those there already do not come twice, and a
+    /// long list still shows them all.
+    #[test]
+    fn a_long_list_of_tracks() {
+        let ctx = egui::Context::default();
+        ctx.set_fonts(icons::fonts());
+        let mut w = TraceWindow { open: true, ..Default::default() };
+        let mut ed = Editor::default();
+        w.add((0..30).map(track).collect());
+        w.add((0..30).map(track).collect());
+        assert_eq!(w.traces.len(), 30);
+        for _ in 0..3 {
+            let _ = ctx.run_ui(Default::default(), |ui| frame(&ui.ctx().clone(), &mut w, &mut ed));
+        }
+        assert_eq!((ed.trace_lines.len(), w.worlds.len()), (30, 30));
+        assert!((12_000.0..14_000.0).contains(&w.worlds[3].1), "{}", w.worlds[3].1);
+        // the same way there and back is drawn once
+        let mut back = track(3);
+        back.points.reverse();
+        w.add(vec![back]);
+        let _ = ctx.run_ui(Default::default(), |ui| frame(&ui.ctx().clone(), &mut w, &mut ed));
+        assert_eq!((w.traces.len(), ed.trace_lines.len()), (31, 30));
+    }
+
+    /// The two windows, to look at (`LOOK_OUT=dir`).
+    #[test]
+    fn windows_to_look_at() {
+        let Ok(out) = std::env::var("LOOK_OUT") else { return };
+        crate::i18n::set(crate::i18n::from_code("es"));
+        let mut w = TraceWindow { open: true, ..Default::default() };
+        w.lines = crate::ui_bus_lines::tests::example();
+        w.add((0..9).map(track).collect());
+        w.unfolded = Some(1);
+        let mut ed = Editor::default();
+        let mut first = true;
+        crate::editor::look_tests::look_ui(&format!("{out}/bus_lines.png"), 1400, 720, |ctx| {
+            if std::mem::take(&mut first) {
+                w.lines.show(ctx);
+            }
+            frame(ctx, &mut w, &mut ed);
+        });
+    }
 }

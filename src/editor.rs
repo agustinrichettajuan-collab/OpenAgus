@@ -2078,7 +2078,7 @@ mod busway_tests;
 #[cfg(test)]
 mod flow_tests;
 #[cfg(test)]
-mod look_tests;
+pub(crate) mod look_tests;
 #[cfg(test)]
 mod pole_tests;
 #[cfg(test)]

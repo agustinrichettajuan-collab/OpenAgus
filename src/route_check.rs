@@ -349,6 +349,11 @@ pub fn look_for(line: &str, b: [f64; 4], ask: impl Fn(&str) -> Result<String, St
 
 /// The routes of the answer, each its ways end to end in the order they are driven.
 pub fn parse(body: &str) -> Result<Vec<Trace>, String> {
+    Ok(parse_known(body)?.into_iter().map(|(_, t)| t).collect())
+}
+
+/// The same, each with its relation's number on OpenStreetMap (0: not told).
+pub fn parse_known(body: &str) -> Result<Vec<(i64, Trace)>, String> {
     let v: serde_json::Value = serde_json::from_str(body).map_err(|e| e.to_string())?;
     let mut out = Vec::new();
     // (metres apart, near enough for joining ends)
@@ -357,6 +362,7 @@ pub fn parse(body: &str) -> Result<Vec<Trace>, String> {
         if r.get("type").and_then(|t| t.as_str()) != Some("relation") {
             continue;
         }
+        let id = r.get("id").and_then(|i| i.as_i64()).unwrap_or(0);
         let tag = |k: &str| r.get("tags").and_then(|t| t.get(k)).and_then(|v| v.as_str()).unwrap_or("");
         let name = if tag("name").is_empty() { tag("ref") } else { tag("name") }.to_string();
         let ways: Vec<Vec<(f64, f64)>> = r
@@ -401,7 +407,7 @@ pub fn parse(body: &str) -> Result<Vec<Trace>, String> {
         }
         let many = lines.len() > 1;
         for (i, points) in lines.into_iter().filter(|l| l.len() >= 2).enumerate() {
-            out.push(Trace { name: if many { format!("{name} ({})", i + 1) } else { name.clone() }, points, shown: true });
+            out.push((id, Trace { name: if many { format!("{name} ({})", i + 1) } else { name.clone() }, points, shown: true }));
         }
     }
     Ok(out)

@@ -4,12 +4,40 @@
 
 use std::path::Path;
 
+use glam::DVec2;
+
 /// One line of a file: its name and its points (latitude, longitude).
 #[derive(Debug, Clone, PartialEq)]
 pub struct Trace {
     pub name: String,
     pub points: Vec<(f64, f64)>,
     pub shown: bool,
+}
+
+/// Lines to draw with each stretch in them once: the branches of a bus line, its two ways and
+/// the lines beside it run along the same streets.
+pub fn once_each(lines: Vec<Vec<DVec2>>) -> Vec<Vec<DVec2>> {
+    let at = |p: DVec2| ((p.x * 2.0).round() as i64, (p.y * 2.0).round() as i64);
+    let mut seen = std::collections::HashSet::new();
+    let mut out = Vec::new();
+    for l in lines {
+        let mut run: Vec<DVec2> = Vec::new();
+        for s in l.windows(2) {
+            let (a, b) = (at(s[0]), at(s[1]));
+            if a != b && seen.insert((a.min(b), a.max(b))) {
+                if run.is_empty() {
+                    run.push(s[0]);
+                }
+                run.push(s[1]);
+            } else if a != b && !run.is_empty() {
+                out.push(std::mem::take(&mut run));
+            }
+        }
+        if !run.is_empty() {
+            out.push(run);
+        }
+    }
+    out
 }
 
 /// The value of attribute `name` in a tag's text.
@@ -134,6 +162,18 @@ pub fn load(path: &Path) -> Result<Vec<Trace>, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_street_two_lines_share_is_drawn_once() {
+        let p = |x: f64| DVec2::new(x, 0.0);
+        let there: Vec<DVec2> = (0..5).map(|i| p(i as f64 * 100.0)).collect();
+        let back: Vec<DVec2> = there.iter().rev().copied().collect();
+        // (one that comes in from the side, runs along the middle of it and turns off)
+        let other = vec![DVec2::new(100.0, 80.0), p(100.0), p(200.0), p(300.0), DVec2::new(300.0, -80.0)];
+        let l = once_each(vec![there.clone(), back, other]);
+        assert_eq!(l, [there, vec![DVec2::new(100.0, 80.0), p(100.0)], vec![p(300.0), DVec2::new(300.0, -80.0)]]);
+        assert!(once_each(vec![vec![p(1.0), p(1.0)], vec![]]).is_empty());
+    }
 
     #[test]
     fn tracks_routes_and_lines_are_read_from_each_kind_of_file() {

@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.1 - 2026-12-24
+
+### Added
+- All the bus lines of Buenos Aires, in the window of GPS tracks to trace: the list OpenStreetMap has for the city and its outskirts, looked through by number, company or place, those that run through the map told apart, and the routes of the ones chosen (whole lines, or branch by branch) brought as tracks.
+- A long list of tracks scrolls, with buttons to show, hide or forget all of them.
+
+### Changed
+- A street several tracks run along is drawn once, and what is far off is not drawn.
+
 ## 0.7.0 - 2026-12-24
 
 ### Fixed

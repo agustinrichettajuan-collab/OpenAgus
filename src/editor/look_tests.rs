@@ -40,6 +40,47 @@ pub(super) fn look(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, out: &s
     crate::app::read_frame(&gpu, &target).unwrap().save(out).unwrap();
 }
 
+/// The program's windows as `frame` lays them out, drawn into a picture (`w` by `h`).
+pub(crate) fn look_ui(out: &str, w: u32, h: u32, mut frame: impl FnMut(&egui::Context)) {
+    let gpu = Gpu::headless(w, h, 1).unwrap();
+    let ctx = egui::Context::default();
+    crate::ui::style(&ctx);
+    crate::theme::Choice::from_code("dark").apply(&ctx);
+    let format = gpu.scene_format;
+    let mut r = egui_wgpu::Renderer::new(&gpu.device, format, egui_wgpu::RendererOptions { msaa_samples: 1, depth_stencil_format: None, dithering: false, predictable_texture_filtering: false });
+    let target = gpu.device.create_texture(&wgpu::TextureDescriptor { label: None, size: wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 }, mip_level_count: 1, sample_count: 1, dimension: wgpu::TextureDimension::D2, format, usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC, view_formats: &[] });
+    let view = target.create_view(&Default::default());
+    for n in 0..12 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(w as f32, h as f32))), time: Some(n as f64 * 0.2), ..Default::default() };
+        let full = ctx.run_ui(input, |ui| {
+            let ctx = ui.ctx().clone();
+            crate::theme::sync(&ctx);
+            frame(&ctx);
+        });
+        for (id, d) in &full.textures_delta.set {
+            r.update_texture(&gpu.device, &gpu.queue, *id, d);
+        }
+        let prims = ctx.tessellate(full.shapes, 1.0);
+        let sd = egui_wgpu::ScreenDescriptor { size_in_pixels: [w, h], pixels_per_point: 1.0 };
+        let mut enc = gpu.device.create_command_encoder(&Default::default());
+        let extra = r.update_buffers(&gpu.device, &gpu.queue, &mut enc, &prims, &sd);
+        {
+            let pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: None,
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment { view: &view, depth_slice: None, resolve_target: None, ops: wgpu::Operations { load: wgpu::LoadOp::Clear(wgpu::Color { r: 0.05, g: 0.08, b: 0.05, a: 1.0 }), store: wgpu::StoreOp::Store } })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+                multiview_mask: None,
+            });
+            r.render(&mut pass.forget_lifetime(), &prims, &sd);
+        }
+        gpu.queue.submit(extra.into_iter().chain([enc.finish()]));
+        std::thread::sleep(std::time::Duration::from_millis(30));
+    }
+    crate::app::read_frame(&gpu, &target).unwrap().save(out).unwrap();
+}
+
 #[test]
 fn tools_to_look_at() {
     let Ok(out) = std::env::var("LOOK_OUT") else { return };

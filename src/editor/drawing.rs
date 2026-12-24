@@ -351,8 +351,16 @@ impl Editor {
         // GPS tracks to trace, in magenta on the ground
         for t in &self.trace_lines {
             let on = |p: DVec2| DVec3::new(p.x, p.y, doc.ground(p) + 0.4);
+            // (the lines of a whole city: followed over the ground as finely as it is seen, and
+            // not at all from where they are less than a hair)
+            let eye = cam.eye();
+            let far = (eye.z.abs() * 10.0).max(6000.0);
             for seg in t.windows(2) {
-                let n = ((seg[1] - seg[0]).length() / 6.0).ceil().clamp(1.0, 50.0) as usize;
+                let away = ((seg[0] + seg[1]) / 2.0 - eye.truncate()).length() - (seg[1] - seg[0]).length() / 2.0;
+                if away > far {
+                    continue;
+                }
+                let n = ((seg[1] - seg[0]).length() / (away / 40.0).clamp(6.0, 100.0)).ceil().clamp(1.0, 50.0) as usize;
                 for i in 0..n {
                     line(&mut x.overlay, cam, on(seg[0].lerp(seg[1], i as f64 / n as f64)), on(seg[0].lerp(seg[1], (i + 1) as f64 / n as f64)), w * 0.8, [0.95, 0.3, 0.85, 0.9]);
                 }

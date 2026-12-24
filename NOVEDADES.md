@@ -3,6 +3,24 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.1 - 2026-12-24
+
+### Nuevo
+- **Todas las líneas de Buenos Aires** (Mapa > Tracks GPS para calcar > **Todas las líneas de Buenos Aires…**): la lista completa de Capital y Gran Buenos Aires que tiene OpenStreetMap.
+  - Buscás por **número, empresa o lugar**: `236`, `257 580 582`, `Morón`. Da igual si ponés los acentos o no.
+  - Las que pasan por tu mapa llevan una marca verde, y con una casilla ves **solo esas**.
+  - Elegís líneas enteras, o abrís una y elegís ramal por ramal, ida o vuelta. También podés elegir todas las de la lista.
+  - Los recorridos elegidos aparecen en la lista de tracks, para calcarlos, compararlos con tus calles o construirlos como siempre. Hasta 300 por vez.
+- **Lista de tracks con muchos recorridos**: ahora se desplaza, y tiene botones para mostrar, ocultar o quitar todos. Con más de seis, hacé clic en el nombre de uno para ver sus botones.
+
+### Mejorado
+- Una calle por la que pasan varias líneas se dibuja una sola vez, y lo que está muy lejos no se dibuja: así muchos recorridos juntos pesan menos.
+
+### A tener en cuenta
+- La primera vez, la lista puede tardar un minuto o dos. Después queda guardada una semana.
+- Los números municipales (del 500 en adelante) se repiten entre partidos: por eso podés ver más de una 501.
+- Si una línea o un ramal no está cargado en OpenStreetMap, no aparece.
+
 ## 0.7.0 - 2026-12-24
 
 ### Corregido

@@ -20,6 +20,18 @@ pub fn ascii_stem(name: &str) -> String {
     out.trim_matches('_').to_string()
 }
 
+/// The text with its accented letters as plain ones, the rest left as it is.
+pub fn plain(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        match latin(c) {
+            Some(l) if !c.is_ascii() => out.push_str(l),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
 /// Whether OMSI 2 opens a file of this name on every system (the folders too, `\` or `/`
 /// between them): ASCII letters, digits, `_`, `-`, spaces and one dot, before the extension.
 #[cfg(test)]

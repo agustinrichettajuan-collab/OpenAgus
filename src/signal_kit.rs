@@ -181,10 +181,7 @@ impl Piece {
             let roots = Roots { omsi: content.to_path_buf(), content: content.to_path_buf() };
             let dir = path.parent().unwrap_or(content).join("texture");
             std::fs::create_dir_all(&dir)?;
-            let tex = dir.join(TEXTURE);
-            if !tex.is_file() {
-                atlas().save(&tex)?;
-            }
+            crate::surfaces::renew(&dir, TEXTURE, || crate::surfaces::picture(TEXTURE))?;
             crate::editable::save(&roots, &rel, &self.source())?;
         }
         Ok(rel)
@@ -259,7 +256,7 @@ fn arm_path(reach: f32, side: f32) -> Vec<Vec3> {
 
 /// Cells of the picture, 8 across and 4 down.
 type Cell = (u32, u32);
-const CELL: u32 = 128;
+const CELL: u32 = 256;
 const BLACK: Cell = (0, 2);
 const YELLOW: Cell = (1, 2);
 const GREY: Cell = (2, 2);
@@ -321,7 +318,6 @@ pub fn atlas() -> image::RgbaImage {
             }
         }
     };
-    let grain = |x: f32, y: f32| { let s = ((x * 91.7).floor() * 12.9898 + (y * 91.7).floor() * 78.233).sin() * 43758.547; s - s.floor() - 0.5 };
     // the lenses: a hexagonal field of diodes behind tinted glass
     let lens = |face: Face, lamp: Lamp, on: bool, x: f32, y: f32| -> [f32; 3] {
         let p = Vec2::new(x, y);
@@ -358,16 +354,11 @@ pub fn atlas() -> image::RgbaImage {
             }
         }
     }
-    // plastics and paint: a little dirt from above, a little grain
-    for (c, rgb, dirt) in [(BLACK, [0.085, 0.087, 0.09], 0.02), (YELLOW, [0.86, 0.62, 0.06], 0.12), (GREY, [0.42, 0.44, 0.45], 0.08), (BOLT, [0.27, 0.28, 0.29], 0.03), (WHITE, [0.88, 0.88, 0.86], 0.07), (BOARD, [0.045, 0.046, 0.048], 0.01)] {
-        cell(c, &|x, y| rgb.map(|v| v - dirt * y * 0.6 + grain(x, y) * 0.02));
+    // plastics and paint, weathered; galvanised steel, darker toward the foot
+    for (n, (c, rgb, dirt)) in [(BLACK, [0.085, 0.087, 0.09], 0.10), (YELLOW, [0.86, 0.60, 0.05], 0.42), (GREY, [0.42, 0.44, 0.45], 0.30), (BOLT, [0.27, 0.28, 0.29], 0.15), (WHITE, [0.88, 0.88, 0.86], 0.22), (BOARD, [0.045, 0.046, 0.048], 0.06)].into_iter().enumerate() {
+        cell(c, &|x, y| crate::surfaces::works::shell_at(x, y, rgb, dirt, 210 + n as u32 * 7));
     }
-    // galvanised steel: spangle, and darker toward the foot
-    cell(STEEL, &|x, y| {
-        let patch = ((x * 9.0).sin() * (y * 13.0).cos() + (x * 23.0 + y * 17.0).sin() * 0.5) * 0.02;
-        let foot = ((y - 0.9) / 0.1).clamp(0.0, 1.0) * 0.12;
-        [0.55, 0.565, 0.575].map(|v| v + patch + grain(x, y) * 0.035 - foot)
-    });
+    cell(STEEL, &|x, y| crate::surfaces::works::post_at(x, y, 260));
     img
 }
 

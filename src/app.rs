@@ -384,6 +384,12 @@ impl App {
         self.ui.rule_presets = self.prefs.rule_presets.clone();
         self.scan_textures(&roots);
         self.ed.content_dir = Some(roots.content.clone());
+        // (bridges, lights and crossings built with a former version get the pictures of this one)
+        let content = roots.content.clone();
+        std::thread::spawn(move || {
+            let n = crate::surfaces::renew_all(&content);
+            if n > 0 { log::info!("pictures of openMapper's own made anew: {n}") }
+        });
         self.ed.road_styles = crate::road_maker::Styles::load(&roots.content);
         self.ed.asphalt = crate::junction::asphalt_texture(&roots.omsi);
         // (a picture taken by a script, or a check of the spline editor, offers no autosave: it

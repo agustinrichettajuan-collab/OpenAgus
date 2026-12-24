@@ -166,61 +166,6 @@ const GREY: Cell = (6, 0);
 /// The arm's stripes: a row right across.
 const STRIPES: u32 = 1;
 
-fn grain(x: u32, y: u32) -> f32 {
-    let n = x.wrapping_mul(374_761_393).wrapping_add(y.wrapping_mul(668_265_263));
-    let n = (n ^ (n >> 13)).wrapping_mul(1_274_126_177);
-    ((n ^ (n >> 16)) & 0xffff) as f32 / 65535.0 - 0.5
-}
-
-fn picture() -> image::RgbaImage {
-    image::RgbaImage::from_fn(512, 256, |x, y| {
-        let (cx, cy) = (x / 64, y / 64);
-        let (u, v) = ((x % 64) as f32 / 64.0, (y % 64) as f32 / 64.0);
-        let g = grain(x, y) * 0.05;
-        let c = if cy == STRIPES {
-            // red and white, half a metre each, leaning
-            if (x as f32 + (y % 64) as f32 * 0.5).rem_euclid(128.0) < 64.0 { [0.74, 0.07, 0.07] } else { [0.93, 0.92, 0.9] }
-        } else {
-            let r = ((u - 0.5).powi(2) + (v - 0.5).powi(2)).sqrt();
-            match (cx, cy) {
-                RED => { let k = 1.0 - (r * 1.6).powi(2) * 0.5; [k, 0.16 * k, 0.1 * k] }
-                DARK => { let k = 0.22 - r * 0.2; [k * 1.5, k * 0.35, k * 0.35] }
-                BLACK => [0.07, 0.07, 0.075],
-                STEEL => [0.62, 0.64, 0.66],
-                STONE => { let n = g * 1.6; [0.6 + n, 0.59 + n, 0.56 + n] }
-                BOARD => if v < 0.16 || v > 0.84 { [0.72, 0.07, 0.07] } else { [0.94, 0.93, 0.91] },
-                GREY => [0.4, 0.42, 0.42],
-                _ => [0.3, 0.3, 0.3],
-            }
-        };
-        let p = |c: f32| ((c + g).clamp(0.0, 1.0) * 255.0) as u8;
-        image::Rgba([p(c[0]), p(c[1]), p(c[2]), 255])
-    })
-}
-
-/// The panels' picture, 4 bands across: concrete slabs, the rail's head, the groove beside it,
-/// white paint. Down it: 2 m along the track.
-fn panel_picture() -> image::RgbaImage {
-    image::RgbaImage::from_fn(512, 256, |x, y| {
-        let (band, u, v) = (x / 128, (x % 128) as f32 / 128.0, y as f32 / 256.0);
-        let g = grain(x, y) * 0.07;
-        let c = match band {
-            0 => {
-                // (a joint every metre, a steel edge)
-                let joint = (v * 2.0).fract() < 0.018 || (v * 2.0).fract() > 0.982;
-                let blot = ((u * 9.0).sin() * (v * 12.566).cos()) * 0.025;
-                let k = if joint { 0.24 } else { 0.47 + blot };
-                [k, k * 0.985, k * 0.95]
-            }
-            1 => { let k = 0.55 + 0.2 * (1.0 - ((u - 0.5) * 2.0).powi(2)); [k, k * 0.99, k * 0.97] }
-            2 => [0.10, 0.095, 0.09],
-            _ => [0.86, 0.86, 0.84],
-        };
-        let p = |c: f32| ((c + g).clamp(0.0, 1.0) * 255.0) as u8;
-        image::Rgba([p(c[0]), p(c[1]), p(c[2]), 255])
-    })
-}
-
 /// A second of a crossing's bell, two strokes, made up of a bell's partials: as a wave file.
 fn bell() -> Vec<u8> {
     const RATE: u32 = 22050;
@@ -333,7 +278,7 @@ impl Post {
             let roots = Roots { omsi: content.to_path_buf(), content: content.to_path_buf() };
             let dir = path.parent().unwrap_or(content).to_path_buf();
             std::fs::create_dir_all(dir.join("texture"))?;
-            picture().save(dir.join("texture").join(PICTURE))?;
+            crate::surfaces::renew(&dir.join("texture"), PICTURE, || crate::surfaces::picture(PICTURE))?;
             let src = self.source();
             if self.bell && self.lit {
                 std::fs::create_dir_all(dir.join("sound"))?;
@@ -514,9 +459,7 @@ pub fn write(content: &Path, set: &Settings, panels: Panels, ways: &[Way]) -> an
     let rel = format!("{FOLDER}\\Crossings\\crossing_{hash:016x}.sco");
     let path = omsi_cfg::resolve_path(content, &rel);
     if !path.is_file() {
-        if !tex.join(PANEL).is_file() {
-            panel_picture().save(tex.join(PANEL))?;
-        }
+        crate::surfaces::renew(&tex, PANEL, || crate::surfaces::picture(PANEL))?;
         crate::editable::save(&Roots { omsi: content.to_path_buf(), content: content.to_path_buf() }, &rel, &src)?;
     }
     Ok(rel)

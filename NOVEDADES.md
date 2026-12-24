@@ -3,6 +3,20 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.6.5 - 2026-12-24
+
+### Mejorado
+- **Texturas nuevas, al doble de resolución o más**, en todo lo que arma el editor:
+  - **Puentes**: hormigón con las marcas del encofrado, manchas y poros; vigas de acero con remaches en relieve, pintura gastada y óxido en las uniones; ladrillos cada uno de su tono, con la junta hundida; barandas con forma de caño.
+  - **Túneles**: azulejos con brillo y bisel, franja azul, chorreaduras y hollín; techo de hormigón ahumado.
+  - **Semáforos**: carcasas con desgaste y polvo, columnas de acero galvanizado y lentes con más definición.
+  - **Pasos a nivel**: losas con estrías antideslizantes, marco de acero, riel pulido, y barreras y carteles con lámina reflectante gastada.
+- **Lo que ya tenías hecho se actualiza solo** al abrir el programa: no hay que rehacer puentes, túneles, semáforos ni cruces.
+- Si a alguna de esas texturas la editaste vos, queda como la dejaste.
+
+### A tener en cuenta
+- Si ya pasaste el mapa a otra computadora o lo subiste, copiá de nuevo las carpetas `texture` de `Splines\\openMapper` y `Sceneryobjects\\openMapper`.
+
 ## 0.6.4 - 2026-12-24
 
 ### Nuevo

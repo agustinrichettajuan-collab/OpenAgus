@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.6.5 - 2026-12-24
+
+### Changed
+- New pictures for what openMapper builds, at twice the resolution or more: bridges (cast concrete, riveted and painted steel with rust, bricks, railings), tunnels (glazed tiles, sooty ceiling), traffic lights and level crossings. Those built before get them by themselves when the program starts; a picture somebody has painted is left alone.
+
 ## 0.6.4 - 2026-12-24
 
 ### Added

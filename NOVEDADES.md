@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.9 - 2026-12-25
+
+### Nuevo
+- **Una barrera larga**: en «Paso a nivel» hay un tipo nuevo, con un solo brazo que cruza toda la calle en vez de dos que se juntan en el medio.
+- **Barreras también a la salida de las calles de una mano**, para que el paso quede cerrado de los dos lados. Se saca con la casilla «De los dos lados».
+
+### Arreglado
+- **Las barreras se pueden poner cerca de un cruce.** Antes el editor no dejaba. Ahora el paso a nivel llega justo hasta el cruce y la barrera se acomoda. Si la vía pisa el borde del cruce, el editor achica esas esquinas para hacerle lugar.
+- **La entrada de los túneles.** En muchas calles colgaba una pared de tierra que tapaba la entrada, porque el editor no reconocía toda la calle. Ahora queda abierta de lado a lado. Los túneles que ya tenés se arreglan solos al abrir el mapa.
+- Entre dos vías pegadas ya no se ve asfalto roto: el piso del paso a nivel va de una a la otra.
+- Al cruce de una vía muy cerca de una esquina, la calle ahora sube hasta los rieles si hay lugar.
+
+### A tener en cuenta
+- Para cambiar las barreras que ya pusiste, elegí el tipo y hacé clic de nuevo encima de cada una.
+- Si la vía pasa por el medio del cruce, el paso a nivel sigue sin poderse hacer.
+
 ## 0.7.8 - 2026-12-25
 
 ### Arreglado

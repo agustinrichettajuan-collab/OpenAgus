@@ -4,6 +4,16 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.9 - 2026-12-25
+
+### Added
+- Level crossings: one long arm over the whole road, resting on a leg; barriers where the cars of a one-way street come out too, unless that is turned off.
+
+### Fixed
+- A level crossing beside a junction: it goes up to the junction, its posts as near the track as a train lets them or out on the corner, and a junction whose edge the track runs over is cut tighter on that side.
+- The ground's wall hung before the mouth of a tunnel over every part of a road drawn with another picture than its first; and the hole over a cutting now ends along the road's own cross-section.
+- The ground between two tracks close together is panels too.
+
 ## 0.7.8 - 2026-12-25
 
 ### Fixed

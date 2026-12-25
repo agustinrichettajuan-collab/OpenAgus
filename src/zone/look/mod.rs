@@ -1,8 +1,8 @@
 //! The neighbourhood look: houses as the suburbs of Buenos Aires have them. Low, built up to
 //! the sidewalk and wall to wall, with flat roofs behind a parapet and a water tank on top,
 //! blind walls towards the neighbours. Their fronts are photographs of real ones (houses,
-//! shops, factories, flats), straightened and cleaned, all on two sheets, so a street of them
-//! costs the game two textures; which one a building has follows from the length of its wall,
+//! shops, factories, flats), straightened and cleaned, all on four sheets, so a street of them
+//! costs the game four textures; which one a building has follows from the length of its wall,
 //! its height and its number.
 
 mod fronts;
@@ -20,15 +20,19 @@ use crate::editable;
 use crate::install::Roots;
 
 /// The sheets' files, by day and by night.
-const FILES: [(&str, &str); 2] = [("barrio_v2a.dds", "barrio_v2a_noche.dds"), ("barrio_v2b.dds", "barrio_v2b_noche.dds")];
-const PICTURES: [(&[u8], &[u8]); 2] = [
+const FILES: [(&str, &str); 4] = [("barrio_v3a.dds", "barrio_v3a_noche.dds"), ("barrio_v3b.dds", "barrio_v3b_noche.dds"), ("barrio_v3c.dds", "barrio_v3c_noche.dds"), ("barrio_v3d.dds", "barrio_v3d_noche.dds")];
+/// The first of them as 0.7.3 named them: the same pictures.
+const BEFORE: [&str; 2] = ["barrio_v2a.dds", "barrio_v2b.dds"];
+const PICTURES: [(&[u8], &[u8]); 4] = [
     (include_bytes!("../../../assets/barrio/barrio_a.jpg"), include_bytes!("../../../assets/barrio/barrio_a_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_b.jpg"), include_bytes!("../../../assets/barrio/barrio_b_noche.jpg")),
+    (include_bytes!("../../../assets/barrio/barrio_c.jpg"), include_bytes!("../../../assets/barrio/barrio_c_noche.jpg")),
+    (include_bytes!("../../../assets/barrio/barrio_d.jpg"), include_bytes!("../../../assets/barrio/barrio_d_noche.jpg")),
 ];
 /// Who took the photographs, written beside them.
 const AUTHORS: (&str, &str) = ("barrio_autores.txt", include_str!("../../../assets/barrio/AUTORES.txt"));
 /// (changes when what is made changes: part of every building's name)
-const VERSION: u32 = 2;
+const VERSION: u32 = 3;
 
 /// What a front is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -252,13 +256,31 @@ impl House {
         if self.kind == Kind::Shed && area > 160.0 { self.height.max(WORKS + 1.6 * mix(self.seed, 30)) } else { self.height }
     }
 
-    /// Which of the sheets it is on (all of a building's walls are on one).
+    /// Which of the sheets it is on (all of a building's walls are on one): each about as
+    /// often as it has fronts for a building like it.
     fn sheet(&self) -> usize {
-        usize::from(match self.kind {
-            Kind::House => mix(self.seed, 31) < 0.3,
-            Kind::Shop => self.floors <= 2 && mix(self.seed, 31) < 0.25,
-            _ => false,
-        })
+        let share: [f64; 4] = match self.kind {
+            Kind::Shop if self.floors > 2 => [0.24, 0.0, 0.38, 0.38],
+            Kind::House | Kind::Shop => [0.16, 0.08, 0.38, 0.38],
+            Kind::Shed => [0.34, 0.0, 0.33, 0.33],
+            // (the ground floors of these two are broad ones)
+            Kind::Flats if self.broadest() >= 7.5 => [0.4, 0.0, 0.3, 0.3],
+            Kind::Flats => [1.0, 0.0, 0.0, 0.0],
+        };
+        let mut at = mix(self.seed, 31);
+        for (i, s) in share.iter().enumerate() {
+            if at < *s {
+                return i;
+            }
+            at -= s;
+        }
+        0
+    }
+
+    /// Its longest wall on the street (m).
+    fn broadest(&self) -> f64 {
+        let Some(r) = self.rings.first() else { return 0.0 };
+        (0..r.len()).filter(|i| self.sides.get(*i) == Some(&Side::Front)).map(|i| r[i].distance(r[(i + 1) % r.len()])).fold(0.0, f64::max)
     }
 
     /// The fronts of a role for a wall `h` tall: those whose own height is near it.
@@ -276,31 +298,37 @@ impl House {
         let n = self.floors.max(1) as usize;
         let whole = |list: Vec<usize>| vec![(fill(&list, len, seed, salt), (0.0, h), (0.0, 1.0))];
         // the storeys over a ground floor `g` tall, each with its own row
-        let over = |g: f64, n: usize, role: Role| -> Vec<(Vec<Piece>, (f64, f64), (f64, f64))> {
+        let over = |g: f64, n: usize, role: Role, own: Option<usize>| -> Vec<(Vec<Piece>, (f64, f64), (f64, f64))> {
             let up = (h - g) / n as f64;
+            let mut list = self.list(role, up, sheet);
+            // (those of the very building the ground floor is of, where there are any)
+            if list.iter().any(|f| Some(FRONTS[*f].photo) == own) && pick(seed, 48, 3) > 0 {
+                list.retain(|f| Some(FRONTS[*f].photo) == own);
+            }
             // (one over the other as they are built: the same windows)
-            let row = fill(&self.list(role, up, sheet), len, seed, salt + 7);
+            let row = fill(&list, len, seed, salt + 7);
             (0..n).map(|k| (row.clone(), (g + up * k as f64, g + up * (k + 1) as f64), (0.0, 1.0))).collect()
         };
         match self.kind {
-            Kind::Shed => whole(self.list(Role::Works, h, 0)),
-            Kind::Flats if n == 3 && (7.4..11.2).contains(&len) && pick(seed, 41, 3) > 0 => whole(self.list(Role::Offices, h, 0)),
+            Kind::Shed => whole(self.list(Role::Works, h, sheet)),
+            Kind::Flats if n == 3 && sheet == 0 && (7.4..11.2).contains(&len) && pick(seed, 41, 3) > 0 => whole(self.list(Role::Offices, h, 0)),
             Kind::Flats => {
                 let g = (h / (n + 1) as f64 * 1.15).clamp(3.0, 3.8);
-                let door = self.list(Role::Entrance, g, 0);
-                let w = FRONTS[door[0]].w;
+                let doors = self.list(Role::Entrance, g, sheet);
+                let door = doors[pick(seed, 47, doors.len())];
+                let w = FRONTS[door].w;
                 let mut ground = Vec::new();
                 // the way in, shops beside it where there is room
-                let shops = self.list(Role::Shop, g, 0);
+                let shops = self.list(Role::Shop, g, sheet);
                 if len < w * 1.6 {
-                    ground = fill(&door, len, seed, salt);
+                    ground = fill(&[door], len, seed, salt);
                 } else {
                     let rest = fill(&shops, len - w, seed, salt);
                     let before = pick(seed, 42 + salt, rest.len() + 1);
                     let mut s = 0.0;
                     for k in 0..=rest.len() {
                         if k == before {
-                            ground.push(Piece { front: door[0], s: (s, s + w), shown: 1.0, flip: pick(seed, 43, 2) == 1 });
+                            ground.push(Piece { front: door, s: (s, s + w), shown: 1.0, flip: pick(seed, 43, 2) == 1 });
                             s += w;
                         }
                         if let Some(p) = rest.get(k) {
@@ -311,7 +339,7 @@ impl House {
                     }
                 }
                 let mut out = vec![(ground, (0.0, g), (0.0, 1.0))];
-                if n >= 5 && pick(seed, 44, 3) > 0 {
+                if n >= 5 && sheet == 0 && pick(seed, 44, 3) > 0 {
                     // two storeys to a picture; an odd one shows the lower half of it
                     let up = (h - g) / (n - 1) as f64;
                     let row = fill(&self.list(Role::Storeys, up * 2.0, 0), len, seed, salt + 7);
@@ -322,7 +350,7 @@ impl House {
                         k += two;
                     }
                 } else if n > 1 {
-                    out.extend(over(g, n - 1, Role::Storey));
+                    out.extend(over(g, n - 1, Role::Storey, Some(FRONTS[door].photo)));
                 }
                 out
             }
@@ -331,15 +359,15 @@ impl House {
                 if n == 1 {
                     return whole(self.list(role, h, sheet));
                 }
-                // a house of two storeys from one photograph, more often than not
+                // two storeys from one photograph, more often than not
                 let tall: Vec<usize> = self.list(role, h, sheet).into_iter().filter(|f| (0.76..1.3).contains(&(h / FRONTS[*f].h))).collect();
-                if self.kind == Kind::House && !tall.is_empty() && mix(seed, 45) < 0.68 {
+                if !tall.is_empty() && mix(seed, 45) < 0.68 {
                     return whole(tall);
                 }
                 let g = (h - 2.75 * (n - 1) as f64).clamp(2.9, 4.0);
                 let low: Vec<usize> = self.list(role, g, sheet).into_iter().filter(|f| FRONTS[*f].h < 5.2).collect();
                 let mut out = vec![(fill(&low, len, seed, salt), (0.0, g), (0.0, 1.0))];
-                out.extend(over(g, n - 1, Role::Upper));
+                out.extend(over(g, n - 1, Role::Upper, None));
                 out
             }
         }
@@ -530,7 +558,7 @@ pub fn unlike_neighbours(houses: &mut [House], what: &[DVec2]) {
     }
 }
 
-/// The houses a map has from before the photographs, given fronts of these; they keep their
+/// The houses a map has from before these fronts, given some of them; they keep their
 /// names and places. `all`: each building's file, once, and where it stands. The files
 /// of those changed.
 pub fn renew(roots: &Roots, all: &[(String, DVec2)]) -> Vec<std::path::PathBuf> {
@@ -546,7 +574,7 @@ pub fn renew(roots: &Roots, all: &[(String, DVec2)]) -> Vec<std::path::PathBuf> 
                     let Some((rel, _)) = all.get(i) else { break };
                     // (looked at as text first: most of a map's buildings may be new already)
                     let (dir, stem) = editable::folder_of(roots, rel);
-                    let is_old = std::fs::read_to_string(dir.join(format!("{stem}.sco"))).is_ok() && std::fs::read(dir.join(format!("{stem}{}", editable::SUFFIX))).is_ok_and(|t| t.windows(old::MARK.len()).any(|w| w == old::MARK.as_bytes()));
+                    let is_old = std::fs::read_to_string(dir.join(format!("{stem}.sco"))).is_ok() && std::fs::read(dir.join(format!("{stem}{}", editable::SUFFIX))).is_ok_and(|t| t.windows(old::MARK.len()).any(|w| w == old::MARK.as_bytes() || w == old::PHOTOS_MARK.as_bytes()));
                     if !is_old {
                         continue;
                     }
@@ -602,7 +630,7 @@ pub fn sheet_file(h: &House) -> &'static str {
 /// The garage gate on the wall a face of a made building shows, if it has one: where across
 /// the picture its two edges are, as the face's own `uvs` count. `tex`: its picture's file.
 pub fn gate_on(tex: &str, mid: Vec2) -> Option<(f32, f32)> {
-    if let Some(sheet) = FILES.iter().position(|f| f.0.eq_ignore_ascii_case(tex)) {
+    if let Some(sheet) = FILES.iter().map(|f| f.0).position(|f| f.eq_ignore_ascii_case(tex)).or_else(|| BEFORE.iter().position(|f| f.eq_ignore_ascii_case(tex))) {
         return FRONTS.iter().filter(|f| f.sheet == sheet).find_map(|f| {
             let (x, w) = f.gate?;
             let (o, s) = spot(sheet, f.at);
@@ -707,6 +735,33 @@ mod tests {
         assert!(alike(&row) == 0, "{} of 119", alike(&row));
     }
 
+    /// Every house 0.7.3 made is read back as it was: what it is and how tall, its walls and
+    /// what they look onto.
+    #[test]
+    fn the_first_photographed_houses_are_read_back() {
+        let mut n = [0; 4];
+        for (i, h) in old::tests::some().into_iter().enumerate() {
+            for seed in 0..60 {
+                let mut h = House { seed, ..h.clone() };
+                let sheet = h.sheet();
+                if sheet >= BEFORE.len() {
+                    continue;
+                }
+                let mut src = source("Casa", &h);
+                src.model.materials[0].texture = Some(BEFORE[sheet].into());
+                assert!(gate_on(BEFORE[sheet], Vec2::splat(0.99)).is_none());
+                if h.kind == Kind::Shed {
+                    h.sides[2] = Side::Party;
+                }
+                let back = old::house_of(&src, seed).unwrap_or_else(|| panic!("house {i}, {seed}"));
+                assert_eq!((&back.sides, back.kind, back.floors, back.rings.len()), (&h.sides, h.kind, h.floors, h.rings.len()), "house {i}, {seed}");
+                assert!((back.height - h.top()).abs() < 1e-3 && back.rings.iter().flatten().zip(h.rings.iter().flatten()).all(|(a, b)| a.distance(*b) < 1e-3));
+                n[h.kind as usize] += 1;
+            }
+        }
+        assert!(n.iter().all(|n| *n > 5), "{n:?}");
+    }
+
     /// Houses as 0.7.2 made them, two of which are not to be touched: each other one read back
     /// as it was, given new fronts under its name, and that once.
     #[test]
@@ -748,11 +803,11 @@ mod tests {
         for (i, (rel, _)) in all[..all.len() - 1].iter().enumerate() {
             let src = editable::load(&roots, rel).unwrap();
             let t = src.model.materials[0].texture.clone().unwrap();
-            assert_eq!(t.starts_with("barrio_v2"), i != 1, "{t}");
+            assert_eq!(t.starts_with("barrio_v3"), i != 1, "{t}");
             assert!(i == 1 || dir.join("texture").join(&t).is_file());
             assert!(editable::sco_path(&roots, rel).is_some());
         }
-        assert!(std::fs::read_to_string(dir.join("texture").join(AUTHORS.0)).unwrap().contains("Just a Man"));
+        assert!(std::fs::read_to_string(dir.join("texture").join(AUTHORS.0)).unwrap().contains("Greshake"));
         assert!(renew(&roots, &all).is_empty(), "once");
         let _ = std::fs::remove_dir_all(&d);
     }

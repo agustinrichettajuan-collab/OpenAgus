@@ -1,13 +1,16 @@
 Los frentes de las casas, negocios, fabricas y edificios de openMapper son fotos reales de
-Buenos Aires, de Wikimedia Commons. Estan recortadas, enderezadas y retocadas (se sacaron
-autos, cables y marcas; algunas paredes estan pintadas de otro color).
+la provincia y la ciudad de Buenos Aires, de Wikimedia Commons y de Panoramax Argentina.
+Estan recortadas, enderezadas y retocadas (se sacaron autos, personas, cables y marcas;
+algunas paredes estan pintadas de otro color). Hay que dejar este archivo junto a ellas.
 
 The fronts of openMapper's houses, shops, factories and flats are photographs of Buenos
-Aires from Wikimedia Commons, cropped, straightened and retouched (cars, cables and brand
-names taken away; some walls painted another colour).
+Aires from Wikimedia Commons and Panoramax Argentina, cropped, straightened and retouched
+(cars, people, cables and brand names taken away; some walls painted another colour).
+Keep this file beside them.
 
-barrio_v2a.dds, barrio_v2a_noche.dds: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
-la casa de Boedo CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+barrio_v3a.dds, barrio_v3a_noche.dds (barrio_v2a in 0.7.3): CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), la casa de Boedo CC BY 2.0
+(https://creativecommons.org/licenses/by/2.0/)
   Just a Man: https://commons.wikimedia.org/wiki/File:Casa_en_Ciudadela,_Provincia_de_Buenos_Aires.jpg
   Just a Man: https://commons.wikimedia.org/wiki/File:Casa_en_Morón,_Provincia_de_Buenos_Aires.jpg
   Just a Man: https://commons.wikimedia.org/wiki/File:Pasaje_Lagleyze,_Morón,_Provincia_de_Buenos_Aires.jpg
@@ -30,7 +33,8 @@ la casa de Boedo CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
   Sergio Moises Panei Pitrau: https://commons.wikimedia.org/wiki/File:Panadería_abandonada_en_Florencio_Varela,_provincia_de_Buenos_Aires,_Argentina.jpg
   Dan DeLuca (CC BY 2.0): https://commons.wikimedia.org/wiki/File:Grey_house_in_boedo.jpg
 
-barrio_v2b.dds, barrio_v2b_noche.dds: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+barrio_v3b.dds, barrio_v3b_noche.dds (barrio_v2b in 0.7.3): CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/)
   Juanelebe: https://commons.wikimedia.org/wiki/File:Barrio_Las_Mil_Casas_2,_Tolosa.jpg
   Patricurcio: https://commons.wikimedia.org/wiki/File:Villa_Sarmiento_-_Mitre.jpg
   Veronica Johansen (CC BY-SA 3.0): https://commons.wikimedia.org/wiki/File:Barrio_Fecoovima_Gregorio_de_Laferrere_-_panoramio.jpg
@@ -40,3 +44,14 @@ barrio_v2b.dds, barrio_v2b_noche.dds: CC BY-SA 4.0 (https://creativecommons.org/
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg
 
+barrio_v3c.dds, barrio_v3c_noche.dds, barrio_v3d.dds, barrio_v3d_noche.dds: CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/)
+  Bastian Greshake Tzovaras, Panoramax Argentina (https://panoramax.libre.net.ar):
+    La Plata, https://panoramax.libre.net.ar/sequence/90292ebb-2f53-4606-b415-a81d3760f6ba
+    La Plata, https://panoramax.libre.net.ar/sequence/538b0eaa-9408-4585-9cd6-68be515260f6
+    Lujan, https://panoramax.libre.net.ar/sequence/419fb726-943c-4f28-8160-733cf65b984e
+    Boulogne, https://panoramax.libre.net.ar/sequence/a03d287f-1acd-4cc2-9ad9-45ec14ea2bb0
+  y para las paredes ciegas y los techos / and for the blind walls and roofs:
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Calle_Camarones_en_Versalles,_Ciudad_de_Buenos_Aires.jpg
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg

@@ -3,6 +3,23 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.4 - 2026-12-25
+
+### Nuevo
+- **Más de 200 frentes de edificios**: había 35 y ahora hay **208**.
+  - **149 salen de fotos reales** de casas, negocios, galpones y departamentos. Los nuevos son de La Plata, Luján y Boulogne, fotografiados desde la calle.
+  - Los otros **59 son esos mismos frentes con la pared pintada de otro color**.
+  - Hay casas con teja, casonas viejas, chalets, dúplex, cocheras, monoblocks, ferretería, gomería, pollajería, verdulería, kioscos, panadería, locales con persiana y galpones.
+- **También en los que ya pusiste**: al abrir el mapa, los edificios del editor toman solos los frentes nuevos. Quedan en el mismo lugar y no tenés que hacer nada. Los que tienen una foto tuya no se tocan.
+- Los negocios de dos pisos ahora pueden ser una sola foto entera, con su planta alta de verdad.
+
+### A tener en cuenta
+- En un mapa con miles de casas los frentes se siguen repitiendo, pero mucho menos que antes.
+- Los portones de garaje vuelven a cambiar de lugar. Si ya habías puesto entradas de garaje, algunas van a quedar corridas.
+- El programa pesa unos 6 MB más, y las casas usan cuatro texturas en lugar de dos.
+- Les saqué autos, gente, postes y marcas, así que en algunos frentes se nota un retoque de cerca.
+- Las fotos nuevas son de Bastian Greshake Tzovaras (Panoramax Argentina, licencia CC BY-SA 4.0). Los créditos están en `barrio_autores.txt`, junto a las texturas: si compartís el mapa, dejá ese archivo.
+
 ## 0.7.3 - 2026-12-24
 
 ### Nuevo

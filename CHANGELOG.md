@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.4 - 2026-12-25
+
+### Changed
+- 208 fronts for the buildings made from a zone, where there were 35: 149 from photographs, 59 of them again with the wall another colour. The new ones are from street pictures of La Plata, Luján and Boulogne by Bastian Greshake Tzovaras (Panoramax Argentina, CC BY-SA 4.0), credited in `assets/barrio/AUTORES.txt`; four sheets instead of two. Buildings already on a map are given theirs when it is opened, those of 0.7.3 too.
+- Shops of two storeys may be one photograph from the ground to the top.
+
 ## 0.7.3 - 2026-12-24
 
 ### Changed

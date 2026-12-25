@@ -1,13 +1,17 @@
-//! The houses as they were before the photographs (up to 0.7.2): one sheet of drawn fronts,
-//! eight cells by eight. What a map has of them is read back here, to be given new ones.
+//! The houses as they were before: up to 0.7.2 one sheet of drawn fronts, eight cells by
+//! eight; in 0.7.3 the first of the photographs. What a map has of them is read back here,
+//! to be given new ones.
 
 use glam::{DVec2, Vec2};
 
-use super::{House, Kind, Side};
+use super::{fronts::{Blank, BLANKS, FRONTS}, spot, House, Kind, Role, Side, BEFORE, PARAPET, SINK};
 use crate::editable::Source;
 
 /// Their picture's file, as their sources name it.
-pub const MARK: &str = "barrio_v1.dds";
+pub const MARK: &str = "barrio_v1";
+/// The same of those with the first photographs.
+pub const PHOTOS_MARK: &str = "barrio_v2";
+const DRAWN: &str = "barrio_v1.dds";
 
 const SHEET: u32 = 2048;
 const CELL: u32 = 256;
@@ -87,7 +91,10 @@ pub fn gate_on(mid: Vec2) -> Option<(f32, f32)> {
 /// The house a source was made from; None if it was not made so, or was changed since.
 pub fn house_of(src: &Source, seed: u64) -> Option<House> {
     let ([part], [mat]) = (&src.model.parts[..], &src.model.materials[..]) else { return None };
-    if mat.texture.as_deref() != Some(MARK) || !src.lights.is_empty() || !src.extra.is_empty() || src.shape.is_some() {
+    if let Some(sheet) = BEFORE.iter().position(|b| mat.texture.as_deref() == Some(*b)) {
+        return with_photographs(src, sheet, seed);
+    }
+    if mat.texture.as_deref() != Some(DRAWN) || !src.lights.is_empty() || !src.extra.is_empty() || src.shape.is_some() {
         return None;
     }
     let m = &part.mesh;
@@ -128,27 +135,7 @@ pub fn house_of(src: &Source, seed: u64) -> Option<House> {
     if walls.iter().any(|w| (w.foot - height).abs() > 1e-3 || w.cells.is_empty()) || levels.first() != Some(&0) {
         return None;
     }
-    // the rings close where their first corner comes again
-    let mut rings: Vec<Vec<DVec2>> = Vec::new();
-    let mut from: Option<DVec2> = None;
-    for w in &walls {
-        match from {
-            None => {
-                rings.push(vec![w.a]);
-                from = Some(w.a);
-            }
-            Some(_) => {
-                let r = rings.last_mut()?;
-                r.push(w.a);
-            }
-        }
-        if from.is_some_and(|f| f.distance(w.b) < 1e-3) {
-            from = None;
-        }
-    }
-    if from.is_some() || rings.iter().any(|r| r.len() < 3) {
-        return None;
-    }
+    let rings = rings_of(&walls.iter().map(|w| (w.a, w.b)).collect::<Vec<_>>())?;
     let has = |t: &dyn Fn((u32, u32)) -> bool| walls.iter().flat_map(|w| &w.cells).any(|c| t(*c));
     let balcony = (Cell::BALCONY.0, Cell::BALCONY.1);
     let kind = if flat == Some((Cell::ZINC.0, Cell::ZINC.1)) {
@@ -173,12 +160,118 @@ pub fn house_of(src: &Source, seed: u64) -> Option<House> {
     Some(House { rings, sides, kind, floors: levels.len() as u32, height, seed })
 }
 
+/// The rings a building's walls go round; each closes where its first corner comes again.
+fn rings_of(walls: &[(DVec2, DVec2)]) -> Option<Vec<Vec<DVec2>>> {
+    let mut rings: Vec<Vec<DVec2>> = Vec::new();
+    let mut from: Option<DVec2> = None;
+    for (a, b) in walls {
+        if from.is_none() {
+            rings.push(Vec::new());
+            from = Some(*a);
+        }
+        rings.last_mut()?.push(*a);
+        if from.is_some_and(|f| f.distance(*b) < 1e-3) {
+            from = None;
+        }
+    }
+    (from.is_none() && !rings.is_empty() && rings.iter().all(|r| r.len() >= 3)).then_some(rings)
+}
+
+/// The same of a house of 0.7.3: its walls are its footing, the parapet's inner face, then
+/// what it shows, up to the parapet's top; the roof comes after them.
+fn with_photographs(src: &Source, sheet: usize, seed: u64) -> Option<House> {
+    let ([part], true) = (&src.model.parts[..], src.lights.is_empty() && src.extra.is_empty() && src.shape.is_none()) else { return None };
+    struct Shown {
+        z: (f64, f64),
+        role: Option<Role>,
+        /// how much of its picture's height it shows
+        of: f64,
+        white: bool,
+    }
+    struct Wall {
+        a: DVec2,
+        b: DVec2,
+        inner: bool,
+        shows: Vec<Shown>,
+    }
+    let within = |s: super::Spot, p: Vec2| p.x >= s.0[0] && p.y >= s.0[1] && p.x <= s.0[0] + s.1[0] && p.y <= s.0[1] + s.1[1];
+    let m = &part.mesh;
+    let mut walls: Vec<Wall> = Vec::new();
+    let mut roof: Option<(f64, Vec2)> = None;
+    for f in &m.faces {
+        let p: Vec<glam::DVec3> = f.verts.iter().map(|v| m.positions.get(*v as usize).map(|p| p.as_dvec3())).collect::<Option<_>>()?;
+        let mid = f.uvs.iter().copied().sum::<Vec2>() / f.uvs.len().max(1) as f32;
+        let (lo, hi) = p.iter().fold((f64::MAX, f64::MIN), |(a, b), q| (a.min(q.z), b.max(q.z)));
+        if hi - lo < 1e-3 {
+            roof = Some((lo, mid));
+            break;
+        }
+        if p.len() != 4 {
+            return None;
+        }
+        if (lo + SINK).abs() < 1e-3 && hi.abs() < 1e-3 {
+            walls.push(Wall { a: p[0].truncate(), b: p[1].truncate(), inner: false, shows: Vec::new() });
+            continue;
+        }
+        let w = walls.last_mut()?;
+        if !w.inner {
+            w.inner = true;
+            continue;
+        }
+        let tall = f.uvs.iter().map(|u| u.y).fold(f32::MIN, f32::max) - f.uvs.iter().map(|u| u.y).fold(f32::MAX, f32::min);
+        // (the window for the back walls is a part of a storey's picture)
+        let front = FRONTS.iter().filter(|f| f.sheet == sheet && (f.role == Role::Rear) == (hi - lo < 1.8)).find(|f| within(spot(sheet, f.at), mid));
+        w.shows.push(Shown { z: (lo, hi), role: front.map(|f| f.role), of: front.map_or(0.0, |f| (tall / spot(sheet, f.at).1[1]) as f64), white: within(spot(sheet, BLANKS[sheet][Blank::White as usize]), mid) });
+    }
+    let (height, flat) = roof?;
+    let rings = rings_of(&walls.iter().map(|w| (w.a, w.b)).collect::<Vec<_>>())?;
+    if walls.iter().any(|w| w.shows.is_empty() || (w.shows.iter().map(|s| s.z.1).fold(f64::MIN, f64::max) - height - PARAPET).abs() > 2e-3) {
+        return None;
+    }
+    let is = |r: Role| walls.iter().flat_map(|w| &w.shows).any(|s| s.role == Some(r));
+    let kind = if within(spot(sheet, BLANKS[sheet][Blank::Zinc as usize]), flat) {
+        Kind::Shed
+    } else if is(Role::Entrance) || is(Role::Offices) {
+        Kind::Flats
+    } else if is(Role::Shop) {
+        Kind::Shop
+    } else {
+        Kind::House
+    };
+    // how many floors: by the storeys on a front, or by the windows on a back wall
+    let floors = walls.iter().map(|w| {
+        let mut seen: Vec<(i64, u32)> = w.shows.iter().filter_map(|s| {
+            let n = match s.role? {
+                Role::Offices => 3,
+                Role::Storeys if s.of > 0.75 => 2,
+                // (a house of two storeys is one picture)
+                Role::House | Role::Shop if s.z.1 - s.z.0 > 5.2 => 2,
+                _ => 1,
+            };
+            Some(((s.z.0 * 50.0).round() as i64, n))
+        }).collect();
+        seen.sort_unstable();
+        seen.dedup_by_key(|s| s.0);
+        seen.iter().map(|s| s.1).sum::<u32>()
+    }).max()?.max(1);
+    let sides = walls[..rings[0].len()].iter().map(|w| {
+        if w.shows.iter().any(|s| s.role == Some(Role::Rear)) {
+            Side::Back
+        } else if w.shows.iter().any(|s| s.role.is_some()) || (w.a.distance(w.b) < 2.2 && w.shows.iter().all(|s| s.white)) {
+            Side::Front
+        } else {
+            Side::Party
+        }
+    }).collect();
+    Some(House { rings, sides, kind, floors: if kind == Kind::Shed { 1 } else { floors }, height, seed })
+}
+
 #[cfg(test)]
 pub mod tests {
     use glam::DVec3;
     use openmapper_mesh::{Face, Material, Mesh, Model, Part};
 
-    use super::super::{pick, PARAPET, SINK};
+    use super::super::pick;
     use super::*;
     use crate::building_gen::poly;
 
@@ -203,7 +296,7 @@ pub mod tests {
 
     /// A house's source as 0.7.2 wrote it.
     pub fn as_before(h: &House) -> Source {
-        let mat = Material { name: "Building".into(), color: [1.0; 4], texture: Some(MARK.into()), night_map: Some("barrio_v1_noche.dds".into()), specular: [0.03; 3], ..Default::default() };
+        let mat = Material { name: "Building".into(), color: [1.0; 4], texture: Some(DRAWN.into()), night_map: Some("barrio_v1_noche.dds".into()), specular: [0.03; 3], ..Default::default() };
         Source { name: "Casa".into(), model: Model { parts: vec![Part::new("Building", h.build_before())], materials: vec![mat] }, collision: true, ..Default::default() }
     }
 

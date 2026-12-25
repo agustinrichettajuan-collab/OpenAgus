@@ -10,7 +10,7 @@ use crate::level_crossing::{self as lc, Kind};
 const TRACK: &str = "[friendlyname]\nVia\n\n[texture]\nbed.bmp\n\n[texture]\nrail.bmp\n\n[profile]\n0\n\n[profilepnt]\n-2.4\n-0.3\n0\n0.2\n\n[profilepnt]\n-1.5\n0.1\n0.2\n0.2\n\n[profilepnt]\n1.5\n0.1\n0.8\n0.2\n\n[profilepnt]\n2.4\n-0.3\n1\n0.2\n\n[profile]\n1\n\n[profilepnt]\n-0.87\n0.1\n0\n0.2\n\n[profilepnt]\n-0.87\n0.28\n0.3\n0.2\n\n[profilepnt]\n-0.80\n0.28\n0.7\n0.2\n\n[profilepnt]\n-0.80\n0.1\n1\n0.2\n\n[profile]\n1\n\n[profilepnt]\n0.80\n0.1\n0\n0.2\n\n[profilepnt]\n0.80\n0.28\n0.3\n0.2\n\n[profilepnt]\n0.87\n0.28\n0.7\n0.2\n\n[profilepnt]\n0.87\n0.1\n1\n0.2\n\n[path]\n2\n0\n0.28\n1.435\n2\n";
 const VIA: &str = "Splines\\Rail\\Via.sli";
 
-fn track(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, from: (f64, f64), heading: f64, length: f64, radius: f64) {
+pub(super) fn track(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, from: (f64, f64), heading: f64, length: f64, radius: f64) {
     let p = omsi_cfg::resolve_path(&d.join("content"), VIA);
     if !p.is_file() {
         std::fs::create_dir_all(p.parent().unwrap().join("texture")).unwrap();
@@ -34,7 +34,7 @@ fn track(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, from: (f64, f64),
     }
 }
 
-fn press(ed: &mut Editor, a: &mut Assets, p: (f64, f64)) {
+pub(super) fn press(ed: &mut Editor, a: &mut Assets, p: (f64, f64)) {
     ed.level.on = true;
     ed.cursor = Some(DVec3::new(p.0, p.1, 0.0));
     ed.plan_road(a);
@@ -58,14 +58,16 @@ fn lanes(ed: &Editor, a: &mut Assets, d: &std::path::Path) -> (Ends, Ends) {
                 out.push((at(0.0), at(s.length), p.kind));
             }
         }
-        for o in t.tile.objects.iter().filter(|o| lc::is_crossing(&o.file)) {
+        for o in t.tile.objects.iter().filter(|o| lc::is_crossing(&o.file) || is_own_junction(&o.file)) {
+            // (a junction beside it: its lanes are where the crossing's go on)
+            let into = if lc::is_crossing(&o.file) { &mut own } else { &mut out };
             let sco = omsi_scenery::sco::SceneryObject::load(&omsi_cfg::resolve_path(&d.join("content"), &o.file)).unwrap();
             let base = tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]);
             for p in &sco.paths {
                 let v = &p.params;
                 let g = roads::Seg { start: DVec2::new(v[0] as f64, v[1] as f64), heading: v[3] as f64, radius: v[4] as f64, length: v[5] as f64 };
                 let w = |q: DVec2, z: f64| (base + selection::turn_point(q, DVec2::ZERO, o.rot[0])).extend(o.pos[2] + z);
-                own.push((w(g.start, v[2] as f64), w(g.end(), v[2] as f64 + v[6] as f64 * v[5] as f64), p.kind));
+                into.push((w(g.start, v[2] as f64), w(g.end(), v[2] as f64 + v[6] as f64 * v[5] as f64), p.kind));
             }
         }
     }
@@ -77,7 +79,9 @@ fn whole(ed: &Editor, a: &mut Assets, d: &std::path::Path) -> usize {
     let (out, own) = lanes(ed, a, d);
     for (i, w) in own.iter().enumerate() {
         for e in [w.0, w.1] {
-            let met = out.iter().filter(|o| o.2 == w.2).any(|o| o.0.distance(e) < 0.06 || o.1.distance(e) < 0.06) || own.iter().enumerate().any(|(j, o)| j != i && o.2 == w.2 && (o.0.distance(e) < 0.06 || o.1.distance(e) < 0.06));
+// (a junction's footways have their paths on the paving, a road type's may lie under it)
+            let on = |q: DVec3| (q - e).truncate().length() < 0.06 && (q.z - e.z).abs() < 0.27;
+            let met = out.iter().filter(|o| o.2 == w.2).any(|o| on(o.0) || on(o.1)) || own.iter().enumerate().any(|(j, o)| j != i && o.2 == w.2 && (o.0.distance(e) < 0.06 || o.1.distance(e) < 0.06));
             assert!(met, "a way of kind {} ends in nothing at {e:?} ({w:?}); near: {:?}", w.2, out.iter().filter(|o| o.2 == w.2 && (o.0.distance(e) < 3.0 || o.1.distance(e) < 3.0)).collect::<Vec<_>>());
         }
     }
@@ -177,6 +181,73 @@ fn where_a_level_crossing_cannot_be() {
         assert!(objects(&ed, "LevelCrossings").is_empty());
     }
     assert!(splines(&ed).len() > steps.len());
+    let _ = std::fs::remove_dir_all(d);
+}
+
+/// A track right beside a junction: the crossing goes up to it, and every barrier stands clear of
+/// the train, whatever its kind.
+#[test]
+fn level_crossings_beside_a_junction() {
+    for (n, (x, slant, kind)) in [(316., 0., Kind::Half), (313., 0., Kind::Half), (311., 0., Kind::One), (316., 0., Kind::One), (318., 20., Kind::One), (318., -20., Kind::Full), (322., 0., Kind::Half), (314., 15., Kind::Half), (289., 0., Kind::One), (309.5, 0., Kind::One)].into_iter().enumerate() {
+        let (mut ed, mut a, d) = net(&format!("lcnear{n}"), &[(true, [(20., 150.), (580., 150.)]), (true, [(300., 20.), (300., 280.)])]);
+        assert_eq!(ed.own_plates().len(), 1);
+        let dir = roads::dir(slant);
+        let from = DVec2::new(x, 150.) - dir * 125.0;
+        track(&mut ed, &mut a, &d, (from.x, from.y), slant, 250.0, 0.0);
+        let before = splines(&ed);
+        ed.level.settings.kind = kind;
+        press(&mut ed, &mut a, (x, 150.));
+        assert_eq!(objects(&ed, "Crossings\\crossing").len(), 1, "{x} {slant} {kind:?}: {:?} {:?}", ed.level_crossing_problem(), ed.toasts.iter().map(|t| t.text.clone()).collect::<Vec<_>>());
+        whole(&ed, &mut a, &d);
+        let posts: Vec<_> = objects(&ed, "\\Barriers\\").into_iter().chain(objects(&ed, "\\Quiet\\")).collect();
+        let want = if kind == Kind::Full { 4 } else { 2 };
+        println!("SHOW {x} {slant} {kind:?}: {} posts {:?}", posts.len(), posts.iter().map(|p| (((p.0.x - x) * 10.0).round() / 10.0, ((p.0.y - 150.0) * 10.0).round() / 10.0, p.2.rsplit('\\').next().unwrap().to_string())).collect::<Vec<_>>());
+        assert_eq!(posts.len(), want, "{x} {slant} {kind:?}");
+        for p in &posts {
+            let reach: f64 = p.2.split("barrier_").nth(1).unwrap()[..2].parse::<f64>().unwrap() * 0.5;
+            let side = if p.2.contains("_r") { 1.0 } else { -1.0 };
+            for t in [0.0, 0.5, 1.0] {
+                let q = p.0.truncate() + roads::right(p.1) * side * reach * t;
+                let off = (q - DVec2::new(x, 150.)).dot(roads::right(slant)).abs();
+                assert!(off > 2.1, "{x} {slant} {kind:?}: {off:.2} m from the track at {q:?}");
+            }
+            // (one arm over all of the road)
+            if kind == Kind::One {
+                let tip = p.0.truncate() + roads::right(p.1) * side * reach;
+                assert!((tip.y - 150.0) * (p.0.y - 150.0) < 0.0 && (tip.y - 150.0).abs() > 3.0, "{tip:?}");
+            }
+        }
+        // away again: as it was
+        let (k, id) = ed.level_crossing_at(DVec2::new(x, 150.), 9.0).unwrap();
+        ed.select(Some(Sel::Object(k, id)));
+        ed.delete_selected();
+        assert!(objects(&ed, "LevelCrossings").is_empty());
+        ed.undo();
+        ed.undo();
+        assert_eq!(splines(&ed), before);
+        let _ = std::fs::remove_dir_all(d);
+    }
+}
+
+/// A one-way street has a barrier where its cars come out too, unless that is not wanted.
+#[test]
+fn a_one_way_street_is_shut_on_both_sides() {
+    let (mut ed, mut a, d, roots, rel) = super::lane_tests::streets("lcone1", &[(true, [(20., 150.), (580., 150.)])]);
+    let one = crate::lane_count::flowed(&roots, &rel, crate::lane_count::Flow::Along, false).unwrap();
+    ed.toggle_swapping();
+    ed.road_type = Some(one);
+    ed.cursor = Some(DVec3::new(300., 150., 0.));
+    assert!(a.spline_wait(ed.road_type.as_deref().unwrap(), 5000).is_some());
+    ed.swap_click(&mut a);
+    ed.toggle_swapping();
+    ed.set_tool(crate::editor::Tool::Roads);
+    settle(&mut ed, &mut a);
+    track(&mut ed, &mut a, &d, (300., 20.), 0.0, 260.0, 0.0);
+    for (kind, both, n) in [(Kind::Half, true, 4), (Kind::Half, false, 2), (Kind::One, true, 2), (Kind::One, false, 1)] {
+        (ed.level.settings.kind, ed.level.settings.both) = (kind, both);
+        press(&mut ed, &mut a, (300., 150.));
+        assert_eq!(objects(&ed, "\\Barriers\\").len() + objects(&ed, "\\Quiet\\").len(), n, "{kind:?} {both}");
+    }
     let _ = std::fs::remove_dir_all(d);
 }
 

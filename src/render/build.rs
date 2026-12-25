@@ -170,8 +170,19 @@ pub fn make_cut(c: &CutInput) -> CutDone {
     // tunnel's cutter ending at road height under a hill put a curtain of grass across the
     // carriageway. What the wheels stand on tells where the roads are)
     if !rims.is_empty() || !fitted.is_empty() {
-        for sp in &c.splines {
-            surf.add_spline_drive(&sp.mesh, None, DVec3::new(sp.org.x, sp.org.y, 0.0), key.0, key.1);
+        // (all of a road is a road here: openOMSI tells the tops of walls in a wheel's own mesh by
+        // its second part, which in the drawn one is only its second picture - a road's other
+        // footway, or its lanes, went for a wall and had the curtain hang before it. Only what
+        // lies by a rim is asked for)
+        let by_rim = |m: &MeshData, org: DVec2| {
+            let o = org - corner.truncate();
+            let (lo, hi) = m.positions.iter().fold((glam::Vec2::MAX, glam::Vec2::MIN), |b, p| (b.0.min(p.truncate()), b.1.max(p.truncate())));
+            let (lo, hi) = (lo.as_dvec2() + o - 1.0, hi.as_dvec2() + o + 1.0);
+            !fitted.is_empty() || rims.iter().any(|r| { let (a, b) = r.iter().fold((DVec2::MAX, DVec2::MIN), |b, p| (b.0.min(p.truncate()), b.1.max(p.truncate()))); a.x <= hi.x && a.y <= hi.y && b.x >= lo.x && b.y >= lo.y })
+        };
+        for sp in c.splines.iter().filter(|s| by_rim(&s.mesh, s.org)) {
+            let faces = MeshData { positions: sp.mesh.positions.clone(), indices: sp.mesh.indices.clone(), ..Default::default() };
+            surf.add_spline_drive(&faces, None, DVec3::new(sp.org.x, sp.org.y, 0.0), key.0, key.1);
         }
         for (model, pose, _) in c.objects.iter().filter(|o| o.0.surface) {
             for p in &model.parts {
@@ -391,6 +402,21 @@ impl Builder {
     pub fn forget(&mut self, key: &Key) {
         self.pending.remove(key);
     }
+}
+
+/// The walls of the holes the splines cut into a tile's ground (world), for tests.
+#[cfg(test)]
+pub fn soil_walls(k: TileKey, terrain: &omsi_map::Terrain, splines: &[(TileKey, MapSpline, Arc<SplineModel>)]) -> Vec<[DVec3; 3]> {
+    let splines = splines
+        .iter()
+        .filter_map(|(sk, s, m)| {
+            let e = make_entry(m, s, crate::doc::tile_origin(*sk), Vec3::ZERO, 0);
+            Some(CutSpline { mesh: e.cpu.clone()?, org: crate::doc::tile_origin(*sk), drivable: e.drivable, outlines: e.outlines.clone(), rims: e.rims.clone(), trough: e.trough.clone() })
+        })
+        .collect();
+    let done = make_cut(&CutInput { key: k, hash: 0, splines, objects: Vec::new(), terrain: Some(terrain.clone()), neighbours: Vec::new() });
+    let org = crate::doc::tile_origin(k).extend(0.0);
+    done.walls.map(|w| w.indices.chunks_exact(3).map(|i| [0, 1, 2].map(|n| w.positions[i[n] as usize].as_dvec3() + org)).collect()).unwrap_or_default()
 }
 
 #[cfg(test)]

@@ -859,7 +859,7 @@ fn chain_from(doc: &Document, a: Arm, most: f64) -> Vec<(TileKey, i64, f64)> {
 
 /// The road of arm `a` carried on `by` m straight on into the junction, a piece of its own type
 /// linked to its end: what an approach took of it, given back. The arm is then that piece.
-fn carry_on(doc: &mut Document, a: &mut Arm, by: f64, touch: &mut dyn FnMut(&Document, TileKey)) {
+pub fn carry_on(doc: &mut Document, a: &mut Arm, by: f64, touch: &mut dyn FnMut(&Document, TileKey)) {
     let Some(s) = doc.spline(a.key, a.id).cloned() else { return };
     let c = SplineCurve::from_map(&s, tile_origin(a.key));
     let at = if a.at_end { s.length } else { 0.0 };

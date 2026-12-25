@@ -311,7 +311,17 @@ fn add_deck(s: &mut Sli, style: Style) -> anyhow::Result<()> {
                 face(s, "concrete", 4.0, &[(lo - b, bottom), (lo - b, hl)]);
                 face(s, "concrete", 4.0, &[(hi + b, hr), (hi + b, bottom)]);
                 // (as far as the backs of its walls: their tops cover the ground's edge)
-                s.holes = vec![El::new(crate::sli::Hole { pts: vec![[lo - b - 0.15, road, 0.0], [hi + b + 0.15, road, 0.0]] })];
+                // (across its ends as the road itself lies, step by step: the ground is joined to
+                // that line, and a footway well over the lanes had it hang down before it)
+                let mut xs: Vec<f64> = s.profiles.iter().filter(|p| !is_deck(s, p)).flat_map(|p| p.pts.iter().map(|q| q.x)).filter(|x| *x > lo + 0.05 && *x < hi - 0.05).collect();
+                xs.sort_by(f64::total_cmp);
+                xs.dedup_by(|a, b| *a - *b < 0.05);
+                let mut pts = vec![[lo - b - 0.15, hl, 0.0], [lo + 0.02, hl, 0.0]];
+                for x in xs {
+                    pts.extend([x - 0.01, x + 0.01].map(|x| [x, crate::sli::edit::surface_at(s, x), 0.0]));
+                }
+                pts.extend([[hi - 0.02, hr, 0.0], [hi + b + 0.15, hr, 0.0]]);
+                s.holes = vec![El::new(crate::sli::Hole { pts })];
             } else {
                 let top = road + CEILING;
                 let t = tex(s, "tiles");

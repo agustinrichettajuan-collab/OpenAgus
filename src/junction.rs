@@ -29,6 +29,7 @@ pub mod merged;
 pub use corners::{Pull, Shift};
 mod signals;
 mod turn_lane;
+pub use turn_lane::carry_on;
 pub use lanes_conn::{lane_curve, lane_view, LaneView, Link};
 pub use turn_lane::{fit_roads, ArmTurning, TurnLane, DEFAULT_STORAGE, DEFAULT_TAPER, STORAGES, TAPERS};
 
@@ -1555,6 +1556,22 @@ pub fn cut_back(doc: &Document, assets: &mut Assets, ends: &[Option<(TileKey, i6
             r.max(t.min(most))
         })
         .collect()
+}
+
+/// How far arm `n` can be carried on into the junction (m) before its roadway comes on that of a
+/// road it does not run straight on into.
+pub fn room_inward(doc: &Document, assets: &mut Assets, arms: &[Arm], n: usize) -> f64 {
+    let geo: Vec<Option<ArmGeo>> = arms.iter().map(|a| arm_geometry(doc, assets, a)).collect();
+    let Some(a) = &geo[n] else { return 0.0 };
+    let others: Vec<&ArmGeo> = geo.iter().enumerate().filter(|(j, _)| *j != n).filter_map(|(_, g)| g.as_ref()).filter(|b| !straight_on(a, b)).collect();
+    let (d, rt, e) = (roads::dir(a.out), roads::right(a.out), a.end.truncate());
+    let mut t = 0.0;
+    while t < 30.0 {
+        let hit = (0..=16).map(|k| -a.left_w + (a.left_w + a.right_w) * k as f64 / 16.0).any(|x| others.iter().any(|b| in_band(b, e - d * t + rt * x, (-b.left_w - 0.5, b.right_w + 0.5), -60.0, f64::INFINITY)));
+        if hit { return (t - 0.1).max(0.0) }
+        t += 0.1;
+    }
+    0.0
 }
 
 /// How much further each arm must be cut back (m) for every corner of the junction to be

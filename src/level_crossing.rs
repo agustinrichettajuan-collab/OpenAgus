@@ -35,6 +35,8 @@ pub enum Kind {
     /// An arm across each way in.
     #[default]
     Half,
+    /// One long arm over the whole road, not two that meet.
+    One,
     /// The whole road shut on both sides.
     Full,
     /// Flashing lights and a bell, no arms.
@@ -44,11 +46,12 @@ pub enum Kind {
 }
 
 impl Kind {
-    pub const ALL: [Kind; 4] = [Kind::Half, Kind::Full, Kind::Lights, Kind::Cross];
+    pub const ALL: [Kind; 5] = [Kind::Half, Kind::One, Kind::Full, Kind::Lights, Kind::Cross];
 
     pub fn name(self) -> &'static str {
         match self {
             Kind::Half => tr("Half barriers", "Полушлагбаумы"),
+            Kind::One => tr("One long barrier", "One long barrier"),
             Kind::Full => tr("Full barriers", "Шлагбаумы на всю дорогу"),
             Kind::Lights => tr("Lights and bell only", "Только огни и звонок"),
             Kind::Cross => tr("Warning cross only", "Только крест"),
@@ -56,7 +59,7 @@ impl Kind {
     }
 
     pub fn arms(self) -> bool {
-        matches!(self, Kind::Half | Kind::Full)
+        matches!(self, Kind::Half | Kind::One | Kind::Full)
     }
 }
 
@@ -71,11 +74,13 @@ pub struct Settings {
     pub warn: f64,
     /// Bring the road up or down to the top of the rails.
     pub level: bool,
+    /// Barriers where the cars of a one-way street come out too.
+    pub both: bool,
 }
 
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { kind: Kind::Half, bell: true, ask: 500.0, warn: 5.0, level: true }
+        Settings { kind: Kind::Half, bell: true, ask: 500.0, warn: 5.0, level: true, both: true }
     }
 }
 
@@ -252,6 +257,8 @@ pub struct Post {
     pub right: bool,
     pub lit: bool,
     pub bell: bool,
+    /// A leg under the far end of the arm, which it rests on when it is down.
+    pub leg: bool,
 }
 
 /// Where the arm turns, over the post's foot.
@@ -262,7 +269,7 @@ impl Post {
         if !self.lit {
             return "cross".into();
         }
-        format!("{}{}{}", if self.reach > 0 { format!("barrier_{:02}", self.reach) } else { "lights".into() }, if self.reach > 0 && self.right { "_r" } else { "" }, if self.bell { "_bell" } else { "" })
+        format!("{}{}{}{}", if self.reach > 0 { format!("barrier_{:02}", self.reach) } else { "lights".into() }, if self.reach > 0 && self.right { "_r" } else { "" }, if self.leg { "_leg" } else { "" }, if self.bell { "_bell" } else { "" })
     }
 
     pub fn file(&self, content: &Path) -> anyhow::Result<String> {
@@ -339,6 +346,11 @@ impl Post {
             boxed(&mut arm, Vec3::new(0.95, 0.06, 0.14), at(Vec3::new(side * -0.2, y, PIVOT)), GREY);
             boxed(&mut arm, Vec3::new(0.32, 0.16, 0.34), at(Vec3::new(side * -0.6, y, PIVOT - 0.04)), BLACK);
             rod(&mut arm, Vec3::new(0.0, y - 0.05, PIVOT), Vec3::new(0.0, y + 0.12, PIVOT), 0.09, 0.09, STEEL, true);
+            if self.leg {
+                let x = side * (reach - 0.3);
+                rod(&mut arm, Vec3::new(x, y, 0.06), Vec3::new(x, y, PIVOT), 0.02, 0.02, STEEL, true);
+                boxed(&mut arm, Vec3::new(0.12, 0.12, 0.03), at(Vec3::new(x, y, 0.05)), STEEL);
+            }
             parts.push(Part::new("Arm", arm));
             turns.push(PartTurn { part: "Arm".into(), var: "ArmUp".into(), at: Vec3::new(0.0, y, PIVOT), degrees: -side * 87.0 });
         }
@@ -552,7 +564,7 @@ mod tests {
     fn the_barrier_comes_down_and_goes_up() {
         let dir = std::env::temp_dir().join(format!("om-barrier-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        let post = Post { reach: 8, right: false, lit: true, bell: true };
+        let post = Post { reach: 8, right: false, lit: true, bell: true, leg: false };
         let rel = post.file(&dir).unwrap();
         let path = omsi_cfg::resolve_path(&dir, &rel);
         let sco = omsi_scenery::sco::SceneryObject::load(&path).unwrap();

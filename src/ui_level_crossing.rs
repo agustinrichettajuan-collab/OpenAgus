@@ -45,6 +45,9 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<Action>) {
                 });
             });
             check(ui, &mut set.bell, tr("Bell", "Звонок"));
+            if matches!(set.kind, Kind::Half | Kind::One) {
+                check(ui, &mut set.both, tr("On both sides, in one-way streets too", "On both sides, in one-way streets too"));
+            }
         }
         check(ui, &mut set.level, tr("Bring the road to the rails", "Поднять дорогу к рельсам")).on_hover_text(tr("The road rises or sinks to the top of the rails over some metres before and after them", "Дорога поднимается или опускается к головке рельсов на нескольких метрах до и после них"));
         if let Some(why) = ed.level_crossing_problem() {

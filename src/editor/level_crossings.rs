@@ -17,6 +17,19 @@ pub struct Tool {
     pub settings: lc::Settings,
     /// What a click would lay, or why nothing.
     plan: Option<Result<Plan, String>>,
+    /// The track runs over a junction's edge under the cursor: where a click makes room for it.
+    squeeze: Option<DVec2>,
+}
+
+/// A junction to be cut tighter on the side of one of its roads, for a track to cross that.
+#[derive(Debug, Clone)]
+struct Squeeze {
+    plate: i64,
+    arm: usize,
+    at: DVec2,
+    /// How far in over the junction the track is (below 0: on the road before it still, near).
+    deep: f64,
+    by: f64,
 }
 
 /// A place where a road and a track cross: each one's piece and how far along it.
@@ -35,6 +48,8 @@ struct Rail {
     paths: Vec<(f64, f64, f64, i32)>,
     from: f64,
     to: f64,
+    /// Where on it the road crosses.
+    at: f64,
 }
 
 /// What a crossing is made of, before anything is changed.
@@ -47,6 +62,9 @@ struct Plan {
     to: f64,
     before: f64,
     after: f64,
+    /// Where a junction leaves no road for that: how much of the crossing's own the road takes
+    /// to come up, at its two ends.
+    inner: [f64; 2],
     /// How much the road goes up (down below 0) to the rails.
     lift: f64,
     tracks: Vec<Rail>,
@@ -56,6 +74,8 @@ struct Plan {
     lo: f64,
     hi: f64,
     posts: Vec<(Post, DVec3, f64)>,
+    /// Barriers there was no place for between the track and a junction.
+    left: usize,
     panels: Panels,
     ways: Vec<Way>,
 }
@@ -64,6 +84,12 @@ struct Plan {
 const TOGETHER: f64 = 12.0;
 /// The road's kerbs come down to the roadway over this much at each end of a crossing (m).
 const LET_DOWN: f64 = 2.0;
+/// How near a post or an arm may stand to the middle of a track (m): clear of a train.
+const CLEAR: f64 = 2.25;
+/// How near a junction a track may be for the junction to be cut tighter for it (m).
+const NEAR: f64 = 4.0;
+/// How far out over a junction's corner a post may go where there is no road left for it (m).
+const OUT: f64 = 3.0;
 /// The least angle a track may cross a road at (degrees).
 const LEAST_ANGLE: f64 = 30.0;
 
@@ -75,7 +101,8 @@ fn smooth(t: f64) -> f64 {
 impl Plan {
     /// How much of the lift the road has at `s`.
     fn share(&self, s: f64) -> f64 {
-        if s < self.from { smooth((s - self.from + self.before) / self.before.max(0.01)) } else if s > self.to { smooth((self.to + self.after - s) / self.after.max(0.01)) } else { 1.0 }
+        let (up, down) = (self.before + self.inner[0], self.after + self.inner[1]);
+        if s < self.from + self.inner[0] { smooth((s - self.from + self.before) / up.max(0.01)) } else if s > self.to - self.inner[1] { smooth((self.to + self.after - s) / down.max(0.01)) } else { 1.0 }
     }
 
     /// How far the kerbs are let down at `s`: 0 as they are, 1 level with the roadway.
@@ -209,6 +236,8 @@ impl Editor {
         let mut tracks = Vec::new();
         let (mut from, mut to) = (f64::MAX, f64::MIN);
         let mut lifts = Vec::new();
+        // (where each track is met, its slant and how wide the panels in it are)
+        let mut met: Vec<(f64, f64, f64, f64)> = Vec::new();
         for m in group {
             let s = chain.iter().find(|c| c.1 == m.road.1).map(|c| c.2 + m.road.2).ok_or_else(String::new)?;
             let (tchain, tline) = line_of(doc, m.track.0, m.track.1);
@@ -227,6 +256,7 @@ impl Editor {
             let reach = ((lo.abs().max(hi.abs()) + 0.9) * cos + band + 1.3) / sin;
             from = from.min(s - reach - 2.2);
             to = to.max(s + reach + 2.2);
+            met.push((s, angle.cos() * angle.sin().signum(), sin, band));
             // the track's stretch: where it lies on the road
             let near = line.around(s - 45.0, s + 45.0, 0.0);
             let on = |t: f64| [-band, 0.0, band].iter().any(|x| { let (_, lat) = near.project(tline.offset(t, *x)); lat > lo - 0.1 && lat < hi + 0.1 });
@@ -241,10 +271,13 @@ impl Editor {
             let head = rails.iter().map(|r| r.top).fold(f64::MIN, f64::max).max(-1.0);
             lifts.push(tline.point(u).z + head - line.point(s).z - top((lo + hi) / 2.0));
             let paths = tm.def.paths.iter().filter(|p| p.kind == 2).map(|p| (p.start[0] as f64 * tms, p.start[1] as f64, p.width as f64, if tms < 0.0 && p.direction < 2 { 1 - p.direction } else { p.direction })).collect();
-            tracks.push(Rail { piece: (m.track.0, m.track.1), line: tline, rails, paths, from: t0, to: t1 });
+            tracks.push(Rail { piece: (m.track.0, m.track.1), line: tline, rails, paths, from: t0, to: t1, at: u });
         }
-        let (from, to) = (off_joint(from, &joints, -1.0), off_joint(to, &joints, 1.0));
-        if from < -0.01 || to > line.total() + 0.01 {
+        // (a junction near the track: the crossing goes up to it, and its posts stand as near the
+        // track as a train lets them)
+        let (first_met, last_met) = met.iter().fold((f64::MAX, f64::MIN), |b, m| (b.0.min(m.0), b.1.max(m.0)));
+        let (from, to) = (off_joint(from.max(0.0), &joints, -1.0).max(0.0), off_joint(to.min(line.total()), &joints, 1.0).min(line.total()));
+        if first_met < 0.8 || last_met > line.total() - 0.8 {
             return Err(tr("Too near the end of the road or a junction: the crossing needs some metres of road on both sides of the track", "Слишком близко к концу дороги или перекрёстку: переезду нужно несколько метров дороги с обеих сторон пути").into());
         }
         // (the road all of one type, laid one way, on the ground)
@@ -265,10 +298,19 @@ impl Editor {
         for (r, (edge, way)) in room.iter_mut().zip([(from, -1.0), (to, 1.0)]) {
             if *r > 0.0 { *r = (off_joint(edge + way * *r, &joints, -way) - edge) * way }
         }
-        let lift = if room.iter().any(|r| *r < 2.0) { 0.0 } else { lift };
+        // (none before a junction: up between it and the track, if that is not a jump)
+        let mut inner = [0.0; 2];
+        for (n, near) in [(0, first_met - from), (1, to - last_met)] {
+            if lift != 0.0 && room[n] < 2.0 {
+                room[n] = 0.0;
+                inner[n] = near - met.iter().map(|m| 0.9 / m.2).fold(0.0, f64::max);
+            }
+        }
+        let lift = if (0..2).any(|n| room[n] + inner[n] < if room[n] > 0.0 { 2.0 } else { lift.abs() * 6.0 }) { 0.0 } else { lift };
+        if lift == 0.0 { inner = [0.0; 2] }
         let mid = (from + to) / 2.0;
         let c = line.point(mid);
-        let mut plan = Plan { road, from, to, before: room[0], after: room[1], lift, tracks, centre: DVec3::new(c.x, c.y, c.z + lift), heading: line.heading(mid), lo, hi, posts: Vec::new(), panels: Panels::default(), ways: Vec::new(), line };
+        let mut plan = Plan { road, from, to, before: room[0], after: room[1], inner, lift, tracks, centre: DVec3::new(c.x, c.y, c.z + lift), heading: line.heading(mid), lo, hi, posts: Vec::new(), left: 0, panels: Panels::default(), ways: Vec::new(), line };
 
         // the lanes through it
         let lit = set.kind != Kind::Cross;
@@ -277,6 +319,21 @@ impl Editor {
             // (a footway goes down with its kerb: cut where the slopes end)
             let segs = if kind == 1 && h > bed(x) + 0.03 {
                 [(from, from + LET_DOWN), (from + LET_DOWN, to - LET_DOWN), (to - LET_DOWN, to)].iter().filter_map(|(a, b)| plan.line.parallel(*a, *b, x)).flatten().collect()
+            } else {
+                segs
+            };
+            // (and in short lengths where the road comes up inside the crossing)
+            let segs = if plan.inner.iter().any(|i| *i > 0.0) {
+                let mut cuts = vec![from, from + LET_DOWN, to - LET_DOWN, to];
+                for (a, b) in [(from, from + plan.inner[0]), (to - plan.inner[1], to)] {
+                    let n = ((b - a) / 0.8).ceil() as usize;
+                    cuts.extend((0..=n).filter(|_| n > 0).map(|i| a + (b - a) * i as f64 / n as f64));
+                }
+                cuts.retain(|c| *c >= from && *c <= to);
+                cuts.sort_by(f64::total_cmp);
+                cuts.dedup_by(|a, b| *a - *b < 0.25);
+                *cuts.last_mut().unwrap() = to;
+                cuts.windows(2).filter_map(|w| plan.line.parallel(w[0], w[1], x)).flatten().collect()
             } else {
                 segs
             };
@@ -326,11 +383,20 @@ impl Editor {
         }
         // the panels the rails lie in, on it
         let near = plan.line.around(from, to, 10.0);
+        // (the ground between two tracks close together is panels too: how far each reaches out)
+        let laid: Vec<(DVec2, f64)> = plan.tracks.iter().flat_map(|t| t.rails.iter().map(|r| (t.line.offset(t.at, r.x), r.half + 0.85))).collect();
         for t in &plan.tracks {
             for r in &t.rails {
+                let fill = |way: f64| {
+                    let gap = laid.iter().map(|(p, wide)| ((t.line.project(*p).1 - r.x) * way, *wide)).filter(|(d, _)| *d > 0.5).map(|(d, wide)| d - wide - r.half - 0.85).fold(f64::MAX, f64::min);
+                    if gap > 0.02 && gap < 3.0 { gap / 2.0 + 0.01 } else { 0.0 }
+                };
+                let out = [fill(-1.0), fill(1.0)];
                 // (across the track: where each strip begins, what it is, how far it stands up)
                 let (g, head) = (r.half, 0.036);
-                let cuts = [(-g - 0.85, Band::Slab), (-g - head, Band::Rail), (-g + head, Band::Groove), (-g + head + 0.06, Band::Slab), (g - head - 0.06, Band::Groove), (g - head, Band::Rail), (g + head, Band::Slab), (g + 0.85, Band::Slab)];
+                let mut cuts = vec![(-g - 0.85, Band::Slab), (-g - head, Band::Rail), (-g + head, Band::Groove), (-g + head + 0.06, Band::Slab), (g - head - 0.06, Band::Groove), (g - head, Band::Rail), (g + head, Band::Slab), (g + 0.85, Band::Slab)];
+                if out[0] > 0.0 { cuts.insert(0, (-g - 0.85 - out[0], Band::Slab)) }
+                if out[1] > 0.0 { cuts.push((g + 0.85 + out[1], Band::Slab)) }
                 let n = ((t.to - t.from) / 0.3).ceil() as usize;
                 let at = |i: usize, x: f64, up: f64| -> Vec3 {
                     let s = t.from + (t.to - t.from) * i as f64 / n as f64;
@@ -348,10 +414,60 @@ impl Editor {
                 }
             }
         }
-        // the stop lines, across the lanes that come in
+        // the barriers: at each way in, on the side its traffic keeps to
         let cars: Vec<&(f64, f64, f64, i32, i32)> = lanes.iter().filter(|l| l.3 == 0).collect();
-        for (edge, way, dir) in [(from, 1.0, 0), (to, -1.0, 1)] {
-            for l in cars.iter().filter(|l| l.4 == dir || l.4 == 2) {
+        let span = |dir: i32| cars.iter().filter(|l| l.4 == dir || l.4 == 2).fold((f64::MAX, f64::MIN), |b, l| (b.0.min(l.0 - l.2 / 2.0), b.1.max(l.0 + l.2 / 2.0)));
+        let (fore, back, all) = (span(0), span(1), (0..2).map(span).fold((f64::MAX, f64::MIN), |b, s| (b.0.min(s.0), b.1.max(s.1))));
+        let left_hand = doc.global.left_hand_traffic;
+        // (how near each way in the traffic stands: before the arm)
+        let mut stands = [f64::MAX; 2];
+        for (n, (edge, way, own, other)) in [(from, 1.0f64, fore, back), (to, -1.0, back, fore)].into_iter().enumerate() {
+            let comes = own.0 < own.1;
+            if all.0 >= all.1 || !comes && !(set.kind == Kind::Full || set.both && set.kind.arms()) {
+                continue;
+            }
+            // (the side seen the way the traffic comes: right, or left where it keeps left)
+            let near_side = if left_hand { -way } else { way };
+            let one = set.kind == Kind::One;
+            let two = !one && (set.kind == Kind::Full || ((other.0 > other.1 || !comes) && all.1 - all.0 > 5.0));
+            let middle = if two || !comes || other.0 > other.1 { (all.0 + all.1) / 2.0 } else if near_side > 0.0 { (own.0.max(other.1.min(own.1)) + own.0) / 2.0 } else { (own.1.min(other.0.max(own.0)) + own.1) / 2.0 };
+            for side in if two { vec![near_side, -near_side] } else { vec![near_side] } {
+                let mut lat = if side > 0.0 { all.1 + 0.75 } else { all.0 - 0.75 };
+                // (one lane each way in a narrow street: an arm over the whole of a one-way one)
+                let end = if one { if side > 0.0 { all.0 - 0.4 } else { all.1 + 0.4 } } else if two || comes && other.0 <= other.1 { middle } else if side > 0.0 { all.0 } else { all.1 };
+                // where it stands: some way off the track, or as near as a train lets it
+                let mut s = edge + way * 2.1;
+                let close = met.iter().map(|m| {
+                    // (the track at the post's side and at the arm's end, on a slant)
+                    let at = |lat: f64| m.0 - way * CLEAR / m.2 - lat * m.1 / m.2;
+                    let (a, b) = (at(lat + 0.3 * side), at(end));
+                    if way > 0.0 { a.min(b) } else { a.max(b) }
+                }).fold(f64::MAX * way, |b, v| if way > 0.0 { b.min(v) } else { b.max(v) });
+                if (close - s) * way < 0.0 { s = close }
+                let over = (edge - s) * way;
+                if over > OUT {
+                    // (no place for it even on the corner)
+                    plan.left += 1;
+                    continue;
+                }
+                // (out on the corner: behind its kerb, which bends away)
+                if over > 0.0 { lat += side * (5.0 - (25.0 - over * over).sqrt()) }
+                let reach = ((((lat - end).abs() - if one { 0.0 } else { 0.2 }) * 2.0).floor()).clamp(3.0, if one { 32.0 } else { 20.0 }) as u8;
+                stands[n] = stands[n].min((s - edge) * way);
+                let z = plan.height(s.clamp(from, to)) + if (lo..=hi).contains(&lat) { down(lat, top(lat), plan.flat(s.clamp(from, to))) } else { 0.0 };
+                let heading = plan.line.heading(s) + if way > 0.0 { 0.0 } else { 180.0 };
+                // (seen as the traffic comes, the arm runs in towards the road's middle)
+                let post = Post { reach: if set.kind.arms() { reach } else { 0 }, right: side * way < 0.0, lit, bell: set.bell && lit && side == near_side, leg: one && reach > 10 };
+                // (past the road's end: straight on)
+                let on = s.clamp(from, to);
+                let foot = plan.line.offset(on, lat) + roads::dir(plan.line.heading(on)) * (s - on);
+                plan.posts.push((post, foot.extend(z), roads::norm_deg(heading)));
+            }
+        }
+        // the stop lines, across the lanes that come in (none where the arm stands at the
+        // junction's edge: the junction's own is there)
+        for (n, (edge, way, dir)) in [(from, 1.0, 0), (to, -1.0, 1)].into_iter().enumerate() {
+            for l in cars.iter().filter(|l| (l.4 == dir || l.4 == 2) && stands[n] > 1.1) {
                 let (a, b) = if l.4 == 2 { if way > 0.0 { (l.0, l.0 + l.2 / 2.0) } else { (l.0 - l.2 / 2.0, l.0) } } else { (l.0 - l.2 / 2.0, l.0 + l.2 / 2.0) };
                 let p = |s: f64, lat: f64| plan.local(plan.line.offset(s, lat).extend(plan.height(s) + top(lat) + 0.014));
                 let (s0, s1) = (edge + way * 0.35, edge + way * 0.75);
@@ -361,31 +477,6 @@ impl Editor {
         }
         plan.panels = panels;
 
-        // the barriers: at each way in, on the side its traffic keeps to
-        let span = |dir: i32| cars.iter().filter(|l| l.4 == dir || l.4 == 2).fold((f64::MAX, f64::MIN), |b, l| (b.0.min(l.0 - l.2 / 2.0), b.1.max(l.0 + l.2 / 2.0)));
-        let (fore, back, all) = (span(0), span(1), (0..2).map(span).fold((f64::MAX, f64::MIN), |b, s| (b.0.min(s.0), b.1.max(s.1))));
-        let left_hand = doc.global.left_hand_traffic;
-        for (edge, way, own, other) in [(from, 1.0f64, fore, back), (to, -1.0, back, fore)] {
-            if own.0 > own.1 && !(set.kind == Kind::Full && all.0 < all.1) {
-                continue;
-            }
-            // (the side seen the way the traffic comes: right, or left where it keeps left)
-            let near_side = if left_hand { -way } else { way };
-            let two = set.kind == Kind::Full || (other.0 > other.1 && all.1 - all.0 > 5.0);
-            let middle = if two || own.0 > own.1 || other.0 > other.1 { (all.0 + all.1) / 2.0 } else if near_side > 0.0 { (own.0.max(other.1.min(own.1)) + own.0) / 2.0 } else { (own.1.min(other.0.max(own.0)) + own.1) / 2.0 };
-            for side in if two { vec![near_side, -near_side] } else { vec![near_side] } {
-                let lat = if side > 0.0 { all.1 + 0.75 } else { all.0 - 0.75 };
-                // (one lane each way in a narrow street: an arm over the whole of a one-way one)
-                let end = if two || own.0 <= own.1 && other.0 <= other.1 { middle } else if side > 0.0 { all.0 } else { all.1 };
-                let reach = ((((lat - end).abs() - 0.2) * 2.0).floor()).clamp(3.0, 20.0) as u8;
-                let s = edge + way * 2.1;
-                let z = plan.height(s) + if (lo..=hi).contains(&lat) { down(lat, top(lat), plan.flat(s)) } else { 0.0 };
-                let heading = plan.line.heading(s) + if way > 0.0 { 0.0 } else { 180.0 };
-                // (seen as the traffic comes, the arm runs in towards the road's middle)
-                let post = Post { reach: if set.kind.arms() { reach } else { 0 }, right: side * way < 0.0, lit, bell: set.bell && lit && side == near_side };
-                plan.posts.push((post, plan.line.offset(s, lat).extend(z), roads::norm_deg(heading)));
-            }
-        }
         let tiles = plan.tracks.iter().flat_map(|t| [t.line.point(t.from), t.line.point(t.to)]).chain([plan.line.point(from), plan.line.point(to)]).chain(plan.posts.iter().map(|p| p.1));
         if tiles.map(|p| tile_of(p.truncate())).any(|k| !doc.tiles.contains_key(&k)) {
             return Err(tr("The crossing would reach off the map's tiles", "Переезд вышел бы за плитки карты").into());
@@ -395,12 +486,76 @@ impl Editor {
 
     /// The level crossing under the cursor, as the tool shows it.
     pub(super) fn plan_level_crossing(&mut self, assets: &mut Assets) {
-        self.level.plan = None;
+        (self.level.plan, self.level.squeeze) = (None, None);
         let Some(c) = self.cursor.map(|c| c.truncate()) else { return };
         let groups = self.level_meets(assets, Some((c, 20.0)), false);
         let far = |g: &Vec<Meet>| g.iter().map(|m| (m.at - c).length()).fold(f64::MAX, f64::min);
-        let Some(g) = groups.iter().min_by(|a, b| far(a).total_cmp(&far(b))) else { return };
+        let best = groups.iter().min_by(|a, b| far(a).total_cmp(&far(b)));
+        // (a track over the edge of a junction: a click makes room for it there)
+        if let Some(q) = self.squeezes(assets, Some((c, 20.0)), false).into_iter().min_by(|a, b| (a.at - c).length().total_cmp(&(b.at - c).length())) && best.is_none_or(|g| if q.deep > 0.0 { far(g) > (q.at - c).length() } else { self.level_plan_of(assets, g).is_err() }) {
+            self.level.squeeze = Some(q.at);
+            return;
+        }
+        let Some(g) = best else { return };
         self.level.plan = Some(self.level_plan_of(assets, g));
+    }
+
+    /// Where a track runs over the edge of a junction, over a road that would be there if the
+    /// junction were cut tighter on that side.
+    fn squeezes(&self, assets: &mut Assets, near: Option<(DVec2, f64)>, wait: bool) -> Vec<Squeeze> {
+        let Some(doc) = self.doc.as_ref() else { return Vec::new() };
+        let plates: Vec<(i64, DVec2)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| is_own_junction(&o.file)).map(move |o| (o.id, tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1])))).filter(|p| near.is_none_or(|(c, r)| (p.1 - c).length() < r + 25.0)).collect();
+        if plates.is_empty() {
+            return Vec::new();
+        }
+        let mut tracks = Vec::new();
+        for (k, t) in &doc.tiles {
+            for s in t.tile.splines.iter().filter(|s| !s.deleted) {
+                let start = tile_origin(*k) + DVec2::new(s.pos[0], s.pos[1]);
+                if !plates.iter().any(|p| (p.1 - start).length() < s.length + 40.0) {
+                    continue;
+                }
+                let m = if wait { assets.spline_wait(&s.file, 3000) } else { assets.spline(&s.file) };
+                if m.is_some_and(|m| m.is_track() && !m.is_ai_path()) {
+                    let c = SplineCurve::from_map(s, tile_origin(*k));
+                    let pts = crate::junction::polyline(&c);
+                    tracks.push((c, pts));
+                }
+            }
+        }
+        if tracks.is_empty() {
+            return Vec::new();
+        }
+        let mut out: Vec<Squeeze> = Vec::new();
+        for (id, _) in plates {
+            let arms = self.arms_of_plate(assets, id);
+            for (n, a) in arms.iter().enumerate() {
+                let Some(s) = doc.spline(a.key, a.id) else { continue };
+                let c = SplineCurve::from_map(s, tile_origin(a.key));
+                let (end, h) = if a.at_end { (c.end_point(), c.heading_at(s.length)) } else { (c.point_at(0.0), c.heading_at(0.0) + 180.0) };
+                let room = crate::junction::room_inward(doc, assets, &arms, n);
+                let way = [(end.truncate() - roads::dir(h) * NEAR, -NEAR), (end.truncate() + roads::dir(h) * room, room)];
+                // (the innermost track there is room for: `crossings` tells how far along `way`)
+                let hit = tracks.iter().flat_map(|(c, pts)| crate::junction::crossings(&way, pts).into_iter().filter(|x| (c.point_at(x.2).z - end.z).abs() < 1.5).map(|x| (x.0, x.1, (h - c.heading_at(x.2)).to_radians().sin().abs()))).filter(|x| x.2 > 0.5 && room - x.1 > 0.8).max_by(|a, b| a.1.total_cmp(&b.1));
+                if let Some((at, deep, sin)) = hit.filter(|x| near.is_none_or(|(c, r)| (x.0 - c).length() < r)) {
+                    let by = (deep + 5.0 / sin).min(room);
+                    if by > 0.6 { out.push(Squeeze { plate: id, arm: n, at, deep, by }) }
+                }
+            }
+        }
+        out
+    }
+
+    /// The junction cut tighter on one side: its road carried on into it as far as the track
+    /// needs, its corners made as small as that leaves them.
+    fn squeeze(&mut self, assets: &mut Assets, q: &Squeeze) {
+        let arms = self.arms_of_plate(assets, q.plate);
+        let Some(mut arm) = arms.get(q.arm).cloned() else { return };
+        let Some(doc) = self.doc.as_mut() else { return };
+        let history = &mut self.history;
+        crate::junction::carry_on(doc, &mut arm, q.by, &mut |d, k| history.touch_tile(d, k));
+        self.pending_arms.entry(q.plate).or_default().push(arm);
+        self.rebuild_junction(assets, q.plate);
     }
 
     pub fn level_crossing_problem(&self) -> Option<&str> {
@@ -430,24 +585,46 @@ impl Editor {
             }
             None => c,
         };
-        let groups = self.level_meets(assets, Some((at, 20.0)), true);
-        let far = |g: &Vec<Meet>| g.iter().map(|m| (m.at - at).length()).fold(f64::MAX, f64::min);
-        let Some(g) = groups.iter().min_by(|a, b| far(a).total_cmp(&far(b))) else {
-            self.cancel_level();
-            return self.error(tr("Point at a place where a road and a track cross on the ground", "Наведите на место, где дорога и путь пересекаются на одном уровне"));
-        };
-        match self.level_plan_of(assets, g).and_then(|p| self.lay_level_crossing(assets, p)) {
-            Ok((k, id)) => {
+        match self.level_crossing_near(assets, at) {
+            Ok(((k, id), left)) => {
                 self.history.commit();
                 self.select(Some(Sel::Object(k, id)));
-                self.toast(format!("{} 1", tr("Level crossings laid:", "Сделано переездов:")));
+                let none = if left > 0 { format!(" · {} {left}", tr("barriers without room before the junction:", "barriers without room before the junction:")) } else { String::new() };
+                self.toast(format!("{} 1{none}", tr("Level crossings laid:", "Сделано переездов:")));
             }
             Err(e) => {
                 self.cancel_level();
                 self.error(e);
             }
         }
-        self.level.plan = None;
+        (self.level.plan, self.level.squeeze) = (None, None);
+    }
+
+    /// The crossing nearest `at` laid in the step that is open, a junction in its way cut
+    /// tighter first; with it, how many barriers there was no place for.
+    fn level_crossing_near(&mut self, assets: &mut Assets, at: DVec2) -> Result<((TileKey, i64), usize), String> {
+        let near = |ed: &Editor, assets: &mut Assets| {
+            let far = |g: &Vec<Meet>| g.iter().map(|m| (m.at - at).length()).fold(f64::MAX, f64::min);
+            ed.level_meets(assets, Some((at, 20.0)), true).into_iter().map(|g| (far(&g), g)).min_by(|a, b| a.0.total_cmp(&b.0))
+        };
+        let mut best = near(self, assets);
+        let tight = self.squeezes(assets, Some((at, 20.0)), true).into_iter().min_by(|a, b| (a.at - at).length().total_cmp(&(b.at - at).length()));
+        if let Some(q) = tight {
+            // (only where it has to be: the track over it, or no room for all the barriers)
+            let must = match &best {
+                None => true,
+                Some(b) if q.deep > 0.0 => b.0 > (q.at - at).length(),
+                Some(b) => self.level_plan_of(assets, &b.1).map_or(true, |p| p.left > 0),
+            };
+            if must {
+                self.squeeze(assets, &q);
+                best = near(self, assets);
+            }
+        }
+        let (_, g) = best.ok_or_else(|| tr("Point at a place where a road and a track cross on the ground", "Наведите на место, где дорога и путь пересекаются на одном уровне").to_string())?;
+        let plan = self.level_plan_of(assets, &g)?;
+        let left = plan.left;
+        Ok((self.lay_level_crossing(assets, plan)?, left))
     }
 
     fn cancel_level(&mut self) {
@@ -465,12 +642,24 @@ impl Editor {
         for g in groups {
             // (the pieces are cut as they are laid: found again where they are now)
             let at = g.iter().map(|m| m.at).sum::<DVec2>() / g.len() as f64;
-            let now = self.level_meets(assets, Some((at, 20.0)), true);
-            let Some(g) = now.into_iter().find(|n| n.iter().any(|m| g.iter().any(|o| (o.at - m.at).length() < 0.5))) else { continue };
-            match self.level_plan_of(assets, &g).and_then(|p| self.lay_level_crossing(assets, p)) {
+            if !self.level_meets(assets, Some((at, 20.0)), true).iter().any(|n| n.iter().any(|m| g.iter().any(|o| (o.at - m.at).length() < 0.5))) { continue }
+            match self.level_crossing_near(assets, at) {
                 Ok(_) => laid += 1,
                 Err(e) => {
                     log::info!("level crossing at {:.0} {:.0}: {e}", at.x, at.y);
+                    left += 1;
+                }
+            }
+        }
+        // (and where a junction is in the way of a track)
+        for q in self.squeezes(assets, None, true).into_iter().filter(|q| q.deep > 0.0) {
+            if self.level_crossing_at(q.at, 9.0).is_some() || !self.squeezes(assets, Some((q.at, 3.0)), true).iter().any(|n| (n.at - q.at).length() < 0.5) {
+                continue;
+            }
+            match self.level_crossing_near(assets, q.at) {
+                Ok(_) => laid += 1,
+                Err(e) => {
+                    log::info!("level crossing by a junction at {:.0} {:.0}: {e}", q.at.x, q.at.y);
                     left += 1;
                 }
             }
@@ -642,7 +831,9 @@ impl Editor {
             Some(Err(_)) => {
                 if let Some(c) = self.cursor { disc(&mut x.overlay, cam, c, w * 3.0, [1.0, 0.3, 0.3, 0.9]) }
             }
-            None => {}
+            None => {
+                if let Some(c) = self.level.squeeze { disc(&mut x.overlay, cam, c.extend(self.cursor.map_or(0.0, |c| c.z) + 0.2), w * 5.0, [0.35, 0.9, 0.45, 0.95]) }
+            }
         }
     }
 }

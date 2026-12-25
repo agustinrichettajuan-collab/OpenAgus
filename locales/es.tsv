@@ -6483,3 +6483,6 @@ the object's back (−Y)	la parte de atrás (−Y)
 the object's right (+X)	el lado derecho (+X)
 the object's left (−X)	el lado izquierdo (−X)
 The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise	La carpeta tiene que estar dentro de Sceneryobjects de OMSI: si no, el mapa no encontraría los objetos
+One long barrier	Una barrera larga
+On both sides, in one-way streets too	De los dos lados, también en las calles de una mano
+barriers without room before the junction:	barreras sin lugar antes del cruce:

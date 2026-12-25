@@ -652,3 +652,60 @@ fn the_generator_builds_its_bridges_and_tunnels() {
         let _ = std::fs::remove_dir_all(d);
     }
 }
+
+/// The ground's walls down to the holes in it, as the view draws them (world): what hangs before
+/// a road where it runs into a tunnel is among them.
+fn soil(ed: &Editor, a: &mut Assets) -> Vec<[DVec3; 3]> {
+    let doc = ed.doc.as_ref().unwrap();
+    let all: Vec<(TileKey, MapSpline, std::sync::Arc<crate::assets::SplineModel>)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.splines.iter().filter(|s| !s.deleted).map(move |s| (*k, s.clone()))).filter_map(|(k, s)| a.spline_wait(&s.file, 5000).map(|m| (k, s, m))).collect();
+    doc.tiles.iter().flat_map(|(k, t)| crate::render::soil_walls(*k, &t.terrain, &all)).collect()
+}
+
+/// Nothing hangs before the mouth of a tunnel, whatever the road is like and however it runs.
+#[test]
+fn a_tunnels_mouth_is_open() {
+    // (how high its left footway, its roadway and its right footway lie)
+    for (name, turn, shape) in [("plain", 0.0, None), ("slant", 33.0, None), ("low", 33.0, Some([0.0, -0.15, 0.0])), ("uneven", 0.0, Some([0.3, 0.0, 0.1])), ("high", 61.0, Some([0.2, 0.05, 0.4])), ("deepgutter", 0.0, Some([0.0, -0.4, 0.0]))] {
+        let (mut ed, mut a, d) = net(&format!("mouth{name}"), &[]);
+        if let Some(h) = shape {
+            let from = [d.join("content"), d.join("omsi")].iter().map(|r| omsi_cfg::resolve_path(r, ed.road_type.as_deref().unwrap())).find(|p| p.is_file()).unwrap();
+            let mut s = crate::sli::Sli::from_bytes(&std::fs::read(&from).unwrap());
+            let tex = s.profiles[0].tex;
+            let strip = |x0: f64, x1: f64, h: f64| crate::sli::El::new(crate::sli::Profile { tex, pts: vec![crate::sli::Pnt { x: x0, h, u: 0.0, v: 0.2 }, crate::sli::Pnt { x: x1, h, u: 1.0, v: 0.2 }] });
+            s.profiles = vec![strip(-6.0, -4.0, h[0]), strip(-4.0, 4.0, h[1]), strip(4.0, 6.0, h[2])];
+            let rel = format!("Splines\\openMapper\\Rara_{name}.sli");
+            std::fs::create_dir_all(d.join("content/Splines/openMapper")).unwrap();
+            std::fs::write(omsi_cfg::resolve_path(&d.join("content"), &rel), omsi_cfg::encode_text(&s.to_text())).unwrap();
+            assert!(a.spline_wait(&rel, 5000).is_some());
+            ed.road_type = Some(rel);
+        }
+        let c = DVec2::new(300.0, 300.0);
+        let at = |s: f64| { let p = c + DVec2::from_angle(f64::to_radians(turn)) * (s - 300.0); (p.x, p.y) };
+        ed.keep_drawing = true;
+        click(&mut ed, &mut a, at(60.));
+        ed.bridges.raise = -9.0;
+        click(&mut ed, &mut a, at(240.));
+        click(&mut ed, &mut a, at(360.));
+        ed.bridges.raise = 0.0;
+        click(&mut ed, &mut a, at(540.));
+        ed.right_click();
+        settle(&mut ed, &mut a);
+        ready(&mut ed, &mut a);
+        settle(&mut ed, &mut a);
+        let fronts = supports(&ed, "portal");
+        assert_eq!(fronts.len(), 2, "{name}");
+        let along = DVec2::from_angle(f64::to_radians(turn));
+        let w = soil(&ed, &mut a);
+        let mut hung = 0.0;
+        for t in &w {
+            let m = (t[0] + t[1] + t[2]) / 3.0;
+            // (across the road, not beside it)
+            if ((t[1] - t[0]).cross(t[2] - t[0]).truncate().normalize_or_zero().dot(along)).abs() > 0.7 && (m.truncate() - c).dot(along.perp()).abs() < 5.9 {
+                hung += (t[1] - t[0]).cross(t[2] - t[0]).length() * 0.5;
+            }
+        }
+        println!("SHOW {name}: {} soil faces, {hung:.1} m² before the mouths", w.len());
+        assert!(w.len() > 100 && hung < 0.5, "{name}: {hung:.1} m² of soil across the road");
+        let _ = std::fs::remove_dir_all(d);
+    }
+}

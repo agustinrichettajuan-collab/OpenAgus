@@ -112,6 +112,43 @@ fn tools_to_look_at() {
         look(&mut ed, &mut a, &d, &to("flow"), DVec3::new(360., 140., 0.), 150.0, 0.0, 55.0, 13.0);
         let _ = std::fs::remove_dir_all(d);
     }
+    if on("mouth") {
+        // (a street of three pictures, as most have, down into a tunnel and up again)
+        let (mut ed, mut a, d, _, _) = super::lane_tests::streets("lookmouth", &[(true, [(300., 30.), (300., 270.)])]);
+        ed.snap_angle = false;
+        ed.keep_drawing = true;
+        super::aim_tests::click(&mut ed, &mut a, (60., 150.));
+        ed.bridges.raise = -9.0;
+        super::aim_tests::click(&mut ed, &mut a, (240., 150.));
+        super::aim_tests::click(&mut ed, &mut a, (360., 150.));
+        ed.bridges.raise = 0.0;
+        super::aim_tests::click(&mut ed, &mut a, (540., 150.));
+        ed.right_click();
+        for _ in 0..4 { settle(&mut ed, &mut a) }
+        ed.select(None);
+        ed.set_tool(crate::editor::Tool::Select);
+        look(&mut ed, &mut a, &d, &to("mouth"), DVec3::new(197., 150., -4.2), 24.0, 78.0, 6.0, 13.0);
+        look(&mut ed, &mut a, &d, &to("mouth_above"), DVec3::new(190., 150., -3.0), 45.0, 60.0, 32.0, 13.0);
+        let _ = std::fs::remove_dir_all(d);
+    }
+    for (name, kind, x, slant) in [("lc_long", crate::level_crossing::Kind::One, 330.0, 0.0), ("lc_near", crate::level_crossing::Kind::One, 312.0, 0.0), ("lc_near_half", crate::level_crossing::Kind::Half, 312.0, 12.0)] {
+        if !on(name) { continue }
+        let (mut ed, mut a, d, _, _) = streets(name);
+        let dir = roads::dir(slant);
+        for by in [0.0, 4.2] {
+            let from = DVec2::new(x + by / dir.y, 150.) - dir * 125.0;
+            super::level_crossing_tests::track(&mut ed, &mut a, &d, (from.x, from.y), slant, 250.0, 0.0);
+        }
+        ed.level.settings.kind = kind;
+        super::level_crossing_tests::press(&mut ed, &mut a, (x, 150.));
+        println!("SHOW {name}: {:?}", ed.toasts.iter().map(|t| t.text.clone()).collect::<Vec<_>>());
+        for _ in 0..4 { settle(&mut ed, &mut a) }
+        ed.select(None);
+        ed.set_tool(crate::editor::Tool::Select);
+        look(&mut ed, &mut a, &d, &to(name), DVec3::new(x + 1.0, 150., 0.5), 34.0, 60.0, 26.0, 13.0);
+        look(&mut ed, &mut a, &d, &to(&format!("{name}_top")), DVec3::new(x - 3.0, 150., 0.0), 48.0, 0.0, 88.0, 13.0);
+        let _ = std::fs::remove_dir_all(d);
+    }
     for (name, kind, side, hour) in [("poles_wood", crate::pole_model::Kind::Wood, super::pole_tool::Side::Clicked, 13.0), ("poles_arm", crate::pole_model::Kind::Arm, super::pole_tool::Side::Both, 17.0), ("poles_night", crate::pole_model::Kind::Concrete, super::pole_tool::Side::Clicked, 23.0), ("poles_lantern", crate::pole_model::Kind::Lantern, super::pole_tool::Side::Both, 13.0)] {
         if !on(name) { continue }
         let (mut ed, mut a, d, _, _) = streets(name);

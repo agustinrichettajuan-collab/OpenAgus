@@ -19,6 +19,8 @@ use crate::place::Pose;
 use crate::gpu::{Gpu, DEPTH};
 
 mod build;
+#[cfg(test)]
+pub use build::soil_walls;
 mod cull;
 mod draw;
 mod ground;

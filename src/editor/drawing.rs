@@ -510,8 +510,7 @@ impl Editor {
                         x.ghost_splines.push((rel.clone(), s, [0.35, 0.85, 0.45, 0.3]));
                     }
                     if self.drawing_mode() == RoadMode::Replace {
-                        for sel in self.replace_target(assets) {
-                            let Sel::Spline(k, id) = sel else { continue };
+                        for (k, id) in self.swap.seen.iter().flat_map(|s| s.pieces.iter().copied()) {
                             let Some(s) = doc.spline(k, id) else { continue };
                             let org = tile_origin(k);
                             let mut s = MapSpline { file: rel.clone(), ..s.clone() };

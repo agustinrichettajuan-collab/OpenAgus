@@ -298,46 +298,4 @@ impl Editor {
         self.finish_step();
         self.toast(format!("{} {n}", tr("Junctions made:", "Перекрёстков создано:")));
     }
-
-    // ------------------------------------------------------------ replace
-
-    /// The road a click would give the chosen type: its pieces from junction to junction.
-    pub(super) fn replace_target(&self, assets: &mut Assets) -> Vec<Sel> {
-        let (Some(doc), Some(c)) = (self.doc.as_ref(), self.cursor) else { return Vec::new() };
-        let Some((k, id, _)) = crate::switches::spline_at(doc, c.truncate(), 8.0) else { return Vec::new() };
-        let is_road = doc.spline(k, id).and_then(|s| assets.spline(&s.file)).is_some_and(|m| m.joinable() && !m.is_track());
-        if is_road { crate::trolley::road_chain(doc, k, id) } else { Vec::new() }
-    }
-
-    pub(super) fn replace_click(&mut self, assets: &mut Assets) {
-        let Some(rel) = self.road_type.clone() else {
-            self.toast(tr("Pick a road type in the catalogue first", "Сначала выберите тип дороги в каталоге"));
-            return;
-        };
-        if !assets.spline(&rel).is_some_and(|m| m.joinable() && !m.is_track()) {
-            return;
-        }
-        let road = self.replace_target(assets);
-        let Some(doc) = self.doc.as_mut() else { return };
-        let old: Vec<(TileKey, i64)> = road.iter().filter_map(|s| if let Sel::Spline(k, id) = *s { Some((k, id)) } else { None }).filter(|(k, id)| doc.spline(*k, *id).is_some_and(|s| !s.file.eq_ignore_ascii_case(&rel))).collect();
-        if old.is_empty() {
-            return;
-        }
-        self.history.begin(tr("Change road type", "Смена типа дороги"));
-        self.history.touch_global(doc);
-        for (k, id) in old {
-            self.history.touch_tile(doc, k);
-            if let Some(t) = doc.tiles.get_mut(&k) {
-                if let Some(s) = t.tile.splines.iter_mut().find(|s| s.id == id) {
-                    s.file = rel.clone();
-                }
-                t.touch_content();
-            }
-        }
-        // (its junctions made again: as wide as the road is now, with its lanes)
-        for j in self.junctions_at_ends(&road) {
-            self.rebuild_junction(assets, j);
-        }
-        self.finish_step();
-    }
 }

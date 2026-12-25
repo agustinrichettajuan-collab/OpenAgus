@@ -310,6 +310,11 @@ impl Site {
         Self::share(rings, |p| self.taken(p)) > TAKEN
     }
 
+    /// Whether more of a shape's ground is in a street than its line leaves.
+    pub fn mostly_paved(&self, rings: &[Vec<DVec2>]) -> bool {
+        Self::share(rings, |p| self.paved(p)) > 0.04
+    }
+
     /// The shape as it can stand here: cut back from the streets it reaches into, or why it
     /// cannot stand.
     pub fn fit(&self, rings: &[Vec<DVec2>]) -> Result<Vec<Vec<DVec2>>, Out> {

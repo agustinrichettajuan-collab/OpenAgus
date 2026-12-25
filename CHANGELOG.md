@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.7 - 2026-12-25
+
+### Added
+- Roads replaced with a click: a button on the top bar (Shift+C, the Roads panel, the command search). Click: from junction to junction; Shift + click: on through the junctions; or only the stretch. Ctrl + click takes the type from the map. The road's line, heights, bridges and one-way direction stay, its lane rules go to the lanes in the same places, what stands on the footways moves with the kerb, and the junctions are made again. The context menu, "Replace with" and "Make every road" do the same.
+- Buildings of a zone: taken from a folder of Sceneryobjects of the user's choice instead of being made. Each place gets the object nearest in width, depth and height, its front (found from its walls and their pictures, or a side chosen) on the street's line, wall to wall.
+
+### Fixed
+- A stretch given another type got its taper at one end only when its first piece was cut back at its start.
+
 ## 0.7.6 - 2026-12-25
 
 ### Changed

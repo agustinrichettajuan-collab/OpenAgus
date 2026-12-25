@@ -6454,3 +6454,32 @@ Buildings brought up to the street	Edificios pegados a la calle
 Buildings brought up to the street:	Edificios pegados a la calle:
 No building of the zone had to be moved	No hubo que mover ningún edificio de la zona
 The buildings of openMapper on this map have new fronts, from real photographs: {n}	Los edificios de openMapper de este mapa tienen frentes nuevos, de fotos reales: {n}
+Replace roads	Reemplazar calles
+Road replaced	Calle reemplazada
+Click on a road	Hacé clic en una calle
+This is the new road now: click the ones it goes in place of	Esta es ahora la calle nueva: hacé clic en las que querés reemplazar
+That is a piece made for one place (a bus bay, a station): choose a whole road	Esa es una pieza hecha para un solo lugar (una dársena, una estación): elegí una calle entera
+The road's bus bay stays as it was: delete it and make it again on the new road	La dársena de la calle queda como estaba: borrala y volvé a hacerla en la calle nueva
+That road is of this type already	Esa calle ya es de este tipo
+Choose the new road in the catalogue and click the ones it goes in place of. Their line, heights, bridges and the way of one-way streets stay, what stands on the footways moves with the kerb and the junctions are made again	Elegí la calle nueva en el catálogo y hacé clic en las que querés reemplazar. Se mantienen el recorrido, las alturas, los puentes y el sentido de las calles de una mano; lo que está en la vereda se corre con el cordón y los cruces se rehacen
+From junction to junction	De cruce a cruce
+The whole avenue, through its junctions	Toda la avenida, pasando los cruces
+Only the stretch clicked	Solo el tramo donde hago clic
+Click: replace. Shift + click: the whole avenue. Ctrl + click: take that road as the new one. Right click: finish	Clic: reemplazar. Shift + clic: toda la avenida. Ctrl + clic: tomar esa calle como la nueva. Clic derecho: terminar
+Left out: nothing in the folder is of that size	Omitidos: en la carpeta no hay nada de ese tamaño
+Buildings in the folder	Edificios que hay en la carpeta
+No object of that folder is a building: they are too small, or they are trees, signs or pieces of street.	Ningún objeto de esa carpeta es un edificio: son muy chicos, o son árboles, carteles o partes de calle.
+There are no objects (.sco) in that folder	En esa carpeta no hay objetos (.sco)
+A folder of objects for the buildings	Carpeta de objetos para los edificios
+Real fronts of Buenos Aires	Frentes reales de Buenos Aires
+Made to the size of each building, with fronts from photographs	Hechos a la medida de cada edificio, con frentes sacados de fotos
+A folder of my objects…	Una carpeta de mis objetos…
+Choose a folder of Sceneryobjects: all the buildings of the zone are taken from it and from the folders in it, and nothing else	Elegí una carpeta de Sceneryobjects: todos los edificios de la zona salen de ahí y de las carpetas que tenga adentro, y de ningún otro lado
+Their front	El frente
+Found by itself. If they come out with their back to the street, choose the side here and look again	Se reconoce solo. Si salen de espaldas a la calle, elegí acá el lado y volvé a buscar
+found by itself	se reconoce solo
+the object's front (+Y)	el frente del objeto (+Y)
+the object's back (−Y)	la parte de atrás (−Y)
+the object's right (+X)	el lado derecho (+X)
+the object's left (−X)	el lado izquierdo (−X)
+The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise	La carpeta tiene que estar dentro de Sceneryobjects de OMSI: si no, el mapa no encontraría los objetos

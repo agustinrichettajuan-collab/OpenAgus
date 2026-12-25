@@ -584,6 +584,10 @@ impl App {
             self.prefs.signal_look = look;
             self.prefs.save();
         }
+        if self.zone.folder.as_deref().unwrap_or_default() != self.prefs.zone_folder {
+            self.prefs.zone_folder = self.zone.folder.clone().unwrap_or_default();
+            self.prefs.save();
+        }
         if self.ui.quick != self.prefs.quick {
             self.prefs.quick = self.ui.quick.clone();
             self.prefs.save();

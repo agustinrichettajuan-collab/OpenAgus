@@ -668,6 +668,8 @@ pub struct Editor {
     /// The way the Roads tool draws, the corners clicked so far, a grid's and its blocks (m:
     /// along its first side, across).
     pub road_mode: RoadMode,
+    /// Roads replaced with a click (see `road_swap`).
+    pub swap: road_swap::Tool,
     road_bends: Vec<DVec2>,
     grid_pts: Vec<DVec2>,
     pub grid_block: [f64; 2],
@@ -1020,6 +1022,7 @@ impl Default for Editor {
             ring_oval: false,
             ring_tip: None,
             road_mode: RoadMode::Auto,
+            swap: Default::default(),
             road_bends: Vec::new(),
             grid_pts: Vec::new(),
             grid_block: [100.0, 100.0],
@@ -1633,6 +1636,10 @@ impl Editor {
     pub fn set_tool(&mut self, t: Tool) {
         if self.tool != t {
             self.cancel();
+            // (replacing is over with the tool: roads are drawn when it is taken up again)
+            if self.road_mode == RoadMode::Replace {
+                self.road_mode = RoadMode::Auto;
+            }
             self.traffic_rules.dragging = None;
             self.traffic_rules.arm_seen = None;
             if t == Tool::Traffic {
@@ -2053,7 +2060,7 @@ mod shapes;
 pub use shapes::*;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 // (Editor's methods, by what they do)
 mod bay_tool;
@@ -2086,6 +2093,9 @@ mod stop_tests;
 #[cfg(test)]
 mod level_crossing_tests;
 pub mod lane_buttons;
+pub mod road_swap;
+#[cfg(test)]
+mod road_swap_tests;
 mod dead_ends;
 pub use dead_ends::BULB;
 mod lane_links;

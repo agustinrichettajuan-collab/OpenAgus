@@ -601,7 +601,7 @@ pub(super) fn properties(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, l
                         let n = lib.find(rt).map(|a| a.name.clone()).unwrap_or_else(|| rt.clone());
                         ui.add_space(4.0);
                         if ui.button(icons::labelled(Icon::Swap, &format!("{} «{}»", tr("Replace with", "Заменить на"), n))).clicked() {
-                            spline_change = Some((Some(rt.clone()), None));
+                            actions.push(Action::SwapRoads(rt.clone()));
                         }
                     }
                 }

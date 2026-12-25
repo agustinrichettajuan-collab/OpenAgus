@@ -427,6 +427,9 @@ impl Editor {
         }
         if matches!(self.drawing_mode(), RoadMode::Grid | RoadMode::Replace) {
             self.road_snap = None;
+            if self.drawing_mode() == RoadMode::Replace {
+                self.plan_swap(assets);
+            }
             return;
         }
         let Some(c) = self.cursor else { return };
@@ -803,7 +806,12 @@ impl Editor {
         let follow = self.follow_ground;
         let Some(doc) = self.doc.as_mut() else { return 0 };
         let mut made = 0;
-        for (k, id, at_end) in ends {
+        // (a piece cut back at its start is another one from then on)
+        let mut now: std::collections::HashMap<i64, (TileKey, i64)> = Default::default();
+        for (mut k, mut id, at_end) in ends {
+            while let Some(x) = now.get(&id).filter(|x| x.1 != id) {
+                (k, id) = *x;
+            }
             let Some(s) = doc.spline(k, id) else { continue };
             let next = if at_end { s.next_id } else { s.prev_id };
             let Some((nk, n)) = doc.find_spline(next).map(|(nk, n)| (nk, n.clone())) else { continue };
@@ -820,7 +828,7 @@ impl Editor {
             self.history.touch_tile(doc, k);
             self.history.touch_tile(doc, nk);
             self.history.touch_global(doc);
-            let arms: Vec<crate::junction::Arm> = [(k, id, at_end), (nk, n.id, n_end)].into_iter().filter_map(|(k, id, e)| doc.trim(k, id, e, back)).map(|x| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }).collect();
+            let arms: Vec<crate::junction::Arm> = [(k, id, at_end), (nk, n.id, n_end)].into_iter().filter_map(|(k, id, e)| doc.trim(k, id, e, back).inspect(|x| { now.insert(id, (x.0, x.1)); })).map(|x| crate::junction::Arm { key: x.0, id: x.1, at_end: x.2 }).collect();
             // (counted only where the plate was laid: a bare bend is no taper)
             if arms.len() == 2 && join_two(doc, assets, true, follow, &content, asphalt.as_deref(), &arms[0], &arms[1]) {
                 made += 1;

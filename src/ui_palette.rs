@@ -184,6 +184,7 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Duplicate, "Duplicate", "Дублировать", "clone", "Ctrl+D", |_, _, a| a.push(Action::Duplicate)),
         cmd!(Icon::Duplicate, "Paste special…", "Особая вставка…", "array copies offset rotate scale along road hammer массив копии сдвиг поворот вдоль дороги", "Ctrl+Shift+V", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Array)),
         cmd!(Icon::Shuffle, "Randomize…", "Случайный разброс…", "random transform jitter scatter rotation scale tilt hammer случайно поворот масштаб наклон", "", |st, _, _| st.hammer.open(crate::ui_hammer::Window::Randomize)),
+        cmd!(Icon::Swap, "Replace roads", "Replace roads", "swap change road type upgrade reemplazar cambiar calle tipo", "Shift+C", |_, ed, _| ed.toggle_swapping()),
         cmd!(Icon::Swap, "Replace the selection with the chosen asset", "Заменить выделенное выбранным ассетом", "swap model entity hammer заменить модель", "", |_, ed, _| crate::ui_hammer::replace_with_chosen(ed)),
         cmd!(Icon::Bookmark, "Save the selection as a set", "Сохранить выделенное как набор", "selection set hammer набор выделения", "", |st, ed, _| {
             if ed.save_selection_set().is_some() {

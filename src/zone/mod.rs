@@ -7,6 +7,7 @@ pub mod heights;
 mod mvt;
 pub mod overture;
 mod pmtiles;
+pub mod shelf;
 pub mod site;
 pub mod look;
 pub mod plan;
@@ -83,7 +84,7 @@ pub fn put(ed: &mut Editor, site: &mut site::Site, lots: &[Lot], files: &[Option
         let id = doc.new_id();
         let p: DVec2 = l.at - tile_origin(k);
         if let Some(t) = doc.tiles.get_mut(&k) {
-            t.tile.objects.push(MapObject { file: file.clone(), id, pos: [p.x, p.y, 0.0], rot: [0.0; 3], ..Default::default() });
+            t.tile.objects.push(MapObject { file: file.clone(), id, pos: [p.x, p.y, 0.0], rot: [l.object.as_ref().map_or(0.0, |o| o.turn), 0.0, 0.0], ..Default::default() });
             t.touch_content();
             n += 1;
         }
@@ -169,7 +170,7 @@ mod tests {
         for (name, la, lo) in [("Morón", -34.6530, -58.6190), ("Rafael Castillo", -34.7160, -58.6180), ("Laferrere", -34.7470, -58.5920)] {
             let g = crate::geo::Georef::Local { at: DVec2::ZERO, lat: la, lon: lo, rot: 0.0 };
             let z = plan::Zone::new(DVec2::splat(-200.0), DVec2::splat(200.0), DVec2::X);
-            let f = plan::work(&g, z, Default::default(), &Default::default(), &Default::default()).unwrap();
+            let f = plan::work(&g, z, Default::default(), &Default::default(), None, &Default::default()).unwrap();
             println!("SHOW {name}: {} buildings, heights known {} estimated {} guessed {}, {:?}", f.lots.len(), f.known, f.estimated, f.guessed, f.no_heights);
             assert!(f.lots.len() > 100 && f.no_heights.is_none());
         }

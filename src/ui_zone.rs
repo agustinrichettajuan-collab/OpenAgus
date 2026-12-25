@@ -19,6 +19,7 @@ use crate::icons::{self, Icon};
 use crate::install::Roots;
 use crate::theme::pal;
 use crate::zone::plan::{self, Found, Lot, Options, Progress, Zone};
+use crate::zone::shelf::{self, Front, Shelf};
 use crate::zone::{self, site::Site};
 
 /// How near a corner the pointer takes it (points).
@@ -32,7 +33,8 @@ enum Job {
 }
 
 enum Next {
-    Look,
+    /// (with the objects of the user's folder, if they are to be the buildings)
+    Look(Vec<String>),
     Put(Vec<Lot>, Vec<Option<String>>),
     LineUp,
 }
@@ -48,6 +50,12 @@ pub struct ZoneUi {
     /// The map the rectangle is on.
     map: Option<PathBuf>,
     opt: Options,
+    /// The user's own folder of objects the buildings are taken from (as a map names it) and
+    /// how many it has; the side of theirs that goes to the street. The folder is kept.
+    pub folder: Option<String>,
+    held: Option<(String, usize)>,
+    front: Front,
+    choose: bool,
     job: Option<Job>,
     found: Option<Found>,
     status: Option<(String, bool)>,
@@ -172,7 +180,7 @@ impl ZoneUi {
         let map = ed.doc.as_ref().map(|d| d.dir.clone());
         if map != self.map {
             self.stop();
-            *self = ZoneUi { opt: self.opt.clone(), open: self.open, drawing: self.open, map, ..Default::default() };
+            *self = ZoneUi { opt: self.opt.clone(), folder: self.folder.take(), front: self.front, open: self.open, drawing: self.open, map, ..Default::default() };
         }
         if !self.open {
             return false;
@@ -203,12 +211,16 @@ impl ZoneUi {
                 ui.label(RichText::new(tr("Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.", "Протяните прямоугольник на карте. Здания появятся только внутри него; потом можно подвинуть его углы.")).color(pal().accent));
             }
             ui.separator();
-            // 2. how they look
-            let before = self.opt.clone();
+            // 2. where they come from, and how they look
+            let before = (self.opt.clone(), self.folder.clone(), self.front);
+            ui.add_enabled_ui(!busy, |ui| self.sources(ui));
             ui.add_enabled_ui(!busy, |ui| {
+                let made = self.folder.is_none();
                 let o = &mut self.opt;
+                if made {
                 ui.add(egui::Slider::new(&mut o.shops, 0..=100).suffix(" %").text(tr("shops with a roller shutter", "магазинов с рольставнями")));
                 ui.add(egui::Slider::new(&mut o.two_floors, 0..=100).suffix(" %").text(tr("two-storey houses, where the height is not known", "двухэтажных домов, где высота неизвестна")));
+                }
                 crate::ui::check(ui, &mut o.heights, tr("Google's estimated heights", "Высоты по оценке Google")).on_hover_text(tr("Heights Google estimated from satellite pictures, good to a metre or two. The first time in a region some ten megabytes are downloaded.", "Высоты, которые Google оценил по спутниковым снимкам, с точностью до метра-двух. В первый раз в регионе скачивается около десяти мегабайт."));
                 ui.horizontal(|ui| {
                     ui.label(tr("leave out smaller ones", "меньшие пропустить"));
@@ -226,7 +238,7 @@ impl ZoneUi {
                     ui.add(egui::DragValue::new(&mut o.seed));
                 });
             });
-            if self.opt != before {
+            if (&self.opt, &self.folder, self.front) != (&before.0, &before.1, before.2) {
                 self.found = None;
             }
             ui.separator();
@@ -276,10 +288,17 @@ impl ZoneUi {
                     row(tr("To be put", "Будет поставлено"), f.lots.len(), true);
                     row(tr("Left out: something stands there already", "Пропущено: там уже что-то стоит"), f.taken, false);
                     row(tr("Left out: in a street", "Пропущено: на дороге"), f.road, false);
+                    if let Some(n) = f.shelf {
+                        row(tr("Left out: nothing in the folder is of that size", "Left out: nothing in the folder is of that size"), f.empty, false);
+                        row(tr("Buildings in the folder", "Buildings in the folder"), n, false);
+                    }
                     row(tr("Height measured", "Высота измерена"), f.known, false);
                     row(tr("Google's estimated heights", "Высоты по оценке Google"), f.estimated, false);
                     row(tr("Height guessed", "Высота по догадке"), f.guessed, false);
                 });
+                if f.shelf == Some(0) {
+                    ui.colored_label(pal().error, tr("No object of that folder is a building: they are too small, or they are trees, signs or pieces of street.", "No object of that folder is a building: they are too small, or they are trees, signs or pieces of street."));
+                }
                 if let Some(e) = &f.no_heights {
                     ui.weak(format!("{} ({e})", tr("Google's heights could not be had: usual heights are used.", "Высоты Google получить не удалось: взяты обычные высоты.")));
                 }
@@ -312,6 +331,52 @@ impl ZoneUi {
         place_window
     }
 
+    /// Where the buildings come from: made with real fronts, or a folder of the user's objects.
+    fn sources(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
+            let r = ui.selectable_label(self.folder.is_none(), icons::labelled(Icon::Building, tr("Real fronts of Buenos Aires", "Real fronts of Buenos Aires")));
+            if r.on_hover_text(tr("Made to the size of each building, with fronts from photographs", "Made to the size of each building, with fronts from photographs")).clicked() {
+                self.folder = None;
+            }
+            let r = ui.selectable_label(self.folder.is_some(), icons::labelled(Icon::Open, tr("A folder of my objects…", "A folder of my objects…")));
+            if r.on_hover_text(tr("Choose a folder of Sceneryobjects: all the buildings of the zone are taken from it and from the folders in it, and nothing else", "Choose a folder of Sceneryobjects: all the buildings of the zone are taken from it and from the folders in it, and nothing else")).clicked() {
+                self.choose = true;
+            }
+        });
+        let Some(f) = &self.folder else { return };
+        let n = self.held.as_ref().filter(|h| h.0 == *f).map_or(0, |h| h.1);
+        ui.label(RichText::new(format!("{f}  ·  {n} .sco")).color(pal().text_dim));
+        ui.horizontal(|ui| {
+            ui.label(tr("Their front", "Their front")).on_hover_text(tr("Found by itself. If they come out with their back to the street, choose the side here and look again", "Found by itself. If they come out with their back to the street, choose the side here and look again"));
+            let name = |f: Front| match f {
+                Front::Seen => tr("found by itself", "found by itself"),
+                Front::Ahead => tr("the object's front (+Y)", "the object's front (+Y)"),
+                Front::Behind => tr("the object's back (−Y)", "the object's back (−Y)"),
+                Front::Right => tr("the object's right (+X)", "the object's right (+X)"),
+                Front::Left => tr("the object's left (−X)", "the object's left (−X)"),
+            };
+            egui::ComboBox::from_id_salt("shelf front").selected_text(name(self.front)).show_ui(ui, |ui| {
+                for f in [Front::Seen, Front::Ahead, Front::Behind, Front::Right, Front::Left] {
+                    ui.selectable_value(&mut self.front, f, name(f));
+                }
+            });
+        });
+    }
+
+    /// A folder chosen on the disk.
+    fn take_folder(&mut self, roots: &Roots, dir: &std::path::Path) {
+        self.found = None;
+        match shelf::folder(roots, dir) {
+            Some((_, files)) if files.is_empty() => self.status = Some((tr("There are no objects (.sco) in that folder", "There are no objects (.sco) in that folder").into(), true)),
+            Some((rel, files)) => {
+                self.held = Some((rel.clone(), files.len()));
+                self.folder = Some(rel);
+                self.status = None;
+            }
+            None => self.status = Some((tr("The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise", "The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise").into(), true)),
+        }
+    }
+
     fn stop(&mut self) {
         if let Some(Job::Look(p, _) | Job::Make(p, _, _)) = self.job.take() {
             p.stop.store(true, Ordering::Relaxed);
@@ -319,12 +384,12 @@ impl ZoneUi {
     }
 
     /// Look the zone up, the map known.
-    fn begin(&mut self, ctx: &egui::Context, g: Georef, z: Zone, site: Site) {
+    fn begin(&mut self, ctx: &egui::Context, g: Georef, z: Zone, site: Site, shelf: Option<(plan::Models, Front)>) {
         let (tx, rx) = channel();
         let p = Arc::new(Progress::default());
         let (o, q, c) = (self.opt.clone(), p.clone(), ctx.clone());
         std::thread::spawn(move || {
-            let _ = tx.send(plan::work(&g, z, site, &o, &q));
+            let _ = tx.send(plan::work(&g, z, site, &o, shelf, &q));
             c.request_repaint();
         });
         self.job = Some(Job::Look(p, rx));
@@ -334,6 +399,15 @@ impl ZoneUi {
     pub fn tick(&mut self, ctx: &egui::Context, ed: &mut Editor, assets: Option<&mut Assets>, roots: Option<&Roots>, place: Option<Georef>) {
         let (Some(assets), Some(roots)) = (assets, roots) else { return };
         let map = ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
+        if std::mem::take(&mut self.choose) {
+            let start = self.folder.as_ref().map(|f| roots.resolve(f)).filter(|p| p.is_dir()).unwrap_or_else(|| roots.omsi.join("Sceneryobjects"));
+            if let Some(d) = rfd::FileDialog::new().set_title(tr("A folder of objects for the buildings", "A folder of objects for the buildings")).set_directory(start).pick_folder() {
+                self.take_folder(roots, &d);
+            }
+        }
+        if self.folder.is_some() && self.held.as_ref().map(|h| &h.0) != self.folder.as_ref() {
+            self.held = self.folder.clone().map(|f| { let n = shelf::files(roots, &f).len(); (f, n) });
+        }
         if std::mem::take(&mut self.gates) {
             let n = ed.driveways_at_gates(assets, roots, None);
             self.status = Some((format!("{} {n}", tr("Garage entrances put:", "Поставлено въездов:")), false));
@@ -345,10 +419,23 @@ impl ZoneUi {
         }
         if std::mem::take(&mut self.look) {
             self.status = None;
-            self.job = Some(Job::Read(0, Next::Look));
+            // (looked at again: more may have been put into it since)
+            let files = self.folder.as_ref().map(|f| shelf::files(roots, f)).unwrap_or_default();
+            if let Some(f) = self.folder.clone() {
+                self.held = Some((f, files.len()));
+            }
+            if self.folder.is_some() && files.is_empty() {
+                self.status = Some((tr("There are no objects (.sco) in that folder", "There are no objects (.sco) in that folder").into(), true));
+            } else {
+                self.job = Some(Job::Read(0, Next::Look(files)));
+            }
         }
         if std::mem::take(&mut self.make) {
-            if let Some(f) = self.found.take() {
+            if let Some(f) = self.found.take_if(|f| f.shelf.is_some()) {
+                // (objects there already: nothing is to be made)
+                let files = f.lots.iter().map(|l| l.object.as_ref().map(|o| o.file.clone())).collect();
+                self.job = Some(Job::Read(0, Next::Put(f.lots, files)));
+            } else if let Some(f) = self.found.take() {
                 let (tx, rx) = channel();
                 let p = Arc::new(Progress::default());
                 let (r, m, q, c, lots) = (roots.clone(), map, p.clone(), ctx.clone(), f.lots.clone());
@@ -389,6 +476,9 @@ impl ZoneUi {
                 let (lo, hi) = z.bounds();
                 assets.poll();
                 *left = Site::unread(doc, assets, lo, hi);
+                if let Next::Look(files) = next {
+                    *left += Shelf::unread(assets, files);
+                }
                 if *left == 0 && line_up {
                     self.job = None;
                     let n = zone::to_streets(ed, assets, roots, &z, self.opt.reach);
@@ -399,8 +489,11 @@ impl ZoneUi {
                     let mut site = Site::read(doc, assets, lo, hi);
                     if let Some(Job::Read(_, next)) = self.job.take() {
                         match (next, place) {
-                            (Next::Look, Some(g)) => self.begin(ctx, g, z, site),
-                            (Next::Look, None) | (Next::LineUp, _) => {}
+                            (Next::Look(files), Some(g)) => {
+                                let shelf = (!files.is_empty()).then(|| (Shelf::models(assets, &files), self.front));
+                                self.begin(ctx, g, z, site, shelf);
+                            }
+                            (Next::Look(_), None) | (Next::LineUp, _) => {}
                             (Next::Put(lots, files), _) => {
                                 let n = zone::put(ed, &mut site, &lots, &files);
                                 let text = format!("{} {n}", tr("Buildings put:", "Зданий поставлено:"));
@@ -423,7 +516,7 @@ impl ZoneUi {
 impl ZoneUi {
     /// The window as it is once a zone was looked up, to look at.
     pub fn sample() -> ZoneUi {
-        let found = Found { lots: vec![Lot { at: DVec2::ZERO, house: zone::look::House { rings: vec![vec![DVec2::ZERO, DVec2::X, DVec2::Y]], sides: vec![], kind: zone::look::Kind::House, floors: 1, height: 3.0, seed: 1 } }; 214], taken: 17, road: 3, small: 9, known: 12, estimated: 197, guessed: 5, no_heights: None };
+        let found = Found { lots: vec![Lot { at: DVec2::ZERO, house: zone::look::House { rings: vec![vec![DVec2::ZERO, DVec2::X, DVec2::Y]], sides: vec![], kind: zone::look::Kind::House, floors: 1, height: 3.0, seed: 1 }, object: None }; 214], taken: 17, road: 3, small: 9, empty: 0, shelf: None, known: 12, estimated: 197, guessed: 5, no_heights: None };
         ZoneUi { open: true, zone: Some(Zone::new(DVec2::ZERO, DVec2::new(312.0, 188.0), DVec2::X)), found: Some(found), ..Default::default() }
     }
 }
@@ -462,6 +555,14 @@ mod tests {
         crate::i18n::set(crate::i18n::from_code("es"));
         let (mut z, ed) = (ZoneUi::sample(), Editor::default());
         crate::editor::look_tests::look_ui(&format!("{out}/zone.png"), 460, 620, |ctx| {
+            z.window(ctx, &ed, Some(Georef::Local { at: DVec2::ZERO, lat: -34.6, lon: -58.6, rot: 0.0 }));
+        });
+        z.folder = Some("Sceneryobjects\\Barrio Laferrere\\Casas".into());
+        z.held = z.folder.clone().map(|f| (f, 86));
+        if let Some(f) = &mut z.found {
+            (f.shelf, f.empty) = (Some(71), 6);
+        }
+        crate::editor::look_tests::look_ui(&format!("{out}/zone_folder.png"), 460, 620, |ctx| {
             z.window(ctx, &ed, Some(Georef::Local { at: DVec2::ZERO, lat: -34.6, lon: -58.6, rot: 0.0 }));
         });
     }

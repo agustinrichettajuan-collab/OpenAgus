@@ -3,6 +3,27 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.7 - 2026-12-25
+
+### Nuevo
+- **Reemplazar una calle por otra con un clic.** Hay un botón nuevo arriba, **«Reemplazar calles»** (también con Shift+C o en el panel de Carreteras). Elegís la calle nueva en el catálogo y hacés clic en las que querés cambiar.
+  - **Clic**: cambia la calle de cruce a cruce. **Shift + clic**: toda la avenida, pasando los cruces. En el panel también podés elegir que cambie solo el tramo donde hacés clic.
+  - **Ctrl + clic** en una calle del mapa la toma como la nueva, sin buscarla en el catálogo.
+  - Antes de hacer clic se ve en azul lo que va a cambiar, y abajo el ancho de antes y el de después.
+  - Se mantienen el recorrido, las alturas, los puentes y túneles y el sentido de las calles de una mano. Lo que está en la vereda se corre con el cordón, y los cruces se rehacen con el ancho nuevo. Se deshace en un solo paso.
+- **Edificios de una zona, sacados de una carpeta tuya.** En «Edificios de una zona» elegís **«Una carpeta de mis objetos…»** y todos los edificios salen de esa carpeta de Sceneryobjects (y de las que tenga adentro), sin mezclar con otros.
+  - Para cada edificio busca el objeto que mejor va en ancho, fondo y altura, lo pone con el frente a la calle, pegado al de al lado, y trata de no repetir el mismo.
+  - Lo que no es un edificio (bancos, árboles, carteles, partes de calle) no lo usa.
+  - El programa se acuerda de la carpeta.
+
+### Arreglado
+- Al cambiar el tipo o los carriles de un solo tramo de calle, a veces una de las puntas quedaba sin la transición de ancho.
+
+### A tener en cuenta
+- Los objetos de OMSI no se pueden estirar: si en la carpeta no hay nada de la medida de un edificio, ese lugar queda vacío y la ventana te dice cuántos fueron.
+- El frente de cada objeto se reconoce solo, por las puertas y ventanas. En la prueba acertó 85 de 90. Si los tuyos salen de espaldas, en la misma ventana se elige el lado.
+- Una calle con estaciones de Metrobus no se reemplaza hasta que saques las estaciones, y las dársenas quedan como estaban.
+
 ## 0.7.6 - 2026-12-25
 
 ### Nuevo

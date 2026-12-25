@@ -10,6 +10,7 @@ use glam::DVec2;
 use super::look::{House, Kind, Side};
 use super::overture::Footprint;
 use super::align::{self, Piece};
+use super::shelf::{Front, Shelf};
 use super::site::{samples, Out, Site};
 use crate::building_gen::poly;
 use crate::geo::Georef;
@@ -85,6 +86,15 @@ impl Default for Options {
 pub struct Lot {
     pub at: DVec2,
     pub house: House,
+    /// An object the user has, put here instead (`house` is then only the ground it takes).
+    pub object: Option<Object>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Object {
+    pub file: String,
+    /// Its heading (degrees).
+    pub turn: f64,
 }
 
 impl Lot {
@@ -102,6 +112,9 @@ pub struct Found {
     pub taken: usize,
     pub road: usize,
     pub small: usize,
+    /// Places nothing of the user's folder is of a size for, and how many buildings it has.
+    pub empty: usize,
+    pub shelf: Option<usize>,
     /// How many heights were measured or tagged, estimated by Google, guessed by kind.
     pub known: usize,
     pub estimated: usize,
@@ -129,8 +142,11 @@ pub struct Progress {
     pub done: AtomicU32,
 }
 
+/// The models of the objects of a folder of the user's, by their files.
+pub type Models = Vec<(String, Arc<crate::assets::ObjectModel>)>;
+
 /// Download what is needed and lay the zone out (on a thread of its own).
-pub fn work(g: &Georef, zone: Zone, site: Site, opt: &Options, p: &Arc<Progress>) -> Result<Found, String> {
+pub fn work(g: &Georef, zone: Zone, site: Site, opt: &Options, shelf: Option<(Models, Front)>, p: &Arc<Progress>) -> Result<Found, String> {
     let bbox = zone.lat_lon_box(g);
     let prints = super::overture::buildings(bbox, &p.stop)?;
     p.step.store(1, Ordering::Relaxed);
@@ -151,7 +167,12 @@ pub fn work(g: &Georef, zone: Zone, site: Site, opt: &Options, p: &Arc<Progress>
     if p.stop.load(Ordering::Relaxed) {
         return Err(String::new());
     }
-    let mut f = lay_out(ground, site, opt);
+    let mut f = lay_out(ground, site.clone(), opt);
+    if let Some((models, front)) = shelf {
+        let s = Shelf::read(&models, front, &p.stop);
+        (f.lots, f.empty) = s.fill(std::mem::take(&mut f.lots), &site, opt);
+        f.shelf = Some(s.items.len());
+    }
     f.no_heights = why;
     Ok(f)
 }
@@ -286,7 +307,7 @@ pub fn lay_out(ground: Vec<Ground>, mut site: Site, opt: &Options) -> Found {
         let (floors, height) = storeys(g, area, front > 0.0, chance(3) * 100.0 < opt.two_floors as f64, chance(4));
         let kind = kind_of(g, area, floors, front, chance(5) * 100.0 < opt.shops as f64 * if looks.iter().filter(|l| l.0 == Side::Front && l.2 > 4.0).count() > 1 { 2.5 } else { 1.0 });
         let at = r[0];
-        out.lots.push(Lot { at, house: House { rings: rings.iter().map(|r| r.iter().map(|p| *p - at).collect()).collect(), sides, kind, floors, height, seed: g.seed ^ opt.seed } });
+        out.lots.push(Lot { at, house: House { rings: rings.iter().map(|r| r.iter().map(|p| *p - at).collect()).collect(), sides, kind, floors, height, seed: g.seed ^ opt.seed }, object: None });
     }
     out
 }

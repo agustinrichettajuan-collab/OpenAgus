@@ -1787,6 +1787,10 @@ impl App {
                     }
                 }
             }
+            Action::SwapRoads(rel) => match self.assets.as_mut() {
+                Some(a) => self.ed.swap_selected(a, &rel),
+                None => self.ed.retype_splines(&rel),
+            },
             Action::DrivewayAt(p, wide) => {
                 if let (Some(a), Some(r)) = (self.assets.as_mut(), &self.roots) {
                     self.ed.driveway_at(a, r, p, wide);

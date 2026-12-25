@@ -584,7 +584,7 @@ pub fn group_properties(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, paren
                 let n = lib.find(&rt).map(|a| a.name.clone()).unwrap_or_else(|| rt.clone());
                 ui.add_space(4.0);
                 if ui.button(icons::labelled(Icon::Swap, &format!("{} «{}»", tr("Make every road", "Сделать все дороги"), n))).on_hover_text(tr("The road type chosen in the Roads tool's catalogue", "Тип дороги, выбранный в каталоге инструмента «Дороги»")).clicked() {
-                    ed.retype_splines(&rt);
+                    actions.push(crate::ui::Action::SwapRoads(rt.clone()));
                 }
             }
         }
@@ -1161,9 +1161,36 @@ pub fn rows_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
     });
 }
 
+/// Roads replaced by others with a click: on or off, and how much of a road a click takes.
+fn swap_options(ui: &mut egui::Ui, ed: &mut Editor) {
+    use crate::editor::road_swap::Reach;
+    let mut on = ed.swapping();
+    let name = format!("{}{}", tr("Replace roads", "Replace roads"), crate::controls::key_hint(crate::controls::Cmd::SwapRoads));
+    if check(ui, &mut on, icons::labelled(Icon::Swap, &name)).on_hover_text(tr("Choose the new road in the catalogue and click the ones it goes in place of. Their line, heights, bridges and the way of one-way streets stay, what stands on the footways moves with the kerb and the junctions are made again", "Choose the new road in the catalogue and click the ones it goes in place of. Their line, heights, bridges and the way of one-way streets stay, what stands on the footways moves with the kerb and the junctions are made again")).changed() {
+        ed.toggle_swapping();
+    }
+    if on && ed.swapping() {
+        ui.indent("swap", |ui| {
+            for (r, name) in [
+                (Reach::Block, tr("From junction to junction", "From junction to junction")),
+                (Reach::Avenue, tr("The whole avenue, through its junctions", "The whole avenue, through its junctions")),
+                (Reach::Stretch, tr("Only the stretch clicked", "Only the stretch clicked")),
+            ] {
+                ui.radio_value(&mut ed.swap.reach, r, name);
+            }
+            ui.label(RichText::new(tr("Click: replace. Shift + click: the whole avenue. Ctrl + click: take that road as the new one. Right click: finish", "Click: replace. Shift + click: the whole avenue. Ctrl + click: take that road as the new one. Right click: finish")).small().color(pal().text_dim));
+        });
+    }
+    ui.separator();
+}
+
 /// The ways the Roads tool draws, and the road beside.
 fn road_modes(ui: &mut egui::Ui, ed: &mut Editor) {
     use crate::editor::RoadMode as M;
+    swap_options(ui, ed);
+    if ed.swapping() {
+        return;
+    }
     ui.label(RichText::new(tr("Drawing mode", "Режим рисования")).color(pal().text_dim));
     let now = ed.drawing_mode();
     ui.horizontal_wrapped(|ui| {
@@ -1173,7 +1200,6 @@ fn road_modes(ui: &mut egui::Ui, ed: &mut Editor) {
             (M::Curve, tr("Simple curve", "Простая кривая"), tr("Start, the corner it rounds, end", "Начало, угол поворота, конец")),
             (M::Complex, tr("Complex curve", "Сложная кривая"), tr("Start, two corners, end: an S or a changing bend", "Начало, два угла, конец: S-образный или переменный изгиб")),
             (M::Grid, tr("City blocks", "Кварталы"), tr("A corner, the end of one side, how far it goes: streets round blocks, with their junctions", "Угол, конец одной стороны, глубина: улицы вокруг кварталов с перекрёстками")),
-            (M::Replace, tr("Replace", "Замена"), tr("Click a road: it takes the chosen type, from junction to junction", "Клик по дороге: она получает выбранный тип, от перекрёстка до перекрёстка")),
         ] {
             if ui.selectable_label(now == m, name).on_hover_text(what).clicked() {
                 ed.set_road_mode(m);
@@ -1187,7 +1213,7 @@ fn road_modes(ui: &mut egui::Ui, ed: &mut Editor) {
             ui.label("×");
             ui.add(egui::DragValue::new(&mut ed.grid_block[1]).range(20.0..=500.0).speed(1.0).suffix(" m"));
         });
-    } else if now != M::Replace {
+    } else {
         check(ui, &mut ed.parallel, tr("Parallel: a second road beside it", "Параллельно: вторая дорога рядом")).on_hover_text(tr("A one-way road's twin runs the other way (a motorway's two carriageways)", "Пара односторонней дороги идёт в обратную сторону (две проезжие части автомагистрали)"));
         if ed.parallel {
             ui.indent("parallel", |ui| {

@@ -138,6 +138,9 @@ pub struct Prefs {
     /// The top bar's buttons (Quick Actions) and their named layouts.
     #[serde(default)]
     pub quick: crate::quick::QuickBar,
+    /// The folder of objects the buildings of a zone are taken from (empty: they are made).
+    #[serde(default)]
+    pub zone_folder: String,
 }
 
 /// The Objects tool's plant brush settings and selected mix, kept between runs.

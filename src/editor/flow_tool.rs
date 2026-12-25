@@ -49,7 +49,7 @@ impl Section {
 
 impl Editor {
     /// Which way the cars go on some pieces of a road, by the first one's line.
-    fn flow_of(&self, assets: &mut Assets, pieces: &[Piece]) -> Option<Flow> {
+    pub(super) fn flow_of(&self, assets: &mut Assets, pieces: &[Piece]) -> Option<Flow> {
         let doc = self.doc.as_ref()?;
         let mut all = None;
         for p in pieces {

@@ -162,7 +162,10 @@ pub fn run(d: &Do, t: Target, at: Option<DVec3>, r: &mut Run) {
                 ed.join_with_next(pk, pid);
             }
         }
-        Do::Retype(rel) => ed.retype_splines(rel),
+        Do::Retype(rel) => match r.assets.as_deref_mut() {
+            Some(a) => ed.swap_selected(a, rel),
+            None => ed.retype_splines(rel),
+        },
         Do::HumpHere(s) => {
             if let (Some(a), Some(g)) = (r.assets.as_deref_mut(), at) && let Some((k, id, s0)) = ed.road_at(g.truncate()) {
                 ed.insert_piece_at(a, k, id, s0, Some(crate::junction::hump::Hump::new(*s)));

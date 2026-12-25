@@ -441,6 +441,9 @@ impl Editor {
     /// What a drag of the handles or a sized operation has come to, for the status bar.
     pub fn drag_readout(&self) -> Option<String> {
         use crate::gizmo::Mode;
+        if let Some(n) = self.swap_note() {
+            return Some(n.to_string());
+        }
         // (the grab: how far it has gone, and the keys that steer it)
         if let Some(g) = &self.grab {
             let axis = match g.axis_name() {

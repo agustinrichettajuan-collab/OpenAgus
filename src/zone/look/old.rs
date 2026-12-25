@@ -1,5 +1,5 @@
 //! The houses as they were before: up to 0.7.2 one sheet of drawn fronts, eight cells by
-//! eight; in 0.7.3 the first of the photographs. What a map has of them is read back here,
+//! eight; in 0.7.3 and 0.7.4 the first of the photographs. What a map has of them is read back here,
 //! to be given new ones.
 
 use glam::{DVec2, Vec2};
@@ -7,10 +7,9 @@ use glam::{DVec2, Vec2};
 use super::{fronts::{Blank, BLANKS, FRONTS}, spot, House, Kind, Role, Side, BEFORE, PARAPET, SINK};
 use crate::editable::Source;
 
-/// Their picture's file, as their sources name it.
-pub const MARK: &str = "barrio_v1";
-/// The same of those with the first photographs.
-pub const PHOTOS_MARK: &str = "barrio_v2";
+/// Their pictures' files, as their sources name them: the drawn one, those of the first
+/// photographs, of 0.7.3 and 0.7.4.
+pub const MARKS: [&str; 3] = ["barrio_v1", "barrio_v2", "barrio_v3"];
 const DRAWN: &str = "barrio_v1.dds";
 
 const SHEET: u32 = 2048;
@@ -91,7 +90,7 @@ pub fn gate_on(mid: Vec2) -> Option<(f32, f32)> {
 /// The house a source was made from; None if it was not made so, or was changed since.
 pub fn house_of(src: &Source, seed: u64) -> Option<House> {
     let ([part], [mat]) = (&src.model.parts[..], &src.model.materials[..]) else { return None };
-    if let Some(sheet) = BEFORE.iter().position(|b| mat.texture.as_deref() == Some(*b)) {
+    if let Some((_, sheet)) = BEFORE.iter().copied().find(|b| mat.texture.as_deref() == Some(b.0)) {
         return with_photographs(src, sheet, seed);
     }
     if mat.texture.as_deref() != Some(DRAWN) || !src.lights.is_empty() || !src.extra.is_empty() || src.shape.is_some() {

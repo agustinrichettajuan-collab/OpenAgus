@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.5 - 2026-12-25
+
+### Changed
+- 399 fronts for the buildings made from a zone, where there were 208: 191 more from photographs of Luján and San Isidro, by Bastian Greshake Tzovaras (Panoramax Argentina, CC BY-SA 4.0), credited in `assets/barrio/AUTORES.txt`; six sheets instead of four. Among the new ones, 30 storeys and 24 ground floors of flats. Buildings already on a map are given theirs when it is opened, those of 0.7.3 and 0.7.4 too.
+
+### Fixed
+- The upper storeys of flats of three or four floors were too tall.
+
 ## 0.7.4 - 2026-12-25
 
 ### Changed

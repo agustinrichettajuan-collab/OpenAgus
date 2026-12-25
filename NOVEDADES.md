@@ -3,6 +3,24 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.5 - 2026-12-25
+
+### Nuevo
+- **Casi el doble de frentes**: había 208 y ahora hay **399**.
+  - **191 son frentes reales nuevos**, sacados de fotos de Luján y San Isidro. En total hay 340 de fotos y los 59 repintados de antes.
+  - Son 112 casas de una y dos plantas, 14 negocios, 10 fábricas y galpones, y 55 plantas bajas y pisos de departamentos.
+- **Los edificios de departamentos cambiaron mucho**: antes había muy pocos modelos. Ahora tienen balcones, ladrillo a la vista, cocheras y halls de entrada de edificios de verdad, y muchas veces la planta baja y los pisos son del mismo edificio.
+- **También en los que ya pusiste**: al abrir el mapa, los edificios del editor toman solos los frentes nuevos. Quedan en el mismo lugar y no tenés que hacer nada. Los que tienen una foto tuya no se tocan.
+
+### Arreglos
+- En los edificios de tres o cuatro pisos, los pisos de arriba salían demasiado altos. Ahora tienen una altura normal.
+
+### A tener en cuenta
+- Los portones de garaje vuelven a cambiar de lugar. Si ya habías puesto entradas de garaje, algunas van a quedar corridas.
+- El programa pesa unos 6 MB más, y las casas usan seis texturas en lugar de cuatro.
+- Les saqué autos, gente, postes y marcas, así que en algunos frentes se nota un retoque de cerca. En algunos quedaron cables o ramas.
+- Las fotos nuevas son de Bastian Greshake Tzovaras (Panoramax Argentina, licencia CC BY-SA 4.0). Los créditos están en `barrio_autores.txt`, junto a las texturas: si compartís el mapa, dejá ese archivo.
+
 ## 0.7.4 - 2026-12-25
 
 ### Nuevo

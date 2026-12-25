@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.8 - 2026-12-25
+
+### Fixed
+- Buildings of a zone from a folder: with a folder of the same name in openOMSI's content, that one was read in place of the one chosen in OMSI's own Sceneryobjects. The very folder chosen is read, shown with its whole path, and opened again by the dialog.
+
 ## 0.7.7 - 2026-12-25
 
 ### Added

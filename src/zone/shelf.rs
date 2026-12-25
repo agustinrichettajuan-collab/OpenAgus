@@ -4,7 +4,7 @@
 //! its front to the street and on its line, wall to wall with the one before; a long front gets
 //! several. What is no building (a bench, a tree, a wall) is left out.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -52,31 +52,30 @@ impl Front {
     }
 }
 
-/// The objects of a folder on the disk, as a map names them, and the folder itself so; None:
-/// it is not one of `Sceneryobjects`.
-pub fn folder(roots: &Roots, dir: &Path) -> Option<(String, Vec<String>)> {
-    let rel = [&roots.content, &roots.omsi].into_iter().find_map(|r| below(r, dir))?;
-    let mut parts = rel.split('\\');
-    if !parts.next()?.eq_ignore_ascii_case("sceneryobjects") {
-        return None;
-    }
-    let files = files(roots, &rel);
-    Some((rel, files))
+/// What a map calls a folder on the disk; None: it is not one of the `Sceneryobjects` the editor
+/// reads. OMSI's own folder and openOMSI's content may both have one of that name: only the one
+/// chosen is meant (`files`).
+pub fn named(roots: &Roots, dir: &Path) -> Option<String> {
+    let real = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+    let ways = [(roots.omsi.clone(), dir.to_path_buf()), (roots.content.clone(), dir.to_path_buf()), (real(&roots.omsi), real(dir)), (real(&roots.content), real(dir))];
+    ways.iter().filter_map(|(r, d)| below(r, d)).find(|rel| rel.split('\\').next().is_some_and(|f| f.eq_ignore_ascii_case("sceneryobjects")))
+}
+
+/// A folder as 0.7.7 kept it, by its name on a map alone: OMSI's own, else openOMSI's.
+pub fn found_again(roots: &Roots, rel: &str) -> Option<PathBuf> {
+    let parts: Vec<&str> = rel.split(['\\', '/']).filter(|p| !p.is_empty()).collect();
+    [&roots.omsi, &roots.content].into_iter().map(|r| parts.iter().fold(r.clone(), |p, x| p.join(x))).find(|p| p.is_dir())
 }
 
 /// `dir` as seen from `root`, with OMSI's backslashes.
 fn below(root: &Path, dir: &Path) -> Option<String> {
-    let real = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
     let text = |p: &Path| p.to_string_lossy().replace('/', "\\").trim_end_matches('\\').to_string();
-    [(root.to_path_buf(), dir.to_path_buf()), (real(root), real(dir))].into_iter().find_map(|(r, d)| {
-        let (r, d) = (text(&r) + "\\", text(&d));
-        (d.len() > r.len() && d.is_char_boundary(r.len()) && d[..r.len()].to_lowercase() == r.to_lowercase()).then(|| d[r.len()..].to_string())
-    })
+    let (r, d) = (text(root) + "\\", text(dir));
+    (d.len() > r.len() && d.is_char_boundary(r.len()) && d[..r.len()].to_lowercase() == r.to_lowercase()).then(|| d[r.len()..].to_string())
 }
 
-/// The objects in a folder named as a map names it, wherever it is (the content folder and
-/// OMSI's own may both have it).
-pub fn files(roots: &Roots, rel: &str) -> Vec<String> {
+/// The objects in that very folder and in those in it, as a map names them.
+pub fn files(roots: &Roots, dir: &Path) -> Vec<String> {
     fn walk(dir: &Path, rel: &str, deep: usize, out: &mut Vec<String>) {
         let Ok(d) = std::fs::read_dir(dir) else { return };
         for e in d.flatten() {
@@ -92,11 +91,10 @@ pub fn files(roots: &Roots, rel: &str) -> Vec<String> {
         }
     }
     let mut out = Vec::new();
-    for root in [&roots.content, &roots.omsi] {
-        walk(&omsi_cfg::resolve_path(root, rel), rel, DEEP, &mut out);
+    if let Some(rel) = named(roots, dir) {
+        walk(dir, &rel, DEEP, &mut out);
     }
     out.sort_by_key(|f| f.to_lowercase());
-    out.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
     // (too many: some of all of them, not the first letters of the alphabet)
     if out.len() > MOST {
         let n = out.len();
@@ -125,7 +123,7 @@ pub struct Shelf {
 
 /// How much there is to see in the pictures of the objects, each read once and small.
 #[derive(Default)]
-struct Pictures(std::collections::HashMap<std::path::PathBuf, Option<(u32, u32, Vec<f32>)>>);
+struct Pictures(std::collections::HashMap<PathBuf, Option<(u32, u32, Vec<f32>)>>);
 
 impl Pictures {
     /// The brightness of a picture (0..1) where a wall shows it.
@@ -450,6 +448,28 @@ mod tests {
         assert_eq!(Shelf { items: vec![item("hall", 60.0, 60.0)] }.fill(lots, &site, &opt()).1, 1);
     }
 
+    /// The user's report: OMSI's own folder chosen, and openOMSI's of the same name read.
+    #[test]
+    fn the_very_folder_chosen_is_read() {
+        let d = std::env::temp_dir().join(format!("om-shelf-two-{}", std::process::id()));
+        let roots = Roots { omsi: d.join("OMSI 2"), content: d.join("openOMSI").join("content") };
+        let put = |root: &Path, rel: &str| { let f = root.join("Sceneryobjects").join(rel); std::fs::create_dir_all(f.parent().unwrap()).unwrap(); std::fs::write(f, "").unwrap(); };
+        put(&roots.omsi, "Casas/a.sco");
+        put(&roots.omsi, "Casas/Altas/b.SCO");
+        put(&roots.omsi, "Otros/z.sco");
+        put(&roots.content, "Casas/c.sco");
+        // (as the program has them: openOMSI's before OMSI's own wherever both have a file)
+        omsi_cfg::add_content_root(roots.content.clone());
+        omsi_cfg::add_content_root(roots.omsi.clone());
+        let casas = roots.omsi.join("Sceneryobjects").join("Casas");
+        assert_eq!(files(&roots, &casas), ["Sceneryobjects\\Casas\\a.sco", "Sceneryobjects\\Casas\\Altas\\b.SCO"]);
+        assert_eq!(files(&roots, &roots.omsi.join("Sceneryobjects")).len(), 3, "all of OMSI's own");
+        assert_eq!(files(&roots, &roots.content.join("Sceneryobjects").join("Casas")), ["Sceneryobjects\\Casas\\c.sco"]);
+        assert!(files(&roots, &casas).iter().all(|f| roots.resolve(f).is_file()), "the map finds them");
+        assert_eq!(found_again(&roots, "Sceneryobjects\\Casas"), Some(casas));
+        let _ = std::fs::remove_dir_all(d);
+    }
+
     /// How many of many different houses, shops and sheds are told their front from.
     #[test]
     fn the_front_is_told_from_the_back() {
@@ -498,10 +518,10 @@ mod tests {
         }
         let some = fronts.keys().next().unwrap().clone();
         let dir = roots.resolve(&some).parent().unwrap().to_path_buf();
-        let (rel, files) = folder(&roots, &dir).expect("a folder of Sceneryobjects");
+        let (rel, files) = (named(&roots, &dir).expect("a folder of Sceneryobjects"), files(&roots, &dir));
         println!("SHOW {rel}: {} files", files.len());
         assert_eq!(files.len(), 5);
-        assert!(folder(&roots, &d).is_none() && folder(&roots, &roots.content.join("Splines")).is_none());
+        assert!(named(&roots, &d).is_none() && named(&roots, &roots.content.join("Splines")).is_none());
         let t0 = std::time::Instant::now();
         while Shelf::unread(&mut a, &files) > 0 && t0.elapsed().as_secs() < 30 {
             a.poll();

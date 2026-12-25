@@ -3,6 +3,14 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.8 - 2026-12-25
+
+### Arreglado
+- **Edificios de una zona, desde una carpeta tuya**: si elegías una carpeta de tu OMSI 2 original y en openOMSI había otra con el mismo nombre, el editor leía la de openOMSI. Ahora usa exactamente la que elegís, y la ventana muestra la ruta completa.
+- Al volver a tocar «Una carpeta de mis objetos…», se abre en la carpeta que habías elegido.
+- También podés elegir la carpeta Sceneryobjects entera de OMSI 2.
+- Si elegís una carpeta que el editor no puede usar, el aviso te dice dentro de cuál tiene que estar.
+
 ## 0.7.7 - 2026-12-25
 
 ### Nuevo

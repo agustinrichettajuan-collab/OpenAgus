@@ -3,7 +3,7 @@
 //! houses put down as one undo step. Only inside the rectangle, and never on what the map
 //! has already.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::Arc;
@@ -50,7 +50,7 @@ pub struct ZoneUi {
     /// The map the rectangle is on.
     map: Option<PathBuf>,
     opt: Options,
-    /// The user's own folder of objects the buildings are taken from (as a map names it) and
+    /// The user's own folder of objects the buildings are taken from (where it is on the disk) and
     /// how many it has; the side of theirs that goes to the street. The folder is kept.
     pub folder: Option<String>,
     held: Option<(String, usize)>,
@@ -364,16 +364,17 @@ impl ZoneUi {
     }
 
     /// A folder chosen on the disk.
-    fn take_folder(&mut self, roots: &Roots, dir: &std::path::Path) {
+    fn take_folder(&mut self, roots: &Roots, dir: &Path) {
         self.found = None;
-        match shelf::folder(roots, dir) {
-            Some((_, files)) if files.is_empty() => self.status = Some((tr("There are no objects (.sco) in that folder", "There are no objects (.sco) in that folder").into(), true)),
-            Some((rel, files)) => {
-                self.held = Some((rel.clone(), files.len()));
-                self.folder = Some(rel);
+        match shelf::named(roots, dir).map(|_| shelf::files(roots, dir)) {
+            Some(files) if files.is_empty() => self.status = Some((tr("There are no objects (.sco) in that folder", "There are no objects (.sco) in that folder").into(), true)),
+            Some(files) => {
+                let dir = dir.to_string_lossy().to_string();
+                self.held = Some((dir.clone(), files.len()));
+                self.folder = Some(dir);
                 self.status = None;
             }
-            None => self.status = Some((tr("The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise", "The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise").into(), true)),
+            None => self.status = Some((tr("The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise", "The folder has to be one inside OMSI's Sceneryobjects: the map could not find the objects otherwise").to_string() + "\n" + &roots.omsi.join("Sceneryobjects").to_string_lossy(), true)),
         }
     }
 
@@ -399,14 +400,18 @@ impl ZoneUi {
     pub fn tick(&mut self, ctx: &egui::Context, ed: &mut Editor, assets: Option<&mut Assets>, roots: Option<&Roots>, place: Option<Georef>) {
         let (Some(assets), Some(roots)) = (assets, roots) else { return };
         let map = ed.doc.as_ref().and_then(|d| d.dir.file_name()).map(|f| f.to_string_lossy().to_string()).unwrap_or_else(|| "Shared".into());
+        // (0.7.7 kept only its name on a map)
+        if let Some(f) = self.folder.as_ref().filter(|f| f.to_lowercase().starts_with("sceneryobjects")) {
+            self.folder = shelf::found_again(roots, f).map(|p| p.to_string_lossy().to_string());
+        }
         if std::mem::take(&mut self.choose) {
-            let start = self.folder.as_ref().map(|f| roots.resolve(f)).filter(|p| p.is_dir()).unwrap_or_else(|| roots.omsi.join("Sceneryobjects"));
+            let start = self.folder.as_ref().map(PathBuf::from).filter(|p| p.is_dir()).unwrap_or_else(|| roots.omsi.join("Sceneryobjects"));
             if let Some(d) = rfd::FileDialog::new().set_title(tr("A folder of objects for the buildings", "A folder of objects for the buildings")).set_directory(start).pick_folder() {
                 self.take_folder(roots, &d);
             }
         }
         if self.folder.is_some() && self.held.as_ref().map(|h| &h.0) != self.folder.as_ref() {
-            self.held = self.folder.clone().map(|f| { let n = shelf::files(roots, &f).len(); (f, n) });
+            self.held = self.folder.clone().map(|f| { let n = shelf::files(roots, Path::new(&f)).len(); (f, n) });
         }
         if std::mem::take(&mut self.gates) {
             let n = ed.driveways_at_gates(assets, roots, None);
@@ -420,7 +425,7 @@ impl ZoneUi {
         if std::mem::take(&mut self.look) {
             self.status = None;
             // (looked at again: more may have been put into it since)
-            let files = self.folder.as_ref().map(|f| shelf::files(roots, f)).unwrap_or_default();
+            let files = self.folder.as_ref().map(|f| shelf::files(roots, Path::new(f))).unwrap_or_default();
             if let Some(f) = self.folder.clone() {
                 self.held = Some((f, files.len()));
             }
@@ -557,7 +562,7 @@ mod tests {
         crate::editor::look_tests::look_ui(&format!("{out}/zone.png"), 460, 620, |ctx| {
             z.window(ctx, &ed, Some(Georef::Local { at: DVec2::ZERO, lat: -34.6, lon: -58.6, rot: 0.0 }));
         });
-        z.folder = Some("Sceneryobjects\\Barrio Laferrere\\Casas".into());
+        z.folder = Some("C:\\Program Files (x86)\\Steam\\steamapps\\common\\OMSI 2\\Sceneryobjects\\Barrio Laferrere\\Casas".into());
         z.held = z.folder.clone().map(|f| (f, 86));
         if let Some(f) = &mut z.found {
             (f.shelf, f.empty) = (Some(71), 6);

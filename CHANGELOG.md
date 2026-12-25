@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.6 - 2026-12-25
+
+### Changed
+- 453 fronts for the buildings made from a zone, where there were 399: 54 more from photographs, 37 shops and 15 workshops, warehouses and factories among them, by Bastian Greshake Tzovaras (Panoramax Argentina, CC BY-SA 4.0) and Just a Man (Wikimedia Commons, CC BY 4.0), credited in `assets/barrio/AUTORES.txt`; seven sheets instead of six. Shops and sheds take the new sheet more often than the others. Buildings already on a map are given theirs when it is opened, those of 0.7.3 to 0.7.5 too.
+
 ## 0.7.5 - 2026-12-25
 
 ### Changed

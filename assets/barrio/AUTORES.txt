@@ -8,7 +8,7 @@ Aires from Wikimedia Commons and Panoramax Argentina, cropped, straightened and 
 (cars, people, cables and brand names taken away; some walls painted another colour).
 Keep this file beside them.
 
-barrio_v4a.dds, barrio_v4a_noche.dds (barrio_v2a, barrio_v3a before 0.7.5): CC BY 4.0
+barrio_v5a.dds, barrio_v5a_noche.dds (barrio_v2a, v3a, v4a before 0.7.6): CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), la casa de Boedo CC BY 2.0
 (https://creativecommons.org/licenses/by/2.0/)
   Just a Man: https://commons.wikimedia.org/wiki/File:Casa_en_Ciudadela,_Provincia_de_Buenos_Aires.jpg
@@ -33,7 +33,7 @@ barrio_v4a.dds, barrio_v4a_noche.dds (barrio_v2a, barrio_v3a before 0.7.5): CC B
   Sergio Moises Panei Pitrau: https://commons.wikimedia.org/wiki/File:Panadería_abandonada_en_Florencio_Varela,_provincia_de_Buenos_Aires,_Argentina.jpg
   Dan DeLuca (CC BY 2.0): https://commons.wikimedia.org/wiki/File:Grey_house_in_boedo.jpg
 
-barrio_v4b.dds, barrio_v4b_noche.dds (barrio_v2b, barrio_v3b before 0.7.5): CC BY-SA 4.0
+barrio_v5b.dds, barrio_v5b_noche.dds (barrio_v2b, v3b, v4b before 0.7.6): CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/)
   Juanelebe: https://commons.wikimedia.org/wiki/File:Barrio_Las_Mil_Casas_2,_Tolosa.jpg
   Patricurcio: https://commons.wikimedia.org/wiki/File:Villa_Sarmiento_-_Mitre.jpg
@@ -44,8 +44,8 @@ barrio_v4b.dds, barrio_v4b_noche.dds (barrio_v2b, barrio_v3b before 0.7.5): CC B
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg
 
-barrio_v4c.dds, barrio_v4d.dds, barrio_v4e.dds, barrio_v4f.dds and the same with _noche
-(barrio_v3c, barrio_v3d in 0.7.4): CC BY-SA 4.0
+barrio_v5c.dds, barrio_v5d.dds, barrio_v5e.dds, barrio_v5f.dds and the same with _noche
+(barrio_v3c, v3d in 0.7.4, v4c to v4f in 0.7.5): CC BY-SA 4.0
 (https://creativecommons.org/licenses/by-sa/4.0/)
   Bastian Greshake Tzovaras, Panoramax Argentina (https://panoramax.libre.net.ar):
     La Plata, https://panoramax.libre.net.ar/sequence/90292ebb-2f53-4606-b415-a81d3760f6ba
@@ -58,3 +58,27 @@ barrio_v4c.dds, barrio_v4d.dds, barrio_v4e.dds, barrio_v4f.dds and the same with
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Calle_Camarones_en_Versalles,_Ciudad_de_Buenos_Aires.jpg
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
   Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg
+
+barrio_v5g.dds, barrio_v5g_noche.dds: CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/)
+  Bastian Greshake Tzovaras, Panoramax Argentina:
+    San Isidro, https://panoramax.libre.net.ar/sequence/c4890726-ec07-4134-b182-683bf4bbf9c4
+  y de estas, CC BY 4.0 / and from these, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/):
+  Just a Man: https://commons.wikimedia.org/wiki/File:Planta_de_Ternium_en_Haedo,_Provincia_de_Buenos_Aires_-_(3).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Expoyer_S.A.,_sede_de_Caseros_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Expoyer_S.A.,_sede_de_Caseros_-_(2).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Fábrica_y_sede_de_Colombraro_en_Villa_Maipú_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Distribuidora_de_IVESS_El_Jumillano_S.A._-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Súper_Outlet_de_Montagne_en_Ciudadela_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Pinturería_Centro_en_Morón.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Local_de_ventas_de_Guaymallén_(Mataderos,_Buenos_Aires)_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Taller_Status_en_José_Ingenieros,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Taller_de_Omar_Bonomo_(Bonomo_Racing)_en_Villa_Devoto.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Depósitos_abandonados_en_Sáenz_Peña.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:MJL_Repuestos,_Villa_Crespo.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Gomería_Neumáticos_José_en_Morón.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Gomería_sobre_Av._Juan_Bautista_Alberdi_en_Caballito.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Local_de_venta_de_baterías_en_Avenida_Warnes.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Pinturería_San_Antonio.jpg

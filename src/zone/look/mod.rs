@@ -20,28 +20,34 @@ use crate::editable;
 use crate::install::Roots;
 
 /// The sheets' files, by day and by night.
-const FILES: [(&str, &str); 6] = [
-    ("barrio_v4a.dds", "barrio_v4a_noche.dds"),
-    ("barrio_v4b.dds", "barrio_v4b_noche.dds"),
-    ("barrio_v4c.dds", "barrio_v4c_noche.dds"),
-    ("barrio_v4d.dds", "barrio_v4d_noche.dds"),
-    ("barrio_v4e.dds", "barrio_v4e_noche.dds"),
-    ("barrio_v4f.dds", "barrio_v4f_noche.dds"),
+const FILES: [(&str, &str); 7] = [
+    ("barrio_v5a.dds", "barrio_v5a_noche.dds"),
+    ("barrio_v5b.dds", "barrio_v5b_noche.dds"),
+    ("barrio_v5c.dds", "barrio_v5c_noche.dds"),
+    ("barrio_v5d.dds", "barrio_v5d_noche.dds"),
+    ("barrio_v5e.dds", "barrio_v5e_noche.dds"),
+    ("barrio_v5f.dds", "barrio_v5f_noche.dds"),
+    ("barrio_v5g.dds", "barrio_v5g_noche.dds"),
 ];
-/// The first of them as 0.7.3 and 0.7.4 named them, and which each is: the same pictures.
-const BEFORE: [(&str, usize); 6] = [("barrio_v2a.dds", 0), ("barrio_v2b.dds", 1), ("barrio_v3a.dds", 0), ("barrio_v3b.dds", 1), ("barrio_v3c.dds", 2), ("barrio_v3d.dds", 3)];
-const PICTURES: [(&[u8], &[u8]); 6] = [
+/// The first of them as 0.7.3 to 0.7.5 named them, and which each is: the same pictures.
+const BEFORE: [(&str, usize); 12] = [
+    ("barrio_v2a.dds", 0), ("barrio_v2b.dds", 1),
+    ("barrio_v3a.dds", 0), ("barrio_v3b.dds", 1), ("barrio_v3c.dds", 2), ("barrio_v3d.dds", 3),
+    ("barrio_v4a.dds", 0), ("barrio_v4b.dds", 1), ("barrio_v4c.dds", 2), ("barrio_v4d.dds", 3), ("barrio_v4e.dds", 4), ("barrio_v4f.dds", 5),
+];
+const PICTURES: [(&[u8], &[u8]); 7] = [
     (include_bytes!("../../../assets/barrio/barrio_a.jpg"), include_bytes!("../../../assets/barrio/barrio_a_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_b.jpg"), include_bytes!("../../../assets/barrio/barrio_b_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_c.jpg"), include_bytes!("../../../assets/barrio/barrio_c_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_d.jpg"), include_bytes!("../../../assets/barrio/barrio_d_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_e.jpg"), include_bytes!("../../../assets/barrio/barrio_e_noche.jpg")),
     (include_bytes!("../../../assets/barrio/barrio_f.jpg"), include_bytes!("../../../assets/barrio/barrio_f_noche.jpg")),
+    (include_bytes!("../../../assets/barrio/barrio_g.jpg"), include_bytes!("../../../assets/barrio/barrio_g_noche.jpg")),
 ];
 /// Who took the photographs, written beside them.
 const AUTHORS: (&str, &str) = ("barrio_autores.txt", include_str!("../../../assets/barrio/AUTORES.txt"));
 /// (changes when what is made changes: part of every building's name)
-const VERSION: u32 = 4;
+const VERSION: u32 = 5;
 
 /// What a front is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -268,15 +274,15 @@ impl House {
     /// Which of the sheets it is on (all of a building's walls are on one): each about as
     /// often as it has fronts for a building like it.
     fn sheet(&self) -> usize {
-        let share: [f64; 6] = match self.kind {
-            Kind::Shop if self.floors > 2 => [0.14, 0.0, 0.23, 0.23, 0.2, 0.2],
-            Kind::Shop => [0.14, 0.06, 0.24, 0.24, 0.16, 0.16],
-            Kind::House => [0.09, 0.03, 0.2, 0.2, 0.24, 0.24],
-            Kind::Shed => [0.24, 0.0, 0.18, 0.18, 0.2, 0.2],
+        let share: [f64; 7] = match self.kind {
+            Kind::Shop if self.floors > 2 => [0.1, 0.0, 0.17, 0.17, 0.15, 0.15, 0.26],
+            Kind::Shop => [0.1, 0.04, 0.17, 0.17, 0.11, 0.11, 0.3],
+            Kind::House => [0.09, 0.03, 0.2, 0.2, 0.24, 0.24, 0.0],
+            Kind::Shed => [0.16, 0.0, 0.13, 0.13, 0.14, 0.14, 0.3],
             // (the ground floors of most are broad ones)
-            Kind::Flats if self.broadest() >= 7.5 => [0.12, 0.0, 0.1, 0.12, 0.33, 0.33],
-            Kind::Flats if self.broadest() >= 5.0 => [0.3, 0.0, 0.0, 0.0, 0.35, 0.35],
-            Kind::Flats => [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            Kind::Flats if self.broadest() >= 7.5 => [0.12, 0.0, 0.1, 0.12, 0.31, 0.31, 0.04],
+            Kind::Flats if self.broadest() >= 5.0 => [0.3, 0.0, 0.0, 0.0, 0.35, 0.35, 0.0],
+            Kind::Flats => [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
         };
         let mut at = mix(self.seed, 31);
         for (i, s) in share.iter().enumerate() {
@@ -823,7 +829,7 @@ mod tests {
         for (i, (rel, _)) in all[..all.len() - 1].iter().enumerate() {
             let src = editable::load(&roots, rel).unwrap();
             let t = src.model.materials[0].texture.clone().unwrap();
-            assert_eq!(t.starts_with("barrio_v4"), i != 1, "{t}");
+            assert_eq!(t.starts_with("barrio_v5"), i != 1, "{t}");
             assert!(i == 1 || dir.join("texture").join(&t).is_file());
             assert!(editable::sco_path(&roots, rel).is_some());
         }

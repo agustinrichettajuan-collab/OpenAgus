@@ -1,5 +1,5 @@
 //! The houses as they were before: up to 0.7.2 one sheet of drawn fronts, eight cells by
-//! eight; in 0.7.3 and 0.7.4 the first of the photographs. What a map has of them is read back here,
+//! eight; from 0.7.3 to 0.7.5 the first of the photographs. What a map has of them is read back here,
 //! to be given new ones.
 
 use glam::{DVec2, Vec2};
@@ -8,8 +8,8 @@ use super::{fronts::{Blank, BLANKS, FRONTS}, spot, House, Kind, Role, Side, BEFO
 use crate::editable::Source;
 
 /// Their pictures' files, as their sources name them: the drawn one, those of the first
-/// photographs, of 0.7.3 and 0.7.4.
-pub const MARKS: [&str; 3] = ["barrio_v1", "barrio_v2", "barrio_v3"];
+/// photographs, of 0.7.3 to 0.7.5.
+pub const MARKS: [&str; 4] = ["barrio_v1", "barrio_v2", "barrio_v3", "barrio_v4"];
 const DRAWN: &str = "barrio_v1.dds";
 
 const SHEET: u32 = 2048;

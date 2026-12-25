@@ -3,6 +3,22 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.6 - 2026-12-25
+
+### Nuevo
+- **54 frentes más, casi todos de negocios, talleres, galpones y fábricas**. Ahora hay **453**, y 394 salen de fotos reales de Buenos Aires.
+  - **37 negocios**: gomerías, repuestos, pinturerías, kiosco, verdulería, panadería, fábrica de pastas, cerrajería, bar, peluquería y locales con persiana, de una y dos plantas.
+  - **15 galpones y fábricas**: la fábrica de ladrillo de Haedo, la del techo en serrucho y el portón a rayas de Caseros, un depósito de Sáenz Peña, talleres de Devoto y José Ingenieros, un galpón de chapa y depósitos con portones.
+  - Una planta baja y un piso de departamentos.
+- **Los nuevos aparecen más seguido** en los negocios y galpones, para que las avenidas y las zonas de fábricas se repitan menos.
+- **También en los que ya pusiste**: al abrir el mapa, los edificios del editor toman solos los frentes nuevos. Quedan en el mismo lugar y no tenés que hacer nada. Los que tienen una foto tuya no se tocan.
+
+### A tener en cuenta
+- Los portones de garaje vuelven a cambiar de lugar. Si ya habías puesto entradas de garaje, algunas van a quedar corridas.
+- El programa pesa unos 3 MB más, y los edificios usan siete texturas en lugar de seis.
+- Tapé marcas, teléfonos y carteles de venta, y saqué autos y gente, así que en algunos frentes se nota un retoque de cerca. En cinco frentes la persiana estaba tapada por un grafiti o un árbol y puse la de otra foto. En algunos quedaron cables o ramas.
+- Las fotos nuevas son de Bastian Greshake Tzovaras (Panoramax Argentina, CC BY-SA 4.0) y de Just a Man (Wikimedia Commons, CC BY 4.0). Los créditos están en `barrio_autores.txt`, junto a las texturas: si compartís el mapa, dejá ese archivo.
+
 ## 0.7.5 - 2026-12-25
 
 ### Nuevo

@@ -1,0 +1,42 @@
+Los frentes de las casas, negocios, fabricas y edificios de openMapper son fotos reales de
+Buenos Aires, de Wikimedia Commons. Estan recortadas, enderezadas y retocadas (se sacaron
+autos, cables y marcas; algunas paredes estan pintadas de otro color).
+
+The fronts of openMapper's houses, shops, factories and flats are photographs of Buenos
+Aires from Wikimedia Commons, cropped, straightened and retouched (cars, cables and brand
+names taken away; some walls painted another colour).
+
+barrio_v2a.dds, barrio_v2a_noche.dds: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+la casa de Boedo CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+  Just a Man: https://commons.wikimedia.org/wiki/File:Casa_en_Ciudadela,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Casa_en_Morón,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Pasaje_Lagleyze,_Morón,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Casas_en_Morón,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Calle_Camarones_en_Versalles,_Ciudad_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Casas_sobre_la_Calle_Irigoyen_en_Versalles,_Ciudad_de_Buenos_Aires_-_(2).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Calle_Bruselas,_Villa_Real,_Buenos_Aires_(Septiembre_2026)_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Edificios_en_Villa_Real_(esquina_Irigoyen_y_Nogoyá).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Residencia_geriátrica_Manfredi_Jesús.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Taller_de_chapa_y_pintura_en_Caseros,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Panadería_Las_Américas_en_Morón,_Provincia_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Bar_A-Coruña_en_Villa_Real,_Ciudad_de_Buenos_Aires.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Calle_Gobernador_Inocencio_Arias,_Castelar.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Fábrica_y_sede_de_Colombraro_en_Villa_Maipú_-_(1).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Distribuidora_de_IVESS_El_Jumillano_S.A._-_(2).jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Fábrica_de_Axal_en_Ciudadela,_fachada_trasera.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Axal_S.A.,_sede_y_local_de_ventas_en_Ciudadela.jpg
+  Just a Man: https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg
+  Sergio Moises Panei Pitrau: https://commons.wikimedia.org/wiki/File:Panadería_abandonada_en_Florencio_Varela,_provincia_de_Buenos_Aires,_Argentina.jpg
+  Dan DeLuca (CC BY 2.0): https://commons.wikimedia.org/wiki/File:Grey_house_in_boedo.jpg
+
+barrio_v2b.dds, barrio_v2b_noche.dds: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Juanelebe: https://commons.wikimedia.org/wiki/File:Barrio_Las_Mil_Casas_2,_Tolosa.jpg
+  Patricurcio: https://commons.wikimedia.org/wiki/File:Villa_Sarmiento_-_Mitre.jpg
+  Veronica Johansen (CC BY-SA 3.0): https://commons.wikimedia.org/wiki/File:Barrio_Fecoovima_Gregorio_de_Laferrere_-_panoramio.jpg
+  Fernando Martello: https://commons.wikimedia.org/wiki/File:Carniceria_res_en_vicentelopez.jpg
+  Fernando Martello: https://commons.wikimedia.org/wiki/File:Locales_comerciales_calle_costa_acassuso.jpg
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Calle_Camarones_en_Versalles,_Ciudad_de_Buenos_Aires.jpg
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Sede_de_Industrias_Darc_S.A._Clark_Argentina_en_Villa_Real,_CABA.jpg
+  Just a Man (CC BY 4.0): https://commons.wikimedia.org/wiki/File:Entrada_de_la_planta_de_Sherwin-Williams_en_Ciudadela.jpg
+

@@ -3,6 +3,27 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.7.3 - 2026-12-24
+
+### Nuevo
+- **Frentes de verdad**: las casas, negocios, fábricas y edificios que hace el editor ahora llevan fotos reales de Buenos Aires, en lugar de los frentes dibujados.
+  - Son **30 frentes**: 13 casas, 7 negocios, 4 fábricas y galpones, y el resto pisos altos, departamentos y oficinas. Hay de Morón, Ciudadela, Castelar, Laferrere, Caseros, Versalles, Villa Real y otros lugares. Además, 5 están repetidos con otro color de pared.
+  - Cada edificio elige solo el que le va según su ancho y sus pisos. No quedan dos iguales pegados.
+  - De noche se prenden las ventanas y las vidrieras.
+  - Las medianeras son de ladrillo, revoque o chapa, con alguna ventana al fondo.
+- **También en los que ya pusiste**: al abrir el mapa, los edificios del editor cambian solos sus frentes viejos por los nuevos. Quedan en el mismo lugar y no tenés que hacer nada.
+  - La primera vez puede tardar un rato. Podés seguir trabajando, y un aviso te dice cuándo terminó.
+  - Los edificios a los que les pusiste una foto tuya no se tocan.
+
+### Mejorado
+- Los galpones y fábricas grandes que figuraban con 3 m de alto ahora tienen entre 5 y 7 m.
+- Cuando cambian muchos archivos de golpe, el editor los vuelve a leer más rápido.
+
+### A tener en cuenta
+- En un mapa con miles de casas, los mismos frentes vuelven a aparecer cada tanto.
+- Los portones de garaje cambian de lugar con los frentes nuevos. Si ya habías puesto entradas de garaje, algunas van a quedar corridas.
+- Las fotos son de Wikimedia Commons, con licencia libre. Los autores están en `barrio_autores.txt`, junto a las texturas: si compartís el mapa, dejá ese archivo.
+
 ## 0.7.2 - 2026-12-24
 
 ### Nuevo

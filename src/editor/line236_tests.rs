@@ -582,6 +582,16 @@ fn crooked_buildings_are_brought_up_to_the_street() {
     zone::put(&mut ed, &mut site.clone(), &new.lots, &files);
     let once = count(&ed, &mut a);
     shot(&mut ed, &mut a, "houses_3_new");
+    if let Ok(out) = std::env::var("LOOK_OUT") {
+        // down a street, as one sees it from a bus
+        let w = streets.iter().flat_map(|s| s.windows(2)).max_by(|a, b| a[0].distance(a[1]).total_cmp(&b[0].distance(b[1]))).unwrap();
+        let (u, m) = ((w[1] - w[0]).normalize(), w[0].lerp(w[1], 0.5));
+        let along = u.x.atan2(u.y).to_degrees();
+        let r = DVec2::new(u.y, -u.x);
+        for (n, at, far, yaw, pitch, hour) in [("street_1", m + r * 5.0, 14.0, along + 45.0, 2.0, 13.0), ("street_2", m + u * 40.0 - r * 5.0, 14.0, along - 45.0, 2.0, 13.0), ("street_3", m + r * 5.0, 14.0, along + 45.0, 2.0, 22.0), ("street_4", m, 60.0, along + 30.0, 28.0, 11.0), ("street_5", m - u * 60.0 + r * 2.0, 16.0, along + 20.0, 5.0, 11.0)] {
+            super::look_tests::look(&mut ed, &mut a, &d, &format!("{out}/{n}.png"), at.extend(1.5), far, yaw, pitch, hour);
+        }
+    }
     println!("SHOW made so {once:?}, taken {} road {}", new.taken, new.road);
     assert!(once.0 * 100 > before.0 * 96 && once.1 * 100 > once.0 * 88 && once.2 * 100 <= once.0 * 2, "{once:?}");
     // the zone asked for again puts none twice

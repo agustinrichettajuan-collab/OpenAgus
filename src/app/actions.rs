@@ -68,6 +68,19 @@ impl App {
         // (scaled copies of a name OMSI 2 does not read, made by an earlier openMapper)
         if let Some(roots) = &self.roots {
             crate::scaled::renew_old_copies(roots, &mut doc);
+            // (the houses put before the fronts from photographs get theirs)
+            let (roots, houses) = (roots.clone(), crate::zone::made_on(&doc));
+            if !houses.is_empty() {
+                let (tx, rx) = std::sync::mpsc::channel();
+                self.renewed = Some(rx);
+                std::thread::spawn(move || {
+                    let done = crate::zone::look::renew(&roots, &houses);
+                    if !done.is_empty() {
+                        log::info!("{} houses of the map have fronts from photographs now", done.len());
+                        let _ = tx.send(done);
+                    }
+                });
+            }
         }
         // look at the map's middle (or its editor camera)
         let keys: Vec<_> = doc.tiles.keys().copied().collect();

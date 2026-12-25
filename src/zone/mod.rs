@@ -27,6 +27,9 @@ use plan::{Lot, Progress};
 pub fn make_all(roots: &Roots, map: &str, lots: &[Lot], p: &Progress) -> anyhow::Result<Vec<Option<String>>> {
     use std::sync::atomic::{AtomicUsize, Ordering};
     look::write_pictures(roots, map)?;
+    // (no two alike side by side)
+    let mut houses: Vec<look::House> = lots.iter().map(|l| l.house.clone()).collect();
+    look::unlike_neighbours(&mut houses, &lots.iter().map(|l| l.at).collect::<Vec<_>>());
     let next = AtomicUsize::new(0);
     let out: Vec<std::sync::Mutex<Option<String>>> = lots.iter().map(|_| Default::default()).collect();
     std::thread::scope(|s| {
@@ -34,13 +37,13 @@ pub fn make_all(roots: &Roots, map: &str, lots: &[Lot], p: &Progress) -> anyhow:
             s.spawn(|| {
                 loop {
                     let i = next.fetch_add(1, Ordering::Relaxed);
-                    let Some(l) = lots.get(i) else { break };
+                    let Some(h) = houses.get(i) else { break };
                     if p.stop.load(Ordering::Relaxed) {
                         break;
                     }
-                    match look::make(roots, map, &l.house) {
+                    match look::make(roots, map, h) {
                         Ok(rel) => *out[i].lock().unwrap_or_else(|e| e.into_inner()) = Some(rel),
-                        Err(e) => log::warn!("house {}: {e}", l.house.key()),
+                        Err(e) => log::warn!("house {}: {e}", h.key()),
                     }
                     p.done.fetch_add(1, Ordering::Relaxed);
                 }
@@ -48,6 +51,15 @@ pub fn make_all(roots: &Roots, map: &str, lots: &[Lot], p: &Progress) -> anyhow:
         }
     });
     Ok(out.into_iter().map(|m| m.into_inner().unwrap_or_else(|e| e.into_inner())).collect())
+}
+
+/// The buildings of openMapper's making on a map: their files and where they stand.
+pub fn made_on(doc: &crate::doc::Document) -> Vec<(String, DVec2)> {
+    let mut seen = std::collections::HashSet::new();
+    let mut out: Vec<(String, DVec2)> = doc.tiles.iter().flat_map(|(k, t)| { let org = tile_origin(*k); t.tile.objects.iter().filter(|o| crate::building_gen::is_generated(&o.file)).map(move |o| (o.file.clone(), org + DVec2::new(o.pos[0], o.pos[1]))) }).filter(|o| seen.insert(o.0.clone())).collect();
+    // (the same way every time)
+    out.sort_by(|a, b| a.0.cmp(&b.0));
+    out
 }
 
 /// Put the houses on the map, one undo step; the map is looked at once more first, so that

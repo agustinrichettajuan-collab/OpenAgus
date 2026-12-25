@@ -116,6 +116,8 @@ pub struct App {
     /// The ground textures being looked for (on a thread of its own: a big installation's
     /// folders took long enough to freeze the window).
     texture_scan: Option<std::sync::mpsc::Receiver<Vec<String>>>,
+    /// The houses of the map given fronts from photographs after it was opened: their files.
+    renewed: Option<std::sync::mpsc::Receiver<Vec<PathBuf>>>,
     /// The maps of the installation, listed on a thread of their own at the start.
     maps_scan: Option<std::sync::mpsc::Receiver<Vec<install::MapEntry>>>,
     /// How many assets the switch catalogue was made from (made again when the library changes).
@@ -263,6 +265,7 @@ impl App {
             keys: Keys::default(),
             last: Instant::now(),
             swatches: HashMap::new(),
+            renewed: None,
             drive: Default::default(),
             texture_files: Vec::new(),
             texture_scan: None,

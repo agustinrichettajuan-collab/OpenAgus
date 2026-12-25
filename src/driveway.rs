@@ -128,27 +128,27 @@ fn picture() -> image::RgbaImage {
 /// The garage gates of a made building: the middle of each at the ground (in the object's own
 /// frame), the way out of it, its width.
 pub fn gates(src: &Source) -> Vec<(DVec2, DVec2, f64)> {
-    use crate::zone::look::paint::{gate_of, Cell};
     let mut out: Vec<(DVec2, DVec2, f64)> = Vec::new();
     for part in &src.model.parts {
         for (n, f) in part.mesh.faces.iter().enumerate() {
             let normal = part.mesh.face_normal(n);
-            // (only what is painted as made: a wall given a photo since has no gate known)
-            let painted = src.model.materials.get(f.material as usize).and_then(|m| m.texture.as_deref()).is_some_and(|t| t.to_lowercase().starts_with("barrio"));
-            if !painted || normal.z.abs() > 0.1 || f.uvs.len() < 3 {
+            // (only what shows a picture of openMapper's: a wall given a photo since has no
+            // gate known)
+            let tex = src.model.materials.get(f.material as usize).and_then(|m| m.texture.as_deref()).unwrap_or_default();
+            if normal.z.abs() > 0.1 || f.uvs.len() < 3 {
                 continue;
             }
             let mid = f.uvs.iter().copied().sum::<Vec2>() / f.uvs.len() as f32;
-            let Some((cell, x, w, across)) = gate_of(mid) else { continue };
-            let (o, s): ([f32; 2], [f32; 2]) = Cell::uv(cell);
-            // (where along the wall a place across the cell lies)
-            let pts: Vec<(f32, Vec3)> = f.verts.iter().zip(&f.uvs).map(|(v, t)| ((t.x - o[0]) / s[0], part.mesh.positions[*v as usize])).collect();
+            let Some((from, to)) = crate::zone::look::gate_on(tex, mid) else { continue };
+            // (where along the wall a place across the picture lies)
+            let pts: Vec<(f32, Vec3)> = f.verts.iter().zip(&f.uvs).map(|(v, t)| (t.x, part.mesh.positions[*v as usize])).collect();
             let (a, b) = (pts.iter().min_by(|p, q| p.0.total_cmp(&q.0)).unwrap(), pts.iter().max_by(|p, q| p.0.total_cmp(&q.0)).unwrap());
-            if b.0 - a.0 < 0.5 {
+            // (a part of a picture may leave its gate out)
+            if from < a.0 - 2e-3 || to > b.0 + 2e-3 {
                 continue;
             }
             let at = |u: f32| a.1.lerp(b.1, (u - a.0) / (b.0 - a.0));
-            let (l, r) = (at((x / across) as f32).truncate().as_dvec2(), at(((x + w) / across) as f32).truncate().as_dvec2());
+            let (l, r) = (at(from).truncate().as_dvec2(), at(to).truncate().as_dvec2());
             let c = (l + r) * 0.5;
             if !out.iter().any(|g| (g.0 - c).length() < 0.5) {
                 out.push((c, normal.truncate().as_dvec2().normalize_or_zero(), (r - l).length()));
@@ -376,7 +376,7 @@ mod tests {
     }
 
     fn source(h: &House) -> Source {
-        Source { model: Model { parts: vec![Part::new("Building", h.build())], materials: vec![Material { texture: Some("barrio_v1.dds".into()), ..Default::default() }] }, ..Default::default() }
+        Source { model: Model { parts: vec![Part::new("Building", h.build())], materials: vec![Material { texture: Some(crate::zone::look::sheet_file(h).into()), ..Default::default() }] }, ..Default::default() }
     }
 
     #[test]
@@ -384,13 +384,13 @@ mod tests {
         let mut found = 0;
         for seed in 0..60 {
             let g = gates(&source(&house(seed, 8.0)));
-            assert!(g.len() <= 1);
+            assert!(g.len() <= 2);
             for (p, out, w) in g {
-                assert!(p.y.abs() < 1e-3 && (0.8..7.2).contains(&p.x) && out.y < -0.99 && (2.2..2.8).contains(&w), "{p} {out} {w}");
+                assert!(p.y.abs() < 1e-3 && (0.8..7.2).contains(&p.x) && out.y < -0.99 && (1.6..4.6).contains(&w), "{p} {out} {w}");
                 found += 1;
             }
         }
-        assert!((25..60).contains(&found), "{found} of 60");
+        assert!((12..80).contains(&found), "{found} of 60");
     }
 
     #[test]

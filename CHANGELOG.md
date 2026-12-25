@@ -4,6 +4,13 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.7.3 - 2026-12-24
+
+### Changed
+- The fronts of the buildings made from a zone are photographs of real ones in Buenos Aires (30 fronts of houses, shops, factories and flats, from Wikimedia Commons, credited in `assets/barrio/AUTORES.txt`), chosen by the wall's length and the storeys, no two alike side by side. Those already on a map are given theirs when it is opened, but for the ones with a photo of their owner's.
+- Large sheds an estimate gave 3 m are 5 to 7 m tall.
+- Many files changed on disk at once are matched with what is loaded much faster.
+
 ## 0.7.2 - 2026-12-24
 
 ### Added

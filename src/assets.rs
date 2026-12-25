@@ -303,6 +303,47 @@ fn norm_path(p: &Path) -> String {
     p.to_string_lossy().replace('\\', "/").to_lowercase()
 }
 
+/// Changed files, for `bears_on_model` and `bears_on_picture` to be asked of many at once.
+struct Touched {
+    own: std::collections::HashSet<String>,
+    /// The folders with a change in them or below that bears on the models there.
+    dirs: std::collections::HashSet<String>,
+    /// The files that may bear on a picture: pictures and what is named after one.
+    beside: Vec<String>,
+}
+
+impl Touched {
+    fn by(files: &[(PathBuf, bool)]) -> Touched {
+        let mut t = Touched { own: Default::default(), dirs: Default::default(), beside: Vec::new() };
+        for (f, came) in files {
+            let f = norm_path(f);
+            let entry = f.ends_with(".sco") || f.ends_with(".sli");
+            if !entry && (*came || !is_picture(&f)) {
+                let mut d = f.as_str();
+                while let Some((up, _)) = d.rsplit_once('/') {
+                    if !t.dirs.insert(up.to_string()) {
+                        break;
+                    }
+                    d = up;
+                }
+            }
+            if !entry && [".o3d", ".x", ".json"].iter().all(|e| !f.ends_with(e)) {
+                t.beside.push(f.clone());
+            }
+            t.own.insert(f);
+        }
+        t
+    }
+
+    fn model(&self, own: &str) -> bool {
+        self.own.contains(own) || own.rsplit_once('/').is_some_and(|(d, _)| self.dirs.contains(d))
+    }
+
+    fn picture(&self, tex: &str) -> bool {
+        self.beside.iter().any(|f| bears_on_picture(f, tex))
+    }
+}
+
 fn is_picture(name: &str) -> bool {
     [".dds", ".bmp", ".png", ".jpg", ".jpeg", ".tga", ".tif", ".tiff", ".webp"].iter().any(|e| name.ends_with(e))
 }
@@ -482,18 +523,18 @@ impl Assets {
     pub fn refresh(&mut self, scope: Scope) -> Vec<String> {
         self.forget_failed();
         self.tree_masks.clear();
-        let objects: Vec<String> = self.objects.keys().filter(|k| self.model_touched(scope, Id::Object(k.to_string()), k)).cloned().collect();
-        let splines: Vec<String> = self.splines.keys().filter(|k| self.model_touched(scope, Id::Spline(k.to_string()), k)).cloned().collect();
+        // (thousands may have changed at once, a zone's houses, and as many be read)
+        let touched = match scope {
+            Scope::All => None,
+            Scope::Files(files) => Some(Touched::by(files)),
+        };
+        let touched = touched.as_ref();
+        let objects: Vec<String> = self.objects.keys().filter(|k| touched.is_none_or(|t| t.model(&norm_path(&self.read_from(Id::Object(k.to_string()), k))))).cloned().collect();
+        let splines: Vec<String> = self.splines.keys().filter(|k| touched.is_none_or(|t| t.model(&norm_path(&self.read_from(Id::Spline(k.to_string()), k))))).cloned().collect();
         let textures: Vec<PathBuf> = self
             .textures
             .keys()
-            .filter(|t| match scope {
-                Scope::All => true,
-                Scope::Files(files) => {
-                    let tex = norm_path(t);
-                    files.iter().any(|(f, _)| bears_on_picture(&norm_path(f), &tex))
-                }
-            })
+            .filter(|t| touched.is_none_or(|f| f.picture(&norm_path(t))))
             .cloned()
             .collect();
         for k in &objects {
@@ -517,16 +558,6 @@ impl Assets {
     fn read_from(&self, id: Id, rel: &str) -> PathBuf {
         let fresh = self.resolve(rel);
         self.reads.get(&id).map(|r| r.path.clone()).filter(|p| !p.as_os_str().is_empty() && norm_path(p) == norm_path(&fresh)).unwrap_or(fresh)
-    }
-
-    fn model_touched(&self, scope: Scope, id: Id, key: &str) -> bool {
-        match scope {
-            Scope::All => true,
-            Scope::Files(files) => {
-                let own = norm_path(&self.read_from(id, key));
-                files.iter().any(|(f, came)| bears_on_model(&norm_path(f), *came, &own))
-            }
-        }
     }
 
     /// One object's files were written anew: its model and the pictures in its folder `dir`

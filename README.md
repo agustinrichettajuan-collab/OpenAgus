@@ -127,3 +127,7 @@ Copyright (c) 2026 openOMSI contributors. Files carrying their own license notic
 The logo and the interface are set in [Inter](https://rsms.me/inter/) (SIL Open Font License, in
 `assets/fonts`); the icons are Google's [Material Symbols](https://fonts.google.com/icons)
 (Apache 2.0).
+
+The fronts of the buildings made from a zone (`assets/barrio`) are photographs from Wikimedia
+Commons under CC BY and CC BY-SA licences: `assets/barrio/AUTORES.txt` names who took each. The
+same text is written beside the textures of every map that uses them.

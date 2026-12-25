@@ -49,6 +49,16 @@ impl App {
             self.reload_changed(Some(&changed));
             self.ed.toast(tr("Files changed on disk: the catalogue and models are updated", "Файлы на диске изменились: каталог и модели обновлены"));
         }
+        if let Some(files) = self.renewed.as_ref().and_then(|r| r.try_recv().ok()) {
+            self.renewed = None;
+            let n = files.len();
+            let files: Vec<(PathBuf, bool)> = files.into_iter().map(|f| (f, false)).collect();
+            let read = self.assets.as_mut().map(|a| a.refresh(crate::assets::Scope::Files(&files))).unwrap_or_default();
+            if let Some(g) = &mut self.gfx {
+                g.renderer.refresh_models(Some(read.as_slice()));
+            }
+            self.ed.toast(tr("The buildings of openMapper on this map have new fronts, from real photographs: {n}", "Здания openMapper на этой карте получили новые фасады с настоящих фотографий: {n}").replace("{n}", &n.to_string()));
+        }
         // (the switches on offer, once the library is read)
         // (once per library: a library with no switch in it is not looked through every frame)
         if !self.lib.scanning && self.switches_for != self.lib.assets.len() {

@@ -1,6 +1,6 @@
-//! The log: every line also goes to `logs/openmapper.log` in openOMSI's data folder (a
+//! The log: every line also goes to `logs/openagus.log` in openOMSI's data folder (a
 //! program without a console, as on Windows, would otherwise lose it), the last run's log is
-//! kept as `openmapper.previous.log`, and a crash writes its message, place and backtrace
+//! kept as `openagus.previous.log`, and a crash writes its message, place and backtrace
 //! there before the program ends.
 
 use std::io::Write;
@@ -48,8 +48,8 @@ fn open() {
     if std::fs::create_dir_all(&dir).is_err() {
         return;
     }
-    let path = dir.join("openmapper.log");
-    let _ = std::fs::rename(&path, dir.join("openmapper.previous.log"));
+    let path = dir.join("openagus.log");
+    let _ = std::fs::rename(&path, dir.join("openagus.previous.log"));
     if let Ok(f) = std::fs::File::create(&path) {
         let _ = FILE.set(Mutex::new(f));
         let _ = PATH.set(path);

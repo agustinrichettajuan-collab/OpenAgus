@@ -400,13 +400,19 @@ pub fn pick(body: &str, current: &str, os: &str, arch: &str, ext: &str) -> Resul
         return Ok(None);
     }
     let version = tag.trim_start_matches('v').to_string();
-    let wanted = format!("openMapper-{version}-{os}-{arch}.{ext}");
+    let wanted = package(&version, os, arch, ext);
     let assets = v.get("assets").and_then(|a| a.as_array()).cloned().unwrap_or_default();
     let find = |name: &str| assets.iter().find(|a| a.get("name").and_then(|n| n.as_str()) == Some(name)).and_then(|a| a.get("browser_download_url")).and_then(|u| u.as_str()).map(String::from);
     let Some(url) = find(&wanted) else {
         return Err(format!("{} {version}: {wanted}", tr("The release has no package", "В релизе нет пакета")));
     };
     Ok(Some(Release { version, notes: v.get("body").and_then(|b| b.as_str()).unwrap_or("").to_string(), asset: wanted, url, sums_url: find("SHA256SUMS") }))
+}
+
+/// A release's package for a platform. The one beside it called `openMapper-…`, with the program
+/// under its old name, is for the versions up to 0.8.1, which look for that one.
+fn package(version: &str, os: &str, arch: &str, ext: &str) -> String {
+    format!("OpenAgus-{version}-{os}-{arch}.{ext}")
 }
 
 fn latest() -> Result<Option<Release>, String> {
@@ -442,7 +448,7 @@ fn by_tag(tag: &str, current: &str, os: &str, arch: &str, ext: &str) -> Result<O
         return Ok(None);
     }
     let version = tag.trim_start_matches('v').to_string();
-    let asset = format!("openMapper-{version}-{os}-{arch}.{ext}");
+    let asset = package(&version, os, arch, ext);
     Ok(Some(Release { url: format!("{FILES}/v{version}/{asset}"), sums_url: Some(format!("{FILES}/v{version}/SHA256SUMS")), asset, version, notes: String::new() }))
 }
 
@@ -508,7 +514,7 @@ fn download_and_replace(r: &Release, come: &AtomicU8) -> Result<(), String> {
 
 /// The program's file out of the package.
 fn extract_program(asset: &str, bytes: &[u8]) -> Result<Vec<u8>, String> {
-    let exe = if cfg!(windows) { "openmapper.exe" } else { "openmapper" };
+    let exe = if cfg!(windows) { crate::own_name::FILE } else { "openmapper" };
     if asset.ends_with(".zip") {
         let mut z = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|e| e.to_string())?;
         for i in 0..z.len() {
@@ -599,6 +605,8 @@ pub fn clean_up() {
     if let Ok(exe) = std::env::current_exe() {
         let _ = std::fs::remove_file(exe.with_extension("old"));
         let _ = std::fs::remove_file(exe.with_extension("new"));
+        // (what the update of a version up to 0.8.1 left, under the name it had)
+        let _ = std::fs::remove_file(exe.with_file_name("openmapper.old"));
     }
 }
 
@@ -629,7 +637,8 @@ mod tests {
     #[test]
     fn release_for_a_platform() {
         let body = r#"{"tag_name":"v0.1.1","body":"notes","assets":[
-            {"name":"openMapper-0.1.1-windows-x64.zip","browser_download_url":"https://x/w.zip"},
+            {"name":"openMapper-0.1.1-windows-x64.zip","browser_download_url":"https://x/old.zip"},
+            {"name":"OpenAgus-0.1.1-windows-x64.zip","browser_download_url":"https://x/w.zip"},
             {"name":"SHA256SUMS","browser_download_url":"https://x/sums"}]}"#;
         let r = pick(body, "0.1.0", "windows", "x64", "zip").unwrap().unwrap();
         assert_eq!(r.version, "0.1.1");
@@ -642,7 +651,7 @@ mod tests {
     #[test]
     fn a_release_by_its_page() {
         let r = by_tag("v0.5.9", "0.5.8", "windows", "x64", "zip").unwrap().unwrap();
-        assert_eq!(r.url, "https://github.com/agustinrichettajuan-collab/OpenAgus/releases/download/v0.5.9/openMapper-0.5.9-windows-x64.zip");
+        assert_eq!(r.url, "https://github.com/agustinrichettajuan-collab/OpenAgus/releases/download/v0.5.9/OpenAgus-0.5.9-windows-x64.zip");
         assert!(r.sums_url.unwrap().ends_with("/v0.5.9/SHA256SUMS"));
         assert!(by_tag("v0.5.8", "0.5.8", "windows", "x64", "zip").unwrap().is_none());
         assert!(by_tag("latest", "0.5.8", "windows", "x64", "zip").is_err(), "no release there");
@@ -687,7 +696,7 @@ mod tests {
         assert_eq!(hash_in(&sums, &b.asset).unwrap(), got);
         assert_eq!(come.load(Ordering::Relaxed), 100);
         let mut z = zip::ZipArchive::new(std::io::Cursor::new(&zip)).unwrap();
-        assert!((0..z.len()).any(|i| z.by_index(i).unwrap().name().unwrap().replace('\\', "/").ends_with("/openmapper.exe")));
+        assert!((0..z.len()).any(|i| z.by_index(i).unwrap().name().unwrap().replace('\\', "/").ends_with("/OpenAgus.exe")));
     }
 
     #[test]

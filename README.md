@@ -40,7 +40,7 @@ Todo lo que ya trae openMapper está en [docs/FEATURES.md](docs/FEATURES.md) (en
 ## Cómo instalarlo
 
 1. Bajá el `.zip` de la [última versión](https://github.com/agustinrichettajuan-collab/OpenAgus/releases/latest) y descomprimilo.
-2. Abrí `openmapper.exe` y elegí la carpeta de tu OMSI 2.
+2. Abrí `OpenAgus.exe` y elegí la carpeta de tu OMSI 2.
 3. Las versiones nuevas te las avisa el programa.
 
 Necesitás tener OMSI 2 instalado. El editor nunca escribe en esa carpeta: tus mapas se guardan aparte,

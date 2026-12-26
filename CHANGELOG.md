@@ -4,6 +4,11 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.2 - 2026-12-26
+
+### Fixed
+- Open Agus and openMapper no longer share their file's name and their settings: the program is `OpenAgus.exe`, with settings of its own (taken over from the old ones once), a shortcut on the desktop, and the shortcuts to it follow. Older versions update to it by themselves.
+
 ## 0.8.1 - 2026-12-25
 
 ### Changed

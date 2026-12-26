@@ -31,7 +31,7 @@ body:
     id: log
     attributes:
       label: Registro
-      description: Si el programa se cerró, el final del archivo %USERPROFILE%\.openomsi\logs\openmapper.log
+      description: Si el programa se cerró, el final del archivo %USERPROFILE%\.openomsi\logs\openagus.log
       render: text
     validations:
       required: false

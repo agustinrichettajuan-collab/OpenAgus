@@ -70,6 +70,7 @@ mod object_paths;
 mod pbr_maker;
 mod retexture;
 mod onground;
+mod own_name;
 mod omsi_name;
 mod osm;
 mod osm_heights;
@@ -281,6 +282,7 @@ fn main() {
     // `openmapper path/to/global.cfg` opens that map
     logging::windowed();
     logging::watchdog();
+    own_name::settle();
     logging::stage("cleaning up after an update");
     updater::clean_up();
     logging::stage("creating the event loop");

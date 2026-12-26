@@ -294,7 +294,7 @@ pub struct Remembered {
 
 impl Remembered {
     fn path() -> PathBuf {
-        crate::install::openomsi_data_dir().join("openmapper-import.json")
+        crate::install::own_file("openagus-import.json", "openmapper-import.json")
     }
 
     pub fn load() -> Remembered {

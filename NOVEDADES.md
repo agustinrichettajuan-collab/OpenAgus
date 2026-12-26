@@ -3,6 +3,18 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.8.2 - 2026-12-26
+
+### Arreglado
+- **Open Agus queda separado del openMapper original.** Los dos usaban el mismo archivo `openmapper.exe` y la misma configuración, y era fácil terminar en el otro programa.
+  - El programa ahora es **`OpenAgus.exe`**.
+  - Tiene su propia configuración. La primera vez copia la que ya tenías: carpeta de OMSI 2, favoritos, teclas y ventanas.
+  - La primera vez pone un acceso directo **«Open Agus»** en el escritorio. Los accesos directos que tenías de Open Agus pasan a apuntar al nuevo.
+
+### A tener en cuenta
+- Si actualizás desde una versión anterior, el cambio de nombre se hace solo al abrirlo.
+- Si tenés instalado el openMapper original, no se toca: es otro programa y se actualiza por su cuenta.
+
 ## 0.8.1 - 2026-12-25
 
 ### Nuevo

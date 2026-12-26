@@ -581,7 +581,7 @@ pub fn presets() -> Vec<PlanStyle> {
 }
 
 fn saved_path() -> PathBuf {
-    crate::install::openomsi_data_dir().join("openmapper_plan_styles.json")
+    crate::install::own_file("openagus_plan_styles.json", "openmapper_plan_styles.json")
 }
 
 /// The styles a person saved.

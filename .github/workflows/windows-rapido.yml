@@ -71,6 +71,29 @@ jobs:
           targets: x86_64-pc-windows-msvc
       - uses: Swatinem/rust-cache@v2
       - run: pwsh -File tools/package-windows.ps1 -Target x86_64-pc-windows-msvc
+      # El programa con el nombre viejo tiene que tomar el suyo, y los accesos directos seguirlo.
+      - name: Nombre propio y accesos directos
+        shell: pwsh
+        run: |
+          $base = Join-Path $env:RUNNER_TEMP "prueba"; $prog = Join-Path $base "programa"; $esc = Join-Path $base "escritorio"
+          New-Item -ItemType Directory -Force $prog, $esc | Out-Null
+          Copy-Item target\x86_64-pc-windows-msvc\release\openmapper.exe $prog
+          $was = Join-Path $prog "openmapper.exe"; $own = Join-Path $prog "OpenAgus.exe"
+          $w = New-Object -ComObject WScript.Shell
+          $l = $w.CreateShortcut((Join-Path $esc "openMapper.lnk")); $l.TargetPath = $was; $l.Save()
+          $l = $w.CreateShortcut((Join-Path $esc "otro.lnk")); $l.TargetPath = "C:\Windows\notepad.exe"; $l.Save()
+          $env:OA_PLACES = $esc
+          Start-Process $was
+          foreach ($i in 1..40) { Start-Sleep 1; if ((Test-Path $own) -and (Test-Path (Join-Path $esc "Open Agus.lnk"))) { break } }
+          Start-Sleep 3
+          Get-Process OpenAgus, openmapper -ErrorAction SilentlyContinue | Stop-Process -Force
+          Get-ChildItem -Recurse $base | ForEach-Object FullName
+          if (Test-Path $was) { throw "sigue el nombre viejo" }
+          if (-not (Test-Path $own)) { throw "no tomo su nombre" }
+          if (Test-Path (Join-Path $esc "openMapper.lnk")) { throw "sigue el acceso directo viejo" }
+          $t = $w.CreateShortcut((Join-Path $esc "Open Agus.lnk")).TargetPath
+          if ($t -ne $own) { throw "el acceso directo va a $t" }
+          if ($w.CreateShortcut((Join-Path $esc "otro.lnk")).TargetPath -notlike "*notepad.exe") { throw "toco uno ajeno" }
       - uses: actions/upload-artifact@v7
         with:
           name: openMapper-windows
@@ -98,7 +121,9 @@ jobs:
           cat >> notas.md <<FIN
 
           ---
-          **Descarga:** \`openMapper-$VERSION-windows-x64.zip\` (Windows de 64 bits). Descomprimilo y abrí \`openmapper.exe\`.
+          **Descarga:** \`OpenAgus-$VERSION-windows-x64.zip\` (Windows de 64 bits). Descomprimilo y abrí \`OpenAgus.exe\`.
+
+          El otro, \`openMapper-$VERSION-windows-x64.zip\`, es el mismo programa: solo sirve para que las versiones viejas se actualicen solas.
 
           Open Agus es una versión modificada de [openMapper](https://github.com/turbo-devv/openMapper), licencia AGPL-3.0.
           FIN

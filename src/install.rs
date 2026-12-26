@@ -38,7 +38,21 @@ fn launcher_cfg() -> LauncherCfg {
         .unwrap_or_default()
 }
 
-/// The editor's own settings (`~/.openomsi/openmapper.json`).
+/// A file of the program's own in openOMSI's data folder. Up to 0.8.1 they were openMapper's
+/// (`was`), and the two programs changed each other's settings: taken over from there once.
+pub fn own_file(name: &str, was: &str) -> PathBuf {
+    own_file_in(&openomsi_data_dir(), name, was)
+}
+
+fn own_file_in(dir: &std::path::Path, name: &str, was: &str) -> PathBuf {
+    let (p, old) = (dir.join(name), dir.join(was));
+    if !p.exists() && old.is_file() {
+        let _ = std::fs::copy(&old, &p);
+    }
+    p
+}
+
+/// The editor's own settings (`~/.openomsi/openagus.json`).
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Prefs {
     /// The OMSI 2 folder chosen by hand (empty: found by itself).
@@ -255,9 +269,9 @@ impl Default for SnapBar {
 }
 
 /// Where egui keeps the windows' places and sizes, the panels' widths and what is folded
-/// between runs (`~/.openomsi/openmapper_ui.ron`).
+/// between runs (`~/.openomsi/openagus_ui.ron`).
 fn ui_memory_path() -> PathBuf {
-    openomsi_data_dir().join("openmapper_ui.ron")
+    own_file("openagus_ui.ron", "openmapper_ui.ron")
 }
 
 /// The windows and panels as they were left; the options (theme, zoom) stay as the settings
@@ -290,7 +304,7 @@ fn restore_ui_memory(ctx: &egui::Context, text: &str) {
 
 impl Prefs {
     fn path() -> PathBuf {
-        openomsi_data_dir().join("openmapper.json")
+        own_file("openagus.json", "openmapper.json")
     }
 
     pub fn load() -> Prefs {
@@ -605,6 +619,18 @@ mod tests {
         assert_eq!(p.last_view(Path::new("b")), None);
         assert_eq!(p.last_view(Path::new("c")), None);
         assert_eq!(p.last_view(Path::new("d")), Some([1.0, 2.0, 3.0, 20.0, 89.5, 8000.0]));
+    }
+
+    #[test]
+    fn the_settings_are_taken_over_once() {
+        let d = std::env::temp_dir().join(format!("openagus-own-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("a.json"), "old").unwrap();
+        let p = own_file_in(&d, "b.json", "a.json");
+        assert_eq!(std::fs::read_to_string(&p).unwrap(), "old");
+        std::fs::write(d.join("a.json"), "another program's").unwrap();
+        assert_eq!(std::fs::read_to_string(own_file_in(&d, "b.json", "a.json")).unwrap(), "old");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

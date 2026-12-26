@@ -4,6 +4,24 @@ Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva,
 programa y publica el release con el texto de su sección y las imágenes de
 `docs/capturas/<versión>/`, en el orden y con los textos de su `pies.txt`.
 
+## 0.8.4 - 2026-12-26
+
+### Nuevo
+- **La vista de juego ahora está en todas las herramientas**, no solo en las carreteras: objetos, lógica de juego, normas de tránsito, terreno, pintura y tiles.
+  - Abajo queda una barra con todas las herramientas, siempre a la vista.
+  - Arriba de la barra salen las tarjetas con imagen de la herramienta elegida, y a la izquierda sus ajustes.
+  - El mapa ocupa toda la ventana.
+- **Objetos por tipo**: edificios, árboles y plantas, carteles y calle, vehículos, paradas, cruces, todo lo demás, y formas y luces. Tiene buscador, favoritos y el botón para copiar un objeto del mapa.
+- **Al seleccionar algo, sus propiedades salen en una ficha a la derecha**, sin achicar el mapa.
+- En la barra también están: todo lo que hay en el mapa, los archivos instalados, las propiedades y volver al panel de siempre.
+
+### Cómo se cambia
+- Para ponerla: botón «Vista de juego», arriba del panel izquierdo de cualquier herramienta, o en el menú Ver.
+- Para sacarla: el último botón de la barra de abajo. El panel vuelve como estaba.
+
+### A tener en cuenta
+- Los objetos se separan por el nombre y la carpeta. Los que no dicen qué son quedan en «Todo lo demás», y el buscador los encuentra igual.
+
 ## 0.8.3 - 2026-12-26
 
 ### Nuevo: boulevares

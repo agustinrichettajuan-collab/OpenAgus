@@ -44,7 +44,7 @@ pub(crate) fn is_on(id: &str, st: &UiState, ed: &Editor) -> Option<bool> {
         "AI lanes" => Some(ed.show_lanes),
         "Names of stops and start points" => Some(ed.show_names),
         "Underground view" => Some(ed.under.on),
-        "Roads panel along the bottom, as in a city builder" => Some(st.dock.on),
+        "Game view: the tools along the bottom, as in a city builder" => Some(st.dock.on),
         "Replace roads" => Some(ed.swapping()),
         "Contour lines" => Some(ed.contours.on),
         "Satellite overlay" => Some(st.geo.overlay),

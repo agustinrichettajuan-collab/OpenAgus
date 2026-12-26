@@ -182,7 +182,7 @@ fn paint_road_sign(p: &egui::Painter, c: Pos2, size: f32, sign: Sign) {
 }
 
 /// What a tile of the panel (or a sign dragged onto the map) looks like.
-fn paint_item(p: &egui::Painter, c: Pos2, size: f32, item: Item) {
+pub(crate) fn paint_item(p: &egui::Painter, c: Pos2, size: f32, item: Item) {
     match item {
         Item::Arm(s) => paint_sign(p, c, size, s),
         Item::Speed(v) => paint_speed(p, c, size, v),
@@ -193,7 +193,7 @@ fn paint_item(p: &egui::Painter, c: Pos2, size: f32, item: Item) {
 }
 
 /// What an item puts on, in words.
-fn item_name(item: Item) -> String {
+pub(crate) fn item_name(item: Item) -> String {
     match item {
         Item::Arm(Some(s)) => s.label().to_string(),
         Item::Arm(None) => tr("Automatic", "Автоматически").to_string(),
@@ -207,7 +207,7 @@ fn item_name(item: Item) -> String {
 }
 
 /// What an item does, for its tile's help.
-fn item_help(item: Item) -> &'static str {
+pub(crate) fn item_help(item: Item) -> &'static str {
     match item {
         Item::Arm(Some(ArmSign::Priority)) => tr("Its traffic straight on and round the kerb goes first", "Его движение прямо и в сторону бордюра едет первым"),
         Item::Arm(Some(ArmSign::GiveWay)) => tr("Its traffic waits for the others", "Его движение ждёт остальных"),
@@ -247,65 +247,87 @@ fn tile(ui: &mut egui::Ui, t: &mut TrafficTool, item: Item, caption: &str, now: 
     }
 }
 
-/// The Traffic rules tool's panel on the left: what a click puts down (a catalogue of signs in
-/// four tabs), on what (a piece or the whole road), what the view shows, the rules of the
-/// selected roads by lane and the other windows for traffic. True: the map check is asked for.
-pub fn panel(ui: &mut egui::Ui, ed: &mut Editor, lib: &crate::library::Library, presets: &[crate::path_rules::Preset], actions: &mut Vec<crate::ui::Action>) -> bool {
-    let mut t = ed.traffic_rules.settings();
-    let seen = ed.traffic_rules.arm_seen;
-    let mut remake = false;
-    let mut check_map = false;
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
-        for tab in Tab::ALL {
-            let text = match tab {
-                Tab::RightOfWay => tr("Right of way", "Право проезда"),
-                Tab::Speed => tr("Speed", "Скорость"),
-                Tab::Overtaking => tr("Overtaking", "Обгон"),
-                Tab::Density => tr("Density", "Плотность"),
-            };
-            if ui.add(egui::Button::new(text).selected(t.tab == tab).min_size(Vec2::new(0.0, 26.0))).clicked() && t.tab != tab {
-                t.tab = tab;
-                t.erase = false;
-            }
-        }
-    });
-    ui.add_space(2.0);
-    let hint = match t.tab {
+/// The tab's name.
+pub(crate) fn tab_name(tab: Tab) -> &'static str {
+    match tab {
+        Tab::RightOfWay => tr("Right of way", "Право проезда"),
+        Tab::Speed => tr("Speed", "Скорость"),
+        Tab::Overtaking => tr("Overtaking", "Обгон"),
+        Tab::Density => tr("Density", "Плотность"),
+    }
+}
+
+/// What a click does with the tab open.
+pub(crate) fn tab_hint(tab: Tab) -> &'static str {
+    match tab {
         Tab::RightOfWay => tr("Click a road where it comes into a junction made by Open Agus, or drag a sign onto it", "Кликните дорогу там, где она входит в перекрёсток, построенный Open Agus, или перетащите на неё знак"),
         Tab::Speed => tr("Click a road to put the limit on its lanes for cars, or drag the sign onto it", "Кликните дорогу, чтобы поставить ограничение на её полосы для машин, или перетащите знак на неё"),
         Tab::Overtaking => tr("A click bans overtaking on the road's lanes for cars", "Клик запрещает обгон на полосах дороги для машин"),
         Tab::Density => tr("Click a road to set how much AI traffic its lanes get", "Кликните дорогу, чтобы задать, сколько трафика ИИ получают её полосы"),
-    };
-    ui.label(RichText::new(hint).small().color(pal().text_dim));
-    ui.add_space(4.0);
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = Vec2::new(2.0, 2.0);
-        match t.tab {
-            Tab::RightOfWay => {
-                for s in [ArmSign::Priority, ArmSign::GiveWay, ArmSign::Plain] {
-                    tile(ui, &mut t, Item::Arm(Some(s)), s.short(), seen.is_some_and(|(x, _)| x == s));
+    }
+}
+
+/// What a tab has to put on.
+pub(crate) fn items(tab: Tab) -> Vec<Item> {
+    match tab {
+        Tab::RightOfWay => vec![Item::Arm(Some(ArmSign::Priority)), Item::Arm(Some(ArmSign::GiveWay)), Item::Arm(Some(ArmSign::Plain)), Item::Arm(None)],
+        Tab::Speed => SPEEDS.iter().map(|v| Item::Speed(*v)).chain([Item::Erase(Tab::Speed)]).collect(),
+        Tab::Overtaking => vec![Item::Overtaking, Item::Erase(Tab::Overtaking)],
+        Tab::Density => DENSITIES.iter().map(|v| Item::Density(*v)).chain([Item::Erase(Tab::Density)]).collect(),
+    }
+}
+
+/// The Traffic rules tool's panel on the left: what a click puts down (a catalogue of signs in
+/// four tabs), on what (a piece or the whole road), what the view shows, the rules of the
+/// selected roads by lane and the other windows for traffic. True: the map check is asked for. `tiles`: its tabs and signs too
+/// (the game view has them along its foot).
+pub fn panel(ui: &mut egui::Ui, ed: &mut Editor, lib: &crate::library::Library, presets: &[crate::path_rules::Preset], actions: &mut Vec<crate::ui::Action>, tiles: bool) -> bool {
+    let mut t = ed.traffic_rules.settings();
+    let seen = ed.traffic_rules.arm_seen;
+    let mut remake = false;
+    let mut check_map = false;
+    if tiles {
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
+            for tab in Tab::ALL {
+                let text = tab_name(tab);
+                if ui.add(egui::Button::new(text).selected(t.tab == tab).min_size(Vec2::new(0.0, 26.0))).clicked() && t.tab != tab {
+                    t.tab = tab;
+                    t.erase = false;
                 }
-                tile(ui, &mut t, Item::Arm(None), tr("Auto", "Авто"), seen.is_some_and(|(_, by_hand)| !by_hand));
             }
-            Tab::Speed => {
-                for v in SPEEDS {
-                    tile(ui, &mut t, Item::Speed(v), &format!("{} {}", num(v), tr("km/h", "км/ч")), false);
+        });
+        ui.add_space(2.0);
+        ui.label(RichText::new(tab_hint(t.tab)).small().color(pal().text_dim));
+        ui.add_space(4.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = Vec2::new(2.0, 2.0);
+            match t.tab {
+                Tab::RightOfWay => {
+                    for s in [ArmSign::Priority, ArmSign::GiveWay, ArmSign::Plain] {
+                        tile(ui, &mut t, Item::Arm(Some(s)), s.short(), seen.is_some_and(|(x, _)| x == s));
+                    }
+                    tile(ui, &mut t, Item::Arm(None), tr("Auto", "Авто"), seen.is_some_and(|(_, by_hand)| !by_hand));
                 }
-                tile(ui, &mut t, Item::Erase(Tab::Speed), tr("Remove", "Убрать"), false);
-            }
-            Tab::Overtaking => {
-                tile(ui, &mut t, Item::Overtaking, tr("Ban", "Запрет"), false);
-                tile(ui, &mut t, Item::Erase(Tab::Overtaking), tr("Remove", "Убрать"), false);
-            }
-            Tab::Density => {
-                for v in DENSITIES {
-                    tile(ui, &mut t, Item::Density(v), &format!("×{}", num(v)), false);
+                Tab::Speed => {
+                    for v in SPEEDS {
+                        tile(ui, &mut t, Item::Speed(v), &format!("{} {}", num(v), tr("km/h", "км/ч")), false);
+                    }
+                    tile(ui, &mut t, Item::Erase(Tab::Speed), tr("Remove", "Убрать"), false);
                 }
-                tile(ui, &mut t, Item::Erase(Tab::Density), tr("Remove", "Убрать"), false);
+                Tab::Overtaking => {
+                    tile(ui, &mut t, Item::Overtaking, tr("Ban", "Запрет"), false);
+                    tile(ui, &mut t, Item::Erase(Tab::Overtaking), tr("Remove", "Убрать"), false);
+                }
+                Tab::Density => {
+                    for v in DENSITIES {
+                        tile(ui, &mut t, Item::Density(v), &format!("×{}", num(v)), false);
+                    }
+                    tile(ui, &mut t, Item::Erase(Tab::Density), tr("Remove", "Убрать"), false);
+                }
             }
-        }
-    });
+        });
+    }
     // (a value of one's own, besides the tiles)
     match t.tab {
         Tab::Speed => {
@@ -738,7 +760,7 @@ mod tests {
             ed.traffic_rules.tab = tab;
             let mut actions = Vec::new();
             let _ = ctx.run_ui(Default::default(), |ui| {
-                panel(ui, &mut ed, &lib, &[], &mut actions);
+                panel(ui, &mut ed, &lib, &[], &mut actions, true);
             });
             assert_eq!(ed.traffic_rules.tab, tab);
             assert!(actions.is_empty());

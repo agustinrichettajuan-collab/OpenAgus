@@ -1,6 +1,7 @@
-//! The Roads tool's panel as a city builder has it: along the bottom of the view, the kinds of
-//! road and the tools in a row, what each has as cards over them, and the settings that matter
-//! in a card at the left. The map has the rest of the window. A button goes back to the panel at
+//! The tools' panels as a city builder has them: along the bottom of the view, a bar with the
+//! tools; over it, for the roads, the kinds of road and the tools in a row, what each has as cards
+//! over them, and the settings that matter in a card at the left ([`super::dock_tools`] has the
+//! same for the other tools). The map has the rest of the window. A button goes back to the panel at
 //! the side, which has the one that comes here.
 
 use super::*;
@@ -90,7 +91,6 @@ impl Tab {
 }
 
 /// The dock's own state.
-#[derive(Default)]
 pub struct Dock {
     /// Used in place of the panel at the side (kept in the settings).
     pub on: bool,
@@ -100,21 +100,34 @@ pub struct Dock {
     /// The roads tab last open: what a tool that is let go of goes back to.
     shelf: Tab,
     /// More rows of cards than one.
-    all: bool,
+    pub(super) all: bool,
     /// Every setting of the tool, not only those that matter.
     more: bool,
     /// What it takes of the view, as drawn last.
     taken: Option<(egui::Rect, egui::Rect)>,
+    /// The bar with the tools, as drawn last.
+    bar: egui::Rect,
+    /// Everything on the map is listed.
+    pub(super) list: bool,
+    /// The kind of object last open, and one picked off the map to bring in sight.
+    pub(super) objects: super::dock_tools::Shelf,
+    pub(super) reveal: Option<String>,
 }
 
-const GAP: f32 = 14.0;
-const CARD: Vec2 = Vec2::new(150.0, 158.0);
-const SIDE: f32 = 228.0;
+pub(super) const GAP: f32 = 14.0;
+pub(super) const CARD: Vec2 = Vec2::new(150.0, 158.0);
+pub(super) const SIDE: f32 = 228.0;
+
+impl Default for Dock {
+    fn default() -> Dock {
+        Dock { on: false, sides: false, tab: Tab::default(), shelf: Tab::default(), all: false, more: false, taken: None, bar: egui::Rect::ZERO, list: false, objects: Default::default(), reveal: None }
+    }
+}
 
 impl Dock {
     /// Whether the panel at the side gives way to it now.
     pub fn shown(&self, ed: &Editor) -> bool {
-        self.on && ed.doc.is_some() && ed.tool == Tool::Roads && !ed.shape_drawing() && !ed.shape_editing() && !ed.mesh.as_ref().is_some_and(|m| m.editing)
+        self.on && ed.doc.is_some() && !ed.shape_drawing() && !ed.shape_editing() && !ed.mesh.as_ref().is_some_and(|m| m.editing)
     }
 
     /// The view without what the dock covers at its foot.
@@ -194,19 +207,19 @@ pub(super) fn switch(ui: &mut egui::Ui, dock: &mut Dock, top: f32) {
     let w = 126.0;
     let at = egui::Rect::from_min_size(egui::pos2(ui.max_rect().right() - w - 6.0, top + 2.0), Vec2::new(w, 23.0));
     let r = ui.put(at, egui::Button::new(text).fill(pal().accent.gamma_multiply(0.35)).stroke(Stroke::new(1.0, pal().accent)));
-    if r.on_hover_text(tr("The roads and tools in a row along the bottom, as in a city builder, and the map in the rest of the window. A button there brings this panel back", "The roads and tools in a row along the bottom, as in a city builder, and the map in the rest of the window. A button there brings this panel back")).clicked() {
+    if r.on_hover_text(tr("The tools along the bottom with their pictures, as in a city builder, and the map in the rest of the window. A button there brings this panel back", "The tools along the bottom with their pictures, as in a city builder, and the map in the rest of the window. A button there brings this panel back")).clicked() {
         dock.on = true;
     }
 }
 
-fn plate() -> Frame {
+pub(super) fn plate() -> Frame {
     let p = pal();
     let shade = egui::epaint::Shadow { offset: [0, 6], blur: 22, spread: 0, color: Color32::from_black_alpha(if p.light { 60 } else { 120 }) };
     Frame::new().fill(p.panel.gamma_multiply(0.965)).stroke(Stroke::new(1.0, p.border)).corner_radius(CornerRadius::same(12)).shadow(shade)
 }
 
 /// A pill over the dock: a button with a word.
-fn pill(ui: &mut egui::Ui, icon: Icon, text: &str, on: bool) -> egui::Response {
+pub(super) fn pill(ui: &mut egui::Ui, icon: Icon, text: &str, on: bool) -> egui::Response {
     ui.add(egui::Button::new(icons::labelled(icon, text)).selected(on).min_size(Vec2::new(0.0, 32.0)).corner_radius(CornerRadius::same(8)))
 }
 
@@ -285,47 +298,93 @@ fn card(ui: &mut egui::Ui, rect: egui::Rect, id: Id, on: bool, name: &str, sub: 
 }
 
 /// The cards of a tool, one after another; which was pressed.
-fn cards(ui: &mut egui::Ui, salt: &str, list: &[(String, String, bool, Picture)]) -> Option<usize> {
-    let mut hit = None;
+pub(super) fn cards(ui: &mut egui::Ui, salt: &str, list: &[(String, String, bool, Picture)]) -> Option<usize> {
+    row(ui, salt, list, false).0
+}
+
+/// [`cards`] that may be dragged onto the map; which was pressed, and which is taken away.
+pub(super) fn cards_to_drag(ui: &mut egui::Ui, salt: &str, list: &[(String, String, bool, Picture)]) -> (Option<usize>, Option<usize>) {
+    row(ui, salt, list, true)
+}
+
+fn row(ui: &mut egui::Ui, salt: &str, list: &[(String, String, bool, Picture)], drag: bool) -> (Option<usize>, Option<usize>) {
+    let (mut hit, mut taken) = (None, None);
     ui.style_mut().always_scroll_the_only_direction = true;
     egui::ScrollArea::horizontal().id_salt(("dock cards", salt)).auto_shrink([false, true]).show(ui, |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 9.0;
             for (i, (name, sub, on, picture)) in list.iter().enumerate() {
                 let (rect, _) = ui.allocate_exact_size(CARD, Sense::hover());
-                if card(ui, rect, ui.id().with((salt, i)), *on, name, sub, false, |p, r| picture.paint(p, r)).on_hover_text(name).clicked() {
+                let id = ui.id().with((salt, i));
+                if card(ui, rect, id, *on, name, sub, false, |p, r| picture.paint(p, r)).on_hover_text(name).clicked() {
                     hit = Some(i);
                 }
+                if drag && ui.interact(rect, id.with("drag"), Sense::drag()).drag_started() { taken = Some(i) }
             }
         });
     });
-    hit
+    (hit, taken)
+}
+
+/// A card of something installed, with its own picture.
+#[allow(clippy::too_many_arguments)]
+pub(super) fn asset_card(ui: &mut egui::Ui, rect: egui::Rect, a: &crate::library::Asset, on: bool, sub: &str, starred: bool, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>) -> egui::Response {
+    let thumb = thumbs.get(&a.rel.to_lowercase());
+    if thumb.is_none() && ui.is_rect_visible(rect) { wanted.push((a.rel.clone(), a.kind == Kind::Spline)) }
+    card(ui, rect, Id::new(("dock road", &a.rel)), on, &a.name, sub, starred, |p, pic| match thumb {
+        Some(Some(t)) => {
+            // (the whole of it, as large as the place is high)
+            let side = pic.height().max(pic.width() * if a.kind == Kind::Spline { 0.86 } else { 0.0 });
+            let at = egui::Rect::from_center_size(pic.center(), Vec2::splat(side));
+            p.image(t.id, at, egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)), Color32::WHITE);
+        }
+        _ if a.kind == Kind::Spline && a.category != Category::Technical => Picture::Road(a.lanes.0.max(1)).paint(p, pic),
+        _ => Picture::Icon(a.category.icon()).paint(p, pic),
+    })
 }
 
 /// The dock over the view, where it is used.
 #[allow(clippy::too_many_arguments)]
-pub(super) fn show(ctx: &egui::Context, view: egui::Rect, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, actions: &mut Vec<Action>) {
+pub(super) fn show(ctx: &egui::Context, view: egui::Rect, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, swatches: &HashMap<String, egui::TextureHandle>, wanted_swatches: &mut Vec<String>, actions: &mut Vec<Action>) {
+    use super::dock_tools as more;
     if !st.dock.shown(ed) || !view.is_positive() {
         st.dock.taken = None;
         return;
     }
-    let tab = st.dock.now(ed);
+    let roads = ed.tool == Tool::Roads;
+    let tab = if roads { st.dock.now(ed) } else { st.dock.tab };
     let mini = st.minimap.room(view);
     // (the overview keeps its corner; in a narrow window it goes under the dock's right end)
     let right = if view.width() > 980.0 { mini.x } else { 0.0 };
+    let bar = more::bar(ctx, view, st, ed, right);
+    st.dock.bar = bar;
+    // (it may have been left, or another tool taken up)
+    if !st.dock.on {
+        st.dock.taken = None;
+        return;
+    }
+    if ed.tool == Tool::Select {
+        st.dock.taken = Some((bar, egui::Rect::ZERO));
+        return;
+    }
+    if (ed.tool == Tool::Roads) != roads {
+        ctx.request_repaint();
+        return;
+    }
     // (the settings of some tools are wider: the dock makes room for them)
-    let left = st.dock.taken.map_or(SIDE, |t| t.1.width()).max(SIDE) + GAP;
+    let left = st.dock.taken.map_or(SIDE, |t| t.1.width()).max(more::wide(ed.tool)) + GAP;
     let room = view.width() - left - right - GAP * 2.0;
     let width = room.clamp(420.0, 1480.0);
     let x = view.left() + GAP + left + ((room - width) * 0.5).max(0.0);
-    let rows = if st.dock.all && tab.shelf() || st.dock.all && tab == Tab::Swap { (((view.height() * 0.62) / (CARD.y + 9.0)).floor() as usize).clamp(1, 4) } else { 1 };
-    let foot = view.bottom() - GAP;
+    let shelf = if roads { tab.shelf() || tab == Tab::Swap } else { ed.tool == Tool::Logic || ed.tool == Tool::Objects && st.dock.objects != more::Shelf::Shapes };
+    let rows = if st.dock.all && shelf { (((view.height() * 0.56) / (CARD.y + 9.0)).floor() as usize).clamp(1, 4) } else { 1 };
+    let foot = bar.top() - 8.0;
     let low = view.height() < 520.0;
 
     let main = egui::Area::new(Id::new("roads dock")).pivot(egui::Align2::LEFT_BOTTOM).fixed_pos(egui::pos2(x, foot)).order(egui::Order::Middle).constrain(false).show(ctx, |ui| {
         ui.set_width(width);
         ui.spacing_mut().item_spacing.y = 8.0;
-        heads(ui, st, ed, lib, tab, actions);
+        if roads { heads(ui, st, ed, lib, tab, actions) } else { more::heads(ui, st, ed, lib, actions) }
         plate().show(ui, |ui| {
             ui.set_width(width);
             ui.spacing_mut().item_spacing.y = 0.0;
@@ -334,27 +393,29 @@ pub(super) fn show(ctx: &egui::Context, view: egui::Rect, st: &mut UiState, ed: 
                     let h = rows as f32 * CARD.y + (rows - 1) as f32 * 9.0 + 8.0;
                     ui.set_height(h);
                     ui.set_width(width - 24.0);
-                    body(ui, st, ed, lib, thumbs, wanted, tab, rows, actions);
+                    if roads { body(ui, st, ed, lib, thumbs, wanted, tab, rows, actions) } else { more::body(ui, st, ed, lib, thumbs, wanted, swatches, wanted_swatches, rows, actions) }
                 });
-                let y = ui.cursor().top();
-                ui.painter().hline(ui.max_rect().x_range(), y, Stroke::new(1.0, pal().border));
+                if roads || more::has_tabs(ed.tool) {
+                    let y = ui.cursor().top();
+                    ui.painter().hline(ui.max_rect().x_range(), y, Stroke::new(1.0, pal().border));
+                }
             }
-            tabs(ui, st, ed, tab, width);
+            if roads { tabs(ui, st, ed, tab, width) } else { more::tabs(ui, st, ed, width) }
         });
     }).response.rect;
 
     let side = egui::Area::new(Id::new("roads dock settings")).pivot(egui::Align2::LEFT_BOTTOM).fixed_pos(egui::pos2(view.left() + GAP, foot)).order(egui::Order::Middle).constrain(false).show(ctx, |ui| {
-        let wide = if st.dock.more { SIDE + 90.0 } else { SIDE };
+        let wide = if !roads { more::wide(ed.tool) } else if st.dock.more { SIDE + 90.0 } else { SIDE };
         plate().inner_margin(Margin::same(12)).show(ui, |ui| {
-            let high = (view.height() - GAP * 2.0 - 90.0).max(120.0);
+            let high = (foot - view.top() - GAP * 2.0 - 30.0).max(120.0);
             ui.set_width(wide - 24.0);
             ui.set_max_width(wide - 24.0);
             // (the card is only as high as what it holds was, unless told)
             ui.set_max_height(high);
-            egui::ScrollArea::vertical().id_salt(("dock settings", st.dock.more, tab as u8)).max_height(high).min_scrolled_height(high).auto_shrink([false, true]).show(ui, |ui| {
+            egui::ScrollArea::vertical().id_salt(("dock settings", st.dock.more, tab as u8, ed.tool as u8)).max_height(high).min_scrolled_height(high).auto_shrink([false, true]).show(ui, |ui| {
                 ui.set_max_width(ui.available_width());
                 ui.spacing_mut().slider_width = 90.0;
-                settings(ui, st, ed, lib, tab, actions);
+                if roads { settings(ui, st, ed, lib, tab, actions) } else { more::settings(ui, st, ed, lib, swatches, wanted_swatches, actions) }
             });
         });
     }).response.rect;
@@ -400,48 +461,14 @@ fn heads(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, ta
         if tab == Tab::Barriers && pill(ui, Icon::Barrier, tr("Lay them all over the map", "Сделать по всей карте"), false).on_hover_text(tr("A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away", "Такой переезд везде, где дорога и путь пересекаются на одном уровне. Одна отмена убирает все")).clicked() {
             actions.push(Action::LevelCrossings);
         }
-        ui.with_layout(egui::Layout::right_to_left(Align::Center), |ui| {
-            if pill(ui, Icon::SidePanel, tr("Back to the side panel", "Back to the side panel"), false).on_hover_text(tr("The Roads panel at the left of the window, as it was", "The Roads panel at the left of the window, as it was")).clicked() {
-                st.dock.on = false;
-            }
-            if pill(ui, Icon::Tune, if narrow { "" } else { tr("Properties", "Свойства") }, st.dock.sides).on_hover_text(tr("The properties of the map and of what is selected, at the right of the window", "The properties of the map and of what is selected, at the right of the window")).clicked() {
-                st.dock.sides = !st.dock.sides;
-            }
-        });
     });
 }
 
 /// The kinds of road and the tools, along the foot.
 fn tabs(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, now: Tab, width: f32) {
-    let each = (width - 24.0 - 13.0) / Tab::ALL.len() as f32;
-    // (no room for their names: they are said under the mouse)
-    let named = each > 84.0;
-    let h = if named { 56.0 } else { 40.0 };
-    let (rect, _) = ui.allocate_exact_size(Vec2::new(width, h + 12.0), Sense::hover());
-    let mut x = rect.left() + 12.0;
-    for (i, t) in Tab::ALL.into_iter().enumerate() {
-        if i == 5 {
-            ui.painter().vline(x + 6.0, (rect.top() + 14.0)..=(rect.bottom() - 14.0), Stroke::new(1.0, pal().border));
-            x += 13.0;
-        }
-        let at = egui::Rect::from_min_size(egui::pos2(x + 1.0, rect.top() + 6.0), Vec2::new(each - 2.0, h));
-        x += each;
-        let r = ui.interact(at, ui.id().with(("dock tab", i)), Sense::click());
-        let (on, p) = (t == now, pal());
-        if on || r.hovered() {
-            ui.painter().rect_filled(at, CornerRadius::same(8), if on { p.selection } else { p.hover });
-        }
-        let ink = if on { p.selection_text } else { p.text };
-        icons::paint(ui.painter(), t.icon(), egui::pos2(at.center().x, at.top() + if named { 20.0 } else { h * 0.5 }), 24.0, ink);
-        if named {
-            let mut job = egui::text::LayoutJob::simple(t.name().to_string(), egui::FontId::proportional(11.5), ink, each - 4.0);
-            job.wrap.max_rows = 1;
-            let g = ui.painter().layout_job(job);
-            ui.painter().galley(egui::pos2(at.center().x - g.size().x * 0.5, at.bottom() - 20.0), g, ink);
-        }
-        if r.on_hover_text(t.name()).clicked() {
-            st.dock.go(t, ed);
-        }
+    let list: Vec<_> = Tab::ALL.into_iter().map(|t| (t.icon(), t.name(), t == now)).collect();
+    if let Some(i) = super::dock_tools::tab_row(ui, "dock tab", width, &list, Some(5)) {
+        st.dock.go(Tab::ALL[i], ed);
     }
 }
 
@@ -613,9 +640,6 @@ fn shelf(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, th
         Some((rel, false)) if lib.find(rel).is_some_and(|a| a.kind == Kind::Spline) => { let r = rel.clone(); ed.reveal = None; Some(r) }
         _ => None,
     };
-    let left = 96.0;
-    let row_h = CARD.y + 9.0;
-    let col_w = CARD.x + 9.0;
     if items.is_empty() {
         let why = if lib.scanning {
             tr("Reading the content of OMSI 2…", "Читается контент OMSI 2…")
@@ -634,17 +658,7 @@ fn shelf(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, th
         let starred = st.favourites.iter().any(|f| f.eq_ignore_ascii_case(&a.rel));
         let mut sub = if a.lanes.0 > 0 { format!("{} {}", a.lanes.0, if a.lanes.0 == 1 { tr("lane", "lane") } else { tr("lanes", "lanes") }) } else { a.category.label().to_string() };
         if a.half_width > 0.5 { sub.push_str(&format!(" · {:.0} m", a.half_width * 2.0)) }
-        let thumb = thumbs.get(&a.rel.to_lowercase());
-        if thumb.is_none() && ui.is_rect_visible(rect) { wanted.push((a.rel.clone(), true)) }
-        let r = card(ui, rect, Id::new(("dock road", &a.rel)), on, &a.name, &sub, starred, |p, pic| match thumb {
-            Some(Some(t)) => {
-                // (the whole of it, as large as the place is high)
-                let side = pic.height().max(pic.width() * 0.86);
-                let at = egui::Rect::from_center_size(pic.center(), Vec2::splat(side));
-                p.image(t.id, at, egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)), Color32::WHITE);
-            }
-            _ => Picture::Road(a.lanes.0.max(1)).paint(p, pic),
-        });
+        let r = asset_card(ui, rect, a, on, &sub, starred, thumbs, wanted);
         if r.hovered() { st.status_help = Some(format!("{} · {}", a.rel, tr("right-click: star it", "правый клик: в избранное"))) }
         r.context_menu(|ui| {
             if ui.button(icons::labelled(Icon::Star, if starred { tr("Remove from favourites", "Убрать из избранного") } else { tr("Add to favourites", "Добавить в избранное") })).clicked() {
@@ -662,14 +676,23 @@ fn shelf(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, th
             ed.replan = true;
         }
     };
+    let index = reveal.and_then(|r| items.iter().position(|a| a.rel.eq_ignore_ascii_case(&r)));
+    if grid(ui, &items, rows, Id::new(("dock shelf", tab as u8, searching)), index, &mut one) { st.dock.all = !st.dock.all }
+}
+
+/// Cards of what is installed, in a row or in several: only those in sight are drawn. `index`: one
+/// to bring in sight. Whether the button for more or fewer of them was pressed.
+pub(super) fn grid(ui: &mut egui::Ui, items: &[&crate::library::Asset], rows: usize, id: Id, index: Option<usize>, one: &mut dyn FnMut(&mut egui::Ui, egui::Rect, &crate::library::Asset)) -> bool {
+    let left = 96.0;
+    let row_h = CARD.y + 9.0;
+    let col_w = CARD.x + 9.0;
     let whole = ui.max_rect();
     let strip = egui::Rect::from_min_max(whole.min, egui::pos2(whole.right() - left, whole.bottom()));
     ui.scope_builder(egui::UiBuilder::new().max_rect(strip), |ui| {
         ui.set_clip_rect(strip.expand(2.0).intersect(ui.clip_rect()));
-        let index = reveal.and_then(|r| items.iter().position(|a| a.rel.eq_ignore_ascii_case(&r)));
         if rows <= 1 {
             ui.style_mut().always_scroll_the_only_direction = true;
-            let mut area = egui::ScrollArea::horizontal().id_salt(("dock shelf", tab as u8, searching)).auto_shrink([false, false]);
+            let mut area = egui::ScrollArea::horizontal().id_salt(id).auto_shrink([false, false]);
             if let Some(i) = index { area = area.horizontal_scroll_offset((i as f32 - 1.0).max(0.0) * col_w) }
             area.show_viewport(ui, |ui, v| {
                 let n = items.len();
@@ -680,7 +703,7 @@ fn shelf(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, th
         } else {
             let cols = ((strip.width() / col_w).floor() as usize).max(1);
             let lines = items.len().div_ceil(cols);
-            let mut area = egui::ScrollArea::vertical().id_salt(("dock shelf all", tab as u8, searching)).auto_shrink([false, false]);
+            let mut area = egui::ScrollArea::vertical().id_salt(id.with("all")).auto_shrink([false, false]);
             if let Some(i) = index { area = area.vertical_scroll_offset((i / cols) as f32 * row_h) }
             area.show_viewport(ui, |ui, v| {
                 let (rect, _) = ui.allocate_exact_size(Vec2::new(strip.width() - 14.0, lines as f32 * row_h), Sense::hover());
@@ -695,14 +718,14 @@ fn shelf(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, th
     });
     // all of them, or one row
     let at = egui::Rect::from_min_max(egui::pos2(whole.right() - left + 10.0, whole.top()), egui::pos2(whole.right(), whole.top() + CARD.y * rows as f32 + 9.0 * (rows - 1) as f32));
-    let r = ui.interact(at, ui.id().with("dock all"), Sense::click());
+    let r = ui.interact(at, id.with("more"), Sense::click());
     let p = pal();
     ui.painter().rect(at, CornerRadius::same(9), if r.hovered() { p.hover } else { p.header }, Stroke::new(1.0, p.border), egui::StrokeKind::Inside);
     let open = rows > 1;
     icons::paint(ui.painter(), if open { Icon::ExpandMore } else { Icon::ExpandLess }, at.center() - Vec2::new(0.0, 14.0), 26.0, p.text);
     ui.painter().text(at.center() + Vec2::new(0.0, 10.0), egui::Align2::CENTER_CENTER, if open { tr("Fewer", "Fewer") } else { tr("See all", "See all") }, egui::FontId::proportional(12.0), p.text);
     ui.painter().text(at.center() + Vec2::new(0.0, 26.0), egui::Align2::CENTER_CENTER, items.len().to_string(), egui::FontId::proportional(11.0), p.text_dim);
-    if r.clicked() { st.dock.all = !st.dock.all }
+    r.clicked()
 }
 
 /// The card at the left: the settings that matter of what is in hand, or all of them.
@@ -803,7 +826,7 @@ fn settings(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library,
 
 /// What a card shows, drawn: a street or a thing seen as from its footway.
 #[derive(Debug, Clone, Copy)]
-enum Picture {
+pub(super) enum Picture {
     Road(u8),
     Barrier(Barrier),
     Post(Post),
@@ -821,6 +844,13 @@ enum Picture {
     Level(i8),
     Bridge(crate::bridge::Style),
     Icon(Icon),
+    Ground(TerrainMode),
+    Sign(crate::traffic_rules::Item),
+    /// A picture over the whole of it.
+    Cover(egui::TextureId),
+    Tiles(u8),
+    /// One of the shapes, by its number.
+    Shape(usize),
 }
 
 const ASPHALT: Color32 = Color32::from_rgb(84, 87, 94);
@@ -1078,6 +1108,30 @@ impl Picture {
                 line((0.5, 0.60), (0.27, 0.06), 1.6, PAINT);
                 line((0.5, 0.60), (0.73, 0.06), 1.6, PAINT);
             }
+            Picture::Shape(i) => super::dock_tools::solid(p, r, i),
+            Picture::Ground(mode) => super::dock_tools::land(p, r, mode),
+            Picture::Sign(item) => crate::ui_traffic_rules::paint_item(p, r.center(), r.height() * 0.72, item),
+            Picture::Cover(t) => {
+                // (cut to the place's shape, not pressed into it)
+                let h = r.height() / r.width();
+                p.image(t, r, egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, h)), Color32::WHITE);
+            }
+            Picture::Tiles(ring) => {
+                poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], Color32::from_rgb(44, 48, 55));
+                let (w, h) = (0.17, 0.27);
+                for i in 0..5 { for j in 0..3 {
+                    let (x, y) = (0.05 + i as f32 * 0.18, 0.06 + j as f32 * 0.30);
+                    let mine = (1..=3).contains(&i) && j == 1;
+                    let new = if ring > 0 { !mine } else { i == 4 && j == 1 };
+                    if mine { poly(&[(x, y), (x + w, y), (x + w, y + h), (x, y + h)], GRASS) }
+                    if new {
+                        poly(&[(x, y), (x + w, y), (x + w, y + h), (x, y + h)], Color32::from_rgb(66, 92, 60));
+                        let c = Color32::from_rgb(255, 176, 40);
+                        line((x + w * 0.5 - 0.03, y + h * 0.5), (x + w * 0.5 + 0.03, y + h * 0.5), 2.4, c);
+                        line((x + w * 0.5, y + h * 0.5 - 0.055), (x + w * 0.5, y + h * 0.5 + 0.055), 2.4, c);
+                    }
+                } }
+            }
             Picture::Way(through) => {
                 poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], GRASS);
                 across(0.36, 0.64);
@@ -1243,9 +1297,29 @@ mod tests {
         assert!(!ed.level.on);
         go(&mut st, &mut ed, egui::pos2(dock.left() + 60.0, dock.bottom() - 160.0), true);
         assert_eq!(ed.road_type.as_deref(), Some("Calle"));
+        // the bar under it: another tool, with cards of its own and the same map behind
+        let tool = |b: egui::Rect, i: usize| egui::pos2(b.left() + 10.0 + (b.width() - 218.0) / 8.0 * (i as f32 + 0.5), b.center().y);
+        let at = tool(st.dock.bar, 5);
+        go(&mut st, &mut ed, at, true);
+        assert!(ed.tool == Tool::Terrain && st.dock.on);
+        let (wide, over) = go(&mut st, &mut ed, egui::pos2(800.0, 200.0), false);
+        assert!(wide.width() > 1590.0 && over);
+        let (dock, card) = st.dock.taken.unwrap();
+        assert!(!dock.intersects(card) && !dock.intersects(st.dock.bar) && !go(&mut st, &mut ed, card.center(), false).1, "{dock:?} {card:?}");
+        go(&mut st, &mut ed, egui::pos2(dock.left() + 12.0 + CARD.x * 1.5 + 9.0, dock.bottom() - 90.0), true);
+        assert_eq!(ed.terrain_mode, TerrainMode::ALL[1]);
+        for (i, t) in Tool::ALL.into_iter().enumerate() {
+            let at = tool(st.dock.bar, i);
+            go(&mut st, &mut ed, at, true);
+            assert!(ed.tool == t && st.dock.on, "{t:?}");
+            assert!(go(&mut st, &mut ed, egui::pos2(800.0, 200.0), false).1, "the map is free with {t:?}");
+        }
         // and back
-        let (dock, _) = st.dock.taken.unwrap();
-        go(&mut st, &mut ed, egui::pos2(dock.right() - 60.0, dock.top() + 16.0), true);
+        ed.set_tool(Tool::Roads);
+        go(&mut st, &mut ed, egui::pos2(800.0, 200.0), false);
+        let end = |b: egui::Rect| egui::pos2(b.right() - 33.0, b.center().y);
+        let back = end(st.dock.bar);
+        go(&mut st, &mut ed, back, true);
         assert!(!st.dock.on);
         assert_eq!(go(&mut st, &mut ed, egui::pos2(800.0, 400.0), false).0, side);
     }
@@ -1284,6 +1358,57 @@ mod tests {
                     ui.painter().image(t.id(), ui.max_rect(), egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)), Color32::WHITE);
                 }
                 frame(&mut ui, &mut st, &mut ed, &lib);
+            });
+        }
+    }
+
+    /// The other tools the same way (`LOOK_OUT=dir`).
+    #[test]
+    fn docks_of_the_other_tools_to_look_at() {
+        let Ok(out) = std::env::var("LOOK_OUT") else { return };
+        crate::i18n::set(crate::i18n::from_code("es"));
+        let names = [("Casa 2 pisos", "Sceneryobjects\\Edificios"), ("Edificio 8 pisos", "Sceneryobjects\\Edificios"), ("Galpon chapa", "Sceneryobjects\\Edificios"), ("Escuela", "Sceneryobjects\\Edificios"), ("Negocio esquina", "Sceneryobjects\\Edificios"), ("Hotel", "Sceneryobjects\\Edificios"), ("Iglesia", "Sceneryobjects\\Edificios"), ("Torre", "Sceneryobjects\\Edificios"), ("Cartel PARE", "Sceneryobjects\\Carteles"), ("Banco de plaza", "Sceneryobjects\\Calle"), ("Auto Fiat 600", "Sceneryobjects\\Autos")];
+        for (name, tool, w, h) in [("tool_objects", Tool::Objects, 1920u32, 1000u32), ("tool_shapes", Tool::Objects, 1920, 1000), ("tool_logic", Tool::Logic, 1920, 1000), ("tool_traffic", Tool::Traffic, 1920, 1000), ("tool_terrain", Tool::Terrain, 1920, 1000), ("tool_paint", Tool::Paint, 1920, 1000), ("tool_tiles", Tool::Tiles, 1366, 768), ("tool_select", Tool::Select, 1920, 1000)] {
+            let (mut st, mut ed) = (UiState::default(), Editor::default());
+            let mut doc = crate::selection::tests::flat_map(2);
+            for t in ["pasto", "tierra", "baldosas", "asfalto"] {
+                let mut g = doc.global.ground_textures.first().cloned().unwrap_or_default();
+                g.texture = format!("Texture\\{t}.bmp");
+                doc.global.ground_textures.push(g);
+            }
+            ed.open(doc);
+            ed.set_tool(tool);
+            let mut lib = crate::library::roads_for_tests(&names.map(|n| (n.0, 0.0)));
+            for (a, n) in lib.assets.iter_mut().zip(names) {
+                (a.kind, a.category, a.dir) = (Kind::Object, Category::Objects, n.1.trim_start_matches("Sceneryobjects\\").to_string());
+            }
+            st.dock.on = true;
+            if name == "tool_shapes" { st.dock.objects = super::super::dock_tools::Shelf::Shapes }
+            if tool == Tool::Traffic { ed.traffic_rules.tab = crate::traffic_rules::Tab::Speed }
+            if tool == Tool::Paint { ed.paint_layer = 1 }
+            if tool == Tool::Select { st.dock.sides = true }
+            crate::editor::look_tests::look_ui(&format!("{out}/{name}.png"), w, h, |ctx| {
+                let mut ui = egui::Ui::new(ctx.clone(), Id::new("whole"), egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(egui::Pos2::ZERO, Vec2::new(w as f32, h as f32))));
+                let pic = |name: &str, make: &dyn Fn() -> image::RgbaImage| {
+                    let id = Id::new(("look pic", name));
+                    ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)).unwrap_or_else(|| {
+                        let img = make();
+                        let t = ctx.load_texture(name, egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw()), Default::default());
+                        ctx.data_mut(|d| d.insert_temp(id, t.clone()));
+                        t
+                    })
+                };
+                if let Some(p) = std::env::var_os("LOOK_BACK") {
+                    let t = pic("back", &|| image::open(&p).unwrap().to_rgba8());
+                    ui.painter().image(t.id(), ui.max_rect(), egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)), Color32::WHITE);
+                }
+                let mut swatches = HashMap::new();
+                for (i, g) in ed.doc.as_ref().unwrap().global.ground_textures.iter().enumerate() {
+                    let col = [[0.38, 0.47, 0.2], [0.45, 0.36, 0.25], [0.6, 0.58, 0.54], [0.3, 0.31, 0.33], [0.36, 0.44, 0.2]][i % 5];
+                    swatches.insert(g.texture.to_lowercase(), pic(&g.texture, &|| crate::surfaces::paint(256, 256, |u, v| { let k = 0.8 + 0.4 * crate::surfaces::cloud(u, v, 12, 4, i as u32); (col.map(|c: f32| c * k), 1.0) })));
+                }
+                let cam = crate::ui_minimap::CamView { eye: glam::DVec2::new(150.0, 100.0), yaw: 0.3, distance: 90.0 };
+                editor(&mut ui, &mut st, EditorUi { ed: &mut ed, lib: &lib, thumbs: &HashMap::new(), wanted: &mut Vec::new(), swatches: &swatches, wanted_swatches: &mut Vec::new(), can_undo: false, can_redo: false, game_found: true, texture_files: &[], prefs: &Prefs::default(), status: Status { cam: Some(cam), ..Default::default() } }, &mut Vec::new());
             });
         }
     }

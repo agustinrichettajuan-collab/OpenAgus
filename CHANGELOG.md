@@ -4,6 +4,10 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.4 - 2026-12-26
+
+- The game view (tools along the bottom, with cards and pictures) is there for every tool: objects by kind, game logic, traffic rules, terrain, paint and tiles, with a bar of all the tools under it and the properties of what is selected in a card over the map.
+
 ## 0.8.3 - 2026-12-26
 
 - Boulevards: laid with a click on existing streets or drawn with new ones; thin ones of cement or with grass, wide ones for a bus stop; their room comes out of the lanes or the footways and no lane is lost.

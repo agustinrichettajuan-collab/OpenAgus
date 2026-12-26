@@ -30,6 +30,11 @@ pub fn primitive_label(p: &Primitive) -> &'static str {
     }
 }
 
+/// The shapes' names, in the order [`Action::CreatePrimitive`] counts them.
+pub fn shapes() -> Vec<&'static str> {
+    ALL.iter().map(primitive_label).collect()
+}
+
 /// The shapes as buttons; a click makes one to put on the map.
 pub fn primitives_grid(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
     ui.horizontal_wrapped(|ui| {

@@ -741,6 +741,7 @@ fn theme_choice(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
 mod dialogs;
 mod editor_view;
 pub mod dock;
+mod dock_tools;
 mod left_panel;
 mod quick_bar;
 mod quick_dialog;

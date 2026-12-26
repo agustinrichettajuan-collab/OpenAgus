@@ -32,7 +32,7 @@ pub(super) fn tool_panel(
     }
     let top = ui.cursor().top();
     section(ui, ed.tool.icon(), ed.tool.label());
-    if ed.tool == Tool::Roads {
+    if ed.doc.is_some() {
         super::dock::switch(ui, &mut st.dock, top);
     }
     Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
@@ -143,12 +143,12 @@ fn tool_body(
         Tool::Logic => logic_panel(ui, st, ed, lib, thumbs, wanted, actions),
         Tool::Traffic => {
             let presets = st.rule_presets.clone();
-            if scrolled(ui, "traffic scroll", |ui| crate::ui_traffic_rules::panel(ui, ed, lib, &presets, actions)) {
+            if scrolled(ui, "traffic scroll", |ui| crate::ui_traffic_rules::panel(ui, ed, lib, &presets, actions, true)) {
                 st.check.open = true;
                 st.check.issues = None;
             }
         }
-        Tool::Terrain => scrolled(ui, "terrain scroll", |ui| terrain_panel(ui, st, ed, actions)),
+        Tool::Terrain => scrolled(ui, "terrain scroll", |ui| terrain_panel(ui, st, ed, actions, true)),
         // (with many layers and the auto-paint below them it is taller than a short window)
         Tool::Paint => {
             // (as wide as the panel is set and no wider: the brush's sliders and number boxes
@@ -160,36 +160,10 @@ fn tool_body(
                 let inner = ui.available_width();
                 ui.set_max_width(inner);
                 ui.spacing_mut().slider_width = (inner - 150.0).clamp(50.0, 200.0);
-                paint_panel(ui, st, ed, swatches, wanted_swatches, actions)
+                paint_panel(ui, st, ed, swatches, wanted_swatches, actions, true)
             });
         }
-        Tool::Tiles => scrolled(ui, "tiles scroll", |ui| {
-            let n = ed.doc.as_ref().map(|d| d.tiles.len()).unwrap_or(0);
-            ui.label(tr("Click beside the map to add a 300 × 300 m tile. Right-click a tile to remove it.", "Клик рядом с картой: добавить тайл 300 × 300 м. Правый клик по тайлу: удалить."));
-            ui.add_space(6.0);
-            egui::Grid::new("tiles").num_columns(2).show(ui, |ui| {
-                ui.label(RichText::new(tr("Tiles", "Тайлов")).color(pal().text_dim));
-                ui.label(n.to_string());
-                ui.end_row();
-                ui.label(RichText::new(tr("Area", "Площадь")).color(pal().text_dim));
-                ui.label(format!("{:.2} km²", n as f64 * crate::doc::tile_size().powi(2) / 1e6));
-                ui.end_row();
-            });
-            ui.add_space(4.0);
-            if ui.button(icons::labelled(Icon::Add, tr("A ring of tiles round the map", "Кольцо тайлов вокруг карты"))).on_hover_text(tr("Every free place beside the map, corners too, gets a tile at the height of its neighbours", "Каждое свободное место рядом с картой, и углы тоже, получает тайл на высоте соседей")).clicked() {
-                let added = ed.grow_map();
-                ed.toast(format!("{} {added}", tr("Tiles added:", "Тайлов добавлено:")));
-            }
-            let marked = ed.tile_marks.len();
-            if ui.button(icons::labelled(Icon::UploadFile, tr("Export tiles as OBJ or DirectX .x…", "Экспорт тайлов в OBJ или DirectX .x…"))).on_hover_text(tr("Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).", "Клик по тайлу, Shift+клик добавляет ещё. Земля и все объекты, дороги и ряды объектов этих тайлов пишутся в один OBJ для Blender или один DirectX .x (тип выбирается в окне сохранения).")).clicked() {
-                actions.push(Action::ExportTiles);
-            }
-            if marked > 0 {
-                ui.label(RichText::new(format!("{} {marked}", tr("Chosen:", "Выбрано:"))).small().color(pal().text_dim));
-            }
-            water_panel(ui, ed);
-            crate::ui_geo::tiles_panel(ui, &mut st.geo);
-        }),
+        Tool::Tiles => scrolled(ui, "tiles scroll", |ui| tiles_panel(ui, st, ed, actions, true)),
         Tool::Select => {
             // (two tabs: the tools, and everything on the map by folder - named apart from the
             // Objects tool, which places new ones)
@@ -221,8 +195,38 @@ fn tool_body(
     }
 }
 
+/// The Tiles tool's settings; `buttons`: what it does to the map too (the game view has that along
+/// its foot).
+pub(super) fn tiles_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, actions: &mut Vec<Action>, buttons: bool) {
+    let n = ed.doc.as_ref().map(|d| d.tiles.len()).unwrap_or(0);
+    ui.label(tr("Click beside the map to add a 300 × 300 m tile. Right-click a tile to remove it.", "Клик рядом с картой: добавить тайл 300 × 300 м. Правый клик по тайлу: удалить."));
+    ui.add_space(6.0);
+    egui::Grid::new("tiles").num_columns(2).show(ui, |ui| {
+        ui.label(RichText::new(tr("Tiles", "Тайлов")).color(pal().text_dim));
+        ui.label(n.to_string());
+        ui.end_row();
+        ui.label(RichText::new(tr("Area", "Площадь")).color(pal().text_dim));
+        ui.label(format!("{:.2} km²", n as f64 * crate::doc::tile_size().powi(2) / 1e6));
+        ui.end_row();
+    });
+    ui.add_space(4.0);
+    if buttons && ui.button(icons::labelled(Icon::Add, tr("A ring of tiles round the map", "Кольцо тайлов вокруг карты"))).on_hover_text(tr("Every free place beside the map, corners too, gets a tile at the height of its neighbours", "Каждое свободное место рядом с картой, и углы тоже, получает тайл на высоте соседей")).clicked() {
+        let added = ed.grow_map();
+        ed.toast(format!("{} {added}", tr("Tiles added:", "Тайлов добавлено:")));
+    }
+    let marked = ed.tile_marks.len();
+    if buttons && ui.button(icons::labelled(Icon::UploadFile, tr("Export tiles as OBJ or DirectX .x…", "Экспорт тайлов в OBJ или DirectX .x…"))).on_hover_text(tr("Click a tile, Shift+click to add more. Writes the ground and every object, road and row of objects on those tiles into one OBJ for Blender, or one DirectX .x (choose the type in the file dialog).", "Клик по тайлу, Shift+клик добавляет ещё. Земля и все объекты, дороги и ряды объектов этих тайлов пишутся в один OBJ для Blender или один DirectX .x (тип выбирается в окне сохранения).")).clicked() {
+        actions.push(Action::ExportTiles);
+    }
+    if marked > 0 {
+        ui.label(RichText::new(format!("{} {marked}", tr("Chosen:", "Выбрано:"))).small().color(pal().text_dim));
+    }
+    water_panel(ui, ed);
+    crate::ui_geo::tiles_panel(ui, &mut st.geo);
+}
+
 /// What a tool is for, in a few words (the Select panel's list; its hint says how to use it).
-fn tool_about(t: Tool) -> &'static str {
+pub(super) fn tool_about(t: Tool) -> &'static str {
     match t {
         Tool::Select => "",
         Tool::Roads => tr("Draw roads, tracks and paths", "Рисовать дороги, рельсы и тропы"),
@@ -267,14 +271,14 @@ pub(super) fn catalogue(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, li
 
 /// The Logic tool: what the game uses but does not show, a tab for each kind.
 pub(super) fn logic_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, actions: &mut Vec<Action>) {
-    above_list(ui, "logic above list", |ui| logic_controls(ui, ed, lib, actions));
+    above_list(ui, "logic above list", |ui| logic_controls(ui, ed, lib, actions, true));
     let kind = if ed.logic == LogicMode::Paths { Kind::Spline } else { Kind::Object };
     catalogue_of(ui, st, ed, lib, thumbs, wanted, kind, Some(ed.logic), actions);
 }
 
 /// The Logic tool's modes and the settings of the one chosen.
-fn logic_controls(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, actions: &mut Vec<Action>) {
-    ui.horizontal_wrapped(|ui| {
+pub(super) fn logic_controls(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, actions: &mut Vec<Action>, modes: bool) {
+    if modes { ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::new(4.0, 4.0);
         for m in LogicMode::ALL {
             let on = ed.logic == m;
@@ -283,7 +287,7 @@ fn logic_controls(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, actions: &m
                 ed.set_logic(m);
             }
         }
-    });
+    }); }
     ui.add_space(4.0);
     ui.label(RichText::new(ed.logic.hint()).small().color(pal().text_dim));
     // (stops, start points and car parks go to the kerb or the lane by themselves: switchable)
@@ -405,19 +409,39 @@ pub(super) fn road_settings(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
     crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
 }
 
+/// How objects are placed: along the road, or sown with the brush.
+pub(super) fn object_options(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
+    check(ui, &mut ed.align_to_road, tr("Line up with the nearest road (Shift: put it freely)", "Выравнивать по ближайшей дороге (Shift: ставить свободно)"));
+    if ed.align_to_road {
+        ui.horizontal(|ui| {
+            ui.add_space(18.0);
+            check(ui, &mut ed.align_front, tr("Front at the roadside, back", "Фасадом к дороге, отступ"));
+            ui.add_enabled(ed.align_front, egui::DragValue::new(&mut ed.road_setback).range(0.0..=30.0).speed(0.1).suffix(" m"));
+        });
+    }
+    // the plant brush
+    check(ui, &mut ed.plant_brush, icons::labelled(Icon::Brush, tr("Spray brush: paint trees or any objects", "Кисть-распылитель: рисовать деревьями или любыми объектами")));
+    if ed.plant_brush {
+        super::scatter_panel::plant_brush(ui, ed, lib);
+    }
+}
+
+/// Whether an asset is one a Logic tab places (all of them are without one).
+pub(super) fn of_logic(logic: Option<LogicMode>, a: &crate::library::Asset) -> bool {
+    match logic {
+        None => true,
+        Some(LogicMode::Start) => a.is_entry_point,
+        Some(LogicMode::Stops) => a.is_bus_stop,
+        Some(LogicMode::Parking) => a.is_car_park,
+        Some(LogicMode::Paths) => a.category == Category::Technical && (a.lanes.0 > 0 || a.lanes.1 > 0 || a.lanes.2 > 0),
+        Some(LogicMode::Other) => a.category == Category::Technical && !a.is_car_park,
+    }
+}
+
 /// The asset list (with a Logic tab: only what belongs to it, and no category choice).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, kind: Kind, logic: Option<LogicMode>, actions: &mut Vec<Action>) {
-    let belongs = |a: &crate::library::Asset| -> bool {
-        match logic {
-            None => true,
-            Some(LogicMode::Start) => a.is_entry_point,
-            Some(LogicMode::Stops) => a.is_bus_stop,
-            Some(LogicMode::Parking) => a.is_car_park,
-            Some(LogicMode::Paths) => a.category == Category::Technical && (a.lanes.0 > 0 || a.lanes.1 > 0 || a.lanes.2 > 0),
-            Some(LogicMode::Other) => a.category == Category::Technical && !a.is_car_park,
-        }
-    };
+    let belongs = |a: &crate::library::Asset| of_logic(logic, a);
     let cats: &[Category] = if kind == Kind::Spline { &Category::SPLINES } else { &Category::OBJECTS };
     let cat = if kind == Kind::Spline { &mut st.spline_cat } else { &mut st.object_cat };
     let mut none: Option<Category> = None;
@@ -476,19 +500,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         });
     } else {
         options_above(ui, "object options", |ui| {
-        check(ui, &mut ed.align_to_road, tr("Line up with the nearest road (Shift: put it freely)", "Выравнивать по ближайшей дороге (Shift: ставить свободно)"));
-        if ed.align_to_road {
-            ui.horizontal(|ui| {
-                ui.add_space(18.0);
-                check(ui, &mut ed.align_front, tr("Front at the roadside, back", "Фасадом к дороге, отступ"));
-                ui.add_enabled(ed.align_front, egui::DragValue::new(&mut ed.road_setback).range(0.0..=30.0).speed(0.1).suffix(" m"));
-            });
-        }
-        // the plant brush
-        check(ui, &mut ed.plant_brush, icons::labelled(Icon::Brush, tr("Spray brush: paint trees or any objects", "Кисть-распылитель: рисовать деревьями или любыми объектами")));
-        if ed.plant_brush {
-            super::scatter_panel::plant_brush(ui, ed, lib);
-        }
+            object_options(ui, ed, lib)
         });
     }
     let selected = if logic == Some(LogicMode::Paths) { ed.path_type.clone() } else if kind == Kind::Spline { ed.road_type.clone() } else { ed.object_type.clone() };
@@ -702,9 +714,10 @@ pub(super) fn brush_grid(ui: &mut egui::Ui, ed: &mut Editor) {
     });
 }
 
-pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, actions: &mut Vec<Action>) {
-    // what each mode does: under the mouse in the status bar, and the chosen one's under the list
-    let mode_help = |m: TerrainMode| match m {
+/// What each terrain mode does: under the mouse in the status bar, and the chosen one's under
+/// the list.
+pub(super) fn terrain_help(m: TerrainMode) -> &'static str {
+    match m {
         TerrainMode::Flatten => tr("Levels the ground to the height where you start dragging", "Выравнивает землю до высоты точки начала"),
         TerrainMode::Smooth => tr("Softens bumps and edges", "Смягчает неровности и края"),
         TerrainMode::Raise => tr("Raises the ground under the brush", "Поднимает землю под кистью"),
@@ -715,16 +728,19 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
         TerrainMode::AlongSpline => tr("Click a spline: the ground under it, as wide as the brush either side, is brought to the spline's height, and the pieces joined to it come with it", "Клик по сплайну: земля под ним, шириной с кисть в обе стороны, приводится к его высоте, и соединённые с ним куски тоже"),
         TerrainMode::SlopeLimit | TerrainMode::Stamp | TerrainMode::FromObjects => super::terrain_more::mode_help(m).unwrap_or_default(),
         TerrainMode::ToSurface => tr("Drag the brush: where an object or a spline covers the ground, it is brought to just under the lowest of them. Ground that was higher is lowered, so it never stands above them. A place with neither, and everything outside the brush, stays as it is.", "Проведите кисть: где объект или сплайн закрывает землю, она становится чуть ниже самого низкого из них. Более высокая земля опускается и не выступает над ними. Где их нет, и за пределами кисти, земля не меняется."),
-    };
-    ui.label(RichText::new(tr("Mode", "Режим")).strong());
+    }
+}
+
+pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, actions: &mut Vec<Action>, modes: bool) {
+    if modes { ui.label(RichText::new(tr("Mode", "Режим")).strong());
     for m in TerrainMode::ALL {
         let r = ui.add(egui::Button::new(icons::labelled(m.icon(), m.label())).selected(ed.terrain_mode == m).min_size(Vec2::new(ui.available_width(), 24.0)));
         if r.clicked() {
             ed.terrain_mode = m;
         }
-        help(st, &r, mode_help(m));
-    }
-    ui.add(egui::Label::new(RichText::new(mode_help(ed.terrain_mode)).small().color(pal().text_dim)).wrap());
+        help(st, &r, terrain_help(m));
+    } }
+    ui.add(egui::Label::new(RichText::new(terrain_help(ed.terrain_mode)).small().color(pal().text_dim)).wrap());
     ui.add_space(4.0);
     if ed.terrain_mode == TerrainMode::AlongSpline {
         ui.label(RichText::new(tr("The brush size is how far either side of the spline the ground is brought to its height.", "Размер кисти: как далеко в обе стороны от сплайна земля приводится к его высоте.")).small().color(pal().text_dim));
@@ -831,7 +847,7 @@ pub(super) fn terrain_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
     st.lidar.panel(ui, ed);
 }
 
-pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, swatches: &HashMap<String, egui::TextureHandle>, wanted: &mut Vec<String>, actions: &mut Vec<Action>) {
+pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, swatches: &HashMap<String, egui::TextureHandle>, wanted: &mut Vec<String>, actions: &mut Vec<Action>, list: bool) {
     let Some(doc) = ed.doc.as_mut() else { return };
     ui.label(RichText::new(tr("Ground layers", "Слои земли")).strong());
     let mut remove: Option<usize> = None;
@@ -844,7 +860,8 @@ pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, 
     let seen = ui.data(|d| d.get_temp::<usize>(seen_id));
     let reveal = seen != Some(ed.paint_layer);
     ui.data_mut(|d| d.insert_temp(seen_id, ed.paint_layer));
-    Frame::new().fill(pal().field).stroke(Stroke::new(1.0, pal().border)).show(ui, |ui| {
+    // (the game view has them as cards along its foot)
+    if list { Frame::new().fill(pal().field).stroke(Stroke::new(1.0, pal().border)).show(ui, |ui| {
         let w = ui.available_width();
         ui.set_width(w);
         // (its scroll bar inside that width, not beside it: #167)
@@ -877,7 +894,7 @@ pub(super) fn paint_panel(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, 
                 }
             }
         });
-    });
+    }); }
     // (wraps on a narrow panel rather than widening it, #167)
     ui.horizontal_wrapped(|ui| {
         if ui.button(icons::labelled(Icon::Add, tr("Add…", "Добавить…"))).clicked() {

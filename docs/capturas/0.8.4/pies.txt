@@ -1,0 +1,6 @@
+01-terreno.jpg	Terreno: cada pincel con su dibujo y sus ajustes al lado
+02-transito.jpg	Normas de tránsito: los carteles como tarjetas, para hacer clic o arrastrar a la calle
+03-pintura.jpg	Pintura: los suelos del mapa
+04-formas.jpg	Objetos: formas y luces
+05-seleccion.jpg	Seleccionar: la barra con todas las herramientas y las propiedades en una ficha
+06-carreteras.jpg	Carreteras, con la barra nueva abajo

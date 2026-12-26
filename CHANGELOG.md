@@ -4,6 +4,10 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.7 - 2026-12-26
+
+- Multiplayer: what one editor lacks of the mods the map uses (objects, roads, ground pictures) comes from who has it: only things placed on the map, only the files each needs, one at a time and paced, never over a file that is there. A box turns it off. Protocol 3: both sides need this version.
+
 ## 0.8.6 - 2026-12-26
 
 - Multiplayer: the files the editors make (road types, junctions, buildings, stops, pictures, road type styles) go round with the map; each editor lists the mods' objects it has not. Protocol 2: both sides need this version.

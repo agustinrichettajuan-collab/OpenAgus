@@ -23,6 +23,7 @@ impl FileStore for Folder {
     }
 }
 
+#[track_caller]
 fn next(c: &Client) -> Msg {
     let until = Instant::now() + Duration::from_secs(5);
     loop {
@@ -105,4 +106,41 @@ fn a_guests_file_reaches_the_host_and_the_others_are_told() {
     a.send(Msg::Files(vec![file(ROAD, Some(files::hash(b"the host's")), b"changed")]));
     assert_eq!(next(&b), Msg::FilesChanged(vec![(ROAD.into(), files::hash(b"changed"))]));
     assert_eq!(f.read(ROAD).unwrap(), b"changed");
+}
+
+/// What the host lacks of a mod is asked of the first who has it, and of the others when that
+/// one goes; what it has stays as it is; and none of it when the host does not want it.
+#[test]
+fn mods_are_asked_of_who_has_them() {
+    let house = "Sceneryobjects\\Casas\\casa.sco".to_string();
+    let file = |path: &str, d: &[u8]| File { path: path.into(), hash: files::hash(d), base: None, data: Some(d.to_vec()) };
+    for mods in [true, false] {
+        let f = Arc::new(Folder::default());
+        f.write("Texture\\pasto.bmp", b"the host's");
+        let cfg = HostConfig { bind: "127.0.0.1:0".parse().unwrap(), password: "p".into(), work: 10, files: Some(f.clone()), mods, ..Default::default() };
+        let h = Host::start(cfg, vec![State { part: Part::Global, version: 0, data: Some(b"g".to_vec()) }]).unwrap();
+        let join = |n: &str| Client::connect(&h.addr().to_string(), n, "p", true).unwrap().0;
+        let (a, b) = (join("Ana"), join("Bruno"));
+        a.send(Msg::HasMods(vec![house.clone(), "Texture\\pasto.bmp".into(), "Sceneryobjects\\openMapper\\x.sco".into(), "..\\Omsi.exe".into()]));
+        if !mods {
+            a.send(Msg::Files(vec![file(&house, b"casa")]));
+            a.send(Msg::WantMod(house.clone()));
+            assert_eq!(next(&a), Msg::ModFiles { of: house.clone(), files: vec![] });
+            assert_eq!(f.0.lock().unwrap().len(), 1);
+            continue;
+        }
+        assert_eq!(next(&a), Msg::LackMods(vec![house.clone()]));
+        // (asked of Ana already: not of Bruno too, until she goes)
+        b.send(Msg::HasMods(vec![house.clone()]));
+        b.send(Msg::WantMod(house.clone()));
+        assert_eq!(next(&b), Msg::ModFiles { of: house.clone(), files: vec![] });
+        drop(a);
+        assert_eq!(next(&b), Msg::LackMods(vec![files::key(&house)]));
+        b.send(Msg::Files(vec![file(&house, b"casa"), file("Texture\\pasto.bmp", b"another"), file("Sceneryobjects\\Casas\\virus.exe", b"no")]));
+        b.send(Msg::WantBundles(vec![]));
+        next(&b);
+        let got = f.0.lock().unwrap();
+        assert_eq!(got.len(), 2);
+        assert!(got[&house] == b"casa" && got["Texture\\pasto.bmp"] == b"the host's");
+    }
 }

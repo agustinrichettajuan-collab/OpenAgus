@@ -6,8 +6,8 @@ use std::io::{self, Read, Write};
 use serde::{Deserialize, Serialize};
 
 /// The protocol's version: host and peer must have the same.
-/// (2: the files the editors make go with the map)
-pub const PROTOCOL: u32 = 2;
+/// (2: the files the editors make go with the map; 3: and the mods' objects somebody lacks)
+pub const PROTOCOL: u32 = 3;
 
 const MAGIC: &[u8; 4] = b"OMMP";
 /// The largest header read (the parts' bytes come after it).
@@ -136,6 +136,11 @@ pub enum Msg {
     FileList { of: Vec<String>, files: Vec<(String, u64)> },
     /// Files that changed at the host.
     FilesChanged(Vec<(String, u64)>),
+    /// Of the mods' things this editor said it has (`HasMods`), those the host has not.
+    LackMods(Vec<String>),
+    /// What one thing of a mod needs at the host, with the files' sizes, itself last (empty: the
+    /// host has it not, or passes none on).
+    ModFiles { of: String, files: Vec<(String, u64)> },
 
     // peer → host
     /// `fresh`: send the map's parts (the host's own editor has them already).
@@ -147,6 +152,10 @@ pub enum Msg {
     NeedIds,
     /// Objects and roads of the map this editor has not: what do they need?
     WantBundles(Vec<String>),
+    /// Objects, roads and ground pictures of mods the map uses that this editor has.
+    HasMods(Vec<String>),
+    /// One the map uses that it has not: what does it need?
+    WantMod(String),
     /// These files, please (as many as fit in an answer come; the others are asked for again).
     WantFiles(Vec<String>),
 

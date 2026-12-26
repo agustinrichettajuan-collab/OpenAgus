@@ -1,8 +1,12 @@
 //! The files behind the map: the road types, junctions, buildings, stops and pictures the
 //! editors make are files in each one's own content folder, which the map only names. While a
 //! session runs, each editor gets those of the others and passes on its own, so everybody
-//! sees the same streets. What other people made (mods, the installation) is not passed on:
-//! what is missing of it is listed.
+//! sees the same streets.
+//!
+//! What the map uses of mods somebody has not installed comes from who has it (when both let
+//! it): only what is placed on the map, only what each thing needs, one at a time and slowly,
+//! so nobody's editor or line is held up; and only where there is no file yet, in the content
+//! folder, never over what is installed. What nobody has is listed.
 //!
 //! A thread of its own does the reading, comparing and writing: the editor only tells it what
 //! the map names, and picks up what came.
@@ -13,11 +17,11 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, SyncSender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
-use openmapper_collab::files::{self, allowed, key, CHUNK, LARGEST};
+use openmapper_collab::files::{self, allowed, key, of_mod, CHUNK, LARGEST};
 use openmapper_collab::{Client, File, FileStore, Msg};
 
 use crate::doc::{Document, TileKey};
-use crate::export::{bundle, in_content};
+use crate::export::{anywhere, bundle, in_content, mod_files};
 use crate::install::Roots;
 use crate::road_maker::Styles;
 
@@ -27,6 +31,14 @@ const LOOK: Duration = Duration::from_millis(400);
 const WATCH: Duration = Duration::from_millis(1000);
 /// Objects and roads asked about at once (the host reads all their files to answer).
 const AT_ONCE: usize = 24;
+
+/// How much of mods' files goes at once, and the least time between one lot and the next (as
+/// long again as the last took, on a slow line): they are in no hurry, and the edits go first.
+const MOD_CHUNK: u64 = 512 << 10;
+const MOD_PAUSE: Duration = Duration::from_millis(250);
+/// How often the editor is given what came of mods, at most: each time it reads anew the
+/// models in the folders with a change.
+const MOD_SHOW: Duration = Duration::from_millis(2500);
 
 /// What a road type has besides its files (`road_styles.json`: its corners, its lights, its
 /// traffic rules, its rows of trees and posts), written beside it to go with it.
@@ -88,7 +100,18 @@ impl FileStore for Store {
     }
 
     fn read(&self, path: &str) -> Option<Vec<u8>> {
+        if of_mod(path) {
+            return omsi_cfg::vfs::read(&anywhere(&self.roots, path)?).ok();
+        }
         std::fs::read(in_content(&self.roots, path)?).ok()
+    }
+
+    fn has(&self, path: &str) -> bool {
+        anywhere(&self.roots, path).is_some()
+    }
+
+    fn mod_files(&self, of: &str) -> Vec<(String, u64)> {
+        mod_files(&self.roots, of).into_iter().filter(|f| files::of_mod(&f.0) && f.1 <= LARGEST as u64).collect()
     }
 
     fn hash(&self, path: &str) -> Option<u64> {
@@ -111,6 +134,10 @@ pub struct Status {
     pub asking: usize,
     /// Objects and roads the map uses that this computer has not and nobody passes on.
     pub missing: Vec<String>,
+    /// Things of mods still to come, and that came or went so far.
+    pub mods_left: usize,
+    pub mods_came: usize,
+    pub mods_went: usize,
     /// Files of this editor's put aside for the host's, and where.
     pub aside: Option<(usize, PathBuf)>,
 }
@@ -143,19 +170,20 @@ pub struct Share {
 }
 
 impl Share {
-    pub fn start(roots: Roots, host: bool) -> Share {
+    /// `mods`: whether what is lacking of mods is passed on and taken.
+    pub fn start(roots: Roots, host: bool, mods: bool) -> Share {
         let (tx, rx) = mpsc::channel();
         // (few at a time: it waits for the line, not in memory)
         let (send, out) = mpsc::sync_channel(2);
         let (tell, news) = mpsc::channel();
-        let w = Worker { roots, host, send, tell, refs: Default::default(), hashes: Default::default(), known: Default::default(), mine: Default::default(), seen: Default::default(), users: Default::default(), ask: Default::default(), asked: false, want: Default::default(), wanted: false, status: Default::default(), said: None, look_missing: false, fresh: Default::default(), folder: crate::doc::safe::stamp().to_string() };
+        let w = Worker { roots, host, mods, lack: Default::default(), nobody: Default::default(), coming: None, asked_mod: false, lend: Default::default(), gave: Default::default(), going: Default::default(), mod_asked: None, mod_after: Instant::now(), mod_came: Vec::new(), mod_last: Instant::now(), mod_shown: Instant::now(), send, tell, refs: Default::default(), hashes: Default::default(), known: Default::default(), mine: Default::default(), seen: Default::default(), users: Default::default(), ask: Default::default(), asked: false, want: Default::default(), wanted: false, status: Default::default(), said: None, look_missing: false, fresh: Default::default(), folder: crate::doc::safe::stamp().to_string() };
         let _ = std::thread::Builder::new().name("collab files".into()).spawn(move || w.run(rx));
         Share { tx, out, news, waiting: None, names: HashMap::new(), looked: None, said: 0, styles: String::new(), came: Vec::new(), came_at: Instant::now(), status: Status::default() }
     }
 
     /// Whether this message is about files (it is not the map's then).
     pub fn takes(m: &Msg) -> bool {
-        matches!(m, Msg::FileList { .. } | Msg::FilesChanged(_) | Msg::Files(_))
+        matches!(m, Msg::FileList { .. } | Msg::FilesChanged(_) | Msg::Files(_) | Msg::LackMods(_) | Msg::ModFiles { .. })
     }
 
     pub fn received(&self, m: Msg) {
@@ -192,7 +220,8 @@ impl Share {
     fn look(&mut self, doc: &Document, styles: &Styles) {
         // (the styles are few: compared as they are written)
         let all = serde_json::to_string(styles).unwrap_or_default();
-        let rev = doc.tiles.len() as u64 ^ doc.content_rev();
+        let ground: Vec<&String> = doc.global.ground_textures.iter().flat_map(|g| [&g.texture, &g.detail_texture]).collect();
+        let rev = ground.iter().fold(doc.tiles.len() as u64 ^ doc.content_rev(), |r, g| r.rotate_left(1) ^ files::hash(g.as_bytes()));
         if rev == self.said && all == self.styles && self.said != 0 {
             return;
         }
@@ -208,7 +237,7 @@ impl Share {
             self.names.insert(*k, (t.content_rev, names.into_iter().cloned().collect()));
         }
         let mut each = BTreeMap::new();
-        for n in self.names.values().flat_map(|n| &n.1).filter(|n| !n.trim().is_empty()) {
+        for n in self.names.values().flat_map(|n| &n.1).chain(ground).filter(|n| !n.trim().is_empty()) {
             each.entry(key(n)).or_insert_with(|| n.replace('/', "\\"));
         }
         let with = each.values().filter(|n| n.to_lowercase().ends_with(".sli") && allowed(n)).filter_map(|n| style_text(styles, n).map(|t| (n.clone(), t))).collect();
@@ -293,6 +322,32 @@ struct Worker {
     fresh: BTreeSet<String>,
     /// The name of this session's folder of files put aside.
     folder: String,
+    mods: bool,
+    /// Things of mods the map uses that this computer has not, to be asked for.
+    lack: BTreeMap<String, String>,
+    /// Those the host has not either, as yet.
+    nobody: BTreeMap<String, String>,
+    /// The one on its way: its name, and the files of it still to come (itself last).
+    coming: Option<(String, Vec<(String, u64)>)>,
+    asked_mod: bool,
+    /// Those the host lacks and this editor brings it, the files already given, and the files
+    /// of the one that goes now.
+    lend: BTreeMap<String, String>,
+    gave: HashSet<String>,
+    going: std::collections::VecDeque<String>,
+    /// When the last lot was asked for, and when the next may be.
+    mod_asked: Option<Instant>,
+    mod_after: Instant,
+    /// What came of mods, for the editor once a thing is whole.
+    mod_came: Vec<(PathBuf, bool)>,
+    mod_last: Instant,
+    mod_shown: Instant,
+}
+
+/// What a file's name (in small letters) is told by: a ground picture may lie there under
+/// another ending than the map names it by.
+fn thing(k: &str) -> &str {
+    if k.starts_with("texture") { k.rsplit_once('.').map_or(k, |p| p.0) } else { k }
 }
 
 /// The editor is gone.
@@ -317,7 +372,8 @@ impl Worker {
                     watched = Instant::now();
                     self.watch()?;
                 }
-                self.next()
+                self.next()?;
+                self.next_mod()
             });
             if r.is_err() {
                 return;
@@ -338,6 +394,7 @@ impl Worker {
             }
             self.status.left = self.want.len();
             self.status.asking = self.ask.len();
+            self.status.mods_left = self.lack.len() + self.coming.is_some() as usize;
             if self.said.as_ref() != Some(&self.status) {
                 self.said = Some(self.status.clone());
                 if self.tell.send(Out::Status(self.status.clone())).is_err() {
@@ -364,6 +421,17 @@ impl Worker {
             if allowed(r) && k.ends_with(".sli") && !styles.contains_key(r) {
                 self.style(r, None);
             }
+        }
+        if self.mods && !self.host {
+            let (has, lacks): (Vec<_>, Vec<_>) = now.iter().filter(|(k, r)| !self.refs.contains_key(*k) && of_mod(r)).map(|(k, r)| (k.clone(), r.clone())).partition(|(_, r)| anywhere(&self.roots, r).is_some());
+            self.lack.extend(lacks);
+            let has: Vec<String> = has.into_iter().map(|h| h.1).collect();
+            for some in has.chunks(200) {
+                self.send(Msg::HasMods(some.to_vec()))?;
+            }
+            // (taken off the map again: not worth fetching)
+            self.lack.retain(|k, _| now.contains_key(k));
+            self.nobody.retain(|k, _| now.contains_key(k));
         }
         let new: Vec<(String, String)> = now.iter().filter(|(k, r)| !self.refs.contains_key(*k) && allowed(r)).map(|(k, r)| (k.clone(), r.clone())).collect();
         self.refs = now;
@@ -417,7 +485,7 @@ impl Worker {
     }
 
     fn missing(&mut self) {
-        let there = |r: &String| omsi_cfg::vfs::exists(&self.roots.resolve(r));
+        let there = |r: &String| omsi_cfg::vfs::exists(&self.roots.resolve(r)) || anywhere(&self.roots, r).is_some();
         self.status.missing = self.refs.values().filter(|r| !there(r)).cloned().collect();
     }
 
@@ -445,8 +513,41 @@ impl Worker {
                 self.give(give)?;
                 self.look_missing = true;
             }
+            Msg::LackMods(of) => {
+                for r in of.into_iter().filter(|r| self.mods && of_mod(r) && self.refs.contains_key(&key(r))) {
+                    self.lend.insert(key(&r), r);
+                }
+            }
+            Msg::ModFiles { of, files: list } => {
+                self.asked_mod = false;
+                let k = key(&of);
+                self.lack.remove(&k);
+                if list.is_empty() {
+                    self.nobody.insert(k, of);
+                } else {
+                    // (what is here already stays as it is, whoever's it is)
+                    let list = list.into_iter().filter(|f| of_mod(&f.0) && f.1 <= LARGEST as u64 && anywhere(&self.roots, &f.0).is_none()).collect();
+                    self.coming = Some((of, list));
+                }
+            }
             Msg::FilesChanged(list) => {
                 let mut came = Vec::new();
+                let (of_mods, list): (Vec<_>, Vec<_>) = list.into_iter().partition(|f| of_mod(&f.0));
+                for (path, _) in of_mods {
+                    let k = key(&path);
+                    if self.host {
+                        // (the server wrote it where this editor reads)
+                        if let Some(p) = in_content(&self.roots, &path) {
+                            self.mod_came.push((p, true));
+                        }
+                        self.status.mods_came += self.refs.contains_key(&k) as usize;
+                        self.mod_last = Instant::now();
+                    } else if let Some(n) = self.nobody.keys().find(|n| thing(n) == thing(&k)).cloned() {
+                        // (somebody brought it to the host, whole: itself comes last)
+                        let r = self.nobody.remove(&n).unwrap_or_default();
+                        self.lack.insert(n, r);
+                    }
+                }
                 for (path, h) in list.into_iter().filter(|l| allowed(&l.0)) {
                     if self.host {
                         // (the server wrote it where this editor reads)
@@ -471,6 +572,13 @@ impl Worker {
                 if list.is_empty() {
                     // (nothing more of it to be had)
                     self.want.clear();
+                }
+                if let Some(t) = self.mod_asked.take() {
+                    self.mod_after = Instant::now() + t.elapsed().clamp(MOD_PAUSE, Duration::from_secs(20));
+                }
+                let (of_mods, list): (Vec<_>, Vec<_>) = list.into_iter().partition(|f| of_mod(&f.path));
+                for f in of_mods {
+                    self.take_mod(f);
                 }
                 for f in list {
                     let k = key(&f.path);
@@ -632,6 +740,100 @@ impl Worker {
             self.wanted = true;
             self.send(Msg::WantFiles(ask))?;
         }
+        Ok(())
+    }
+}
+
+impl Worker {
+    /// A file of a mod, put where there is none.
+    fn take_mod(&mut self, f: File) {
+        let Some((_, left)) = &mut self.coming else { return };
+        let k = key(&f.path);
+        let Some(i) = left.iter().position(|l| key(&l.0) == k) else { return };
+        left.remove(i);
+        let done = left.is_empty();
+        self.mod_last = Instant::now();
+        if let Some(data) = f.data.filter(|d| files::hash(d) == f.hash) {
+            let to = crate::doc::safe::own_path(&self.roots.content, &f.path);
+            if anywhere(&self.roots, &f.path).is_none() && write(&to, &data) {
+                self.mod_came.push((to, true));
+            }
+        }
+        if done {
+            self.status.mods_came += 1;
+            self.coming = None;
+            self.look_missing = true;
+        }
+    }
+
+    /// What goes on with the mods' things, a little at a time: what came shown, the next lot
+    /// asked for, the next lot brought.
+    fn next_mod(&mut self) -> Result<(), Over> {
+        // (one that is not whole yet waits; the last ones do not wait for more)
+        let shown = self.mod_came.iter().any(|(p, _)| p.strip_prefix(&self.roots.content).is_ok_and(|r| self.refs.contains_key(&key(&r.to_string_lossy()))));
+        let shown = shown || (!self.mod_came.is_empty() && self.mod_last.elapsed() >= MOD_SHOW);
+        if shown && self.mod_shown.elapsed() >= MOD_SHOW {
+            self.mod_shown = Instant::now();
+            self.look_missing = true;
+            let came = std::mem::take(&mut self.mod_came);
+            self.came(came)?;
+        }
+        // (the streets and buildings made here go first)
+        if self.host || !self.mods || Instant::now() < self.mod_after || self.wanted || !self.want.is_empty() || !self.ask.is_empty() {
+            return Ok(());
+        }
+        if let Some((of, left)) = &self.coming {
+            if left.is_empty() || !self.refs.contains_key(&key(of)) {
+                self.coming = None;
+                return Ok(());
+            }
+            let (mut bytes, mut lot) = (0, Vec::new());
+            for (p, size) in left {
+                // (itself alone, after all the rest)
+                if bytes > 0 && bytes + size > MOD_CHUNK || lot.len() >= 64 || (!lot.is_empty() && key(p) == key(of)) {
+                    break;
+                }
+                bytes += size;
+                lot.push(p.clone());
+            }
+            self.wanted = true;
+            self.mod_asked = Some(Instant::now());
+            self.send(Msg::WantFiles(lot))?;
+        } else if !self.asked_mod {
+            if let Some(r) = self.lack.values().next().cloned() {
+                self.asked_mod = true;
+                self.send(Msg::WantMod(r))?;
+            }
+        }
+        self.bring()
+    }
+
+    /// The next files of what the host lacks.
+    fn bring(&mut self) -> Result<(), Over> {
+        while self.going.is_empty() {
+            let Some((k, r)) = self.lend.pop_first() else { return Ok(()) };
+            if !self.refs.contains_key(&k) {
+                continue;
+            }
+            self.going = mod_files(&self.roots, &r).into_iter().filter(|f| of_mod(&f.0) && f.1 <= LARGEST as u64 && self.gave.insert(key(&f.0))).map(|f| f.0).collect();
+            self.status.mods_went += !self.going.is_empty() as usize;
+        }
+        let started = Instant::now();
+        let (mut bytes, mut out) = (0, Vec::new());
+        while let Some(path) = self.going.front() {
+            let size = anywhere(&self.roots, path).and_then(|p| omsi_cfg::vfs::file_size(&p)).unwrap_or(0);
+            if bytes > 0 && bytes + size > MOD_CHUNK || out.len() >= 64 {
+                break;
+            }
+            bytes += size;
+            let path = self.going.pop_front().unwrap_or_default();
+            if let Some(data) = anywhere(&self.roots, &path).and_then(|p| omsi_cfg::vfs::read(&p).ok()) {
+                out.push(File { hash: files::hash(&data), path, base: None, data: Some(data) });
+            }
+        }
+        // (waits here while the line is full)
+        self.send(Msg::Files(out))?;
+        self.mod_after = Instant::now() + started.elapsed().max(MOD_PAUSE);
         Ok(())
     }
 }

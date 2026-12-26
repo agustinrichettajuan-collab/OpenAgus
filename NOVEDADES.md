@@ -4,6 +4,22 @@ Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva,
 programa y publica el release con el texto de su sección y las imágenes de
 `docs/capturas/<versión>/`, en el orden y con los textos de su `pies.txt`.
 
+## 0.8.7 - 2026-12-26
+
+### Armar el mapa con un amigo, aunque tengan mods distintos
+- **Si uno pone en el mapa una casa, un cartel o una calle de un mod que el otro no tiene instalado, al otro le llega sola**, con su modelo y sus texturas. Sirve para los dos lados.
+- **Solo se pasa lo que está puesto en el mapa**, y de cada mod solo los archivos de ese objeto. El resto del mod no se manda.
+- **Llega de a poco, de fondo**, para que no se tilde: un objeto por vez y con pausas. Lo que van editando va primero.
+- **No toca nada de lo que tenés instalado.** Lo que llega se guarda en la carpeta de contenido de Open Agus, y si ya tenés un archivo con ese nombre queda el tuyo.
+- La ventana de Multijugador dice cuántos faltan llegar y cuáles no tiene nadie.
+- Se puede apagar con «Pasar los objetos de mods que uno tiene y al otro le faltan».
+
+### A tener en cuenta
+- **Los dos tienen que tener la 0.8.7.** Con versiones distintas no conecta, y avisa.
+- Si usan complementos pagos, destilden esa opción: esos los tiene que comprar cada uno.
+- Los colectivos y los autos del tráfico no se pasan, solo lo que se pone en el mapa.
+- Se probó con dos editores en una misma máquina, cada uno con su OMSI y sus mods. Falta probarlo entre dos casas por internet.
+
 ## 0.8.6 - 2026-12-26
 
 ### Armar el mapa con un amigo (Archivo > Multijugador)

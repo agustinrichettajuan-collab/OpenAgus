@@ -273,7 +273,7 @@ impl House {
 
     /// Which of the sheets it is on (all of a building's walls are on one): each about as
     /// often as it has fronts for a building like it.
-    fn sheet(&self) -> usize {
+    pub(crate) fn sheet(&self) -> usize {
         let share: [f64; 7] = match self.kind {
             Kind::Shop if self.floors > 2 => [0.1, 0.0, 0.17, 0.17, 0.15, 0.15, 0.26],
             Kind::Shop => [0.1, 0.04, 0.17, 0.17, 0.11, 0.11, 0.3],

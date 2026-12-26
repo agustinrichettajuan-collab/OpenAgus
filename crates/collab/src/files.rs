@@ -13,6 +13,14 @@ pub trait FileStore: Send + Sync {
         self.read(path).map(|d| hash(&d))
     }
     fn write(&self, path: &str, data: &[u8]) -> bool;
+    /// Whether the game has this file here, whoever made it.
+    fn has(&self, path: &str) -> bool {
+        self.read(path).is_some()
+    }
+    /// Every file one thing of a mod needs and its size, itself last.
+    fn mod_files(&self, _of: &str) -> Vec<(String, u64)> {
+        Vec::new()
+    }
 }
 
 /// FNV-1a of a file's bytes, its length mixed in.
@@ -38,28 +46,39 @@ const KINDS: &[&str] = &["sco", "sli", "x", "o3d", "cfg", "osc", "txt", "surf", 
 /// Whether a file may be passed on or taken from somebody: one an editor makes, in the folders
 /// they are made in, and nowhere else, whatever the path says.
 pub fn allowed(path: &str) -> bool {
-    if path.len() > 240 || path.chars().any(|c| c.is_control() || matches!(c, ':' | '*' | '?' | '"' | '<' | '>' | '|')) {
-        return false;
-    }
-    let parts: Vec<&str> = path.split(['\\', '/']).collect();
-    // (no part empty, none of dots alone, none ending in one or in a space: Windows drops those)
-    if parts.len() < 2 || parts.iter().any(|p| p.is_empty() || p.ends_with('.') || p.ends_with(' ') || p.starts_with(' ')) {
-        return false;
-    }
-    let low: Vec<String> = parts.iter().map(|p| p.to_lowercase()).collect();
-    // (names Windows keeps for its devices)
-    if low.iter().any(|p| { let s = p.split('.').next().unwrap_or(""); matches!(s, "con" | "prn" | "aux" | "nul") || (s.len() == 4 && (s.starts_with("com") || s.starts_with("lpt"))) }) {
-        return false;
-    }
-    let Some((_, kind)) = low.last().and_then(|n| n.rsplit_once('.')) else { return false };
-    if !KINDS.contains(&kind) {
-        return false;
-    }
+    let Some(low) = parts(path) else { return false };
     match low[0].as_str() {
         "splines" | "sceneryobjects" => low.len() > 2 && low[1] == "openmapper",
         "fonts" => low.len() == 2 && low[1].starts_with("openmapper"),
         _ => false,
     }
+}
+
+/// Whether a file is one a mod's object, road or ground picture may be made of. Those are only
+/// ever put where there is no file yet.
+pub fn of_mod(path: &str) -> bool {
+    let Some(low) = parts(path) else { return false };
+    !allowed(path) && (matches!(low[0].as_str(), "splines" | "sceneryobjects") && low.len() > 2 || matches!(low[0].as_str(), "texture" | "fonts"))
+}
+
+/// The parts of a path in the game's folder, in small letters; None for one that leads
+/// elsewhere, or to a file of no kind that is passed on.
+fn parts(path: &str) -> Option<Vec<String>> {
+    if path.len() > 240 || path.chars().any(|c| c.is_control() || matches!(c, ':' | '*' | '?' | '"' | '<' | '>' | '|')) {
+        return None;
+    }
+    let parts: Vec<&str> = path.split(['\\', '/']).collect();
+    // (no part empty, none of dots alone, none ending in one or in a space: Windows drops those)
+    if parts.len() < 2 || parts.iter().any(|p| p.is_empty() || p.ends_with('.') || p.ends_with(' ') || p.starts_with(' ')) {
+        return None;
+    }
+    let low: Vec<String> = parts.iter().map(|p| p.to_lowercase()).collect();
+    // (names Windows keeps for its devices)
+    if low.iter().any(|p| { let s = p.split('.').next().unwrap_or(""); matches!(s, "con" | "prn" | "aux" | "nul") || (s.len() == 4 && (s.starts_with("com") || s.starts_with("lpt"))) }) {
+        return None;
+    }
+    let (_, kind) = low.last()?.rsplit_once('.')?;
+    KINDS.contains(&kind).then_some(low)
 }
 
 /// A path as files are told apart by: the game's names are not case sensitive.
@@ -69,8 +88,13 @@ pub fn key(path: &str) -> String {
 
 /// Each once, in order, those that may be passed on.
 pub fn clean(paths: impl IntoIterator<Item = String>) -> Vec<String> {
+    once(paths.into_iter().filter(|p| allowed(p)))
+}
+
+/// Each once, in order.
+pub fn once(paths: impl IntoIterator<Item = String>) -> Vec<String> {
     let mut seen = BTreeSet::new();
-    paths.into_iter().filter(|p| allowed(p) && seen.insert(key(p))).collect()
+    paths.into_iter().filter(|p| seen.insert(key(p))).collect()
 }
 
 #[cfg(test)]
@@ -99,6 +123,12 @@ mod tests {
             "Splines\\openMapper\\a.sli:hidden.txt",
         ] {
             assert!(!allowed(p), "{p}");
+        }
+        for p in ["Sceneryobjects\\Casas\\model\\casa.o3d", "Splines\\Mod\\a.sli", "Texture\\pasto.bmp"] {
+            assert!(of_mod(p) && !allowed(p), "{p}");
+        }
+        for p in ["Sceneryobjects\\Casas\\..\\..\\Omsi.exe", "Sceneryobjects\\a.sco", "Sceneryobjects\\Casas\\a.dll", "Vehicles\\Bus\\a.cfg", "plugins\\a.txt", "Sceneryobjects\\openMapper\\a.sco", "C:\\Texture\\a.bmp"] {
+            assert!(!of_mod(p), "{p}");
         }
     }
 }

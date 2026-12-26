@@ -85,15 +85,15 @@ pub(crate) fn joined(mut host: Friend, roots: Roots) -> (Friend, Friend) {
 pub(crate) fn settle(a: &mut Friend, b: &mut Friend) {
     let until = Instant::now() + Duration::from_secs(90);
     let mut quiet = Instant::now();
-    let mut last = (0, 0, 0, 0);
+    let mut last = (0, 0, 0, 0, 0, 0);
     // (longer than a change of a file takes to be seen and passed on)
     while quiet.elapsed() < Duration::from_millis(3500) {
         a.frame();
         b.frame();
         let s = |f: &Friend| f.c.live().unwrap().share.as_ref().unwrap().status.clone();
         let (x, y) = (s(a), s(b));
-        let now = (x.came, x.went, y.came, y.went);
-        if !(a.c.settled() && b.c.settled() && x.left + x.asking + y.left + y.asking == 0) || now != last {
+        let now = (x.came, x.went, y.came, y.went, x.mods_came, y.mods_came);
+        if !(a.c.settled() && b.c.settled() && x.left + x.asking + y.left + y.asking + x.mods_left + y.mods_left == 0) || now != last {
             quiet = Instant::now();
         }
         last = now;

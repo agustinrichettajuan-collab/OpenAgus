@@ -74,6 +74,8 @@ pub struct HostConfig {
     /// bytes of them taken from the others in a session.
     pub files: Option<Arc<dyn crate::FileStore>>,
     pub files_bytes: u64,
+    /// Whether what somebody lacks of the mods the map uses is passed on too.
+    pub mods: bool,
 }
 
 impl Default for HostConfig {
@@ -92,6 +94,7 @@ impl Default for HostConfig {
             margin: 32,
             files: None,
             files_bytes: 2 << 30,
+            mods: false,
         }
     }
 }
@@ -322,6 +325,8 @@ struct Hub {
     max_parts: usize,
     /// The bytes of files taken from the others.
     files_in: u64,
+    /// Who was asked for each thing of a mod the host lacks.
+    lent: HashMap<String, u64>,
     /// Where tiles may lie (x from, x to, y from, y to: both ends included).
     tiles: (i32, i32, i32, i32),
 }
@@ -344,7 +349,7 @@ impl Hub {
         let m = cfg.margin.max(0);
         let tiles = (x0.saturating_sub(m), x1.saturating_add(m), y0.saturating_sub(m), y1.saturating_add(m));
         let (max_bytes, max_parts) = (held + cfg.room_bytes, parts.len() + cfg.room_parts);
-        Hub { cfg, parts, clock: 1, members: HashMap::new(), next_peer: 1, held, max_bytes, max_parts, files_in: 0, tiles }
+        Hub { cfg, parts, clock: 1, members: HashMap::new(), next_peer: 1, held, max_bytes, max_parts, files_in: 0, lent: HashMap::new(), tiles }
     }
 
     fn run(mut self, rx: Receiver<Event>, stop: Arc<AtomicBool>) {
@@ -369,10 +374,9 @@ impl Hub {
         match e {
             Event::Joined { conn, name, fresh, stream } => self.join(conn, name, fresh, stream),
             Event::Left { conn } => {
-                if let Some(m) = self.members.remove(&conn) {
+                if let Some(m) = self.members.get(&conn) {
                     log::info!("multiplayer: {} left", m.peer.name);
-                    let _ = m.stream.shutdown(Shutdown::Both);
-                    self.send_peers();
+                    self.drop_member(conn);
                 }
             }
             Event::Got { conn, msg } => self.got(conn, msg),
@@ -432,6 +436,12 @@ impl Hub {
                 self.send(conn, &Msg::Ids(a, b));
             }
             Msg::WantBundles(of) => self.bundles(conn, of),
+            Msg::HasMods(of) => self.has_mods(conn, of),
+            Msg::WantMod(of) => {
+                let store = self.cfg.files.as_ref().filter(|_| self.cfg.mods && files::of_mod(&of));
+                let files = store.map(|s| s.mod_files(&of)).unwrap_or_default();
+                self.send(conn, &Msg::ModFiles { of, files });
+            }
             Msg::WantFiles(paths) => self.want_files(conn, paths),
             Msg::Files(f) => self.files(conn, f),
             Msg::Ping => {}
@@ -452,11 +462,26 @@ impl Hub {
         self.send(conn, &Msg::FileList { of, files: list });
     }
 
+    /// Somebody has these things of mods: those the host lacks are asked of the first who says so.
+    fn has_mods(&mut self, conn: u64, of: Vec<String>) {
+        let Some(store) = self.cfg.files.clone().filter(|_| self.cfg.mods) else { return };
+        let of: Vec<String> = files::once(of).into_iter().filter(|p| files::of_mod(p) && !self.lent.contains_key(&files::key(p)) && !store.has(p)).collect();
+        self.lent.extend(of.iter().map(|p| (files::key(p), conn)));
+        if !of.is_empty() {
+            self.send(conn, &Msg::LackMods(of));
+        }
+    }
+
+    /// Whether a file may be passed on here.
+    fn passes(&self, path: &str) -> bool {
+        files::allowed(path) || self.cfg.mods && files::of_mod(path)
+    }
+
     /// As many of the files asked for as fit in a message.
     fn want_files(&mut self, conn: u64, paths: Vec<String>) {
         let mut out = Vec::new();
         let mut bytes = 0;
-        for path in paths.into_iter().take(files::ASK).filter(|p| files::allowed(p)) {
+        for path in paths.into_iter().take(files::ASK).filter(|p| self.passes(p)) {
             let data = self.cfg.files.as_ref().and_then(|s| s.read(&path)).filter(|d| d.len() <= files::LARGEST);
             let size = data.as_ref().map(|d| d.len()).unwrap_or(0);
             if bytes > 0 && bytes + size > files::CHUNK {
@@ -473,7 +498,14 @@ impl Hub {
     fn files(&mut self, conn: u64, list: Vec<File>) {
         let Some(store) = self.cfg.files.clone() else { return };
         let (mut changed, mut back) = (Vec::new(), Vec::new());
-        for f in list.into_iter().filter(|f| files::allowed(&f.path)) {
+        for f in list {
+            if !self.passes(&f.path) {
+                continue;
+            }
+            // (a mod's: only where there is none, never over what is installed)
+            if files::of_mod(&f.path) && store.has(&f.path) {
+                continue;
+            }
             let Some(data) = f.data else {
                 // (the host's own editor: it wrote where the host reads)
                 if let Some(h) = store.hash(&f.path) {
@@ -600,6 +632,13 @@ impl Hub {
         if let Some(m) = self.members.remove(&conn) {
             let _ = m.stream.shutdown(Shutdown::Both);
             self.send_peers();
+            // (what they were bringing is asked of the others)
+            if let Some(store) = self.cfg.files.clone() {
+                let of: Vec<String> = self.lent.extract_if(|_, c| *c == conn).map(|(k, _)| k).filter(|k| !store.has(k)).collect();
+                if !of.is_empty() {
+                    self.broadcast(&Msg::LackMods(of), None);
+                }
+            }
         }
     }
 }

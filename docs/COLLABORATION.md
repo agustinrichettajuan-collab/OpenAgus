@@ -21,8 +21,7 @@ in their openMapper; the others join with an address.
   `maps/<folder>_multiplayer` and opened; a map of the same name you have is left alone.
 
 The streets, junctions, buildings, stops and pictures the editors make go with the map (see
-below). Objects and splines of mods and of the installation do not: everybody needs the same
-ones installed, and the window lists those of the map a computer has not.
+below). So does what one lacks of the mods the map uses; the window lists what nobody has.
 
 ## What is shared
 
@@ -41,6 +40,15 @@ on a wall) goes round without the map changing. A road type's corners, lights, r
 go in a `.style.json` beside it. When two different files have one name the host's stays, and
 the guest's is kept in `openMapper/replaced`. Where the map lies on the Earth is sent on
 joining; the satellite pictures are not.
+
+**Mods one has and another lacks.** Each guest tells the host which of the mods' objects, roads
+and ground pictures on the map it has (names only); the host asks for those it lacks, and a
+guest asks the host for those it lacks itself. Only things placed on the map go, only the files
+each needs (not the rest of the mod), one at a time and at most 512 KiB every quarter of a
+second (slower on a slow line), after everything else. They are put in the content folder, only
+where no file is yet, so what somebody has installed is never changed; the object itself comes
+last, so half of one is never shown. The box in the window turns it off, for the whole session
+at the host's and for oneself at a guest's.
 
 **Not shared yet:** the timetable, the traffic and AI and the descriptions. They stay the
 host's: a guest's change of them is put back, with a message. **The host saves the map**; a
@@ -121,6 +129,6 @@ painting on tiles with many layers through the tunnel can be slow.
 * The timetable, the traffic, the descriptions and chrono patches are not edited together yet.
 * A connection does not resume by itself and edits made offline are not replayed: joining
   again starts from the host's map as it is. Keep a separate copy first if local work matters.
-* Sending mods' objects and splines, read-only guests, roles, removing somebody
+* Read-only guests, roles, removing somebody
   from a session and projects that stay hosted are not there.
 * How it behaves on Windows and macOS, and through a real tunnel, still needs testing by hand.

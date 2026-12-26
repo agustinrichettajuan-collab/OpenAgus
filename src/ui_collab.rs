@@ -52,7 +52,7 @@ fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor, roots: Option<&crat
             }
         }
     }
-    ui.label(RichText::new(tr("Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. Objects from mods must be installed by everybody.", "Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. Objects from mods must be installed by everybody.")).small().color(pal().text_dim));
+    ui.label(RichText::new(tr("Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. An object of a mod the other has not installed comes to them once it is placed on the map.", "Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. An object of a mod the other has not installed comes to them once it is placed on the map.")).small().color(pal().text_dim));
     ui.add_space(4.0);
     egui::Grid::new("collab who").num_columns(2).show(ui, |ui| {
         ui.label(tr("Your name", "Ваше имя"));
@@ -62,6 +62,7 @@ fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor, roots: Option<&crat
         ui.add(egui::TextEdit::singleline(&mut c.password).password(true).desired_width(200.0));
         ui.end_row();
     });
+    ui.checkbox(&mut c.mods, tr("Pass on the objects of mods that one has and the other lacks", "Pass on the objects of mods that one has and the other lacks")).on_hover_text(tr("Pass on the mods' objects somebody lacks: only those placed on the map, a little at a time, without touching what is installed. Untick it if you use paid add-ons: each has to buy those.", "Pass on the mods' objects somebody lacks: only those placed on the map, a little at a time, without touching what is installed. Untick it if you use paid add-ons: each has to buy those."));
     ui.separator();
     ui.heading(tr("Host this map", "Открыть доступ к этой карте"));
     ui.checkbox(&mut c.lan, tr("Others on this network can join", "Могут подключиться из этой сети"));
@@ -216,12 +217,18 @@ fn files(ui: &mut egui::Ui, s: &crate::collab::share::Status) {
     } else {
         ui.label(RichText::new(tr("The streets, buildings and stops made here are the same for everybody ({in} files came, {out} went)", "The streets, buildings and stops made here are the same for everybody ({in} files came, {out} went)").replace("{in}", &s.came.to_string()).replace("{out}", &s.went.to_string())).small().color(pal().text_dim));
     }
+    if s.mods_left > 0 {
+        ui.label(RichText::new(tr("Bringing objects of mods you have not installed, a little at a time: {n} to go", "Bringing objects of mods you have not installed, a little at a time: {n} to go").replace("{n}", &s.mods_left.to_string())).small().color(pal().text_dim));
+    }
+    if s.mods_came + s.mods_went > 0 {
+        ui.label(RichText::new(tr("Objects of mods: {in} came, {out} went", "Objects of mods: {in} came, {out} went").replace("{in}", &s.mods_came.to_string()).replace("{out}", &s.mods_went.to_string())).small().color(pal().text_dim));
+    }
     if let Some((n, dir)) = &s.aside {
         ui.label(RichText::new(tr("{n} of your files had the name of one of the host's and were different: yours are kept in", "{n} of your files had the name of one of the host's and were different: yours are kept in").replace("{n}", &n.to_string())).small().color(pal().text_dim));
         ui.label(RichText::new(dir.display().to_string()).small().color(pal().text_dim));
     }
-    if !s.missing.is_empty() {
-        ui.colored_label(pal().warn, tr("{n} objects of the map are not on this computer: install the mods they come in, the same your friend has", "{n} objects of the map are not on this computer: install the mods they come in, the same your friend has").replace("{n}", &s.missing.len().to_string()));
+    if !s.missing.is_empty() && s.mods_left == 0 {
+        ui.colored_label(pal().warn, tr("Objects of the map that are not on this computer yet: {n}. If they do not come in a while, nobody in the session has them", "Objects of the map that are not on this computer yet: {n}. If they do not come in a while, nobody in the session has them").replace("{n}", &s.missing.len().to_string()));
         egui::CollapsingHeader::new(tr("Which ones", "Which ones")).id_salt("collab missing").show(ui, |ui| {
             egui::ScrollArea::vertical().id_salt("collab missing list").max_height(140.0).show(ui, |ui| {
                 for m in &s.missing {

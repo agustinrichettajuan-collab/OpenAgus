@@ -233,6 +233,155 @@ pub fn bundle(roots: &Roots, rel: &str) -> Vec<String> {
     c.plan.files.into_keys().map(|k| k.replace('/', "\\")).collect()
 }
 
+/// Every file one thing of a mod (an object, a road, a ground picture) needs to look and work
+/// as it does here, wherever it is installed, with its size: what it names, and what that names
+/// in turn, not the whole of its folder (which holds the rest of the mod). Itself last: once it
+/// is somewhere, all it needs is there too.
+pub fn mod_files(roots: &Roots, rel: &str) -> Vec<(String, u64)> {
+    let mut m = ModFiles { roots, files: BTreeMap::new(), pictures: BTreeSet::new() };
+    let Some(path) = anywhere(roots, rel) else { return Vec::new() };
+    let low = rel.to_lowercase();
+    if low.ends_with(".sco") || low.ends_with(".sli") {
+        m.text(&path, &[path.parent().unwrap_or(Path::new("")).to_path_buf()], 0);
+    } else {
+        m.picture_and_kin(&path);
+    }
+    let own = m.name(&path).unwrap_or_else(|| rel.to_string());
+    m.files.remove(&own.to_lowercase());
+    let mut out: Vec<(String, u64)> = m.files.into_values().collect();
+    out.push((own, omsi_cfg::vfs::file_size(&path).unwrap_or(0)));
+    out
+}
+
+/// Where the game has this file: the content folder first, else the installation (a ground
+/// picture may be there under another ending than the one it is named by).
+pub fn anywhere(roots: &Roots, rel: &str) -> Option<PathBuf> {
+    let p = roots.resolve(rel);
+    if omsi_cfg::vfs::is_file(&p) {
+        return Some(p);
+    }
+    let (dir, name) = rel.rsplit_once(['\\', '/'])?;
+    if !rel.to_lowercase().starts_with("texture") {
+        return None;
+    }
+    let dirs = [omsi_cfg::resolve_path(&roots.content, dir), omsi_cfg::resolve_path(&roots.omsi, dir)];
+    omsi_texture::find_texture(name, &[&dirs[0], &dirs[1]])
+}
+
+struct ModFiles<'a> {
+    roots: &'a Roots,
+    /// By their names in small letters: the names, the sizes.
+    files: BTreeMap<String, (String, u64)>,
+    pictures: BTreeSet<String>,
+}
+
+impl ModFiles<'_> {
+    /// A file's name in the game's folder (None: outside it).
+    fn name(&self, p: &Path) -> Option<String> {
+        rel_of(p, &self.roots.content).or_else(|| rel_of(p, &self.roots.omsi)).filter(|r| !r.contains(".."))
+    }
+
+    /// Whether it was not there yet.
+    fn add(&mut self, p: &Path) -> bool {
+        let Some(n) = self.name(p).filter(|_| omsi_cfg::vfs::is_file(p)) else { return false };
+        let size = omsi_cfg::vfs::file_size(p).unwrap_or(0);
+        self.files.insert(n.to_lowercase(), (n, size)).is_none()
+    }
+
+    /// An object's, road's or model's text, and what its lines name (`home`: the object's folder
+    /// and the model's).
+    fn text(&mut self, p: &Path, home: &[PathBuf], deep: usize) {
+        if !self.add(p) || deep > 4 {
+            return;
+        }
+        let Ok(bytes) = omsi_cfg::vfs::read(p) else { return };
+        let here = p.parent().unwrap_or(Path::new("")).to_path_buf();
+        let mut home = home.to_vec();
+        if !home.contains(&here) {
+            home.push(here);
+        }
+        let mut places = home.clone();
+        for h in &home {
+            places.extend(["model", "texture", "script", "sound"].iter().map(|s| omsi_cfg::resolve_path(h, s)));
+        }
+        let pictures: Vec<PathBuf> = home.iter().flat_map(|h| crate::assets::texture_dirs(&self.roots.omsi, &self.roots.content, h)).collect();
+        for line in omsi_cfg::decode_text(&bytes).lines() {
+            let line = line.trim();
+            // (a name with an ending: `model\casa.o3d`, `script\luz.osc`)
+            let Some((_, end)) = line.rsplit_once('.').filter(|(a, e)| !a.is_empty() && (1..=4).contains(&e.len()) && line.len() < 200) else { continue };
+            let end = end.to_lowercase();
+            if ["bmp", "dds", "png", "jpg", "jpeg", "tga"].contains(&end.as_str()) {
+                self.picture(line, &pictures);
+                continue;
+            }
+            if !["x", "o3d", "cfg", "osc", "txt", "surf", "wav", "ogg", "oft", "sco", "sli"].contains(&end.as_str()) {
+                continue;
+            }
+            let Some(f) = places.iter().map(|d| omsi_cfg::resolve_path(d, line)).find(|f| omsi_cfg::vfs::is_file(f)) else { continue };
+            match end.as_str() {
+                "x" | "o3d" => self.mesh(&f, &pictures),
+                "cfg" | "sco" | "sli" => self.text(&f, &home, deep + 1),
+                _ => {
+                    self.add(&f);
+                }
+            }
+        }
+        // (its texts' fonts are named without an ending)
+        if let Ok(m) = omsi_model::Model::load(p) {
+            for t in &m.text_textures {
+                for f in crate::texts::font_files(&t.font, &self.roots.omsi, &self.roots.content) {
+                    self.add(&f);
+                }
+            }
+        }
+    }
+
+    fn mesh(&mut self, p: &Path, pictures: &[PathBuf]) {
+        if !self.add(p) {
+            return;
+        }
+        // (its settings beside it)
+        self.add(&PathBuf::from(format!("{}.cfg", p.display())));
+        if let Ok(m) = omsi_o3d::load_mesh(p) {
+            for t in m.materials.iter().map(|m| m.texture.clone()) {
+                self.picture(&t, pictures);
+            }
+        }
+    }
+
+    fn picture(&mut self, name: &str, dirs: &[PathBuf]) {
+        if name.trim().is_empty() || !self.pictures.insert(name.trim().to_lowercase()) {
+            return;
+        }
+        let refs: Vec<&Path> = dirs.iter().map(PathBuf::as_path).collect();
+        if let Some(t) = omsi_texture::find_texture(name, &refs) {
+            self.picture_and_kin(&t);
+        }
+    }
+
+    /// A picture, what is beside it by its name (`casa.bmp.cfg`, `casa_nn.dds`), and how it
+    /// looks in the other seasons.
+    fn picture_and_kin(&mut self, t: &Path) {
+        self.add(t);
+        let Some(dir) = t.parent() else { return };
+        let low = |p: &Path| p.file_name().map(|n| n.to_string_lossy().to_lowercase()).unwrap_or_default();
+        let name = low(t);
+        let stem = name.rsplit_once('.').map(|n| n.0.to_string()).unwrap_or_default();
+        for e in omsi_cfg::vfs::read_dir_paths(dir) {
+            let n = low(&e);
+            if ["spring", "fall", "winter", "wintersnow", "wintersnowfall", "summerdry", "night"].contains(&n.as_str()) {
+                for s in omsi_cfg::vfs::read_dir_paths(&e) {
+                    if low(&s).strip_prefix(stem.as_str()).is_some_and(|r| r.starts_with('.')) {
+                        self.add(&s);
+                    }
+                }
+            } else if n.strip_prefix(stem.as_str()).is_some_and(|r| r.starts_with('.') || ["_nn.", "_pbr.", "_low.", "_normal.", "_orm.", "_n."].iter().any(|k| r.starts_with(k))) {
+                self.add(&e);
+            }
+        }
+    }
+}
+
 /// A file of the content folder itself (never the installation's).
 pub fn in_content(roots: &Roots, rel: &str) -> Option<PathBuf> {
     let straight = rel.split(['\\', '/']).fold(roots.content.clone(), |p, part| p.join(part));

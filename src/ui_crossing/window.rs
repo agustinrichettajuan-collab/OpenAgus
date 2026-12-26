@@ -306,9 +306,9 @@ impl CrossingPaths {
         let save_hint = if in_place {
             tr("Write the paths into the object's own file; the file as it stood is kept as a .bak beside it", "Записать пути в собственный файл объекта; прежний файл сохраняется рядом как .bak")
         } else if copied {
-            tr("Write the paths into openMapper's copy of the object", "Записать пути в копию объекта openMapper")
+            tr("Write the paths into Open Agus's copy of the object", "Записать пути в копию объекта Open Agus")
         } else {
-            tr("The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched", "Папка объекта копируется в openMapper, пути пишутся туда, объект карты начинает ссылаться на неё: исходный файл не трогается")
+            tr("The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched", "Папка объекта копируется в Open Agus, пути пишутся туда, объект карты начинает ссылаться на неё: исходный файл не трогается")
         };
         let revert_hint = tr("Back to how the object was when it was opened (the file is not touched)", "Обратно к тому, каким объект был при открытии (файл не трогается)");
         let leave_text = tr("Close this crossing", "Закрыть этот перекрёсток");
@@ -321,7 +321,7 @@ impl CrossingPaths {
                     me.save_mode = SaveMode::InPlace;
                     ui.close();
                 }
-                if ui.selectable_label(!in_place, tr("As a new file", "Новым файлом")).on_hover_text(tr("The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy", "Объект целиком копируется в папку содержимого openMapper под собственным именем, объект карты ссылается на копию")).clicked() {
+                if ui.selectable_label(!in_place, tr("As a new file", "Новым файлом")).on_hover_text(tr("The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy", "Объект целиком копируется в папку содержимого Open Agus под собственным именем, объект карты ссылается на копию")).clicked() {
                     me.save_mode = SaveMode::Copy;
                     ui.close();
                 }
@@ -369,7 +369,7 @@ impl CrossingPaths {
                 let note = if in_place {
                     tr("in its own file (a .bak keeps the old one)", "в своём файле (старый: в .bak)")
                 } else if copied {
-                    tr("openMapper's copy", "Копия openMapper")
+                    tr("Open Agus's copy", "Копия Open Agus")
                 } else {
                     tr("as a new file (a copy is made on saving)", "новым файлом (копия делается при сохранении)")
                 };

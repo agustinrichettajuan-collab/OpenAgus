@@ -151,7 +151,7 @@ Tiles with very many objects	Mga tile na napakarami ng object
 Objects linked to one that is gone	Mga object na naka-link sa wala na
 Signal heads linked to no crossing	Mga signal head na walang crossing
 Depot files (destinations)	Mga depot file (destinasyon)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Gumagamit ang mapa ng object (.sco) na hindi naka-install. Lalaktawan ito ng laro. I-install ang mod na pinanggalingan nito, o burahin ang object. Ang junction ng openMapper na nawala ang file (nailipat ang mapa nang wala ito) ay muling gagawin para sa mga kalsada nito gamit ang "Ayusin".
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Gumagamit ang mapa ng object (.sco) na hindi naka-install. Lalaktawan ito ng laro. I-install ang mod na pinanggalingan nito, o burahin ang object. Ang junction ng Open Agus na nawala ang file (nailipat ang mapa nang wala ito) ay muling gagawin para sa mga kalsada nito gamit ang "Ayusin".
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Gumagamit ang mapa ng uri ng kalsada o spline (.sli) na hindi naka-install: mawawala ang kalsadang iyon sa laro, at hindi makakadaan ang mga bus doon.
 An object or road names a picture that cannot be found. It will look white or black in the game.	May object o kalsadang bumabanggit ng larawang hindi makita. Magmumukha itong puti o itim sa laro.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Magkapatong ang dalawang dulo ng kalsada pero hindi nakakabit. Makakadaan pa rin ang trapiko (ikinakabit ng laro ang mga lane sa mga dulo), pero hindi tuloy-tuloy ang hanay ng mga lamp at poste at ang texture ng kalsada, at hindi ito itinuturing ng editor na isang kalsada. Ikakabit ng "Ikabit" ang mga ito.
@@ -235,7 +235,7 @@ Join	Pagdugtungin
 Fix	Ayusin
 Click to fly there	I-click para lumipad doon
 Fixed:	Naayos:
-it has parts openMapper does not write	may mga bahagi ito na hindi isinusulat ng openMapper
+it has parts Open Agus does not write	may mga bahagi ito na hindi isinusulat ng Open Agus
 A host on the internet needs a password of at least	Kailangan ng host sa internet ng password na hindi bababa sa
 Type a password, or choose explicitly to host without one	Maglagay ng password, o piliing mag-host nang walang password
 Could not listen on port	Hindi makapakinig sa port
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Walang installation ng OMSI 2:
 The host sent no map	Walang ipinadalang mapa ang host
 The host's map could not be read	Hindi mabasa ang mapa ng host
 No connection	Walang koneksyon
-That address is not an openMapper host	Hindi host ng openMapper ang address na iyon
+That address is not an Open Agus host	Hindi host ng Open Agus ang address na iyon
 Wrong password	Maling password
 The session is full	Puno na ang session
 Type a name (up to 32 letters)	Maglagay ng pangalan (hanggang 32 letra)
-The host has another version of openMapper	Ibang bersyon ng openMapper ang sa host
+The host has another version of Open Agus	Ibang bersyon ng Open Agus ang sa host
 Move forward	Pasulong
 Move back	Paatras
 Move left	Pakaliwa
@@ -320,7 +320,7 @@ just now	ngayon lang
 min ago	min ang nakalipas
 h ago	oras ang nakalipas
 Unsaved changes found	May nakitang hindi pa na-save na pagbabago
-openMapper was closed without saving the map	Isinara ang openMapper nang hindi na-save ang mapa
+Open Agus was closed without saving the map	Isinara ang Open Agus nang hindi na-save ang mapa
 The changes kept by the autosave can be brought back. The map itself was not changed.	Maibabalik ang mga pagbabagong iningatan ng autosave. Hindi nagbago ang mismong mapa.
 Restore the changes	Ibalik ang mga pagbabago
 Drop them	Itapon
@@ -564,7 +564,7 @@ Full name (20 letters)	Buong pangalan (20 letra)
 Service trip	Biyahe sa depot
 Special trip	Special trip
 Blank	Blangko
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Hindi ma-import ng openMapper ang ganitong file (gumamit ng folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d o larawan)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Hindi ma-import ng Open Agus ang ganitong file (gumamit ng folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d o larawan)
 Mod installed, files:	Na-install ang mod, mga file:
 Objects added to	Mga object na naidagdag sa
 Road types added to	Mga uri ng kalsadang naidagdag sa
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Tubig mula sa OpenStreetMap
 Give a distance	Maglagay ng distansya
 The bend is too tight for that distance on its inner side	Masyadong masikip ang liko para sa distansyang iyon sa loob nito
 The copy leaves the map: add tiles there first	Lumalabas sa mapa ang kopya: magdagdag muna ng mga tile doon
-Made with openMapper	Ginawa gamit ang openMapper
+Made with Open Agus	Ginawa gamit ang Open Agus
 Low (no shadows, rough edges, 3 km view)	Mababa (walang anino, magaspang na gilid, 3 km na tanaw)
 Medium (softer shadows, 8 km view)	Katamtaman (mas malambot na anino, 8 km na tanaw)
 High	Mataas
@@ -645,10 +645,10 @@ Quit	Lumabas
 View	Tingnan
 Help	Tulong
 Updates…	Mga update…
-About openMapper	Tungkol sa openMapper
+About Open Agus	Tungkol sa Open Agus
 OMSI 2 not found	Hindi nakita ang OMSI 2
 Map editor for openOMSI	Map editor para sa openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Gumagawa ang openMapper ng mga mapa mula sa content ng naka-install na OMSI 2. Piliin ang folder nito (yung may Omsi.exe, maps at Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Gumagawa ang Open Agus ng mga mapa mula sa content ng naka-install na OMSI 2. Piliin ang folder nito (yung may Omsi.exe, maps at Vehicles).
 Choose OMSI 2 folder…	Piliin ang folder ng OMSI 2…
 Maps	Mga mapa
 recent · OMSI 2	kamakailan · OMSI 2
@@ -659,7 +659,7 @@ Open	Buksan
 Make a copy	Gumawa ng kopya
 A copy of the map in the content folder under a new name, to try something out	Kopya ng mapa sa content folder na may bagong pangalan, para subukan ang isang bagay
 Show in the file manager	Ipakita sa file manager
-Move to openMapper's bin	Ilipat sa bin ng openMapper
+Move to Open Agus's bin	Ilipat sa bin ng Open Agus
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Ang folder nito ay mapupunta sa openMapper\\bin sa content folder, kung saan puwede itong ibalik nang mano-mano
 Browse…	Mag-browse…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	I-double-click ang mapa para buksan. Ang mga mapa ng OMSI 2 ay sine-save bilang kopya sa content folder ng openOMSI; hindi nagbabago ang orihinal.
@@ -991,7 +991,7 @@ PBR material…	PBR material…
 Delete…	Burahin…
 Not seen in the game (a helper).	Hindi nakikita sa laro (helper).
 Delete the asset?	Burahin ang asset?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Mapupunta ang folder nito sa bin ng openMapper sa content folder (openMapper\\bin), kung saan puwede itong ibalik nang mano-mano. Ipapakitang nawawala ito sa mga mapang gumagamit nito.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Mapupunta ang folder nito sa bin ng Open Agus sa content folder (openMapper\\bin), kung saan puwede itong ibalik nang mano-mano. Ipapakitang nawawala ito sa mga mapang gumagamit nito.
 Calendar and place	Kalendaryo at lugar
 Place and time	Lugar at oras
 Holidays	Mga holiday
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Pumili muna sa view ng itatabi.
 No groups yet.	Wala pang group.
 thing	bagay
 things	bagay
-Delete the group (to openMapper's bin)	Burahin ang group (sa bin ng openMapper)
+Delete the group (to Open Agus's bin)	Burahin ang group (sa bin ng Open Agus)
 Use	Gamitin
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Sa clipboard: inilalagay ito ng Ctrl+V sa cursor, kahit ilang beses
 is in the clipboard: Ctrl+V puts it at the cursor	ay nasa clipboard: inilalagay ito ng Ctrl+V sa cursor
@@ -1564,7 +1564,7 @@ With the part	Kasama ang bahagi
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tip: itago ang pamputol na bahagi (ang mata nito sa listahan) para ang putol lang ang makita
 Above the ground	Sa ibabaw ng lupa
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Sinusundan ng bawat vertex ang terrain sa ilalim nito
-Mesh (openMapper object)	Mesh (object ng openMapper)
+Mesh (Open Agus object)	Mesh (object ng Open Agus)
 Shared by	Ginagamit ng
 objects on the map: changes apply to all	object sa mapa: ilalapat ang mga pagbabago sa lahat
 Make this one single	Gawing single ito
@@ -1648,7 +1648,7 @@ Mesh	Mesh
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Gagawa ng sariling kopya ng uri ng object na ito, kasama ang mga mesh, material at lamp nito para i-edit; hindi nagbabago ang orihinal
 As a mesh	Bilang mesh
 Copy as an object	Kopya bilang object
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Object ng openMapper na kapareho ng hugis nito sa tabi, para i-edit bilang mesh (vertex, edge, face)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Object ng Open Agus na kapareho ng hugis nito sa tabi, para i-edit bilang mesh (vertex, edge, face)
 The same, the spline taken away (its lanes go with it)	Pareho, inalis ang spline (kasama ang mga lane nito)
 Splines as a mesh	Mga spline bilang mesh
 Copy as one object	Kopya bilang isang object
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Pumili ng puno sa catalogue, saka magpi
 Pick a tree in the catalogue, then click round the area	Pumili ng puno sa catalogue, saka mag-click sa palibot ng lugar
 Pick a road type, click the centre, then the ring	Pumili ng uri ng kalsada, i-click ang gitna, saka ang singsing
 Select a road (double-click: all of it): its properties show its height profile	Pumili ng kalsada (double-click: buo): ipinapakita ng properties nito ang height profile
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Pumili ng isa sa mga junction ng openMapper: may Mga traffic light at tawiran sa properties nito
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Pumili ng isa sa mga junction ng Open Agus: may Mga traffic light at tawiran sa properties nito
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Piliin ang signal head (o display): Mga naka-link na object sa properties nito, saka i-click ang crossing nito
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Pumili ng kalsada, pumili ng object sa catalogue ng Objects: Mga object sa tabi ng kalsada sa properties nito
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Pumili ng track (double-click: buo): Overhead wire sa ilalim ng Parallel copy sa properties nito
@@ -2118,7 +2118,7 @@ Not now	Hindi muna
 What changed	Ano ang nagbago
 Downloading and installing	Dina-download at ini-install
 Installed version	Naka-install na bersyon
-openMapper restarts when you save the map.	Magre-restart ang openMapper kapag na-save mo ang mapa.
+Open Agus restarts when you save the map.	Magre-restart ang Open Agus kapag na-save mo ang mapa.
 Looking for a new version…	Naghahanap ng bagong bersyon…
 This is the newest version.	Ito na ang pinakabagong bersyon.
 Download it from GitHub by hand	I-download sa GitHub nang mano-mano
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Wala ang package sa SHA256SUMS:
 The download does not match its checksum: not installed.	Hindi tugma ang na-download sa checksum nito: hindi na-install.
 Could not replace the program	Hindi mapalitan ang program
 The package has no program in it.	Walang program sa package.
-openMapper has stopped:	Huminto ang openMapper:
+Open Agus has stopped:	Huminto ang Open Agus:
 The log with the details:	Ang log na may mga detalye:
 Light made: click where it goes; its script is in Map > Scripts	Nagawa ang ilaw: i-click kung saan ilalagay; nasa Mapa > Mga script ang script nito
 Stops sharing a name	Mga hintuang may parehong pangalan
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Walang p
 At the start	Sa simula
 At the end	Sa dulo
 Junction pieces for it	Mga junction piece para dito
-made by openMapper	ginawa ng openMapper
+made by Open Agus	ginawa ng Open Agus
 Choose it in the catalogue to place on the map	Piliin sa catalogue para ilagay sa mapa
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Mga piece na may lugar na ginawa para sa uri ng kalsadang ito. Ang napili ang unang iaalok kapag naglagay ng junction sa dulo ng kalsadang ito (piliin ang kalsada: Junction sa dulo).
 No piece is made for this road type; the list holds every piece with places for roads.	Walang piece na ginawa para sa uri ng kalsadang ito; ang listahan ay may bawat piece na may lugar para sa mga kalsada.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Ikabit sa kalsada
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Nakatayo ito sa pinakamalapit na kalsada at sumusunod dito (tulad ng [splineAttachement] ng OMSI); nananatili ang IDCode nito
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	Editor ng OMSI 2: ang gitnang buton ay umiikot, ang kanang buton na hinawakan at ginagalaw ay nag-zoom, ang right click ay pumupunta doon (Shift: menu); G ay naglilipat ng pinili, N ay gumagawa ng object, Enter ay nagpapatunay, ang grid ng tile ay nasa Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	Sariling kontrol ng openMapper: ang camera ayon sa pinili sa «Camera», ang mga key ayon sa «View → Controls»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Sariling kontrol ng Open Agus: ang camera ayon sa pinili sa «Camera», ang mga key ayon sa «View → Controls»
 OMSI 2's editor	Editor ng OMSI 2
 Place a new object at the cursor	Maglagay ng bagong object sa cursor
 Confirm (finish what is being drawn)	Kumpirmahin (tapusin ang iginuguhit)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Ituro ang lupa kung saan tatayo
 OMSI 2's editor: mouse and keys	Editor ng OMSI 2: mouse at mga key
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Pati ang mga key nito: G ay naglilipat ng pinili, R ay umiikot, N ay gumagawa ng object, Enter ay nagpapatunay, Del ay nagbubura, ang grid ng tile ay nasa Shift+G
 Keys	Mga key
-openMapper's own keys	Sariling mga key ng openMapper
+Open Agus's own keys	Sariling mga key ng Open Agus
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G ay naglilipat ng pinili, R ay umiikot, N ay gumagawa ng object, Enter ay nagpapatunay, Del ay nagbubura, ang grid ng tile ay nasa Shift+G; ang mouse din tulad sa editor ng OMSI 2
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Mga key ng Blender: G ay naglilipat ng pinili, S ay nagbabago ng sukat, X ay nagbubura, A ay pumipili ng lahat, Tab ay nag-edit ng mesh, Shift+A ay nagdadagdag ng object, Shift+D ay nagdodoble, F3 ay naghahanap. Bukas ang W A S D para sa kanila: ang mga arrow ang naglilipat ng camera
 The keys as in View → Controls	Ang mga key ayon sa «View → Controls»
 Blender's keys	Mga key ng Blender
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G ay naglilipat ng pinili, S ay nagbabago ng sukat, X ay nagbubura, A ay pumipili ng lahat, Tab ay nag-edit ng mesh, Shift+A ay nagdadagdag ng object, Shift+D ay nagdodoble, F3 ay naghahanap, Num 7 ay tumitingin mula sa itaas. Bukas ang W A S D para sa kanila, kaya ang mga arrow ang naglilipat ng camera; ang mouse ay tulad ng sarili ng openMapper
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G ay naglilipat ng pinili, S ay nagbabago ng sukat, X ay nagbubura, A ay pumipili ng lahat, Tab ay nag-edit ng mesh, Shift+A ay nagdadagdag ng object, Shift+D ay nagdodoble, F3 ay naghahanap, Num 7 ay tumitingin mula sa itaas. Bukas ang W A S D para sa kanila, kaya ang mga arrow ang naglilipat ng camera; ang mouse ay tulad ng sarili ng Open Agus
 Grab	Hawak
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: i-lock ang axis, numero: gaano kalayo, Enter o klik: tapos, Esc: kanselahin
 Preset Key Shortcut (from other applications)	Mga shortcut mula sa ibang programa
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Mga key ng Blender: G naglilipat ng pinili, Shift+S nagbabago ng sukat, X nagbubura, Tab nag-e-edit ng mesh, Shift+A nagdadagdag ng bagay, Shift+D nagduduplicate, F3 naghahanap. W A S D at Q E naglilipat ng kamera gaya ng dati
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G naglilipat ng pinili, Shift+S nagbabago ng sukat, X nagbubura, Tab nag-e-edit ng mesh, Shift+A nagdadagdag ng bagay, Shift+D nagduduplicate, F3 naghahanap, Num 7 tumitingin pababa. W A S D at Q E naglilipat ng kamera gaya ng dati; ang mouse gaya ng sa openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G naglilipat ng pinili, Shift+S nagbabago ng sukat, X nagbubura, Tab nag-e-edit ng mesh, Shift+A nagdadagdag ng bagay, Shift+D nagduduplicate, F3 naghahanap, Num 7 tumitingin pababa. W A S D at Q E naglilipat ng kamera gaya ng dati; ang mouse gaya ng sa Open Agus
 Connect to	Ikonekta sa
 Click the other point (Esc cancels)	I-click ang isa pang punto (Esc ay kansela)
 Pick an end point of a path first	Pumili muna ng dulo ng isang landas
@@ -2544,11 +2544,11 @@ Click an end point of a path	I-click ang dulo ng isang landas
 Path connected	Nakonekta ang landas
 Connect the path	Ikonekta ang landas
 Click the other point	I-click ang isa pang punto
-The graphics API changes the next time openMapper starts	Magbabago ang graphics API sa susunod na pagsisimula ng openMapper
+The graphics API changes the next time Open Agus starts	Magbabago ang graphics API sa susunod na pagsisimula ng Open Agus
 Settings…	Mga Setting…
 Graphics API	Graphics API
 Automatic	Awtomatiko
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Ang DirectX 12 ang karaniwang pinipili sa Windows; kung hindi makapagsimula ang napiling API, babalik ang openMapper sa awtomatiko. Magkakabisa pagkatapos ng restart (OPENMAPPER_BACKEND=dx12 para sa isang takbo).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Ang DirectX 12 ang karaniwang pinipili sa Windows; kung hindi makapagsimula ang napiling API, babalik ang Open Agus sa awtomatiko. Magkakabisa pagkatapos ng restart (OPENMAPPER_BACKEND=dx12 para sa isang takbo).
 Settings	Mga Setting
 General	Pangkalahatan
 Graphics	Graphics
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Malalaking mapa
 Load a part of the tiles at a time (like OMSI 2's editor)	Mag-load ng bahagi ng mga tile sa bawat pagkakataon (tulad ng editor ng OMSI 2)
 Auto (the best the system has)	Auto (ang pinakamahusay na mayroon ang system)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Magkakabisa pagkatapos ng restart. Kung hindi makapagsimula ang napiling API, babalik ang openMapper sa Auto. Itinatakda ng OPENMAPPER_BACKEND=dx12 ito para sa isang takbo.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Magkakabisa pagkatapos ng restart. Kung hindi makapagsimula ang napiling API, babalik ang Open Agus sa Auto. Itinatakda ng OPENMAPPER_BACKEND=dx12 ito para sa isang takbo.
 Quality	Kalidad
 Camera speed	Bilis ng kamera
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Hawak ang kanang button at W A S D (m/s); binabago ito ng wheel habang ginagawa iyon
@@ -2651,8 +2651,8 @@ Green and yellow	Berde at dilaw
 Off	Patay
 Select a crossing object, or pick one of these	Pumili ng bagay sa sangandaan, o kunin ang isa sa mga ito
 Pick a crossing object of the map	Kumuha ng bagay sa sangandaan mula sa mapa
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Dito inaayos ang mga landas, pagharang at programa ng ilaw trapiko ng umiiral na sangandaan. Kokopyahin ang bagay sa sariling folder ng openMapper; hindi ginagalaw ang orihinal na file.
-openMapper's copy	kopya ng openMapper
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Dito inaayos ang mga landas, pagharang at programa ng ilaw trapiko ng umiiral na sangandaan. Kokopyahin ang bagay sa sariling folder ng Open Agus; hindi ginagalaw ang orihinal na file.
+Open Agus's copy	kopya ng Open Agus
 in its own file (a copy is made on saving)	sa sariling file (gumagawa ng kopya kapag nagse-save)
 Paths	Mga landas
 Add a path	Magdagdag ng landas
@@ -2681,8 +2681,8 @@ A helper	Pang-ugnay
 At the picked end	Sa piniling dulo
 A helper where the picked path ends, facing out of the crossing	Pang-ugnay sa dulo ng piniling landas, nakaharap palabas ng sangandaan
 Save as a copy	I-save bilang kopya
-Write the paths into openMapper's copy of the object	Isulat ang mga landas sa kopya ng bagay sa openMapper
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Ang folder ng bagay ay kokopyahin sa openMapper, doon isusulat ang mga landas, at ituturo ng bagay sa mapa ang doon: hindi ginagalaw ang orihinal na file
+Write the paths into Open Agus's copy of the object	Isulat ang mga landas sa kopya ng bagay sa Open Agus
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Ang folder ng bagay ay kokopyahin sa Open Agus, doon isusulat ang mga landas, at ituturo ng bagay sa mapa ang doon: hindi ginagalaw ang orihinal na file
 Back to how the object was when it was opened (the file is not touched)	Bumalik sa ayos ng bagay noong binuksan (hindi ginagalaw ang file)
 Zoom out	Palakihin ang labas
 Zoom in	Palapitin
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	Nagtatagpo na ang dalawang dulo
 Select the splines whose free ends are to be joined	Piliin ang mga spline na pagdudugtungin ang malayang dulo
 No piece of spline can join these two ends	Walang piraso ng spline na makapagdudugtong sa dalawang dulong ito
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Binuksan ang kopya ng openMapper ng mapang ito sa content folder (hindi kailanman sinusulatan ang nasa folder ng OMSI 2)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Binuksan ang kopya ng Open Agus ng mapang ito sa content folder (hindi kailanman sinusulatan ang nasa folder ng OMSI 2)
 Read in again, changed on disk by another program:	Binasa muli, binago sa disk ng ibang programa:
 Could not bring the changes over	Hindi madala ang mga pagbabago
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Binago ang mga file ng mapa pagkatapos ng autosave na ito (ng ibang programa, gaya ng editor ng OMSI 2). Ang pagbalik ay maglalagay ng mas lumang tile ng autosave sa ibabaw ng mga pagbabagong iyon.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Nabasa na ang iba pang pagbabago sa disk.
 Keep mine	Panatilihin ang akin
 The map changed in OMSI 2's folder	Nagbago ang mapa sa folder ng OMSI 2
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Binago ang kopya ng mapang ito sa instalasyon pagkatapos maseyb ang kopya ng openMapper sa content folder, halimbawa ng editor ng OMSI 2
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Papalitan ng pagdadala ang mga file na iyon sa kopya ng openMapper; itinatabi ang mga napalitang file sa isang backup (File > Mga naunang bersyon).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Binago ang kopya ng mapang ito sa instalasyon pagkatapos maseyb ang kopya ng Open Agus sa content folder, halimbawa ng editor ng OMSI 2
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Papalitan ng pagdadala ang mga file na iyon sa kopya ng Open Agus; itinatabi ang mga napalitang file sa isang backup (File > Mga naunang bersyon).
 Bring the changes over	Dalhin ang mga pagbabago
-Keep openMapper's copy	Panatilihin ang kopya ng openMapper
+Keep Open Agus's copy	Panatilihin ang kopya ng Open Agus
 its way has a gap after path	may puwang ang daan nito pagkatapos ng path
 its way does not pass	hindi dumadaan ang daan nito sa
 On demand	Kapag may sasakay o bababa
@@ -2891,7 +2891,7 @@ Paths of the way	Mga path ng daan
 Cut before the first stop	Putulin bago ang unang hintuan
 Cut after the last stop	Putulin pagkatapos ng huling hintuan
 path	path
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Sariling kontrol ng openMapper: ang camera ayon sa pinili sa Kamera, ang mga key ayon sa Tingnan > Mga kontrol
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Sariling kontrol ng Open Agus: ang camera ayon sa pinili sa Kamera, ang mga key ayon sa Tingnan > Mga kontrol
 The keys as in View > Controls	Ang mga key ayon sa Tingnan > Mga kontrol
 A copy of its own was made for the script: the original type is unchanged	Gumawa ng sariling kopya para sa script: hindi nabago ang orihinal na uri
 Trolleybus wire the game cannot use	Trolleybus wire na hindi magagamit ng laro
@@ -3061,7 +3061,7 @@ Starts with the map	Nagsisimula kasama ng mapa
 Rename…	Palitan ang pangalan…
 Earlier in the order	Mas maaga sa pagkakasunod
 Later in the order	Mas huli sa pagkakasunod
-Delete (into openMapper's bin)	Burahin (sa bin ng openMapper)
+Delete (into Open Agus's bin)	Burahin (sa bin ng Open Agus)
 New script	Bagong script
 New module	Bagong module
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Nagsisimula ang bawat isa kapag nilalaro ang mapa, sa ganitong pagkakasunod (right-click para ilipat ang isa); ang pumalya ay hindi pumipigil sa iba. Gamitin ang map.on, map.every, map.after: sa mapang ito lang sila gumagana.
@@ -3069,9 +3069,9 @@ Modules	Mga module
 Code the scripts share: local util = require("modules.util")	Code na pinagsasaluhan ng mga script: local util = require("modules.util")
 Data	Data
 Files the scripts read (data/), pictures and sounds	Mga file na binabasa ng mga script (data/), larawan at tunog
-Made by openMapper	Gawa ng openMapper
+Made by Open Agus	Gawa ng Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Magbukas ng script sa kaliwa, o gumawa ng bago.\n\nPinapatakbo ng F5 ang mga script dito sa editor, naglalagay ng breakpoint ang F9, nag-i-step ang F10 / F11,\nnagko-complete ang Ctrl+Space, naghahanap ang Ctrl+F, pumupunta sa linya ang Ctrl+G, nagko-comment out ang Ctrl+/.
-Read only: a file of the installation or made by openMapper	Read-only: file ng installation o gawa ng openMapper
+Read only: a file of the installation or made by Open Agus	Read-only: file ng installation o gawa ng Open Agus
 Problems	Mga problema
 Console	Console
 Debugger	Debugger
@@ -3289,7 +3289,7 @@ History and branches…	Kasaysayan at mga branch…
 days ago	araw na ang nakalipas
 (no message)	(walang mensahe)
 someone	may nagbago
-Changes made outside openMapper	Mga pagbabagong ginawa sa labas ng openMapper
+Changes made outside Open Agus	Mga pagbabagong ginawa sa labas ng Open Agus
 The map when its history began	Ang mapa nang magsimula ang kasaysayan nito
 Could not keep the version in the map's history	Hindi nai-save ang bersyon sa kasaysayan ng mapa
 History and branches	Kasaysayan at mga branch
@@ -3351,7 +3351,7 @@ theirs	kanila
 The map has unsaved changes: save it before merging.	May mga hindi pa na-save na pagbabago ang mapa: i-save ito bago magsama.
 Merged	Naisama
 The branch has no changes to send	Walang pagbabagong maipapadala ang branch
-openMapper proposal	Panukala ng openMapper
+Open Agus proposal	Panukala ng Open Agus
 Send a proposal	Magpadala ng panukala
 Proposal saved:	Na-save ang panukala:
 Could not save the proposal	Hindi nai-save ang panukala
@@ -3387,7 +3387,7 @@ Save the map first	I-save muna ang mapa
 Type a name in the field first	Mag-type muna ng pangalan sa field
 Save the map first, and type the new branch's name in the field above	I-save muna ang mapa, at i-type ang pangalan ng bagong branch sa field sa itaas
 The keys as in Help > Controls	Ang mga key ayon sa Tulong > Mga kontrol
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Sariling kontrol ng openMapper: ang camera ayon sa pinili sa Kamera, ang mga key ayon sa Tulong > Mga kontrol
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Sariling kontrol ng Open Agus: ang camera ayon sa pinili sa Kamera, ang mga key ayon sa Tulong > Mga kontrol
 Saved, but the scripts' loader could not be written:	Nai-save, pero hindi naisulat ang loader ng mga script:
 The scripts' loader could not be written:	Hindi naisulat ang loader ng mga script:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	I-click ang isang bagay para baguhin ito sa kanan; Shift+click para magdagdag pa, Shift+drag sa lupa para pumili gamit ang kahon
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Be
 Concrete masts	Mga kongkretong mast
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Kulay-abong parisukat na kongkretong poste na may arm, bahagyang mas mataas ang wire; mga suburb at depot
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Ang mga wire kasama ang mga frog at insulator nila at walang sumusuporta: sa ilalim ng tulay, o sa ibabaw ng mga mast na nasa mapa
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Ang overhead wire na dinadaanan ng mga trolleybus. Inilalatag ng openMapper ang mga wire spline, mast at frog sa mapa, na ipinapakita ng OMSI 2, at isinusulat ang trolley.txt katabi ng mapa, na pinagbabatayan ng mga trolleybus ng openOMSI.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Ang overhead wire na dinadaanan ng mga trolleybus. Inilalatag ng Open Agus ang mga wire spline, mast at frog sa mapa, na ipinapakita ng OMSI 2, at isinusulat ang trolley.txt katabi ng mapa, na pinagbabatayan ng mga trolleybus ng openOMSI.
 Make the map's wire with its first section; then lay it over roads	Gawin ang wire ng mapa kasama ang unang section nito; saka ilatag ito sa mga kalsada
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Isang mapang ginawa para sa OMSI 2 na iginuguhit na ang wire nito gamit ang mga spline (isang pares ng manipis na wire): isang span sa bawat isa, ayon sa pagbasa ng openOMSI
 The wire set and laying the wire	Ang wire kit at ang paglalatag ng wire
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	Ang pangalan ay ang file ng
 Kept in the map's folder: only this map lists it	Nakatago sa folder ng mapa: ang mapang ito lang ang naglilista nito
 Kept in the content folder: every map can use it	Nakatago sa content folder: magagamit ito ng bawat mapa
 The set's .cfg file as text, to change it by hand	Ang .cfg file ng kit bilang teksto, para baguhin nang mano-mano
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Ginagawa ng openMapper ang wire spline at ang mga mast, frog, insulator at crossing piece mula sa mga numero sa ibaba, para sa OMSI 2 at openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Ginagawa ng Open Agus ang wire spline at ang mga mast, frog, insulator at crossing piece mula sa mga numero sa ibaba, para sa OMSI 2 at openOMSI
 My own models	Sarili kong mga modelo
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Ibigay ang pangalan ng sarili mong wire spline at mga object, gawa sa Blender o saanman at nasa content folder
 The wire	Ang wire
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Gaano kalayo ang pagitan ng mga mast sa kalsada, at mula sa wire na hawak nila
 Metres between masts on a straight road	Metro sa pagitan ng mga mast sa tuwid na kalsada
 Where your mast model's arm points	Kung saan nakaturo ang arm ng modelo mong mast
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Hindi kayang i-import ng openMapper ang ganitong uri ng file (gumamit ng folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg o larawan)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Hindi kayang i-import ng Open Agus ang ganitong uri ng file (gumamit ng folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg o larawan)
 A large mesh slows the game down	Pinababagal ng malaking mesh ang laro
 Importing	Nag-i-import
 Import:	Import:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	Walang triangle ang STL file
 Its text is left out: turn it into paths (outlines) in the drawing program	Iniwan ang text nito: gawin itong path (outline) sa drawing program
 Pictures inside the drawing are left out	Iniwan ang mga larawan sa loob ng drawing
 The drawing has no filled shapes or lines	Walang hugis na may fill o linya ang drawing
-openMapper cannot import this kind of file	Hindi kayang i-import ng openMapper ang ganitong uri ng file
+Open Agus cannot import this kind of file	Hindi kayang i-import ng Open Agus ang ganitong uri ng file
 Writing the textures	Isinusulat ang mga texture
 Writing the meshes	Isinusulat ang mga mesh
 Imported:	Na-import:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	I-click ang lugar sa view… (Esc: ihinto)
 Pick another place	Pumili ng ibang lugar
 Click the place on the map	I-click ang lugar sa mapa
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	I-click kung saan nagtatagpo ang mga kalsada. Ang mga dulo ng kalsada malapit dito ay magiging mga arm ng junction, hahatiin sa dalawa ang kalsadang dumadaan dito, at kukunin ang openMapper junction na naroon (ang ginawa rito ay bubuksan para baguhin)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	I-click kung saan nagtatagpo ang mga kalsada. Ang mga dulo ng kalsada malapit dito ay magiging mga arm ng junction, hahatiin sa dalawa ang kalsadang dumadaan dito, at kukunin ang Open Agus junction na naroon (ang ginawa rito ay bubuksan para baguhin)
 At the middle of the view	Sa gitna ng view
 Start at the point the view looks at, from the roads there	Magsimula sa puntong tinitingnan ng view, mula sa mga kalsada roon
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Piliin ang lugar ng junction. Kusang mahahanap ang mga kalsada roon; pagkatapos ay itakda ang bawat arm at itayo ito.
@@ -4475,7 +4475,7 @@ Join with the piece before	Ikabit sa naunang piraso
 Straighten	Ituwid
 Make a junction here	Gumawa ng junction dito
 Make the junctions round here again	Gawing muli ang mga junction sa paligid
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng openMapper sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Ang mga junction ng Open Agus sa loob ng 60 m ng click ay gagawing muli nang sabay-sabay; ang mga masyadong magkalapit ay magiging isa. Mawawala ang mga ilaw-trapiko at iba pang setting ng mga dati
 Junctions made again	Nagawang muli ang mga junction
 Cutting with walls	Hukay na may pader
 Tunnel	Tunnel
@@ -4838,13 +4838,13 @@ Toolbox	Toolbox
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	I-save bilang preset ang napili sa view: mga object, mga kalsada kasama ang mga link nila, mga tawiran, signal at path
 Select what to keep in the view first	Piliin muna sa view ang ise-save
 Take in presets shared as .ompreset files	Kumuha ng mga preset na ibinahagi bilang .ompreset na file
-openMapper preset	Preset ng openMapper
+Open Agus preset	Preset ng Open Agus
 Presets taken in:	Mga preset na nakuha:
 Read the presets folder again	Basahin muli ang folder ng mga preset
 Search by name, category or tag	Maghanap ayon sa pangalan, kategorya o tag
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Wala pang preset: pumili ng mga bagay sa view (hintuan kasama ang silungan nito, tawiran kasama ang mga ilaw nito) at i-save bilang preset.
 Shapes	Mga hugis
-Made by openMapper as objects of the map, to change after	Ginawa ng openMapper bilang mga object ng mapa, para baguhin pagkatapos
+Made by Open Agus as objects of the map, to change after	Ginawa ng Open Agus bilang mga object ng mapa, para baguhin pagkatapos
 Putting down	Inilalagay
 Stop putting it down (Esc)	Itigil ang paglalagay (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	I-click sa view para ilagay ito. Iniikot ito ng R / Shift+R o Ctrl+wheel; sinasalo ito ng malayang dulo ng kalsada na malapitan nito (Shift: ilagay nang malaya)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Piliin muna sa view ang dapat nitong laman
 Save it as one .ompreset file to share	I-save bilang isang .ompreset na file para maibahagi
 Preset saved:	Na-save ang preset:
-Move it to openMapper's bin	Ilipat sa bin ng openMapper
+Move it to Open Agus's bin	Ilipat sa bin ng Open Agus
 Update preset	I-update ang preset
 Save as preset	I-save bilang preset
 drawing…	iginuguhit…
@@ -4891,7 +4891,7 @@ Preset	Preset
 Presets of one category are listed together	Magkakasamang nakalista ang mga preset ng iisang kategorya
 Keep the changes	Itago ang mga pagbabago
 Delete preset	Burahin ang preset
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	ay mapupunta sa bin ng openMapper (content/openMapper/bin/presets), kung saan puwede itong bawiin.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	ay mapupunta sa bin ng Open Agus (content/openMapper/bin/presets), kung saan puwede itong bawiin.
 Move the preset to the bin	Ilipat ang preset sa bin
 Keep the preset	Panatilihin ang preset
 N	H
@@ -4949,7 +4949,7 @@ Area and page	Lugar at pahina
 Background	Background
 Line colours	Mga kulay ng linya
 Style	Estilo
-A style that comes with openMapper	Estilong kasama ng openMapper
+A style that comes with Open Agus	Estilong kasama ng Open Agus
 A style you saved	Estilong ini-save mo
 Start from a ready style: every setting below changes to it (the area stays)	Magsimula sa handang estilo: susunod dito ang lahat ng setting sa ibaba (hindi nagbabago ang lugar)
 Name of your style	Pangalan ng estilo mo
@@ -5191,7 +5191,7 @@ Edit…	I-edit…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Buksan ang uri ng kalsadang ito sa spline editor: mga face, texture, lane at taas nito (ang spline ng OMSI 2 installation ay sine-save sa content folder)
 Draw roads of this type with the Roads tool	Gumuhit ng mga kalsadang ganitong uri gamit ang Roads tool
 Pick a road type on the left, or start a new spline.	Pumili ng uri ng kalsada sa kaliwa, o magsimula ng bagong spline.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Ang junction piece na unang iniaalok para sa uri ng kalsadang ito: isa sa installation, o isang ginagawa ng openMapper ayon sa sukat
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Ang junction piece na unang iniaalok para sa uri ng kalsadang ito: isa sa installation, o isang ginagawa ng Open Agus ayon sa sukat
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Off: ang mga kalsadang ganitong uri ay dumadaan sa ibabaw ng iba nang walang junction (tulay, expressway)
 How large the kerb's curve is at this road type's junction corners	Gaano kalaki ang kurba ng kerb sa mga kanto ng junction ng uri ng kalsadang ito
 Its junctions get traffic lights and their program when they are made	Nagkakaroon ng traffic light at programa nito ang mga junction nito kapag ginagawa
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Butto
 Right end	Kanang dulo
 What comes after it stands at the bar's right end	Ang kasunod nito ay nasa kanang dulo ng bar
 Reset to default	Ibalik sa default
-The bar's buttons as openMapper first had them	Ang mga button ng bar gaya ng una sa openMapper
+The bar's buttons as Open Agus first had them	Ang mga button ng bar gaya ng una sa Open Agus
 Layout	Layout
 A new layout, starting from this one: switch between them by right-clicking the bar	Bagong layout batay dito: magpalipat-lipat sa pag-right-click sa bar
 Delete this layout	Burahin ang layout na ito
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Walang lane para sa mga kotse ang kalsadang ito
 The road has that already	Mayroon na nito ang kalsada
 Road pieces changed:	Mga piraso ng kalsadang binago:
 The arm has that sign already	Mayroon na ng karatulang iyon ang pasukang ito
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	I-click ang kalsada kung saan ito pumapasok sa junction na gawa ng openMapper, o i-drag dito ang isang karatula
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	I-click ang kalsada kung saan ito pumapasok sa junction na gawa ng Open Agus, o i-drag dito ang isang karatula
 Traffic rules	Mga patakaran sa trapiko
 No overtaking	Bawal ang pag-overtake
 Right of way	Karapatan sa daan
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Awtomatiko: bawat lan
 Lanes coming in that lead nowhere:	Mga papasok na lane na walang patutunguhan:
 Reset to automatic	Ibalik sa awtomatiko
 Junction lanes leading nowhere	Mga lane ng junction na walang patutunguhan
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Ang mga lane sa isang junction ng openMapper ay pinili nang mano-mano, at may papasok na lane na hindi tumutuloy sa anumang palabas na lane: humihinto ang trapiko rito sa junction. Piliin ang junction at idugtong ang lane sa isang palabas na lane sa «Mga lane sa junction», o ibalik sa awtomatiko.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Ang mga lane sa isang junction ng Open Agus ay pinili nang mano-mano, at may papasok na lane na hindi tumutuloy sa anumang palabas na lane: humihinto ang trapiko rito sa junction. Piliin ang junction at idugtong ang lane sa isang palabas na lane sa «Mga lane sa junction», o ibalik sa awtomatiko.
 lane from the right	lane mula sa kanan
 no lane beside it: the car stays put	walang lane sa tabi: hindi gumagalaw ang kotse
 in the lane	nasa lane
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Ilatag sa lahat ng kalsada ng uring ito
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Ilatag ang mga hanay na ito sa tabi ng bawat kalsada ng uring ito sa mapa, sa isang hakbang: kapalit ng mga hanay ng uring ito roon
 Rebuild junctions of this type	Gawing muli ang mga sangandaan ng uring ito
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Matapos baguhin ang uri ng kalsada (lapad, linya o gilid-bangketa): gawing muli sa isang hakbang ang mga sangandaan ng openMapper na pinapasukan ng mga kalsada nito, ayon sa uri ngayon
-No junction of openMapper's has a road of this type	Walang sangandaan ng openMapper na may kalsada ng uring ito
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Matapos baguhin ang uri ng kalsada (lapad, linya o gilid-bangketa): gawing muli sa isang hakbang ang mga sangandaan ng Open Agus na pinapasukan ng mga kalsada nito, ayon sa uri ngayon
+No junction of Open Agus's has a road of this type	Walang sangandaan ng Open Agus na may kalsada ng uring ito
 Traffic light conflicts	Mga salungatan ng traffic light
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Ang light program ng isang junction ay nagpapadaan nang sabay sa mga daloy na nagtatagpo, nag-iiwan ng masyadong kaunting oras sa pagitan ng berde ng isang daloy at ng berde ng daloy na tumatawid dito, o hindi kailanman nagpapadaan sa isang daloy. Piliin ang junction at tingnan ang signal plan nito, o buksan ang crossing sa editor ng crossing: minamarkahan ng timeline nito kung saan.
 The crossing's plate needs a content folder to be written into	Kailangan ng plate ng tawiran ang isang content folder na pagsusulatan
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Mga karatula ng patakaran ng mga kalsada, isang hanay sa bawat piraso
 Crossing editor: traffic lights…	Crossing editor: mga traffic light…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Ang mga phase ng mga ilaw ng isang interseksyon ay ine-edit sa Crossing editor, sa pahinang Mga traffic light: aling direksyon ang aandar at kailan, ang mga conflict ng isang plano, ang mga ilaw para sa tumatawid. Piliin muna ang interseksyon, o kunin ito sa listahan doon
-no arm of a junction made by openMapper here	walang braso ng junction na gawa ng openMapper dito
+no arm of a junction made by Open Agus here	walang braso ng junction na gawa ng Open Agus dito
 The arm under the cursor:	Ang braso sa ilalim ng cursor:
 automatic, from the main road	awtomatiko, ayon sa pangunahing kalsada
 Point at a junction's arm: the tile of what it has now gets a tick	Ituro ang braso ng isang junction: matsetsekan ang tile ng nasa kanya ngayon
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	Itaas, ibaba at pakinisin ang lupa
 Paint the ground with textures	Pintahan ang lupa ng mga texture
 Grow the map; water and imagery of a tile	Palakihin ang mapa; tubig at imahe ng isang tile
 Automation	Awtomasyon
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Ang ginagawa ng openMapper nang kusa habang nagtatayo ka. Para lang sa itatayo mula ngayon; walang magbabago sa nariyan na
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Awtomasyon: ang ginagawa ng openMapper nang kusa habang nagtatayo ka (mga junction, transisyon, switch, pagsunod sa lupa, pag-aayos ng mga object)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Ang ginagawa ng Open Agus nang kusa habang nagtatayo ka. Para lang sa itatayo mula ngayon; walang magbabago sa nariyan na
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Awtomasyon: ang ginagawa ng Open Agus nang kusa habang nagtatayo ka (mga junction, transisyon, switch, pagsunod sa lupa, pag-aayos ng mga object)
 A global.cfg from anywhere on the disk	Isang global.cfg mula saanman sa disk
 First steps	Mga unang hakbang
 Make a new map or open one	Gumawa ng bagong mapa o magbukas ng isa
@@ -5773,7 +5773,7 @@ Look put on:	Nailagay ang itsura sa:
 Look deleted; back to the original:	Nabura ang itsura; bumalik sa orihinal:
 The look could not be deleted	Hindi nabura ang itsura
 Export tiles	I-export ang mga tile
-This object has no openMapper source	Walang pinagmulang openMapper ang object na ito
+This object has no Open Agus source	Walang pinagmulang Open Agus ang object na ito
 painted	ipininta
 Hide the selection	Itago ang napili
 Hide everything else (isolate the selection)	Itago ang lahat ng iba (iwan ang napili)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Mga sanga ng switch na walang patutunguhan
 Switches whose data cannot work	Mga switch na hindi gagana ang data
 Tracks parting without a switch	Mga track na naghihiwalay nang walang switch
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	May track na nagtatapos dito na hindi konektado sa iba (dapat magtagpo ang mga dulo sa loob ng 1.5 m, at magpatuloy sa loob ng 40°), malayo sa gilid ng mapa at sa anumang panangga: ang trambiya o tren ay tumatakbo palabas sa dulo. Ikonekta ito sa track na dapat nitong tuluyan, o maglagay ng panangga roon.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Ang sanga ng isang object na switch ay hindi patungo sa anumang track: ang tren na ipinadala roon ay tumatakbo palabas sa dulo. Maglatag ng track mula sa sanga, o iguhit ang track mula sa iba upang ilatag ng openMapper ang switch.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Ang sanga ng isang object na switch ay hindi patungo sa anumang track: ang tren na ipinadala roon ay tumatakbo palabas sa dulo. Maglatag ng track mula sa sanga, o iguhit ang track mula sa iba upang ilatag ng Open Agus ang switch.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Hindi tama ang file ng isang object na switch: itinakda ng mga path nito ang switch ([switchdir] pagkatapos ng [path]) nang hindi maipadala ng laro ang tren sa magkabilang daan. Kailangan ng hindi bababa sa dalawang track na naghihiwalay sa dulo nito, bawat isa may sariling [switchdir] sa loob ng mga posisyon ng [switch]. Gumamit ng ibang switch, o itama ang file.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Dalawa o higit pang track ang tumutuloy mula sa dulo ng isa, at walang object na switch doon na nagtatakda kung alin: hindi maipapadala ang mga trambiya at tren sa isang daan o sa isa pa. Iguhit ang sanga mula sa track gamit ang kasangkapan na Mga track (naglalagay ito ng switch), o maglagay ng object na switch doon at ikonekta ang mga track dito.
 Tile back as saved	Tile pabalik sa nailigtas
@@ -6116,13 +6116,13 @@ ground textures	mga tekstura ng lupa
 asphalt found	may aspalto
 no asphalt texture	walang tekstura ng aspalto
 A street lamp model was found	May nakitang modelo ng ilaw sa kalye
-No street lamp model: openMapper's own lamp is made	Walang modelo ng ilaw sa kalye: ginagawa ang sariling ilaw ng openMapper
+No street lamp model: Open Agus's own lamp is made	Walang modelo ng ilaw sa kalye: ginagawa ang sariling ilaw ng Open Agus
 What to make	Ano ang gagawin
 Roads and junctions	Mga kalsada at sangandaan
 Footpaths and cycleways	Mga daanan at landas ng bisikleta
 Zebra crossings at junctions	Mga tawiran sa mga sangandaan
 Street lamps	Mga ilaw sa kalye
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Sa bawat kalye sa gilid ng bangketa, magkabilang panig ng malalapad at hati; sariling ilaw ng OSM kung mayroon ang kalye. Kung walang modelo ng ilaw sa instalasyon, sariling ilaw ng openMapper na umiilaw sa gabi
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Sa bawat kalye sa gilid ng bangketa, magkabilang panig ng malalapad at hati; sariling ilaw ng OSM kung mayroon ang kalye. Kung walang modelo ng ilaw sa instalasyon, sariling ilaw ng Open Agus na umiilaw sa gabi
 Benches, bins, hydrants, bollards, post boxes	Mga bangko, basurahan, hydrant, bollard, kahon ng sulat
 Where OSM has them, turned to the street; each with a fitting model of the installation	Kung saan mayroon ang OSM, nakaharap sa kalye; bawat isa ay may angkop na modelo ng instalasyon
 Fences and walls	Mga bakod at pader
@@ -6272,7 +6272,7 @@ AI paths object	AI path object
 AI paths object made, paths:	Nagawa ang AI path object, mga path:
 splines without lanes:	mga spline na walang lane:
 . The splines are kept: delete them if the object takes their place	. Nananatili ang mga spline: burahin kung papalitan sila ng object
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Hindi nakita ang openOMSI: i-install gamit ang launcher nito, o ilagay ang openomsi.exe katabi ng openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	Hindi nakita ang openOMSI: i-install gamit ang launcher nito, o ilagay ang openomsi.exe katabi ng Open Agus
 The OMSI 2 folder is not set	Hindi nakatakda ang folder ng OMSI 2
 AI paths object from the splines	AI path object mula sa mga spline
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Ang mga lane ng mga napiling spline (di-nakikitang AI spline o buong kalsada) ay nagiging [path] ng sariling object, isang AI cube, na sine-save bilang hiwalay na .sco at binubuksan sa crossing editor

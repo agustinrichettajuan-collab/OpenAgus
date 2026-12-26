@@ -1,12 +1,12 @@
 [package]
 name = "openmapper"
-version = "0.8.0"
+version = "0.8.1"
 edition = "2024"
 rust-version = "1.93"
 license = "AGPL-3.0-only"
-description = "openMapper: a simple map editor for openOMSI"
-repository = "https://github.com/turbo-devv/openMapper"
-homepage = "https://turbo-devv.github.io/openMapper/"
+description = "Open Agus: a map editor for openOMSI and OMSI 2, based on openMapper"
+repository = "https://github.com/agustinrichettajuan-collab/OpenAgus"
+homepage = "https://github.com/agustinrichettajuan-collab/OpenAgus"
 default-run = "openmapper"
 
 [dependencies]

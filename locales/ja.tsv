@@ -151,7 +151,7 @@ Tiles with very many objects	オブジェクトが非常に多いタイル
 Objects linked to one that is gone	消えたオブジェクトへのリンク
 Signal heads linked to no crossing	交差点にリンクされていない信号灯器
 Depot files (destinations)	車庫ファイル（行先）
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	マップがインストールされていないオブジェクト（.sco）を使用しています。ゲームでは省略されます。元のMODをインストールするか、オブジェクトを削除してください。ファイルが失われたopenMapperの交差点（ファイルなしでマップを移動した場合）は、「修正」で道路から再作成されます。
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	マップがインストールされていないオブジェクト（.sco）を使用しています。ゲームでは省略されます。元のMODをインストールするか、オブジェクトを削除してください。ファイルが失われたopenMapperの交差点（ファイルなしでマップを移動した場合）は、「修正」で道路から再作成されます。
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	マップがインストールされていない道路またはスプラインタイプ（.sli）を使用しています。その道路はゲームに存在せず、バスは走行できません。
 An object or road names a picture that cannot be found. It will look white or black in the game.	オブジェクトまたは道路が見つからない画像を参照しています。ゲームでは白または黒に見えます。
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	2つの道路端が重なっていますが接続されていません。交通は通行できます（ゲームは端で車線をつなぎます）が、街灯や支柱の列や道路のテクスチャは先へ続かず、エディタも1本の道路とは見なしません。「接続」でつなぎます。
@@ -235,7 +235,7 @@ Join	接続
 Fix	修正
 Click to fly there	クリックでそこへ移動
 Fixed:	修正しました：
-it has parts openMapper does not write	openMapperが書き出せない部分があります
+it has parts Open Agus does not write	openMapperが書き出せない部分があります
 A host on the internet needs a password of at least	インターネット上のホストには次の長さ以上のパスワードが必要です：
 Type a password, or choose explicitly to host without one	パスワードを入力するか、パスワードなしで開始することを明示的に選んでください
 Could not listen on port	ポートで待ち受けできませんでした
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	OMSI 2がインストールさ
 The host sent no map	ホストがマップを送信しませんでした
 The host's map could not be read	ホストのマップを読み込めませんでした
 No connection	接続できません
-That address is not an openMapper host	そのアドレスはopenMapperのホストではありません
+That address is not an Open Agus host	そのアドレスはopenMapperのホストではありません
 Wrong password	パスワードが違います
 The session is full	セッションが満員です
 Type a name (up to 32 letters)	名前を入力（32文字まで）
-The host has another version of openMapper	ホストのopenMapperのバージョンが異なります
+The host has another version of Open Agus	ホストのopenMapperのバージョンが異なります
 Move forward	前進
 Move back	後退
 Move left	左へ移動
@@ -320,7 +320,7 @@ just now	たった今
 min ago	分前
 h ago	時間前
 Unsaved changes found	未保存の変更が見つかりました
-openMapper was closed without saving the map	openMapperはマップを保存せずに終了しました
+Open Agus was closed without saving the map	openMapperはマップを保存せずに終了しました
 The changes kept by the autosave can be brought back. The map itself was not changed.	自動保存された変更を復元できます。マップ自体は変更されていません。
 Restore the changes	変更を復元
 Drop them	破棄
@@ -564,7 +564,7 @@ Full name (20 letters)	正式名称（20文字）
 Service trip	回送
 Special trip	臨時便
 Blank	空白
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	このファイル形式はインポートできません（フォルダ、.zip、.obj、.gltf、.glb、.fbx、.x、.o3d、または画像を使用）
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	このファイル形式はインポートできません（フォルダ、.zip、.obj、.gltf、.glb、.fbx、.x、.o3d、または画像を使用）
 Mod installed, files:	MODをインストールしました。ファイル数：
 Objects added to	オブジェクトを追加先：
 Road types added to	道路タイプを追加先：
@@ -620,7 +620,7 @@ Water from OpenStreetMap	OpenStreetMapの水域
 Give a distance	距離を指定してください
 The bend is too tight for that distance on its inner side	この距離では内側のカーブがきつすぎます
 The copy leaves the map: add tiles there first	コピーがマップの外に出ます：先にタイルを追加してください
-Made with openMapper	openMapperで作成
+Made with Open Agus	openMapperで作成
 Low (no shadows, rough edges, 3 km view)	低（影なし、粗いエッジ、視程3 km）
 Medium (softer shadows, 8 km view)	中（影は軽め、視程8 km）
 High	高
@@ -645,10 +645,10 @@ Quit	終了
 View	表示
 Help	ヘルプ
 Updates…	アップデート…
-About openMapper	openMapperについて
+About Open Agus	openMapperについて
 OMSI 2 not found	OMSI 2が見つかりません
 Map editor for openOMSI	openOMSI用マップエディタ
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapperはインストール済みのOMSI 2のコンテンツからマップを作成します。そのフォルダ（Omsi.exe、maps、Vehiclesがある場所）を選択してください。
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapperはインストール済みのOMSI 2のコンテンツからマップを作成します。そのフォルダ（Omsi.exe、maps、Vehiclesがある場所）を選択してください。
 Choose OMSI 2 folder…	OMSI 2フォルダを選択…
 Maps	マップ一覧
 recent · OMSI 2	最近・OMSI 2
@@ -659,7 +659,7 @@ Open	開く
 Make a copy	コピーを作成
 A copy of the map in the content folder under a new name, to try something out	試用のため、コンテンツフォルダ内に新しい名前でマップのコピーを作成します
 Show in the file manager	ファイルマネージャーで表示
-Move to openMapper's bin	openMapperのごみ箱へ移動
+Move to Open Agus's bin	openMapperのごみ箱へ移動
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	フォルダはコンテンツフォルダ内のopenMapper\\binへ移動され、手動で元に戻せます
 Browse…	参照…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	マップをダブルクリックで開きます。OMSI 2のマップはopenOMSIのコンテンツフォルダにコピーとして保存され、元は変更されません。
@@ -991,7 +991,7 @@ PBR material…	PBRマテリアル…
 Delete…	削除…
 Not seen in the game (a helper).	ゲームでは表示されません（ヘルパー）。
 Delete the asset?	アセットを削除しますか？
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	そのフォルダはコンテンツフォルダ内のopenMapperのごみ箱（openMapper\\bin）へ移動され、手動で元に戻せます。これを使うマップでは欠落と表示されます。
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	そのフォルダはコンテンツフォルダ内のopenMapperのごみ箱（openMapper\\bin）へ移動され、手動で元に戻せます。これを使うマップでは欠落と表示されます。
 Calendar and place	カレンダーと場所
 Place and time	場所と時刻
 Holidays	祝日と休暇
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	先にビューで保存するものを�
 No groups yet.	グループはまだありません。
 thing	個
 things	個
-Delete the group (to openMapper's bin)	グループを削除（openMapperのごみ箱へ）
+Delete the group (to Open Agus's bin)	グループを削除（openMapperのごみ箱へ）
 Use	使用
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	クリップボードへ：Ctrl+Vでカーソル位置に何度でも配置できます
 is in the clipboard: Ctrl+V puts it at the cursor	がクリップボードにあります：Ctrl+Vでカーソル位置に配置
@@ -1564,7 +1564,7 @@ With the part	パーツ指定
 Tip: hide the cutting part (its eye in the list) so only the cut shows	ヒント：切り抜きパーツを非表示（リストの目のアイコン）にすると切り抜き結果だけが見えます
 Above the ground	地面からの高さ
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	各頂点がその下の地形に追従します
-Mesh (openMapper object)	メッシュ（openMapperオブジェクト）
+Mesh (Open Agus object)	メッシュ（openMapperオブジェクト）
 Shared by	共有数：
 objects on the map: changes apply to all	マップのオブジェクト：変更はすべてに適用されます
 Make this one single	これを単独にする
@@ -1648,7 +1648,7 @@ Mesh	メッシュ
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	このオブジェクトの専用のタイプのコピーを、編集用のメッシュ、マテリアル、ランプごと作成します。元のものは変更されません
 As a mesh	メッシュとして
 Copy as an object	オブジェクトとしてコピー
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	同じ形のopenMapperオブジェクトを隣に作成し、メッシュ（頂点、辺、面）として編集できます
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	同じ形のopenMapperオブジェクトを隣に作成し、メッシュ（頂点、辺、面）として編集できます
 The same, the spline taken away (its lanes go with it)	同上、ただしスプラインは削除（車線も一緒に）
 Splines as a mesh	スプラインをメッシュに
 Copy as one object	1つのオブジェクトとしてコピー
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	カタログで木を選び、ブラシ
 Pick a tree in the catalogue, then click round the area	カタログで木を選び、エリアの周囲をクリックします
 Pick a road type, click the centre, then the ring	道路タイプを選び、中心をクリックし、次にリングをクリック
 Select a road (double-click: all of it): its properties show its height profile	道路を選択（ダブルクリック：全体）：プロパティに高さプロファイルが表示されます
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	openMapperの交差点を選択：プロパティに信号機と横断歩道があります
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	openMapperの交差点を選択：プロパティに信号機と横断歩道があります
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	信号灯器（または表示器）を選択：プロパティの「リンクされたオブジェクト」で、その交差点をクリック
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	道路を選択し、オブジェクトカタログでオブジェクトを選択：プロパティの「道路沿いのオブジェクト」
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	線路を選択（ダブルクリック：全体）：プロパティの「平行コピー」の下の「架線」
@@ -2118,7 +2118,7 @@ Not now	今はしない
 What changed	変更内容
 Downloading and installing	ダウンロードとインストール中
 Installed version	インストール済みバージョン
-openMapper restarts when you save the map.	マップを保存するとopenMapperが再起動します。
+Open Agus restarts when you save the map.	マップを保存するとopenMapperが再起動します。
 Looking for a new version…	新しいバージョンを確認中…
 This is the newest version.	これは最新バージョンです。
 Download it from GitHub by hand	GitHubから手動でダウンロード
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	パッケージがSHA256SUMSに
 The download does not match its checksum: not installed.	ダウンロードしたファイルがチェックサムと一致しません：インストールしません。
 Could not replace the program	プログラムを置き換えられませんでした
 The package has no program in it.	パッケージにプログラムが含まれていません。
-openMapper has stopped:	openMapper が停止しました：
+Open Agus has stopped:	Open Agus が停止しました：
 The log with the details:	詳細を記録したログ：
 Light made: click where it goes; its script is in Map > Scripts	ライトを作成しました。置く場所をクリックしてください。スクリプトはマップ > スクリプトにあります
 Stops sharing a name	同じ名前のバス停
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	この�
 At the start	始点
 At the end	終点
 Junction pieces for it	使えるパーツ
-made by openMapper	openMapper が作成
+made by Open Agus	Open Agus が作成
 Choose it in the catalogue to place on the map	カタログで選ぶと、マップに配置できます
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	この道路タイプ用の場所があるパーツです。選んだものは、この道路の端に交差点を置くときに最初に提案されます(道路を選択:道路端の交差点)。
 No piece is made for this road type; the list holds every piece with places for roads.	この道路タイプ用のパーツはありません。リストには、道路をつなぐ場所のあるすべてのパーツが入っています。
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	道路につなぐ
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	いちばん近い道路の上に立ち、それに従います（OMSI の [splineAttachement] のように）。IDCode は変わりません
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 のエディター: 中ボタンで回転、右ボタンを押したまま動かすとズーム、右クリックでその場所へ移動（Shift: メニュー）。G で選択を移動、N でオブジェクトを作成、Enter で確定、タイルの格子は Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMapper 独自の操作: カメラは「カメラ」で選んだとおり、キーは「表示 → 操作」のとおり
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus 独自の操作: カメラは「カメラ」で選んだとおり、キーは「表示 → 操作」のとおり
 OMSI 2's editor	OMSI 2 のエディター
 Place a new object at the cursor	カーソルの位置に新しいオブジェクトを置く
 Confirm (finish what is being drawn)	確定（描いているものを仕上げる）
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	オブジェクトを置く地�
 OMSI 2's editor: mouse and keys	OMSI 2 のエディター: マウスとキー
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	キーも同じです: G で選択を移動、R で回転、N でオブジェクトを作成、Enter で確定、Del で削除、タイルの格子は Shift+G
 Keys	キー
-openMapper's own keys	openMapper 独自のキー
+Open Agus's own keys	Open Agus 独自のキー
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G で選択を移動、R で回転、N でオブジェクトを作成、Enter で確定、Del で削除、タイルの格子は Shift+G。マウスも OMSI 2 のエディターと同じ
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blender のキー: G で選択を移動、S で拡大縮小、X で削除、A で全選択、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索。W A S D はそのために空けてあります: カメラは矢印キーで動きます
 The keys as in View → Controls	キーは「表示 → 操作」のとおり
 Blender's keys	Blender のキー
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G で選択を移動、S で拡大縮小、X で削除、A で全選択、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索、Num 7 で真上から見ます。W A S D はそのために空けてあるので、カメラは矢印キーで動きます; マウスは openMapper 独自のまま
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G で選択を移動、S で拡大縮小、X で削除、A で全選択、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索、Num 7 で真上から見ます。W A S D はそのために空けてあるので、カメラは矢印キーで動きます; マウスは Open Agus 独自のまま
 Grab	掴む
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: 軸を固定、数字: 距離、Enter またはクリック: 確定、Esc: キャンセル
 Preset Key Shortcut (from other applications)	ほかのアプリのショートカット
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender のキー: G で選択を移動、Shift+S で拡大縮小、X で削除、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索。W A S D と Q E はこれまでどおりカメラを動かします
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G で選択を移動、Shift+S で拡大縮小、X で削除、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索、Num 7 で真下を見ます。W A S D と Q E はこれまでどおりカメラを動かします。マウスは openMapper のまま
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G で選択を移動、Shift+S で拡大縮小、X で削除、Tab でメッシュを編集、Shift+A でオブジェクトを追加、Shift+D で複製、F3 で検索、Num 7 で真下を見ます。W A S D と Q E はこれまでどおりカメラを動かします。マウスは Open Agus のまま
 Connect to	接続先
 Click the other point (Esc cancels)	もう一方の点をクリック（Esc で中止）
 Pick an end point of a path first	先に経路の端の点を選んでください
@@ -2544,11 +2544,11 @@ Click an end point of a path	経路の端の点をクリック
 Path connected	経路を接続しました
 Connect the path	経路を接続
 Click the other point	もう一方の点をクリック
-The graphics API changes the next time openMapper starts	グラフィックスAPIはopenMapperの次回起動時に変わります
+The graphics API changes the next time Open Agus starts	グラフィックスAPIはopenMapperの次回起動時に変わります
 Settings…	設定…
 Graphics API	グラフィックスAPI
 Automatic	自動
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windowsでは通常DirectX 12を選びます。選んだAPIが起動できない場合、openMapperは自動に切り替わります。再起動後に有効になります（1回だけならOPENMAPPER_BACKEND=dx12）。
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windowsでは通常DirectX 12を選びます。選んだAPIが起動できない場合、openMapperは自動に切り替わります。再起動後に有効になります（1回だけならOPENMAPPER_BACKEND=dx12）。
 Settings	設定
 General	一般
 Graphics	グラフィックス
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	大きなマップ
 Load a part of the tiles at a time (like OMSI 2's editor)	一度にタイルの一部だけを読み込む（OMSI 2のエディターと同様）
 Auto (the best the system has)	自動（システムで最良のもの）
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	再起動後に有効になります。選んだAPIが起動できない場合、openMapperは自動に切り替わります。OPENMAPPER_BACKEND=dx12 なら1回だけ指定できます。
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	再起動後に有効になります。選んだAPIが起動できない場合、openMapperは自動に切り替わります。OPENMAPPER_BACKEND=dx12 なら1回だけ指定できます。
 Quality	品質
 Camera speed	カメラ速度
 Right button held and W A S D (m/s); the wheel changes it meanwhile	右ボタンを押しながら W A S D（m/s）。その間はホイールで変更できます
@@ -2651,8 +2651,8 @@ Green and yellow	青と黄
 Off	消灯
 Select a crossing object, or pick one of these	交差点オブジェクトを選ぶか、次のいずれかを選んでください
 Pick a crossing object of the map	マップ上の交差点オブジェクトを選ぶ
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	既存の交差点の経路、封鎖、信号機のプログラムをここで編集します。オブジェクトは openMapper 自身のフォルダに複製され、元のファイルはそのまま残ります。
-openMapper's copy	openMapper の複製
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	既存の交差点の経路、封鎖、信号機のプログラムをここで編集します。オブジェクトは Open Agus 自身のフォルダに複製され、元のファイルはそのまま残ります。
+Open Agus's copy	Open Agus の複製
 in its own file (a copy is made on saving)	専用のファイルに (保存時に複製を作成)
 Paths	経路
 Add a path	経路を追加
@@ -2681,8 +2681,8 @@ A helper	接続点
 At the picked end	選んだ端点に
 A helper where the picked path ends, facing out of the crossing	選んだ経路の終点、交差点の外を向いた接続点
 Save as a copy	複製として保存
-Write the paths into openMapper's copy of the object	オブジェクトの openMapper 複製に経路を書き込む
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	オブジェクトのフォルダを openMapper に複製し、そこへ経路を書き込み、マップのオブジェクトをそちらへ向けます。元のファイルには触れません
+Write the paths into Open Agus's copy of the object	オブジェクトの Open Agus 複製に経路を書き込む
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	オブジェクトのフォルダを Open Agus に複製し、そこへ経路を書き込み、マップのオブジェクトをそちらへ向けます。元のファイルには触れません
 Back to how the object was when it was opened (the file is not touched)	開いたときの状態に戻す (ファイルには触れません)
 Zoom out	縮小
 Zoom in	拡大
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	この二つの端はもうつながっています
 Select the splines whose free ends are to be joined	空いた端をつなぐスプラインを選択してください
 No piece of spline can join these two ends	この二つの端をつなげるスプラインの部品がありません
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	このマップの openMapper のコピーをコンテンツフォルダで開きました(OMSI 2 フォルダのものは書き換えません)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	このマップの Open Agus のコピーをコンテンツフォルダで開きました(OMSI 2 フォルダのものは書き換えません)
 Read in again, changed on disk by another program:	読み直しました。別のプログラムがディスク上で変更:
 Could not bring the changes over	変更を取り込めませんでした
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	この自動保存の後にマップのファイルが変更されています(別のプログラム、例えば OMSI 2 のエディタによる)。復元すると、自動保存の古いタイルがその変更の上に置かれます。
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	ディスク上のその他の変更は読み込み済みです。
 Keep mine	自分の変更を残す
 The map changed in OMSI 2's folder	OMSI 2 フォルダでマップが変更されました
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	コンテンツフォルダの openMapper のコピーを保存した後に、インストール先のこのマップが変更されました(例えば OMSI 2 のエディタで)
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	取り込むと openMapper のコピーのそれらのファイルが置き換わります。置き換えられたファイルはバックアップに残ります(ファイル > 以前のバージョン)。
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	コンテンツフォルダの Open Agus のコピーを保存した後に、インストール先のこのマップが変更されました(例えば OMSI 2 のエディタで)
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	取り込むと Open Agus のコピーのそれらのファイルが置き換わります。置き換えられたファイルはバックアップに残ります(ファイル > 以前のバージョン)。
 Bring the changes over	変更を取り込む
-Keep openMapper's copy	openMapper のコピーを残す
+Keep Open Agus's copy	Open Agus のコピーを残す
 its way has a gap after path	経路に途切れがあります。この後のパス：
 its way does not pass	経路が通らない停留所：
 On demand	要求時
@@ -2891,7 +2891,7 @@ Paths of the way	経路のパス
 Cut before the first stop	最初の停留所より前を切る
 Cut after the last stop	最後の停留所より後を切る
 path	パス
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper独自の操作：カメラは「カメラ」で選んだもの、キーは「表示 > 操作」のとおり
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper独自の操作：カメラは「カメラ」で選んだもの、キーは「表示 > 操作」のとおり
 The keys as in View > Controls	キーは「表示 > 操作」のとおり
 A copy of its own was made for the script: the original type is unchanged	スクリプト用に専用のコピーを作成しました。元のタイプは変更されていません
 Trolleybus wire the game cannot use	ゲームで使えないトロリーバス架線
@@ -3061,7 +3061,7 @@ Starts with the map	マップと一緒に開始
 Rename…	名前を変更…
 Earlier in the order	順番を前へ
 Later in the order	順番を後ろへ
-Delete (into openMapper's bin)	削除（openMapperのごみ箱へ）
+Delete (into Open Agus's bin)	削除（openMapperのごみ箱へ）
 New script	新しいスクリプト
 New module	新しいモジュール
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	マップのプレイ時に、この順番で1つずつ開始します（右クリックで移動）。失敗したものがあっても他は動き続けます。map.on、map.every、map.after を使ってください。これらはこのマップでのみ動作します。
@@ -3069,9 +3069,9 @@ Modules	モジュール
 Code the scripts share: local util = require("modules.util")	スクリプト間で共有するコード：local util = require("modules.util")
 Data	データ
 Files the scripts read (data/), pictures and sounds	スクリプトが読むファイル（data/）、画像、サウンド
-Made by openMapper	openMapperで作成
+Made by Open Agus	openMapperで作成
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	左でスクリプトを開くか、新しく作成してください。\n\nF5でここエディタ内でスクリプトを実行、F9でブレークポイントを設定、F10 / F11でステップ実行、\nCtrl+Spaceで補完、Ctrl+Fで検索、Ctrl+Gで行へ移動、Ctrl+/でコメントアウト。
-Read only: a file of the installation or made by openMapper	読み取り専用：インストールのファイル、またはopenMapperが作成したファイル
+Read only: a file of the installation or made by Open Agus	読み取り専用：インストールのファイル、またはopenMapperが作成したファイル
 Problems	問題
 Console	コンソール
 Debugger	デバッガ
@@ -3289,7 +3289,7 @@ History and branches…	履歴とブランチ…
 days ago	日前
 (no message)	（メッセージなし）
 someone	誰か
-Changes made outside openMapper	openMapper の外で行われた変更
+Changes made outside Open Agus	Open Agus の外で行われた変更
 The map when its history began	履歴の開始時点のマップ
 Could not keep the version in the map's history	マップの履歴にバージョンを保持できませんでした
 History and branches	履歴とブランチ
@@ -3351,7 +3351,7 @@ theirs	相手
 The map has unsaved changes: save it before merging.	マップに未保存の変更があります。マージの前に保存してください。
 Merged	マージしました
 The branch has no changes to send	ブランチに送信する変更はありません
-openMapper proposal	openMapper の提案
+Open Agus proposal	Open Agus の提案
 Send a proposal	提案を送信
 Proposal saved:	提案を保存しました：
 Could not save the proposal	提案を保存できませんでした
@@ -3387,7 +3387,7 @@ Save the map first	先にマップを保存してください
 Type a name in the field first	先にフィールドに名前を入力してください
 Save the map first, and type the new branch's name in the field above	先にマップを保存し、上のフィールドに新しいブランチの名前を入力してください
 The keys as in Help > Controls	キーは「ヘルプ > 操作」のとおり
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper独自の操作：カメラは「カメラ」で選んだもの、キーは「ヘルプ > 操作」のとおり
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper独自の操作：カメラは「カメラ」で選んだもの、キーは「ヘルプ > 操作」のとおり
 Saved, but the scripts' loader could not be written:	保存しましたが、スクリプトのローダーを書き込めませんでした:
 The scripts' loader could not be written:	スクリプトのローダーを書き込めませんでした:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	クリックすると右側で変更できます。Shift+クリックで追加、地面でShift+ドラッグすると矩形で選択
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	�
 Concrete masts	コンクリート支柱
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	腕金付きの灰色の角形コンクリート柱で、架線は少し高め。郊外と車庫向け
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	分岐金具と絶縁器付きの架線のみで、支えるものはありません：橋の下、またはマップに既に支柱がある場合
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	トロリーバスが走る架空線です。openMapper は架線スプライン、支柱、分岐金具をマップに配置し（OMSI 2 が表示します）、マップの隣に trolley.txt を書き出します（openOMSI のトロリーバスはこれで走ります）。
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	トロリーバスが走る架空線です。Open Agus は架線スプライン、支柱、分岐金具をマップに配置し（OMSI 2 が表示します）、マップの隣に trolley.txt を書き出します（openOMSI のトロリーバスはこれで走ります）。
 Make the map's wire with its first section; then lay it over roads	最初のセクションとともにマップの架線を作成し、その後道路の上に敷設します
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	架線がすでにスプライン（細い架線のペア）で描かれている OMSI 2 用マップ：openOMSI の読み方に合わせ、各スプラインに沿ってスパンを作成
 The wire set and laying the wire	セットと架線の敷設
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	名前はセットのファ
 Kept in the map's folder: only this map lists it	マップのフォルダーに保存：このマップだけに表示されます
 Kept in the content folder: every map can use it	コンテンツフォルダーに保存：すべてのマップで使えます
 The set's .cfg file as text, to change it by hand	セットの .cfg ファイルをテキストで表示。手作業で変更できます
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper が下の数値から、OMSI 2 と openOMSI 用の架線スプライン、支柱、分岐金具、絶縁器、交差金具を作成します
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus が下の数値から、OMSI 2 と openOMSI 用の架線スプライン、支柱、分岐金具、絶縁器、交差金具を作成します
 My own models	自作モデル
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Blender などで作成してコンテンツフォルダーに入れた、独自の架線スプラインとオブジェクトを指定
 The wire	架線
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	道路沿いの支柱の間隔と、支える架線からの距離
 Metres between masts on a straight road	直線道路での支柱の間隔（m）
 Where your mast model's arm points	自作支柱モデルの腕金が向く方向
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapperはこの種類のファイルをインポートできません（フォルダ、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg、または画像を使用してください）
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapperはこの種類のファイルをインポートできません（フォルダ、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg、または画像を使用してください）
 A large mesh slows the game down	大きなメッシュはゲームを重くします
 Importing	インポート中
 Import:	インポート：
@@ -3865,7 +3865,7 @@ The STL file has no triangles	STL ファイルに三角形がありません
 Its text is left out: turn it into paths (outlines) in the drawing program	テキストは省略されます：描画ソフトでパス（アウトライン）に変換してください
 Pictures inside the drawing are left out	図形内の画像は省略されます
 The drawing has no filled shapes or lines	図形に塗りつぶし形状も線もありません
-openMapper cannot import this kind of file	openMapperはこの種類のファイルをインポートできません
+Open Agus cannot import this kind of file	openMapperはこの種類のファイルをインポートできません
 Writing the textures	テクスチャを書き出し中
 Writing the meshes	メッシュを書き出し中
 Imported:	インポートしました：
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	ビューで場所をクリック…（Esc：中止）
 Pick another place	別の場所を選ぶ
 Click the place on the map	マップ上で場所をクリック
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	道路が出会う場所をクリックします。近くの道路端は交差点のアームになり、そこを通り抜ける道路は2つに分割され、そこにあるopenMapperの交差点は引き継がれます（ここで作ったものは編集用に開きます）
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	道路が出会う場所をクリックします。近くの道路端は交差点のアームになり、そこを通り抜ける道路は2つに分割され、そこにあるopenMapperの交差点は引き継がれます（ここで作ったものは編集用に開きます）
 At the middle of the view	ビューの中心で
 Start at the point the view looks at, from the roads there	ビューが見ている地点から、そこにある道路で始めます
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	交差点を置く場所を選んでください。そこにある道路は自動で見つかります。次に各アームを設定して作成します。
@@ -4475,7 +4475,7 @@ Join with the piece before	前の部分と結合
 Straighten	直線化
 Make a junction here	ここに交差点を作成
 Make the junctions round here again	この周辺の交差点を作り直す
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	クリックから60 m以内のopenMapperの交差点をまとめて作り直します。近すぎるものは1つになります。以前の信号機などの設定は失われます
 Junctions made again	交差点を作り直しました
 Cutting with walls	壁付きの掘割
 Tunnel	トンネル
@@ -4838,13 +4838,13 @@ Toolbox	ツールボックス
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	ビューで選択したものをプリセットとして保存：オブジェクト、リンクを含む道路、交差点、信号、経路
 Select what to keep in the view first	先にビューで保存するものを選択してください
 Take in presets shared as .ompreset files	.ompresetファイルとして共有されたプリセットをインポート
-openMapper preset	openMapperプリセット
+Open Agus preset	openMapperプリセット
 Presets taken in:	インポートしたプリセット：
 Read the presets folder again	プリセットフォルダを再読み込み
 Search by name, category or tag	名前・カテゴリ・タグで検索
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	プリセットはまだありません。ビューで対象（屋根付きの停留所、信号付きの交差点など）を選択し、プリセットとして保存してください。
 Shapes	形状
-Made by openMapper as objects of the map, to change after	openMapperがマップのオブジェクトとして作成します。後から変更できます
+Made by Open Agus as objects of the map, to change after	openMapperがマップのオブジェクトとして作成します。後から変更できます
 Putting down	配置中
 Stop putting it down (Esc)	配置をやめる（Esc）
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	ビューをクリックして配置。R / Shift+R または Ctrl+ホイールで回転。道路の空いた端に近づくとそこに吸着します（Shift：自由に配置）
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	先にビューで含めるものを選択してください
 Save it as one .ompreset file to share	共有用に1つの.ompresetファイルとして保存
 Preset saved:	プリセットを保存しました：
-Move it to openMapper's bin	openMapperのごみ箱へ移動
+Move it to Open Agus's bin	openMapperのごみ箱へ移動
 Update preset	プリセットを更新
 Save as preset	プリセットとして保存
 drawing…	描画中…
@@ -4891,7 +4891,7 @@ Preset	プリセット
 Presets of one category are listed together	同じカテゴリのプリセットはまとめて表示されます
 Keep the changes	変更を保存
 Delete preset	プリセットを削除
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	はopenMapperのごみ箱（content/openMapper/bin/presets）へ移動され、そこから元に戻せます。
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	はopenMapperのごみ箱（content/openMapper/bin/presets）へ移動され、そこから元に戻せます。
 Move the preset to the bin	プリセットをごみ箱へ移動
 Keep the preset	プリセットを残す
 N	北
@@ -4949,7 +4949,7 @@ Area and page	範囲とページ
 Background	背景
 Line colours	系統の色
 Style	スタイル
-A style that comes with openMapper	openMapperに付属のスタイル
+A style that comes with Open Agus	openMapperに付属のスタイル
 A style you saved	保存したスタイル
 Start from a ready style: every setting below changes to it (the area stays)	既成のスタイルから始めます：下の設定がすべてそのスタイルの値に変わります（範囲はそのまま）
 Name of your style	スタイル名
@@ -5191,7 +5191,7 @@ Edit…	編集…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	この道路タイプをスプラインエディターで開く：面、テクスチャ、車線、高さ（OMSI 2 インストールのスプラインはコンテンツフォルダーに保存されます）
 Draw roads of this type with the Roads tool	このタイプの道路を道路ツールで描く
 Pick a road type on the left, or start a new spline.	左で道路タイプを選ぶか、新しいスプラインを始めてください。
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	この道路タイプに最初に提案される交差点パーツ：インストールのもの、または openMapper が寸法に合わせて作るもの
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	この道路タイプに最初に提案される交差点パーツ：インストールのもの、または Open Agus が寸法に合わせて作るもの
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	オフ：このタイプの道路は交差点なしで他の道路の上を通る（橋、高速道路）
 How large the kerb's curve is at this road type's junction corners	この道路タイプの交差点の角での縁石のカーブの大きさ
 Its junctions get traffic lights and their program when they are made	作成時に交差点へ信号機とそのプログラムを付ける
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	コ�
 Right end	右端
 What comes after it stands at the bar's right end	これより後ろはバーの右端に並びます
 Reset to default	既定に戻す
-The bar's buttons as openMapper first had them	openMapper の最初のバーのボタン
+The bar's buttons as Open Agus first had them	Open Agus の最初のバーのボタン
 Layout	レイアウト
 A new layout, starting from this one: switch between them by right-clicking the bar	これをもとにした新しいレイアウト：バーを右クリックして切り替えます
 Delete this layout	このレイアウトを削除
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	この道路には車用の車線がありませ
 The road has that already	道路にはすでにあります
 Road pieces changed:	変更した道路区間:
 The arm has that sign already	この流入路にはすでにその標識があります
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	openMapperが作った交差点に入る所で道路をクリックするか、標識をドラッグしてください
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	openMapperが作った交差点に入る所で道路をクリックするか、標識をドラッグしてください
 Traffic rules	交通ルール
 No overtaking	追い越し禁止
 Right of way	優先権
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	自動: 各車線は�
 Lanes coming in that lead nowhere:	どこにも続かない流入車線:
 Reset to automatic	自動に戻す
 Junction lanes leading nowhere	どこにも続かない交差点の車線
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper の交差点を通る車線が手動で選ばれていて、ある流入車線がどの流出車線にも続いていません。その車線の交通は交差点で止まってしまいます。交差点を選択し、「交差点を通る車線」でその車線を流出車線につなぐか、自動に戻してください。
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Open Agus の交差点を通る車線が手動で選ばれていて、ある流入車線がどの流出車線にも続いていません。その車線の交通は交差点で止まってしまいます。交差点を選択し、「交差点を通る車線」でその車線を流出車線につなぐか、自動に戻してください。
 lane from the right	右からの車線
 no lane beside it: the car stays put	隣に車線がありません：車はそのまま動きません
 in the lane	車線上
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	このタイプのすべての道路に並べる
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	これらの列をマップ上のこのタイプのすべての道路に沿って一度に並べる：そこにあるこのタイプの列の代わりに
 Rebuild junctions of this type	このタイプの交差点を作り直す
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	道路タイプを変更した後（幅、車線、縁石）：その道路が入るopenMapperの交差点を、今のタイプに合わせて一度に作り直す
-No junction of openMapper's has a road of this type	このタイプの道路が入るopenMapperの交差点はありません
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	道路タイプを変更した後（幅、車線、縁石）：その道路が入るopenMapperの交差点を、今のタイプに合わせて一度に作り直す
+No junction of Open Agus's has a road of this type	このタイプの道路が入るopenMapperの交差点はありません
 Traffic light conflicts	信号の競合
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	交差点の信号プログラムが、交わる流れを同時に通している、ある流れの青と交わる流れの青の間の時間が短すぎる、またはある流れを一度も通さない状態です。交差点を選んで信号計画を見るか、交差点エディタで開いてください。タイムラインに場所が示されます。
 The crossing's plate needs a content folder to be written into	横断歩道のプレートを書き込むコンテンツフォルダが必要です
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	道路のルールの標識、各区間に一列
 Crossing editor: traffic lights…	交差点エディター：信号機…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	交差点の信号の現示は交差点エディターの「信号機」ページで編集します：どの方向がいつ進むか、プランの競合、歩行者用の灯火。先に交差点を選択するか、そこの一覧から選んでください
-no arm of a junction made by openMapper here	ここには openMapper が作った交差点の流入路がありません
+no arm of a junction made by Open Agus here	ここには Open Agus が作った交差点の流入路がありません
 The arm under the cursor:	カーソル下の流入路：
 automatic, from the main road	自動（主道路から）
 Point at a junction's arm: the tile of what it has now gets a tick	交差点の流入路を指すと、今の設定のタイルにチェックが付きます
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	地面を上げる・下げる・ならす
 Paint the ground with textures	地面をテクスチャで塗る
 Grow the map; water and imagery of a tile	マップを広げる・タイルの水と航空写真
 Automation	自動化
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	作るときに openMapper が自動で行うこと。これから作るものだけに働き、既にあるものは変わりません
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化: 作るときに openMapper が自動で行うこと（交差点、幅の移行、分岐器、地形に沿わせる、オブジェクトの整列）
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	作るときに Open Agus が自動で行うこと。これから作るものだけに働き、既にあるものは変わりません
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化: 作るときに Open Agus が自動で行うこと（交差点、幅の移行、分岐器、地形に沿わせる、オブジェクトの整列）
 A global.cfg from anywhere on the disk	ディスク上の任意の場所の global.cfg
 First steps	はじめの一歩
 Make a new map or open one	新しいマップを作るか、開きます
@@ -5773,7 +5773,7 @@ Look put on:	外観を適用：
 Look deleted; back to the original:	外観を削除；元に戻しました：
 The look could not be deleted	外観を削除できませんでした
 Export tiles	タイルをエクスポート
-This object has no openMapper source	このオブジェクトには openMapper のソースがありません
+This object has no Open Agus source	このオブジェクトには Open Agus のソースがありません
 painted	塗装
 Hide the selection	選択を非表示
 Hide everything else (isolate the selection)	ほかをすべて非表示（選択だけ残す）
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	どこにも続かないポイントの分岐
 Switches whose data cannot work	データが機能し得ないポイント
 Tracks parting without a switch	ポイントなしで分岐する線路
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	線路がここで終わり、他のどの線路にもつながっていません（端は 1.5 m 以内で合い、進行は 40° 以内で続かなければなりません）。地図の端からも車止めからも離れています。路面電車や列車が端から飛び出します。進むべき線路につなぐか、そこに車止めを置いてください。
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	ポイントオブジェクトの分岐がどの線路にも続いていません。そちらへ送った列車は端から飛び出します。分岐から線路を敷くか、別の線路から描いて openMapper にポイントを敷かせてください。
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	ポイントオブジェクトの分岐がどの線路にも続いていません。そちらへ送った列車は端から飛び出します。分岐から線路を敷くか、別の線路から描いて Open Agus にポイントを敷かせてください。
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	ポイントオブジェクトのファイルが正しくありません。パスがポイントを（[path] の後の [switchdir]）両方向へ列車を送れないように決めています。先端で分かれる線路が少なくとも二本必要で、それぞれ [switch] の位置の範囲内に自分の [switchdir] を持ちます。別のポイントを使うか、ファイルを直してください。
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	一本の線路の端から二本以上が続き、どちらへ行くかを決めるポイントオブジェクトがありません。路面電車も列車もどちらかへ送れません。線路ツールで線路から分岐を描くか（ポイントが敷かれます）、そこにポイントオブジェクトを置いて線路をつないでください。
 Tile back as saved	タイルを保存時の状態に戻す
@@ -6116,13 +6116,13 @@ ground textures	地面テクスチャ
 asphalt found	アスファルトあり
 no asphalt texture	アスファルトテクスチャなし
 A street lamp model was found	街灯モデルが見つかりました
-No street lamp model: openMapper's own lamp is made	街灯モデルがありません：openMapper 独自のランプを作ります
+No street lamp model: Open Agus's own lamp is made	街灯モデルがありません：Open Agus 独自のランプを作ります
 What to make	作るもの
 Roads and junctions	道路と交差点
 Footpaths and cycleways	歩道と自転車道
 Zebra crossings at junctions	交差点の横断歩道
 Street lamps	街灯
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	すべての街路の縁石沿い、広い道路と分離された道路は両側。街路に OSM 自身の街灯があればそれに従います。インストールに街灯モデルがなければ、夜に灯る openMapper 独自のランプです
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	すべての街路の縁石沿い、広い道路と分離された道路は両側。街路に OSM 自身の街灯があればそれに従います。インストールに街灯モデルがなければ、夜に灯る Open Agus 独自のランプです
 Benches, bins, hydrants, bollards, post boxes	ベンチ、ごみ箱、消火栓、ボラード、郵便ポスト
 Where OSM has them, turned to the street; each with a fitting model of the installation	OSM にある場所に、道路へ向けて。それぞれインストールの合うモデルで
 Fences and walls	フェンスと壁
@@ -6272,7 +6272,7 @@ AI paths object	AIパスオブジェクト
 AI paths object made, paths:	AIパスオブジェクトを作成しました。パス数:
 splines without lanes:	レーンのないスプライン:
 . The splines are kept: delete them if the object takes their place	。スプラインは残っています。オブジェクトで置き換える場合は削除してください
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSIが見つかりません。ランチャーでインストールするか、openomsi.exeをopenMapperの横に置いてください
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSIが見つかりません。ランチャーでインストールするか、openomsi.exeをopenMapperの横に置いてください
 The OMSI 2 folder is not set	OMSI 2フォルダーが設定されていません
 AI paths object from the splines	スプラインからAIパスオブジェクト
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	選択したスプライン（不可視のAIスプラインや道路全体）のレーンが独立したオブジェクト（AIキューブ）の[path]になり、単独の.scoとして保存され、交差点エディターで開きます

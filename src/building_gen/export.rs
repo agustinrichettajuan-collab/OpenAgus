@@ -32,7 +32,7 @@ fn read_picture(path: &Path) -> anyhow::Result<image::RgbaImage> {
 }
 
 fn load(roots: &Roots, rel: &str) -> anyhow::Result<editable::Source> {
-    editable::load(roots, rel).ok_or_else(|| anyhow::anyhow!("{}", tr("This object has no openMapper source", "У этого объекта нет исходника openMapper")))
+    editable::load(roots, rel).ok_or_else(|| anyhow::anyhow!("{}", tr("This object has no Open Agus source", "У этого объекта нет исходника Open Agus")))
 }
 
 /// Write the building as `path` (.obj), its `.mtl` and its textures as PNG beside it; the

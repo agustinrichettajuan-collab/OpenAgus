@@ -151,7 +151,7 @@ Tiles with very many objects	Тайли з дуже великою кількі�
 Objects linked to one that is gone	Об'єкти, пов'язані зі зниклим
 Signal heads linked to no crossing	Світлофори без перехрестя
 Depot files (destinations)	Файли депо (кінцеві)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Карта використовує об'єкт (.sco), якого немає. Гра його пропустить. Установіть мод, з якого він, або видаліть об'єкт. Перехрестя openMapper, файл якого зник (карту перенесли без нього), «Виправити» побудує заново для його доріг.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Карта використовує об'єкт (.sco), якого немає. Гра його пропустить. Установіть мод, з якого він, або видаліть об'єкт. Перехрестя Open Agus, файл якого зник (карту перенесли без нього), «Виправити» побудує заново для його доріг.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Карта використовує тип дороги або сплайна (.sli), якого немає: цієї дороги в грі не буде, і автобуси там не проїдуть.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Об'єкт або дорога посилається на зображення, якого немає. У грі він буде білим або чорним.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Два кінці доріг лежать один на одному, але не з'єднані. Транспорт проїде (гра з'єднує смуги за кінцями), але ряди ліхтарів і стовпчиків та текстура дороги не продовжуються через стик, а редактор не вважає їх однією дорогою. «З'єднати» зв'яже їх.
@@ -235,7 +235,7 @@ Join	З’єднати
 Fix	Виправити
 Click to fly there	Клац: перелетіти туди
 Fixed:	Виправлено:
-it has parts openMapper does not write	у ньому є те, чого openMapper не пише
+it has parts Open Agus does not write	у ньому є те, чого Open Agus не пише
 A host on the internet needs a password of at least	Хосту в інтернеті потрібен пароль завдовжки не менше
 Type a password, or choose explicitly to host without one	Введіть пароль або явно виберіть відкрити без пароля
 Could not listen on port	Не вдалося відкрити порт
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Немає встановле�
 The host sent no map	Хост не надіслав карту
 The host's map could not be read	Не вдалося прочитати карту хоста
 No connection	Немає зв'язку
-That address is not an openMapper host	За цією адресою немає хоста openMapper
+That address is not an Open Agus host	За цією адресою немає хоста Open Agus
 Wrong password	Невірний пароль
 The session is full	Сесія заповнена
 Type a name (up to 32 letters)	Введіть ім'я (до 32 літер)
-The host has another version of openMapper	У хоста інша версія openMapper
+The host has another version of Open Agus	У хоста інша версія Open Agus
 Move forward	Уперед
 Move back	Назад
 Move left	Ліворуч
@@ -320,7 +320,7 @@ just now	щойно
 min ago	хв тому
 h ago	год тому
 Unsaved changes found	Знайдено незбережені зміни
-openMapper was closed without saving the map	openMapper закрито без збереження карти
+Open Agus was closed without saving the map	Open Agus закрито без збереження карти
 The changes kept by the autosave can be brought back. The map itself was not changed.	Зміни, збережені автозбереженням, можна повернути. Саму карту не змінено.
 Restore the changes	Повернути зміни
 Drop them	Відкинути
@@ -564,7 +564,7 @@ Full name (20 letters)	Повна назва (20 знаків)
 Service trip	У парк
 Special trip	Замовний
 Blank	Порожньо
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper не імпортує цей тип файлу (підходять тека, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d, зображення)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus не імпортує цей тип файлу (підходять тека, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d, зображення)
 Mod installed, files:	Мод установлено, файлів:
 Objects added to	Об'єкти додано до
 Road types added to	Типи доріг додано до
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Вода з OpenStreetMap
 Give a distance	Вкажіть відстань
 The bend is too tight for that distance on its inner side	Поворот надто крутий для такої відстані з внутрішнього боку
 The copy leaves the map: add tiles there first	Копія виходить за карту: спершу додайте тайли
-Made with openMapper	Зроблено в openMapper
+Made with Open Agus	Зроблено в Open Agus
 Low (no shadows, rough edges, 3 km view)	Низька (без тіней, грубі краї, огляд 3 км)
 Medium (softer shadows, 8 km view)	Середня (тіні простіші, огляд 8 км)
 High	Висока
@@ -645,10 +645,10 @@ Quit	Вийти
 View	Вигляд
 Help	Довідка
 Updates…	Оновлення…
-About openMapper	Про openMapper
+About Open Agus	Про Open Agus
 OMSI 2 not found	OMSI 2 не знайдено
 Map editor for openOMSI	Редактор карт для openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper будує карти з контенту встановленої OMSI 2. Вкажіть її теку (де лежать Omsi.exe, maps і Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus будує карти з контенту встановленої OMSI 2. Вкажіть її теку (де лежать Omsi.exe, maps і Vehicles).
 Choose OMSI 2 folder…	Вибрати теку OMSI 2…
 Maps	Мапи
 recent · OMSI 2	нещодавня · OMSI 2
@@ -659,7 +659,7 @@ Open	Відкрити
 Make a copy	Зробити копію
 A copy of the map in the content folder under a new name, to try something out	Копія карти в теці контенту під новою назвою, щоб щось спробувати
 Show in the file manager	Показати у файловому менеджері
-Move to openMapper's bin	Прибрати в кошик openMapper
+Move to Open Agus's bin	Прибрати в кошик Open Agus
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Її тека переноситься в openMapper\\bin у теці контенту, звідки її можна повернути вручну
 Browse…	Огляд…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Подвійний клац: відкрити карту. Карти OMSI 2 зберігаються копією в теку контенту openOMSI; оригінал не змінюється.
@@ -991,7 +991,7 @@ PBR material…	PBR-матеріал…
 Delete…	Видалити…
 Not seen in the game (a helper).	У грі не видно (службовий).
 Delete the asset?	Видалити ассет?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Його тека переноситься в кошик openMapper у теці контенту (openMapper\\bin), звідки її можна повернути вручну. Карти, де він стоїть, покажуть його відсутнім.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Його тека переноситься в кошик Open Agus у теці контенту (openMapper\\bin), звідки її можна повернути вручну. Карти, де він стоїть, покажуть його відсутнім.
 Calendar and place	Календар і місце
 Place and time	Місце й час
 Holidays	Свята та канікули
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Спершу виділіть у вікн
 No groups yet.	Груп поки немає.
 thing	шт.
 things	шт.
-Delete the group (to openMapper's bin)	Видалити групу (в кошик openMapper)
+Delete the group (to Open Agus's bin)	Видалити групу (в кошик Open Agus)
 Use	Взяти
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	У буфер обміну: Ctrl+V ставить її біля курсора, скільки завгодно разів
 is in the clipboard: Ctrl+V puts it at the cursor	у буфері обміну: Ctrl+V ставить її біля курсора
@@ -1564,7 +1564,7 @@ With the part	З частиною
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Порада: сховайте ріжучу частину (око у списку), щоб було видно лише виріз
 Above the ground	Над землею
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Кожна вершина слідує рельєфу під нею
-Mesh (openMapper object)	Меш (об'єкт openMapper)
+Mesh (Open Agus object)	Меш (об'єкт Open Agus)
 Shared by	Використовується
 objects on the map: changes apply to all	об'єктами карти: зміни торкнуться всіх
 Make this one single	Зробити окремою копією
@@ -1648,7 +1648,7 @@ Mesh	Меш
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Для об'єкта робиться власна копія типу з мешами, матеріалами й лампами для редагування; оригінал не змінюється
 As a mesh	Як меш
 Copy as an object	Копія як об'єкт
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Об'єкт openMapper тієї самої форми, щоб правити його як меш (вершини, ребра, грані)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Об'єкт Open Agus тієї самої форми, щоб правити його як меш (вершини, ребра, грані)
 The same, the spline taken away (its lanes go with it)	Те саме, а сплайн видаляється (разом зі смугами)
 Splines as a mesh	Сплайни як меш
 Copy as one object	Копія як один об'єкт
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Виберіть дерево в кат
 Pick a tree in the catalogue, then click round the area	Виберіть дерево в каталозі й обведіть ділянку клацами
 Pick a road type, click the centre, then the ring	Виберіть тип дороги, клацніть центр, потім кільце
 Select a road (double-click: all of it): its properties show its height profile	Виберіть дорогу (подвійний клац: всю): у її властивостях профіль висот
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Виберіть перехрестя openMapper: у його властивостях світлофори та переходи
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Виберіть перехрестя Open Agus: у його властивостях світлофори та переходи
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Виберіть головку світлофора (або табло): «Пов'язані об'єкти» у властивостях, потім клацніть перехрестя
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Виберіть дорогу й об'єкт у каталозі: «Об'єкти вздовж дороги» в її властивостях
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Виберіть колію (подвійний клац: всю): «Контактний провід» під «Паралельною копією» у властивостях
@@ -2118,7 +2118,7 @@ Not now	Не зараз
 What changed	Що нового
 Downloading and installing	Завантаження та встановлення
 Installed version	Встановлено версію
-openMapper restarts when you save the map.	openMapper перезапуститься, коли ви збережете карту.
+Open Agus restarts when you save the map.	Open Agus перезапуститься, коли ви збережете карту.
 Looking for a new version…	Пошук нової версії…
 This is the newest version.	Це найновіша версія.
 Download it from GitHub by hand	Завантажити вручну з GitHub
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Пакета немає в SHA2
 The download does not match its checksum: not installed.	Завантажене не збігається з контрольною сумою: не встановлюю.
 Could not replace the program	Не вдалося замінити програму
 The package has no program in it.	У пакеті немає програми.
-openMapper has stopped:	openMapper зупинився:
+Open Agus has stopped:	Open Agus зупинився:
 The log with the details:	Журнал з подробицями:
 Light made: click where it goes; its script is in Map > Scripts	Світло створено: клацніть, куди його поставити; його скрипт: Мапа > Скрипти
 Stops sharing a name	Зупинки з однаковою назвою
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Жоде
 At the start	На початку
 At the end	Наприкінці
 Junction pieces for it	Елементи перехрестя для неї
-made by openMapper	робить openMapper
+made by Open Agus	робить Open Agus
 Choose it in the catalogue to place on the map	Виберіть його в каталозі, щоб поставити на карту
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Елементи з місцем під цей тип дороги. Вибраний пропонується першим, коли перехрестя ставлять на кінець такої дороги (виділіть дорогу: «Перехрестя на кінці дороги»).
 No piece is made for this road type; the list holds every piece with places for roads.	Під цей тип дороги елементів немає; у списку всі елементи з місцями для доріг.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Прикріпити до дороги
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Він стоїть на найближчій дорозі й іде за нею (як [splineAttachement] в OMSI); його IDCode лишається
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	Редактор OMSI 2: середня кнопка обертає, права затиснута з рухом наближає, правий клік переносить туди (Shift: меню); G рухає виділене, N створює об'єкт, Enter підтверджує, сітка плиток на Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	Власне керування openMapper: камера як вибрано в «Камера», клавіші як у «Вигляд → Керування»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Власне керування Open Agus: камера як вибрано в «Камера», клавіші як у «Вигляд → Керування»
 OMSI 2's editor	Редактор OMSI 2
 Place a new object at the cursor	Поставити новий об'єкт біля курсора
 Confirm (finish what is being drawn)	Підтвердити (закінчити почате)
@@ -2525,7 +2525,7 @@ Point at the ground where the object is to stand	Вкажіть на землю,
 OMSI 2's editor: mouse and keys	Редактор OMSI 2: миша й клавіші
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	І його клавіші: G рухає виділене, R обертає, N створює об'єкт, Enter підтверджує, Del вилучає, сітка плиток на Shift+G
 Keys	Клавіші
-openMapper's own keys	Власні клавіші openMapper
+Open Agus's own keys	Власні клавіші Open Agus
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G рухає виділене, R обертає, N створює об'єкт, Enter підтверджує, Del вилучає, сітка плиток на Shift+G; миша також як у редакторі OMSI 2
 The keys as in View → Controls	Клавіші як у «Вигляд → Керування»
 Blender's keys	Клавіші Blender
@@ -2533,7 +2533,7 @@ Grab	Захоплення
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: закріпити вісь, числа: наскільки, Enter або клацання: готово, Esc: скасувати
 Preset Key Shortcut (from other applications)	Сполучення клавіш з інших програм
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Клавіші Blender: G переміщує вибране, Shift+S масштабує, X видаляє, Tab редагує сітку, Shift+A додає об'єкт, Shift+D дублює, F3 шукає. W A S D і Q E рухають камеру, як завжди
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G переміщує вибране, Shift+S масштабує, X видаляє, Tab редагує сітку, Shift+A додає об'єкт, Shift+D дублює, F3 шукає, Num 7 дивиться вниз. W A S D і Q E рухають камеру, як завжди; миша: як в openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G переміщує вибране, Shift+S масштабує, X видаляє, Tab редагує сітку, Shift+A додає об'єкт, Shift+D дублює, F3 шукає, Num 7 дивиться вниз. W A S D і Q E рухають камеру, як завжди; миша: як в Open Agus
 Connect to	З'єднати з
 Click the other point (Esc cancels)	Клацніть іншу точку (Esc скасовує)
 Pick an end point of a path first	Спершу виберіть кінцеву точку шляху
@@ -2542,11 +2542,11 @@ Click an end point of a path	Клацніть кінцеву точку шлях
 Path connected	Шлях з'єднано
 Connect the path	З'єднати шлях
 Click the other point	Клацніть іншу точку
-The graphics API changes the next time openMapper starts	Графічний API зміниться під час наступного запуску openMapper
+The graphics API changes the next time Open Agus starts	Графічний API зміниться під час наступного запуску Open Agus
 Settings…	Налаштування…
 Graphics API	Графічний API
 Automatic	Автоматично
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12: звичайний вибір у Windows; якщо обраний API не запускається, openMapper повертається до автоматичного. Набирає чинності після перезапуску (OPENMAPPER_BACKEND=dx12 для одного запуску).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12: звичайний вибір у Windows; якщо обраний API не запускається, Open Agus повертається до автоматичного. Набирає чинності після перезапуску (OPENMAPPER_BACKEND=dx12 для одного запуску).
 Settings	Налаштування
 General	Загальні
 Graphics	Графіка
@@ -2558,7 +2558,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Великі карти
 Load a part of the tiles at a time (like OMSI 2's editor)	Завантажувати по частині тайлів (як у редакторі OMSI 2)
 Auto (the best the system has)	Авто (найкраще, що є в системі)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Набирає чинності після перезапуску. Якщо обраний API не запускається, openMapper повертається до Авто. OPENMAPPER_BACKEND=dx12 задає його для одного запуску.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Набирає чинності після перезапуску. Якщо обраний API не запускається, Open Agus повертається до Авто. OPENMAPPER_BACKEND=dx12 задає його для одного запуску.
 Quality	Якість
 Camera speed	Швидкість камери
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Права кнопка затиснута і W A S D (м/с); колесо змінює її тим часом
@@ -2649,8 +2649,8 @@ Green and yellow	Зелений і жовтий
 Off	Вимкнено
 Select a crossing object, or pick one of these	Виберіть об'єкт перехрестя або візьміть один із цих
 Pick a crossing object of the map	Візьміть об'єкт перехрестя на карті
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Тут правлять шляхи, блокування та програму світлофора готового перехрестя. Об'єкт копіюється до папки openMapper, початковий файл лишається як був.
-openMapper's copy	Копія openMapper
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Тут правлять шляхи, блокування та програму світлофора готового перехрестя. Об'єкт копіюється до папки Open Agus, початковий файл лишається як був.
+Open Agus's copy	Копія Open Agus
 in its own file (a copy is made on saving)	у своєму файлі (копія робиться під час збереження)
 Paths	Шляхи
 Add a path	Додати шлях
@@ -2679,8 +2679,8 @@ A helper	Точка
 At the picked end	Біля вибраного кінця
 A helper where the picked path ends, facing out of the crossing	Точка там, де закінчується вибраний шлях, назовні від перехрестя
 Save as a copy	Зберегти копію
-Write the paths into openMapper's copy of the object	Записати шляхи в копію об'єкта openMapper
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Папка об'єкта копіюється в openMapper, шляхи пишуться туди, об'єкт карти починає посилатися на неї: початковий файл не чіпається
+Write the paths into Open Agus's copy of the object	Записати шляхи в копію об'єкта Open Agus
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Папка об'єкта копіюється в Open Agus, шляхи пишуться туди, об'єкт карти починає посилатися на неї: початковий файл не чіпається
 Back to how the object was when it was opened (the file is not touched)	Назад до того, яким об'єкт був при відкритті (файл не чіпається)
 Zoom out	Віддалити
 Zoom in	Наблизити
@@ -2717,7 +2717,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2822,7 +2822,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	Ці два кінці вже сходяться
 Select the splines whose free ends are to be joined	Виберіть сплайни, вільні кінці яких треба з'єднати
 No piece of spline can join these two ends	Жоден шматок сплайна не з'єднає ці два кінці
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Відкрито копію цієї карти openMapper у теці вмісту (карта в теці OMSI 2 не змінюється)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Відкрито копію цієї карти Open Agus у теці вмісту (карта в теці OMSI 2 не змінюється)
 Read in again, changed on disk by another program:	Завантажено заново, змінено на диску іншою програмою:
 Could not bring the changes over	Не вдалося перенести зміни
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Файли карти змінено після цього автозбереження (іншою програмою, наприклад редактором OMSI 2). Відновлення покладе старі тайли з автозбереження поверх цих змін.
@@ -2837,10 +2837,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Решту змін з диска вже завантажено.
 Keep mine	Залишити мої
 The map changed in OMSI 2's folder	Карта змінилася в теці OMSI 2
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Копію цієї карти в установці OMSI 2 змінено після збереження копії openMapper у теці вмісту, наприклад редактором OMSI 2
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Перенесення замінить ці файли в копії openMapper; замінені файли зберігаються в резервній копії (Файл > Попередні версії).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Копію цієї карти в установці OMSI 2 змінено після збереження копії Open Agus у теці вмісту, наприклад редактором OMSI 2
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Перенесення замінить ці файли в копії Open Agus; замінені файли зберігаються в резервній копії (Файл > Попередні версії).
 Bring the changes over	Перенести зміни
-Keep openMapper's copy	Залишити копію openMapper
+Keep Open Agus's copy	Залишити копію Open Agus
 its way has a gap after path	у його шляху розрив після шляху
 its way does not pass	його шлях не проходить біля
 On demand	На вимогу
@@ -2889,7 +2889,7 @@ Paths of the way	Шляхи маршруту
 Cut before the first stop	Прибрати до першої зупинки
 Cut after the last stop	Прибрати після останньої зупинки
 path	шлях
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Власне керування openMapper: камера як вибрано в «Камера», клавіші як у «Вигляд > Керування»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Власне керування Open Agus: камера як вибрано в «Камера», клавіші як у «Вигляд > Керування»
 The keys as in View > Controls	Клавіші як у «Вигляд > Керування»
 A copy of its own was made for the script: the original type is unchanged	Для скрипта створено власну копію: вихідний тип не змінено
 Trolleybus wire the game cannot use	Контактна мережа, якої гра не зрозуміє
@@ -3059,7 +3059,7 @@ Starts with the map	Запускається з картою
 Rename…	Перейменувати…
 Earlier in the order	Раніше за порядком
 Later in the order	Пізніше за порядком
-Delete (into openMapper's bin)	Видалити (в кошик openMapper)
+Delete (into Open Agus's bin)	Видалити (в кошик Open Agus)
 New script	Новий скрипт
 New module	Новий модуль
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Кожен запускається, коли на карті грають, у цьому порядку (правий клац, щоб перемістити); якщо один падає, інші працюють далі. Використовуйте map.on, map.every, map.after: вони діють лише на цій карті.
@@ -3067,9 +3067,9 @@ Modules	Модулі
 Code the scripts share: local util = require("modules.util")	Код, спільний для скриптів: local util = require("modules.util")
 Data	Дані
 Files the scripts read (data/), pictures and sounds	Файли, які читають скрипти (data/), зображення й звуки
-Made by openMapper	Створено openMapper
+Made by Open Agus	Створено Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Відкрийте скрипт ліворуч або створіть новий.\n\nF5 запускає скрипти тут, у редакторі, F9 ставить точку зупинки, F10 / F11: крок,\nCtrl+Space доповнює, Ctrl+F шукає, Ctrl+G переходить до рядка, Ctrl+/ коментує.
-Read only: a file of the installation or made by openMapper	Лише читання: файл установки або створений openMapper
+Read only: a file of the installation or made by Open Agus	Лише читання: файл установки або створений Open Agus
 Problems	Проблеми
 Console	Консоль
 Debugger	Налагоджувач
@@ -3287,7 +3287,7 @@ History and branches…	Історія та гілки…
 days ago	дн. тому
 (no message)	(без опису)
 someone	хтось
-Changes made outside openMapper	Зміни, зроблені поза openMapper
+Changes made outside Open Agus	Зміни, зроблені поза Open Agus
 The map when its history began	Мапа на момент початку історії
 Could not keep the version in the map's history	Не вдалося зберегти версію в історії мапи
 History and branches	Історія та гілки
@@ -3349,7 +3349,7 @@ theirs	їхнє
 The map has unsaved changes: save it before merging.	На мапі є незбережені зміни: збережіть її перед злиттям.
 Merged	Злиття
 The branch has no changes to send	У гілці немає змін для надсилання
-openMapper proposal	Пропозиція openMapper
+Open Agus proposal	Пропозиція Open Agus
 Send a proposal	Надіслати пропозицію
 Proposal saved:	Пропозицію збережено:
 Could not save the proposal	Не вдалося зберегти пропозицію
@@ -3385,7 +3385,7 @@ Save the map first	Спочатку збережіть карту
 Type a name in the field first	Спочатку введіть назву в поле
 Save the map first, and type the new branch's name in the field above	Спочатку збережіть карту й введіть назву нової гілки в поле вище
 The keys as in Help > Controls	Клавіші як у «Довідка > Керування»
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Власне керування openMapper: камера як вибрано в «Камера», клавіші як у «Довідка > Керування»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Власне керування Open Agus: камера як вибрано в «Камера», клавіші як у «Довідка > Керування»
 Saved, but the scripts' loader could not be written:	Збережено, але завантажувач скриптів не записано:
 The scripts' loader could not be written:	Завантажувач скриптів не записано:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Клацніть річ, щоб змінити її праворуч; Shift+клацання додає ще, Shift+перетягування по землі виділяє рамкою
@@ -3592,7 +3592,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	З
 Concrete masts	Бетонні щогли
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Сірі квадратні бетонні стовпи з кронштейнами, дріт трохи вище; околиці й депо
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Дроти з розгалуженнями та ізоляторами без опор: під мостами або за наявності щогл, що вже стоять на карті
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Контактна мережа, під якою їздять тролейбуси. openMapper кладе на карту сплайни дроту, щогли й розгалуження, які показує OMSI 2, і пише поруч із картою trolley.txt, за яким їздять тролейбуси openOMSI.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Контактна мережа, під якою їздять тролейбуси. Open Agus кладе на карту сплайни дроту, щогли й розгалуження, які показує OMSI 2, і пише поруч із картою trolley.txt, за яким їздять тролейбуси openOMSI.
 Make the map's wire with its first section; then lay it over roads	Створити мережу карти з першою секцією; потім прокласти її над дорогами
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Карта для OMSI 2, на якій дріт уже намальовано сплайнами (пара тонких дротів): проліт уздовж кожного, як їх читає openOMSI
 The wire set and laying the wire	Комплект і прокладання дроту
@@ -3670,7 +3670,7 @@ The name is the set's file: make a copy to rename it	Назва: це файл �
 Kept in the map's folder: only this map lists it	Зберігається в теці карти: видно лише на цій карті
 Kept in the content folder: every map can use it	Зберігається в теці контенту: доступний усім картам
 The set's .cfg file as text, to change it by hand	Файл .cfg комплекту як текст, щоб змінювати його вручну
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper сам робить сплайн дроту, щогли, розгалуження, ізолятори та хрестовини за числами нижче, для OMSI 2 та openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus сам робить сплайн дроту, щогли, розгалуження, ізолятори та хрестовини за числами нижче, для OMSI 2 та openOMSI
 My own models	Мої моделі
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Вкажіть свої сплайн дроту й об'єкти, зроблені в Blender чи деінде і покладені в теку контенту
 The wire	Дріт
@@ -3724,7 +3724,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Як часто стоять щогли вздовж дороги і як далеко від свого дроту
 Metres between masts on a straight road	Метрів між щоглами на прямій дорозі
 Where your mast model's arm points	Куди спрямований кронштейн вашої моделі щогли
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper не може імпортувати такий файл (підходять тека, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg або зображення)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus не може імпортувати такий файл (підходять тека, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg або зображення)
 A large mesh slows the game down	Великий меш сповільнює гру
 Importing	Імпорт
 Import:	Імпорт:
@@ -3863,7 +3863,7 @@ The STL file has no triangles	У файлі STL немає трикутникі�
 Its text is left out: turn it into paths (outlines) in the drawing program	Текст пропущено: перетворіть його на криві (контури) в графічному редакторі
 Pictures inside the drawing are left out	Зображення всередині малюнка пропущено
 The drawing has no filled shapes or lines	У малюнку немає залитих фігур чи ліній
-openMapper cannot import this kind of file	openMapper не може імпортувати такий файл
+Open Agus cannot import this kind of file	Open Agus не може імпортувати такий файл
 Writing the textures	Запис текстур
 Writing the meshes	Запис мешів
 Imported:	Імпортовано:
@@ -4161,7 +4161,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Клацніть місце у вікні виду… (Esc: скасувати)
 Pick another place	Вибрати інше місце
 Click the place on the map	Вказати місце на карті
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Клацніть там, де сходяться дороги. Кінці доріг поруч стануть в’їздами перехрестя, дорогу, що йде повз, буде розрізано навпіл, а перехрестя openMapper на цьому місці буде замінено (зроблене тут відкриється для редагування)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Клацніть там, де сходяться дороги. Кінці доріг поруч стануть в’їздами перехрестя, дорогу, що йде повз, буде розрізано навпіл, а перехрестя Open Agus на цьому місці буде замінено (зроблене тут відкриється для редагування)
 At the middle of the view	У центрі виду
 Start at the point the view looks at, from the roads there	Почати в точці, на яку дивиться вид, від доріг там
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Вкажіть місце, де буде перехрестя. Дороги там знайдуться самі; потім налаштуйте кожен в’їзд і побудуйте його.
@@ -4473,7 +4473,7 @@ Join with the piece before	З'єднати з попереднім шматко�
 Straighten	Випрямити
 Make a junction here	Зробити перехрестя тут
 Make the junctions round here again	Перебудувати перехрестя навколо
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя openMapper у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Перехрестя Open Agus у межах 60 м від кліка будуються заново всі разом; надто близькі одне до одного стають одним. Світлофори та інші налаштування попередніх втрачаються
 Junctions made again	Перехрестя побудовано заново
 Cutting with walls	Виїмка зі стінами
 Tunnel	Тунель
@@ -4836,13 +4836,13 @@ Toolbox	Інструментарій
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Зберегти виділене у вікні виду як пресет: об'єкти, дороги з їхніми зв'язками, переходи, світлофори та шляхи
 Select what to keep in the view first	Спочатку виділіть у вікні виду те, що зберегти
 Take in presets shared as .ompreset files	Взяти пресети з файлів .ompreset
-openMapper preset	Пресет openMapper
+Open Agus preset	Пресет Open Agus
 Presets taken in:	Пресетів додано:
 Read the presets folder again	Перечитати теку пресетів
 Search by name, category or tag	Пошук за назвою, категорією або міткою
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Пресетів поки немає: виділіть щось у вікні виду (зупинку з павільйоном, перехрестя зі світлофорами) і збережіть як пресет.
 Shapes	Фігури
-Made by openMapper as objects of the map, to change after	Створюються openMapper як об'єкти карти, їх можна змінювати потім
+Made by Open Agus as objects of the map, to change after	Створюються Open Agus як об'єкти карти, їх можна змінювати потім
 Putting down	Ставиться
 Stop putting it down (Esc)	Більше не ставити (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Клацніть у вікні виду, щоб поставити. R / Shift+R або Ctrl+колесо повертають; вільний кінець дороги поруч притягує його (Shift: ставити вільно)
@@ -4866,7 +4866,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Спочатку виділіть у вікні виду, що він має містити
 Save it as one .ompreset file to share	Зберегти одним файлом .ompreset, щоб поділитися
 Preset saved:	Пресет збережено:
-Move it to openMapper's bin	Перемістити в кошик openMapper
+Move it to Open Agus's bin	Перемістити в кошик Open Agus
 Update preset	Оновити пресет
 Save as preset	Зберегти як пресет
 drawing…	малюється…
@@ -4889,7 +4889,7 @@ Preset	Пресет
 Presets of one category are listed together	Пресети однієї категорії показуються разом
 Keep the changes	Зберегти зміни
 Delete preset	Видалити пресет
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	переміститься в кошик openMapper (content/openMapper/bin/presets), звідки його можна повернути.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	переміститься в кошик Open Agus (content/openMapper/bin/presets), звідки його можна повернути.
 Move the preset to the bin	Перемістити пресет у кошик
 Keep the preset	Залишити пресет
 N	Пн
@@ -4947,7 +4947,7 @@ Area and page	Область і сторінка
 Background	Фон
 Line colours	Кольори ліній
 Style	Стиль
-A style that comes with openMapper	Стиль, що входить до openMapper
+A style that comes with Open Agus	Стиль, що входить до Open Agus
 A style you saved	Збережений вами стиль
 Start from a ready style: every setting below changes to it (the area stays)	Почати з готового стилю: усі налаштування нижче зміняться на його (область лишається)
 Name of your style	Назва вашого стилю
@@ -5189,7 +5189,7 @@ Edit…	Правити…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Відкрити цей тип дороги в редакторі сплайнів: грані, текстури, смуги та висоти (сплайн з установки OMSI 2 зберігається в теку контенту)
 Draw roads of this type with the Roads tool	Малювати дороги цього типу інструментом «Дороги»
 Pick a road type on the left, or start a new spline.	Виберіть тип дороги ліворуч або почніть новий сплайн.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Елемент перехрестя, що пропонується першим для цього типу дороги: з установки або зроблений openMapper на мірку
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Елемент перехрестя, що пропонується першим для цього типу дороги: з установки або зроблений Open Agus на мірку
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Вимк.: дороги цього типу проходять над іншими без перехрестя (міст, автомагістраль)
 How large the kerb's curve is at this road type's junction corners	Наскільки великий вигин бордюру на кутах перехресть цього типу дороги
 Its junctions get traffic lights and their program when they are made	Його перехрестя під час створення отримують світлофори з програмою
@@ -5245,7 +5245,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Кн�
 Right end	Правий край
 What comes after it stands at the bar's right end	Те, що після нього, стоїть біля правого краю панелі
 Reset to default	За замовчуванням
-The bar's buttons as openMapper first had them	Кнопки панелі такими, якими вони були спочатку
+The bar's buttons as Open Agus first had them	Кнопки панелі такими, якими вони були спочатку
 Layout	Набір
 A new layout, starting from this one: switch between them by right-clicking the bar	Новий набір, починаючи з цього: перемикаються правим кліком по панелі
 Delete this layout	Видалити цей набір
@@ -5477,7 +5477,7 @@ This road has no lanes for cars	У цієї дороги немає смуг д�
 The road has that already	У дороги це вже є
 Road pieces changed:	Змінено шматків дороги:
 The arm has that sign already	У цього в'їзду вже цей знак
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Клацніть дорогу там, де вона входить у перехрестя, побудоване openMapper, або перетягніть на неї знак
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Клацніть дорогу там, де вона входить у перехрестя, побудоване Open Agus, або перетягніть на неї знак
 Traffic rules	Правила руху
 No overtaking	Обгін заборонено
 Right of way	Право проїзду
@@ -5510,7 +5510,7 @@ Automatic: each lane leads on as the junction matches them	Автоматичн�
 Lanes coming in that lead nowhere:	Смуги в'їзду, що нікуди не ведуть:
 Reset to automatic	Скинути на автоматично
 Junction lanes leading nowhere	Смуги перехресть, що нікуди не ведуть
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Смуги через перехрестя openMapper вибрано вручну, і смуга в'їзду не веде до жодної смуги виїзду: рух нею зупиняється на перехресті. Виділіть перехрестя і з'єднайте смугу зі смугою виїзду в розділі «Смуги через перехрестя» або скиньте їх на автоматично.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Смуги через перехрестя Open Agus вибрано вручну, і смуга в'їзду не веде до жодної смуги виїзду: рух нею зупиняється на перехресті. Виділіть перехрестя і з'єднайте смугу зі смугою виїзду в розділі «Смуги через перехрестя» або скиньте їх на автоматично.
 lane from the right	смуга справа
 no lane beside it: the car stays put	поруч немає смуги: машина стоїть на місці
 in the lane	на смузі
@@ -5612,8 +5612,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Покласти на всі дороги цього типу
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Покласти ці ряди вздовж усіх доріг цього типу на мапі одним кроком: замість рядів цього типу на них
 Rebuild junctions of this type	Перебудувати перехрестя цього типу
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Після зміни типу дороги (ширини, смуг чи бордюрів): наново зробити перехрестя openMapper, у які входять його дороги, під нього теперішнього, одним кроком
-No junction of openMapper's has a road of this type	Жодне перехрестя openMapper не має дороги цього типу
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Після зміни типу дороги (ширини, смуг чи бордюрів): наново зробити перехрестя Open Agus, у які входять його дороги, під нього теперішнього, одним кроком
+No junction of Open Agus's has a road of this type	Жодне перехрестя Open Agus не має дороги цього типу
 Traffic light conflicts	Конфлікти світлофорів
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Програма світлофора перехрестя пропускає потоки, що перетинаються, одночасно, залишає замало часу між зеленим одного потоку й того, що його перетинає, або ніколи не пропускає потік. Виділіть перехрестя й подивіться його план регулювання або відкрийте його в редакторі перехресть: часова діаграма покаже де.
 The crossing's plate needs a content folder to be written into	Для майданчика переходу потрібна тека контенту
@@ -5725,7 +5725,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Знаки правил доріг, ряд на кожному шматку
 Crossing editor: traffic lights…	Редактор перехресть: світлофори…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Фази світлофорів перехрестя редагуються в редакторі перехресть, на сторінці «Світлофори»: який напрямок їде коли, конфлікти плану, сигнали для пішоходів. Спершу виберіть перехрестя або візьміть його зі списку там
-no arm of a junction made by openMapper here	тут немає в'їзду перехрестя, побудованого openMapper
+no arm of a junction made by Open Agus here	тут немає в'їзду перехрестя, побудованого Open Agus
 The arm under the cursor:	В'їзд під курсором:
 automatic, from the main road	автоматично, за головною дорогою
 Point at a junction's arm: the tile of what it has now gets a tick	Наведіть на в'їзд перехрестя: плитка того, що на ньому зараз, отримає позначку
@@ -5741,8 +5741,8 @@ Raise, lower and smooth the ground	Піднімати, опускати й зг�
 Paint the ground with textures	Фарбувати землю текстурами
 Grow the map; water and imagery of a tile	Розширювати карту; вода й знімки тайла
 Automation	Автоматика
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Що openMapper робить сам, поки ви будуєте. Лише для нового; уже збудоване не змінюється
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Автоматика: що openMapper робить сам, поки ви будуєте (перехрестя, переходи, стрілки, рельєф, вирівнювання об'єктів)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Що Open Agus робить сам, поки ви будуєте. Лише для нового; уже збудоване не змінюється
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Автоматика: що Open Agus робить сам, поки ви будуєте (перехрестя, переходи, стрілки, рельєф, вирівнювання об'єктів)
 A global.cfg from anywhere on the disk	global.cfg з будь-якого місця на диску
 First steps	Перші кроки
 Make a new map or open one	Створіть нову карту або відкрийте готову
@@ -5771,7 +5771,7 @@ Look put on:	Образ надіто на:
 Look deleted; back to the original:	Образ видалено; повернено до оригіналу:
 The look could not be deleted	Не вдалося видалити образ
 Export tiles	Експорт тайлів
-This object has no openMapper source	У цього об'єкта немає джерела openMapper
+This object has no Open Agus source	У цього об'єкта немає джерела Open Agus
 painted	розфарбування
 Hide the selection	Сховати виділене
 Hide everything else (isolate the selection)	Сховати все інше (лишити лише виділене)
@@ -5894,7 +5894,7 @@ Switch branches leading nowhere	Гілки стрілок, що нікуди н�
 Switches whose data cannot work	Стрілки, чиї дані не можуть працювати
 Tracks parting without a switch	Рейки, що розходяться без стрілки
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Тут рейки закінчуються, не з'єднані з жодними іншими (кінці мають зійтися в межах 1,5 м і продовжуватися в межах 40°), віддалік від краю карти і від будь-якого тупикового упора: трамвай або потяг з'їжджає з кінця. З'єднайте їх із рейками, на які вони мають їхати далі, або поставте там тупиковий упор.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Гілка об'єкта стрілки не веде на жодні рейки: потяг, відправлений туди, з'їжджає з кінця. Прокладіть рейки від гілки або намалюйте рейки від інших, щоб openMapper поклав стрілку.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Гілка об'єкта стрілки не веде на жодні рейки: потяг, відправлений туди, з'їжджає з кінця. Прокладіть рейки від гілки або намалюйте рейки від інших, щоб Open Agus поклав стрілку.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Файл об'єкта стрілки неправильний: його шляхи задають стрілку ([switchdir] після [path]) так, що гра не може відправити потяг в обидва боки. Потрібні щонайменше дві рейки, які розходяться на її вістрі, кожна зі своїм [switchdir] у межах позицій [switch]. Візьміть іншу стрілку або виправте файл.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Від кінця одних рейок ідуть дві чи більше, і там немає об'єкта стрілки, який визначає які: трамваї й потяги не можна відправити в той чи інший бік. Намалюйте гілку від рейок інструментом Рейки (він кладе стрілку) або поставте там об'єкт стрілки і з'єднайте з ним рейки.
 Tile back as saved	Тайл назад, як збережено
@@ -6114,13 +6114,13 @@ ground textures	текстури землі
 asphalt found	асфальт знайдено
 no asphalt texture	немає текстури асфальту
 A street lamp model was found	Знайдено модель вуличного ліхтаря
-No street lamp model: openMapper's own lamp is made	Немає моделі вуличного ліхтаря: створюється власний ліхтар openMapper
+No street lamp model: Open Agus's own lamp is made	Немає моделі вуличного ліхтаря: створюється власний ліхтар Open Agus
 What to make	Що створити
 Roads and junctions	Дороги та перехрестя
 Footpaths and cycleways	Пішохідні та велосипедні доріжки
 Zebra crossings at junctions	Пішохідні переходи на перехрестях
 Street lamps	Вуличні ліхтарі
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Уздовж кожної вулиці біля бордюру, з обох боків широких і розділених; власні ліхтарі OSM, де вулиця їх має. Без моделі ліхтаря в інсталяції — власний ліхтар openMapper, який світить уночі
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Уздовж кожної вулиці біля бордюру, з обох боків широких і розділених; власні ліхтарі OSM, де вулиця їх має. Без моделі ліхтаря в інсталяції — власний ліхтар Open Agus, який світить уночі
 Benches, bins, hydrants, bollards, post boxes	Лави, урни, гідранти, стовпчики, поштові скриньки
 Where OSM has them, turned to the street; each with a fitting model of the installation	Де вони є в OSM, повернуті до вулиці; кожен із відповідною моделлю інсталяції
 Fences and walls	Огорожі та стіни
@@ -6270,7 +6270,7 @@ AI paths object	Об'єкт шляхів ШІ
 AI paths object made, paths:	Об'єкт шляхів ШІ створено, шляхів:
 splines without lanes:	сплайнів без смуг:
 . The splines are kept: delete them if the object takes their place	. Сплайни залишилися: видаліть їх, якщо об'єкт їх замінює
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI не знайдено: встановіть його через лаунчер або покладіть openomsi.exe поруч з openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI не знайдено: встановіть його через лаунчер або покладіть openomsi.exe поруч з Open Agus
 The OMSI 2 folder is not set	Теку OMSI 2 не вибрано
 AI paths object from the splines	Об'єкт шляхів ШІ зі сплайнів
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Смуги виділених сплайнів (невидимих сплайнів ШІ або цілих доріг) стають шляхами [path] окремого об'єкта (куба ШІ), зберігаються як самостійний .sco і відкриваються в редакторі перехресть

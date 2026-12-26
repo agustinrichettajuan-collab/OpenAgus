@@ -60,7 +60,7 @@ fn open() {
 pub fn init(filter: &str) {
     open();
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or(filter)).target(env_logger::Target::Pipe(Box::new(Tee))).init();
-    log::info!("openMapper {} on {} {}", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
+    log::info!("Open Agus (openMapper) {} on {} {}", env!("CARGO_PKG_VERSION"), std::env::consts::OS, std::env::consts::ARCH);
     std::panic::set_hook(Box::new(|info| {
         let thread = std::thread::current();
         let place = info.location().map(|l| format!("{}:{}", l.file(), l.line())).unwrap_or_default();
@@ -74,8 +74,8 @@ pub fn init(filter: &str) {
             if let Some(p) = path() {
                 rfd::MessageDialog::new()
                     .set_level(rfd::MessageLevel::Error)
-                    .set_title("openMapper")
-                    .set_description(format!("{} {message}\n\n{} {}", crate::i18n::tr("openMapper has stopped:", "openMapper остановился:"), crate::i18n::tr("The log with the details:", "Журнал с подробностями:"), p.display()))
+                    .set_title("Open Agus")
+                    .set_description(format!("{} {message}\n\n{} {}", crate::i18n::tr("Open Agus has stopped:", "Open Agus остановился:"), crate::i18n::tr("The log with the details:", "Журнал с подробностями:"), p.display()))
                     .show();
             }
         }

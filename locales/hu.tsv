@@ -151,7 +151,7 @@ Tiles with very many objects	Nagyon sok objektumot tartalmazó csempék
 Objects linked to one that is gone	Megszűnt objektumhoz kapcsolt objektumok
 Signal heads linked to no crossing	Kereszteződés nélküli jelzőfejek
 Depot files (destinations)	Telephelyfájlok (célállomások)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	A térkép olyan objektumot (.sco) használ, amely nincs telepítve. A játék kihagyja. Telepítsd a modot, amelyből származik, vagy töröld az objektumot. Az openMapper olyan csomópontját, amelynek fájlja eltűnt (a térképet nélküle mozgatták), a „Javítás” újra létrehozza az útjaihoz.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	A térkép olyan objektumot (.sco) használ, amely nincs telepítve. A játék kihagyja. Telepítsd a modot, amelyből származik, vagy töröld az objektumot. Az Open Agus olyan csomópontját, amelynek fájlja eltűnt (a térképet nélküle mozgatták), a „Javítás” újra létrehozza az útjaihoz.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	A térkép olyan út- vagy splinetípust (.sli) használ, amely nincs telepítve: ez az út hiányzik a játékban, és a buszok nem tudnak ott közlekedni.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Egy objektum vagy út olyan képre hivatkozik, amely nem található. A játékban fehér vagy fekete lesz.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Két útvég egymáson fekszik, de nincsenek összekötve. A forgalom így is átjut (a játék a sávokat a végeiknél köti össze), de a lámpa- és oszlopsorok és az út textúrája nem folytatódik át rajta, és a szerkesztő nem tekinti őket egy útnak. Az „Összekötés” összekapcsolja őket.
@@ -235,7 +235,7 @@ Join	Összekötés
 Fix	Javítás
 Click to fly there	Kattints az odarepüléshez
 Fixed:	Javítva:
-it has parts openMapper does not write	olyan részei vannak, amelyeket az openMapper nem ír
+it has parts Open Agus does not write	olyan részei vannak, amelyeket az Open Agus nem ír
 A host on the internet needs a password of at least	Az interneten hosztoláshoz legalább ilyen hosszú jelszó kell:
 Type a password, or choose explicitly to host without one	Írj be jelszót, vagy kifejezetten válaszd a jelszó nélküli hosztolást
 Could not listen on port	A port nem hallgatható
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Nincs OMSI 2 telepítés: a t�
 The host sent no map	A hoszt nem küldött térképet
 The host's map could not be read	A hoszt térképe nem olvasható
 No connection	Nincs kapcsolat
-That address is not an openMapper host	Ez a cím nem openMapper hoszt
+That address is not an Open Agus host	Ez a cím nem Open Agus hoszt
 Wrong password	Hibás jelszó
 The session is full	A munkamenet megtelt
 Type a name (up to 32 letters)	Írj be nevet (legfeljebb 32 betű)
-The host has another version of openMapper	A hoszton az openMapper másik verziója van
+The host has another version of Open Agus	A hoszton az Open Agus másik verziója van
 Move forward	Előre
 Move back	Hátra
 Move left	Balra
@@ -320,7 +320,7 @@ just now	épp most
 min ago	perce
 h ago	órája
 Unsaved changes found	Nem mentett módosítások találhatók
-openMapper was closed without saving the map	Az openMapper a térkép mentése nélkül lett bezárva
+Open Agus was closed without saving the map	Az Open Agus a térkép mentése nélkül lett bezárva
 The changes kept by the autosave can be brought back. The map itself was not changed.	Az automatikus mentés által megőrzött módosítások visszaállíthatók. Maga a térkép nem változott.
 Restore the changes	Módosítások visszaállítása
 Drop them	Elvetés
@@ -564,7 +564,7 @@ Full name (20 letters)	Teljes név (20 karakter)
 Service trip	Kocsiszínbe
 Special trip	Különjárat
 Blank	Üres
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Az openMapper nem importálja ezt a fájltípust (használj mappát, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d fájlt vagy képet)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Az Open Agus nem importálja ezt a fájltípust (használj mappát, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d fájlt vagy képet)
 Mod installed, files:	Mod telepítve, fájlok:
 Objects added to	Objektumok hozzáadva ide:
 Road types added to	Úttípusok hozzáadva ide:
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Víz az OpenStreetMapből
 Give a distance	Adj meg távolságot
 The bend is too tight for that distance on its inner side	A kanyar túl szűk ekkora távolsághoz a belső oldalán
 The copy leaves the map: add tiles there first	A másolat elhagyja a térképet: előbb adj hozzá csempéket
-Made with openMapper	Készült az openMapperrel
+Made with Open Agus	Készült az openMapperrel
 Low (no shadows, rough edges, 3 km view)	Alacsony (árnyékok nélkül, durva élek, 3 km látótáv)
 Medium (softer shadows, 8 km view)	Közepes (lágyabb árnyékok, 8 km látótáv)
 High	Magas
@@ -645,10 +645,10 @@ Quit	Kilépés
 View	Nézet
 Help	Súgó
 Updates…	Frissítések…
-About openMapper	Az openMapperről
+About Open Agus	Az openMapperről
 OMSI 2 not found	Az OMSI 2 nem található
 Map editor for openOMSI	Térképszerkesztő az openOMSI-hoz
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Az openMapper a telepített OMSI 2 tartalmából épít térképeket. Válaszd ki a mappáját (amelyikben az Omsi.exe, a maps és a Vehicles van).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Az Open Agus a telepített OMSI 2 tartalmából épít térképeket. Válaszd ki a mappáját (amelyikben az Omsi.exe, a maps és a Vehicles van).
 Choose OMSI 2 folder…	OMSI 2 mappa kiválasztása…
 Maps	Térképek
 recent · OMSI 2	legutóbbi · OMSI 2
@@ -659,7 +659,7 @@ Open	Megnyitás
 Make a copy	Másolat készítése
 A copy of the map in the content folder under a new name, to try something out	A térkép másolata a tartalommappában új néven, kipróbáláshoz
 Show in the file manager	Megjelenítés a fájlkezelőben
-Move to openMapper's bin	Áthelyezés az openMapper kukájába
+Move to Open Agus's bin	Áthelyezés az Open Agus kukájába
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	A mappája az openMapper\\bin mappába kerül a tartalommappában, ahonnan kézzel visszatehető
 Browse…	Tallózás…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Dupla kattintás egy térképre: megnyitás. Az OMSI 2 térképei másolatként kerülnek az openOMSI tartalommappájába; az eredeti érintetlen marad.
@@ -991,7 +991,7 @@ PBR material…	PBR-anyag…
 Delete…	Törlés…
 Not seen in the game (a helper).	A játékban nem látszik (segédobjektum).
 Delete the asset?	Törlöd az eszközt?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	A mappája az openMapper kukájába kerül a tartalommappában (openMapper\\bin), ahonnan kézzel visszatehető. Az azt használó térképeken hiányzónak látszik.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	A mappája az Open Agus kukájába kerül a tartalommappában (openMapper\\bin), ahonnan kézzel visszatehető. Az azt használó térképeken hiányzónak látszik.
 Calendar and place	Naptár és hely
 Place and time	Hely és idő
 Holidays	Ünnepek
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Előbb jelöld ki a nézetben, mit őrizz
 No groups yet.	Még nincsenek csoportok.
 thing	db
 things	db
-Delete the group (to openMapper's bin)	Csoport törlése (az openMapper kukájába)
+Delete the group (to Open Agus's bin)	Csoport törlése (az Open Agus kukájába)
 Use	Használat
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	A vágólapra: a Ctrl+V a kurzornál leteszi, ahányszor csak akarod
 is in the clipboard: Ctrl+V puts it at the cursor	a vágólapon van: a Ctrl+V a kurzornál leteszi
@@ -1564,7 +1564,7 @@ With the part	A résszel
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tipp: rejtsd el a vágó részt (szeme a listában), hogy csak a vágás látszódjon
 Above the ground	A talaj felett
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Minden csúcs követi alatta a terepet (a szerkesztő nézetében és a kiírt fájlokban a helyén)
-Mesh (openMapper object)	Háló (openMapper-objektum)
+Mesh (Open Agus object)	Háló (Open Agus-objektum)
 Shared by	Közös használat:
 objects on the map: changes apply to all	objektum a térképen: a változások mindegyikre érvényesek
 Make this one single	Különálló másolat
@@ -1648,7 +1648,7 @@ Mesh	Háló
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Az objektum típusáról saját másolat készül hálókkal, anyagokkal és lámpákkal a szerkesztéshez; az eredeti változatlan marad
 As a mesh	Hálóként
 Copy as an object	Másolat objektumként
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Az alakjának megfelelő openMapper-objektum mellette, hálóként szerkeszthető (csúcsok, élek, lapok)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Az alakjának megfelelő Open Agus-objektum mellette, hálóként szerkeszthető (csúcsok, élek, lapok)
 The same, the spline taken away (its lanes go with it)	Ugyanez, a spline eltávolítva (a sávjaival együtt)
 Splines as a mesh	Splinek hálóként
 Copy as one object	Másolat egy objektumként
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Válassz fát a katalógusban, majd fes
 Pick a tree in the catalogue, then click round the area	Válassz fát a katalógusban, majd kattints körbe a területet
 Pick a road type, click the centre, then the ring	Válassz úttípust, kattints a közepére, majd a gyűrűre
 Select a road (double-click: all of it): its properties show its height profile	Jelölj ki egy utat (dupla kattintás: az egészet): a tulajdonságaiban a magasságprofilja látszik
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Jelölj ki egy openMapper-csomópontot: a tulajdonságaiban a jelzőlámpák és átkelők vannak
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Jelölj ki egy Open Agus-csomópontot: a tulajdonságaiban a jelzőlámpák és átkelők vannak
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Jelöld ki a jelzőfejet (vagy kijelzőt): a tulajdonságaiban a Kapcsolt objektumok, majd kattints a kereszteződésére
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Jelölj ki egy utat, és válassz objektumot a katalógusban: az Objektumok az út mentén a tulajdonságaiban
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Jelölj ki egy pályát (dupla kattintás: az egészet): a Felsővezeték a Párhuzamos másolat alatt a tulajdonságaiban
@@ -2118,7 +2118,7 @@ Not now	Most nem
 What changed	Újdonságok
 Downloading and installing	Letöltés és telepítés
 Installed version	Telepített verzió
-openMapper restarts when you save the map.	Az openMapper újraindul, amikor elmented a térképet.
+Open Agus restarts when you save the map.	Az Open Agus újraindul, amikor elmented a térképet.
 Looking for a new version…	Új verzió keresése…
 This is the newest version.	Ez a legújabb verzió.
 Download it from GitHub by hand	Letöltés kézzel a GitHubról
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	A csomag nincs az SHA256SUMS-ba
 The download does not match its checksum: not installed.	A letöltött fájl nem egyezik az ellenőrzőösszegével: nem telepítve.
 Could not replace the program	A program nem cserélhető le
 The package has no program in it.	A csomagban nincs program.
-openMapper has stopped:	Az openMapper leállt:
+Open Agus has stopped:	Az Open Agus leállt:
 The log with the details:	A részleteket tartalmazó napló:
 Light made: click where it goes; its script is in Map > Scripts	Fény létrehozva: kattints oda, ahová kerüljön; a szkriptje itt van: Térkép > Szkriptek
 Stops sharing a name	Azonos nevű megállók
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Egyik el
 At the start	Az elején
 At the end	A végén
 Junction pieces for it	Hozzá való csomópontelemek
-made by openMapper	az openMapper készíti
+made by Open Agus	az Open Agus készíti
 Choose it in the catalogue to place on the map	Válaszd ki a katalógusban, hogy a térképre helyezhesd
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Ehhez az úttípushoz készült helyet tartalmazó elemek. A kiválasztott jelenik meg először, amikor csomópontot teszel ennek az útnak a végére (jelöld ki az utat: Csomópont a végén).
 No piece is made for this road type; the list holds every piece with places for roads.	Ehhez az úttípushoz nincs elem; a lista minden utakhoz való helyet tartalmazó elemet felsorol.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Hozzákapcsolás az úthoz
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	A legközelebbi úton áll és követi azt (mint az OMSI [splineAttachement]-je); az IDCode-ja megmarad
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 szerkesztője: a középső gomb forgat, a jobb gomb nyomva és mozgatva közelít, jobb kattintás odavisz (Shift: menü); G mozgatja a kijelölést, N objektumot készít, Enter megerősít, a csempe rács Shift+G-n van
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	Az openMapper saját vezérlése: a kamera a «Kamera» alatt választott szerint, a billentyűk a «Nézet → Vezérlés» szerint
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Az Open Agus saját vezérlése: a kamera a «Kamera» alatt választott szerint, a billentyűk a «Nézet → Vezérlés» szerint
 OMSI 2's editor	OMSI 2 szerkesztője
 Place a new object at the cursor	Új objektum a kurzorhoz
 Confirm (finish what is being drawn)	Megerősítés (a rajzolt dolog befejezése)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Mutasd meg a talajt, ahol az ob
 OMSI 2's editor: mouse and keys	OMSI 2 szerkesztője: egér és billentyűk
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	A billentyűi is: G mozgatja a kijelölést, R forgatja, N objektumot készít, Enter megerősít, Del töröl, a csempe rács Shift+G-n van
 Keys	Billentyűk
-openMapper's own keys	Az openMapper saját billentyűi
+Open Agus's own keys	Az Open Agus saját billentyűi
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G mozgatja a kijelölést, R forgatja, N objektumot készít, Enter megerősít, Del töröl, a csempe rács Shift+G-n van; az egér is mint az OMSI 2 szerkesztőjében
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	A Blender billentyűi: G mozgatja a kijelölést, S méretezi, X töröl, A mindent kijelöl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres. A W A S D ezeknek szabad: a kamerát a nyilak mozgatják
 The keys as in View → Controls	A billentyűk a «Nézet → Vezérlés» szerint
 Blender's keys	A Blender billentyűi
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G mozgatja a kijelölést, S méretezi, X töröl, A mindent kijelöl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres, Num 7 felülről néz. A W A S D ezeknek szabad, ezért a kamerát a nyilak mozgatják; az egér mint az openMapperé
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G mozgatja a kijelölést, S méretezi, X töröl, A mindent kijelöl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres, Num 7 felülről néz. A W A S D ezeknek szabad, ezért a kamerát a nyilak mozgatják; az egér mint az openMapperé
 Grab	Megfogás
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: tengely rögzítése, számok: milyen messze, Enter vagy kattintás: kész, Esc: mégse
 Preset Key Shortcut (from other applications)	Billentyűkészletek más programokból
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender billentyűi: G mozgatja a kijelölést, Shift+S méretezi, X töröl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres. W A S D és Q E a kamerát mozgatja, mint mindig
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G mozgatja a kijelölést, Shift+S méretezi, X töröl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres, Num 7 lenéz. W A S D és Q E a kamerát mozgatja, mint mindig; az egér mint az openMapperben
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G mozgatja a kijelölést, Shift+S méretezi, X töröl, Tab a hálót szerkeszti, Shift+A objektumot ad hozzá, Shift+D másol, F3 keres, Num 7 lenéz. W A S D és Q E a kamerát mozgatja, mint mindig; az egér mint az openMapperben
 Connect to	Összekötés ezzel
 Click the other point (Esc cancels)	Kattintson a másik pontra (Esc megszakítja)
 Pick an end point of a path first	Először válasszon egy út végpontját
@@ -2544,11 +2544,11 @@ Click an end point of a path	Kattintson egy út végpontjára
 Path connected	Út összekötve
 Connect the path	Út összekötése
 Click the other point	Kattintson a másik pontra
-The graphics API changes the next time openMapper starts	A grafikai API az openMapper következő indításakor változik
+The graphics API changes the next time Open Agus starts	A grafikai API az Open Agus következő indításakor változik
 Settings…	Beállítások…
 Graphics API	Grafikai API
 Automatic	Automatikus
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windowson általában a DirectX 12 a jó választás; ha a kiválasztott API nem indul el, az openMapper az automatikusra vált vissza. Újraindítás után lép életbe (egy futtatásra: OPENMAPPER_BACKEND=dx12).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windowson általában a DirectX 12 a jó választás; ha a kiválasztott API nem indul el, az Open Agus az automatikusra vált vissza. Újraindítás után lép életbe (egy futtatásra: OPENMAPPER_BACKEND=dx12).
 Settings	Beállítások
 General	Általános
 Graphics	Grafika
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Nagy térképek
 Load a part of the tiles at a time (like OMSI 2's editor)	A csempék egy részének betöltése egyszerre (mint az OMSI 2 szerkesztőjében)
 Auto (the best the system has)	Auto (a rendszer legjobbja)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Újraindítás után lép életbe. Ha a kiválasztott API nem indul el, az openMapper Autóra vált vissza. Az OPENMAPPER_BACKEND=dx12 egy futtatásra beállítja.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Újraindítás után lép életbe. Ha a kiválasztott API nem indul el, az Open Agus Autóra vált vissza. Az OPENMAPPER_BACKEND=dx12 egy futtatásra beállítja.
 Quality	Minőség
 Camera speed	Kamerasebesség
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Jobb gomb nyomva tartva és W A S D (m/s); közben a görgő módosítja
@@ -2651,8 +2651,8 @@ Green and yellow	Zöld és sárga
 Off	Kikapcsolva
 Select a crossing object, or pick one of these	Válassz egy kereszteződés-objektumot, vagy vegyél egyet ezek közül
 Pick a crossing object of the map	Vegyél egy kereszteződés-objektumot a térképről
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Itt egy meglévő kereszteződés sávjai, zárásai és lámpaprogramja szerkeszthetők. Az objektum az openMapper saját mappájába másolódik; az eredeti fájl érintetlen marad.
-openMapper's copy	az openMapper másolata
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Itt egy meglévő kereszteződés sávjai, zárásai és lámpaprogramja szerkeszthetők. Az objektum az Open Agus saját mappájába másolódik; az eredeti fájl érintetlen marad.
+Open Agus's copy	az Open Agus másolata
 in its own file (a copy is made on saving)	a saját fájljában (mentéskor másolat készül)
 Paths	Sávok
 Add a path	Sáv hozzáadása
@@ -2681,8 +2681,8 @@ A helper	Egy illesztőpont
 At the picked end	A kiválasztott végénél
 A helper where the picked path ends, facing out of the crossing	Illesztőpont ott, ahol a kiválasztott sáv véget ér, kifelé a kereszteződésből
 Save as a copy	Mentés másolatként
-Write the paths into openMapper's copy of the object	A sávok írása az objektum openMapper-másolatába
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Az objektum mappája az openMapperébe másolódik, a sávok oda íródnak, a térkép objektuma pedig arra mutat: az eredeti fájl érintetlen marad
+Write the paths into Open Agus's copy of the object	A sávok írása az objektum Open Agus-másolatába
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Az objektum mappája az openMapperébe másolódik, a sávok oda íródnak, a térkép objektuma pedig arra mutat: az eredeti fájl érintetlen marad
 Back to how the object was when it was opened (the file is not touched)	Vissza ahhoz, ahogy az objektum megnyitáskor volt (a fájl érintetlen)
 Zoom out	Kicsinyítés
 Zoom in	Nagyítás
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	A két vég már találkozik
 Select the splines whose free ends are to be joined	Jelölje ki azokat a spline-okat, amelyek szabad végeit össze kell kötni
 No piece of spline can join these two ends	Egyetlen spline-darab sem kötheti össze ezt a két véget
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Megnyitva az openMapper másolata erről a térképről a tartalommappában (az OMSI 2 mappájában lévőt sosem írja)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Megnyitva az Open Agus másolata erről a térképről a tartalommappában (az OMSI 2 mappájában lévőt sosem írja)
 Read in again, changed on disk by another program:	Újra beolvasva, egy másik program módosította a lemezen:
 Could not bring the changes over	Nem sikerült átvenni a módosításokat
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	A térkép fájljai ezen automatikus mentés után módosultak (egy másik programmal, pl. az OMSI 2 szerkesztőjével). A visszaállítás a mentés régebbi csempéit teszi e módosítások fölé.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	A lemez többi módosítása már be lett olvasva.
 Keep mine	Az enyém marad
 The map changed in OMSI 2's folder	A térkép megváltozott az OMSI 2 mappájában
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	A térkép telepítésbeli másolata módosult, miután az openMapper másolata a tartalommappában el lett mentve, pl. az OMSI 2 szerkesztőjével
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Az átvétel lecseréli ezeket a fájlokat az openMapper másolatában; a lecserélt fájlok biztonsági mentésbe kerülnek (Fájl > Korábbi verziók).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	A térkép telepítésbeli másolata módosult, miután az Open Agus másolata a tartalommappában el lett mentve, pl. az OMSI 2 szerkesztőjével
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Az átvétel lecseréli ezeket a fájlokat az Open Agus másolatában; a lecserélt fájlok biztonsági mentésbe kerülnek (Fájl > Korábbi verziók).
 Bring the changes over	Módosítások átvétele
-Keep openMapper's copy	Az openMapper másolata marad
+Keep Open Agus's copy	Az Open Agus másolata marad
 its way has a gap after path	az útjában hézag van ez után az útvonal után:
 its way does not pass	az útja nem halad el emellett:
 On demand	Igény szerint
@@ -2891,7 +2891,7 @@ Paths of the way	Az út útvonalai
 Cut before the first stop	Levágás az első megálló előtt
 Cut after the last stop	Levágás az utolsó megálló után
 path	útvonal
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Az openMapper saját vezérlése: a kamera a Kamera alatt választott módon, a billentyűk a Nézet > Vezérlés szerint
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Az Open Agus saját vezérlése: a kamera a Kamera alatt választott módon, a billentyűk a Nézet > Vezérlés szerint
 The keys as in View > Controls	A billentyűk a Nézet > Vezérlés szerint
 A copy of its own was made for the script: the original type is unchanged	A szkript saját másolatot kapott: az eredeti típus változatlan
 Trolleybus wire the game cannot use	Trolibusz-felsővezeték, amelyet a játék nem tud használni
@@ -3061,7 +3061,7 @@ Starts with the map	A térképpel indul
 Rename…	Átnevezés…
 Earlier in the order	Előrébb a sorrendben
 Later in the order	Hátrébb a sorrendben
-Delete (into openMapper's bin)	Törlés (az openMapper kukájába)
+Delete (into Open Agus's bin)	Törlés (az Open Agus kukájába)
 New script	Új szkript
 New module	Új modul
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Mindegyik elindul, amikor a térképen játszanak, ebben a sorrendben (jobb kattintással mozgathatod); amelyik hibára fut, a többit futni hagyja. Használd a map.on, map.every, map.after függvényeket: csak erre a térképre hatnak.
@@ -3069,9 +3069,9 @@ Modules	Modulok
 Code the scripts share: local util = require("modules.util")	A szkriptek közös kódja: local util = require("modules.util")
 Data	Adatok
 Files the scripts read (data/), pictures and sounds	A szkriptek által olvasott fájlok (data/), képek és hangok
-Made by openMapper	Az openMapper készítette
+Made by Open Agus	Az Open Agus készítette
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Nyiss meg egy szkriptet a bal oldalon, vagy hozz létre újat.\n\nAz F5 itt a szerkesztőben futtatja a szkripteket, az F9 töréspontot tesz, az F10 / F11 léptet,\na Ctrl+Space kiegészít, a Ctrl+F keres, a Ctrl+G sorra ugrik, a Ctrl+/ megjegyzésbe tesz.
-Read only: a file of the installation or made by openMapper	Csak olvasható: a telepítés fájlja vagy az openMapper készítette
+Read only: a file of the installation or made by Open Agus	Csak olvasható: a telepítés fájlja vagy az Open Agus készítette
 Problems	Problémák
 Console	Konzol
 Debugger	Hibakereső
@@ -3289,7 +3289,7 @@ History and branches…	Előzmények és ágak…
 days ago	napja
 (no message)	(nincs leírás)
 someone	valaki
-Changes made outside openMapper	Az openMapperen kívül végzett módosítások
+Changes made outside Open Agus	Az openMapperen kívül végzett módosítások
 The map when its history began	A térkép az előzményei kezdetén
 Could not keep the version in the map's history	Nem sikerült a verziót megőrizni a térkép előzményeiben
 History and branches	Előzmények és ágak
@@ -3351,7 +3351,7 @@ theirs	övék
 The map has unsaved changes: save it before merging.	A térképen mentetlen módosítások vannak: beolvasztás előtt mentse el.
 Merged	Beolvasztva
 The branch has no changes to send	Az ágon nincs elküldhető módosítás
-openMapper proposal	openMapper-javaslat
+Open Agus proposal	Open Agus-javaslat
 Send a proposal	Javaslat küldése
 Proposal saved:	Javaslat elmentve:
 Could not save the proposal	Nem sikerült elmenteni a javaslatot
@@ -3387,7 +3387,7 @@ Save the map first	Előbb mentse a térképet
 Type a name in the field first	Előbb írjon be egy nevet a mezőbe
 Save the map first, and type the new branch's name in the field above	Előbb mentse a térképet, és írja be az új ág nevét a fenti mezőbe
 The keys as in Help > Controls	A billentyűk a Súgó > Vezérlés szerint
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Az openMapper saját vezérlése: a kamera a Kamera alatt választott módon, a billentyűk a Súgó > Vezérlés szerint
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Az Open Agus saját vezérlése: a kamera a Kamera alatt választott módon, a billentyűk a Súgó > Vezérlés szerint
 Saved, but the scripts' loader could not be written:	Mentve, de a szkriptek betöltőjét nem sikerült kiírni:
 The scripts' loader could not be written:	A szkriptek betöltőjét nem sikerült kiírni:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Kattintson egy elemre, és jobbra módosíthatja; Shift+kattintás többet ad hozzá, Shift+húzás a talajon kerettel jelöl ki
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Z�
 Concrete masts	Beton oszlopok
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Szürke, négyzetes beton oszlopok konzollal, kicsit magasabb vezetékkel; külvárosok és kocsiszínek
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	A vezetékek elágazásokkal és szigetelőkkel, és semmi, ami tartaná őket: hidak alatt, vagy a térképen már álló oszlopok felett
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	A trolibuszok felsővezetéke. Az openMapper a térképre fekteti a vezeték-splineokat, az oszlopokat és az elágazásokat, amelyeket az OMSI 2 megjelenít, és a térkép mellé írja a trolley.txt fájlt, amely alapján az openOMSI trolibuszai közlekednek.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	A trolibuszok felsővezetéke. Az Open Agus a térképre fekteti a vezeték-splineokat, az oszlopokat és az elágazásokat, amelyeket az OMSI 2 megjelenít, és a térkép mellé írja a trolley.txt fájlt, amely alapján az openOMSI trolibuszai közlekednek.
 Make the map's wire with its first section; then lay it over roads	A térkép vezetékének létrehozása az első szekcióval; majd fektetés az utak fölé
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Már splineokkal megrajzolt vezetékű OMSI 2 térkép (egy pár vékony vezeték): mindegyik mentén egy szakasz, ahogy az openOMSI olvassa
 The wire set and laying the wire	A készlet és a vezeték fektetése
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	A név a készlet fájlja: 
 Kept in the map's folder: only this map lists it	A térkép mappájában tárolva: csak ez a térkép listázza
 Kept in the content folder: every map can use it	A tartalommappában tárolva: minden térkép használhatja
 The set's .cfg file as text, to change it by hand	A készlet .cfg fájlja szövegként, kézi módosításhoz
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Az openMapper az alábbi számokból elkészíti a vezeték-splinet, az oszlopokat, elágazásokat, szigetelőket és keresztezési elemeket, az OMSI 2 és az openOMSI számára
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Az Open Agus az alábbi számokból elkészíti a vezeték-splinet, az oszlopokat, elágazásokat, szigetelőket és keresztezési elemeket, az OMSI 2 és az openOMSI számára
 My own models	Saját modelljeim
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Add meg a saját vezeték-splineodat és objektumaidat, amelyeket Blenderben vagy máshol készítettél, és a tartalommappába tettél
 The wire	A vezeték
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Milyen messze állnak az oszlopok az út mentén egymástól, és a vezetéktől, amelyet tartanak
 Metres between masts on a straight road	Méter az oszlopok között egyenes úton
 Where your mast model's arm points	Merre mutat a saját oszlopmodelled konzolja
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Az openMapper nem tud ilyen típusú fájlt importálni (használj mappát, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg fájlt vagy képet)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Az Open Agus nem tud ilyen típusú fájlt importálni (használj mappát, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg fájlt vagy képet)
 A large mesh slows the game down	A nagy háló lelassítja a játékot
 Importing	Importálás
 Import:	Importálás:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	Az STL fájlban nincsenek háromszögek
 Its text is left out: turn it into paths (outlines) in the drawing program	A szövege kimarad: alakítsd útvonalakká (körvonalakká) a rajzprogramban
 Pictures inside the drawing are left out	A rajzban lévő képek kimaradnak
 The drawing has no filled shapes or lines	A rajzban nincsenek kitöltött alakzatok vagy vonalak
-openMapper cannot import this kind of file	Az openMapper nem tud ilyen típusú fájlt importálni
+Open Agus cannot import this kind of file	Az Open Agus nem tud ilyen típusú fájlt importálni
 Writing the textures	Textúrák kiírása
 Writing the meshes	Hálók kiírása
 Imported:	Importálva:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Kattints a helyre a nézetben… (Esc: leállítás)
 Pick another place	Másik hely választása
 Click the place on the map	Hely kijelölése a térképen
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Kattints oda, ahol az utak találkoznak. A közeli útvégek a csomópont ágai lesznek, a mellette elhaladó út kettéválik, az ott lévő openMapper csomópontot pedig átveszi (az itt készült szerkesztésre nyílik meg)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Kattints oda, ahol az utak találkoznak. A közeli útvégek a csomópont ágai lesznek, a mellette elhaladó út kettéválik, az ott lévő Open Agus csomópontot pedig átveszi (az itt készült szerkesztésre nyílik meg)
 At the middle of the view	A nézet közepén
 Start at the point the view looks at, from the roads there	Kezdés abban a pontban, ahová a nézet néz, az ott lévő utakból
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Válaszd ki a csomópont helyét. Az utak ott megtalálhatók; aztán állítsd be az ágakat, és építsd meg.
@@ -4475,7 +4475,7 @@ Join with the piece before	Csatlakoztatás az előző darabhoz
 Straighten	Kiegyenesítés
 Make a junction here	Csomópont készítése itt
 Make the junctions round here again	A környék csomópontjainak újraépítése
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Az openMapper kattintástól 60 m-en belüli csomópontjai egyszerre újra elkészülnek; az egymáshoz túl közeliekből egy lesz. A régiek jelzőlámpái és egyéb beállításai elvesznek
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Az Open Agus kattintástól 60 m-en belüli csomópontjai egyszerre újra elkészülnek; az egymáshoz túl közeliekből egy lesz. A régiek jelzőlámpái és egyéb beállításai elvesznek
 Junctions made again	Csomópontok újraépítve
 Cutting with walls	Bevágás falakkal
 Tunnel	Alagút
@@ -4838,13 +4838,13 @@ Toolbox	Eszköztár
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	A nézetben kijelöltek megőrzése készletként: objektumok, utak a kapcsolataikkal, gyalogátkelők, jelzők és sávok
 Select what to keep in the view first	Előbb jelöld ki a nézetben, mit őrizzél meg
 Take in presets shared as .ompreset files	.ompreset fájlként megosztott készletek beolvasása
-openMapper preset	openMapper-készlet
+Open Agus preset	Open Agus-készlet
 Presets taken in:	Beolvasott készletek:
 Read the presets folder again	A készletmappa újraolvasása
 Search by name, category or tag	Keresés név, kategória vagy címke szerint
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Még nincsenek készletek: jelölj ki dolgokat a nézetben (egy megállót a váróval, egy átkelőt a lámpáival), és mentsd el őket készletként.
 Shapes	Alakzatok
-Made by openMapper as objects of the map, to change after	Az openMapper készíti a térkép objektumaiként, utólag módosíthatók
+Made by Open Agus as objects of the map, to change after	Az Open Agus készíti a térkép objektumaiként, utólag módosíthatók
 Putting down	Elhelyezés
 Stop putting it down (Esc)	Elhelyezés befejezése (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Kattints a nézetbe az elhelyezéshez. R / Shift+R vagy Ctrl+görgő forgat; a közelébe kerülő szabad útvég elkapja (Shift: szabad elhelyezés)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Előbb jelöld ki a nézetben, mit tartalmazzon
 Save it as one .ompreset file to share	Mentés egyetlen .ompreset fájlba megosztáshoz
 Preset saved:	Készlet mentve:
-Move it to openMapper's bin	Áthelyezés az openMapper kukájába
+Move it to Open Agus's bin	Áthelyezés az Open Agus kukájába
 Update preset	Készlet frissítése
 Save as preset	Mentés készletként
 drawing…	rajzolás…
@@ -4891,7 +4891,7 @@ Preset	Készlet
 Presets of one category are listed together	Az egy kategóriába tartozó készletek együtt szerepelnek
 Keep the changes	A módosítások megtartása
 Delete preset	Készlet törlése
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	az openMapper kukájába kerül (content/openMapper/bin/presets), ahonnan visszavehető.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	az Open Agus kukájába kerül (content/openMapper/bin/presets), ahonnan visszavehető.
 Move the preset to the bin	A készlet áthelyezése a kukába
 Keep the preset	A készlet megtartása
 N	É
@@ -4949,7 +4949,7 @@ Area and page	Terület és oldal
 Background	Háttér
 Line colours	Járatszínek
 Style	Stílus
-A style that comes with openMapper	Az openMapper beépített stílusa
+A style that comes with Open Agus	Az Open Agus beépített stílusa
 A style you saved	Egy általad mentett stílus
 Start from a ready style: every setting below changes to it (the area stays)	Indulj egy kész stílusból: minden alábbi beállítás arra vált (a terület marad)
 Name of your style	A stílusod neve
@@ -5191,7 +5191,7 @@ Edit…	Szerkesztés…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Ennek az úttípusnak a megnyitása a spline-szerkesztőben: lapok, textúrák, sávok és magasságok (az OMSI 2 telepítés spline-ja a tartalommappába mentődik)
 Draw roads of this type with the Roads tool	Ilyen típusú utak rajzolása az Utak eszközzel
 Pick a road type on the left, or start a new spline.	Válassz bal oldalt egy úttípust, vagy kezdj egy új spline-t.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Az ehhez az úttípushoz elsőként felkínált csomópontelem: a telepítés egyike, vagy egy, amit az openMapper méretre készít
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Az ehhez az úttípushoz elsőként felkínált csomópontelem: a telepítés egyike, vagy egy, amit az Open Agus méretre készít
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Ki: az ilyen típusú utak csomópont nélkül haladnak át a többi felett (híd, autópálya)
 How large the kerb's curve is at this road type's junction corners	Mekkora a szegély íve ennek az úttípusnak a csomóponti sarkain
 Its junctions get traffic lights and their program when they are made	A csomópontjai létrehozáskor jelzőlámpákat és programot kapnak
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Paran
 Right end	Jobb vég
 What comes after it stands at the bar's right end	Ami utána jön, a sáv jobb végén áll
 Reset to default	Alapértelmezett visszaállítása
-The bar's buttons as openMapper first had them	A sáv gombjai úgy, ahogy az openMapperben eredetileg voltak
+The bar's buttons as Open Agus first had them	A sáv gombjai úgy, ahogy az openMapperben eredetileg voltak
 Layout	Elrendezés
 A new layout, starting from this one: switch between them by right-clicking the bar	Új elrendezés ebből kiindulva: a sávon jobb klikkel lehet váltani
 Delete this layout	Elrendezés törlése
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Ennek az útnak nincs sávja autóknak
 The road has that already	Az útnak már megvan
 Road pieces changed:	Megváltozott útszakaszok:
 The arm has that sign already	Ennek a becsatlakozásnak már ez a táblája
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Kattintson egy útra ott, ahol az openMapper által épített csomópontba ér, vagy húzzon rá egy táblát
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Kattintson egy útra ott, ahol az Open Agus által épített csomópontba ér, vagy húzzon rá egy táblát
 Traffic rules	Közlekedési szabályok
 No overtaking	Előzni tilos
 Right of way	Elsőbbség
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Automatikus: minden s
 Lanes coming in that lead nowhere:	Sehová sem vezető bejövő sávok:
 Reset to automatic	Vissza automatikusra
 Junction lanes leading nowhere	Sehová sem vezető csomóponti sávok
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Egy openMapper-csomóponton átvezető sávok kézzel vannak megválasztva, és egy bejövő sáv egyetlen kimenő sávhoz sem vezet: a forgalom rajta megáll a csomópontban. Jelöld ki a csomópontot, és a „Sávok a csomóponton át” részben kösd a sávot egy kimenő sávhoz, vagy állítsd vissza őket automatikusra.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Egy Open Agus-csomóponton átvezető sávok kézzel vannak megválasztva, és egy bejövő sáv egyetlen kimenő sávhoz sem vezet: a forgalom rajta megáll a csomópontban. Jelöld ki a csomópontot, és a „Sávok a csomóponton át” részben kösd a sávot egy kimenő sávhoz, vagy állítsd vissza őket automatikusra.
 lane from the right	sáv jobbról
 no lane beside it: the car stays put	nincs mellette sáv: az autó a helyén marad
 in the lane	a sávban
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Lerakás minden ilyen típusú útra
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	E sorok lerakása egy lépésben a térkép minden ilyen típusú útja mentén: az ott lévő, e típushoz tartozó sorok helyett
 Rebuild junctions of this type	E típus kereszteződéseinek újraépítése
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Az úttípus módosítása után (szélességek, sávok vagy szegélyek): az openMapper kereszteződéseinek újraépítése, amelyekbe az útjai futnak, a mostani típushoz, egy lépésben
-No junction of openMapper's has a road of this type	Az openMapper egyetlen kereszteződésében sincs ilyen típusú út
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Az úttípus módosítása után (szélességek, sávok vagy szegélyek): az Open Agus kereszteződéseinek újraépítése, amelyekbe az útjai futnak, a mostani típushoz, egy lépésben
+No junction of Open Agus's has a road of this type	Az Open Agus egyetlen kereszteződésében sincs ilyen típusú út
 Traffic light conflicts	Jelzőlámpa-ütközések
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Egy csomópont lámpaprogramja egyszerre engedi a keresztező áramlatokat, túl kevés időt hagy egy áramlat zöldje és egy keresztezőé között, vagy egy áramlatot sosem enged. Jelöld ki a csomópontot és nézd meg a jelzéstervét, vagy nyisd meg a csomópontszerkesztőben: az idővonala megjelöli, hol.
 The crossing's plate needs a content folder to be written into	Az átkelő lapjának kell egy tartalommappa, ahová írható
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Az utak szabályainak táblái, minden szakaszon egy sor
 Crossing editor: traffic lights…	Crossing editor: jelzőlámpák…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Egy kereszteződés lámpáinak fázisai a Crossing editorban, a Jelzőlámpák oldalon szerkeszthetők: melyik irány mikor halad, a terv ütközései, a gyalogoslámpák. Előbb jelölje ki a kereszteződést, vagy válassza ki ott a listából
-no arm of a junction made by openMapper here	itt nincs openMapper által épített kereszteződés-ág
+no arm of a junction made by Open Agus here	itt nincs Open Agus által épített kereszteződés-ág
 The arm under the cursor:	A kurzor alatti ág:
 automatic, from the main road	automatikus, a főút szerint
 Point at a junction's arm: the tile of what it has now gets a tick	Mutasson egy kereszteződés ágára: annak a csempéje, ami most rajta van, pipát kap
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	A talaj emelése, süllyesztése és simítá
 Paint the ground with textures	A talaj festése textúrákkal
 Grow the map; water and imagery of a tile	A térkép bővítése; egy csempe vize és képei
 Automation	Automatizálás
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Amit az openMapper magától elvégez, amíg építesz. Csak az ezután épülőkre; a meglévők nem változnak
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatizálás: amit az openMapper magától elvégez, amíg építesz (csomópontok, átmenetek, váltók, a talaj követése, objektumok igazítása)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Amit az Open Agus magától elvégez, amíg építesz. Csak az ezután épülőkre; a meglévők nem változnak
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatizálás: amit az Open Agus magától elvégez, amíg építesz (csomópontok, átmenetek, váltók, a talaj követése, objektumok igazítása)
 A global.cfg from anywhere on the disk	Egy global.cfg bárhonnan a lemezről
 First steps	Első lépések
 Make a new map or open one	Hozz létre új térképet, vagy nyiss meg egyet
@@ -5773,7 +5773,7 @@ Look put on:	Kinézet felrakva:
 Look deleted; back to the original:	Kinézet törölve; vissza az eredetire:
 The look could not be deleted	A kinézetet nem sikerült törölni
 Export tiles	Csempék exportálása
-This object has no openMapper source	Ennek az objektumnak nincs openMapper-forrása
+This object has no Open Agus source	Ennek az objektumnak nincs Open Agus-forrása
 painted	festés
 Hide the selection	A kijelölés elrejtése
 Hide everything else (isolate the selection)	Minden más elrejtése (csak a kijelölés marad)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Sehova nem vezető váltóágak
 Switches whose data cannot work	Váltók, amelyek adatai nem működhetnek
 Tracks parting without a switch	Váltó nélkül szétváló sínek
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Egy sín itt végződik, anélkül hogy másikhoz csatlakozna (a végeknek 1,5 m-en belül kell találkozniuk, és 40°-on belül kell továbbfutniuk), távol a térkép szélétől és minden ütközőbaktól: a villamos vagy a vonat leszalad a végéről. Kösd ahhoz a sínhez, amelyen tovább kell mennie, vagy tegyél oda ütközőbakot.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Egy váltóobjektum ága nem vezet sínre: az arra küldött vonat leszalad a végéről. Fektess sínt az ágtól, vagy rajzold a sínt egy másikról, hogy az openMapper letegye a váltót.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Egy váltóobjektum ága nem vezet sínre: az arra küldött vonat leszalad a végéről. Fektess sínt az ágtól, vagy rajzold a sínt egy másikról, hogy az Open Agus letegye a váltót.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Egy váltóobjektum fájlja nem jó: az útvonalai úgy állítják a váltót ([switchdir] egy [path] után), hogy a játék nem tud vonatot mindkét irányba küldeni. Legalább két sín kell, amelyek a csúcsánál válnak szét, mindegyik saját [switchdir] értékkel a [switch] pozícióin belül. Használj másik váltót, vagy hozd rendbe a fájlt.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Egy sín végéről kettő vagy több megy tovább, és nincs ott váltóobjektum, amely eldöntené melyiket: a villamosokat és vonatokat nem lehet az egyik vagy a másik irányba küldeni. Rajzold az ágat a sínről a Sínek eszközzel (váltót tesz le), vagy tegyél oda egy váltóobjektumot, és kösd hozzá a síneket.
 Tile back as saved	Csempe vissza a mentett állapotra
@@ -6116,13 +6116,13 @@ ground textures	talajtextúrák
 asphalt found	aszfalt megvan
 no asphalt texture	nincs aszfalttextúra
 A street lamp model was found	Utcai lámpa modellje megvan
-No street lamp model: openMapper's own lamp is made	Nincs utcai lámpa modell: openMapper saját lámpája készül
+No street lamp model: Open Agus's own lamp is made	Nincs utcai lámpa modell: Open Agus saját lámpája készül
 What to make	Mit készítsen
 Roads and junctions	Utak és csomópontok
 Footpaths and cycleways	Gyalogutak és kerékpárutak
 Zebra crossings at junctions	Zebrák a csomópontoknál
 Street lamps	Utcai lámpák
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Minden utca mentén a járdaszegélynél, a széles és osztott utcáknál mindkét oldalon; az OSM saját lámpái, ahol az utcának vannak. Lámpamodell nélkül a telepítésben az openMapper saját lámpája, amely éjjel világít
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Minden utca mentén a járdaszegélynél, a széles és osztott utcáknál mindkét oldalon; az OSM saját lámpái, ahol az utcának vannak. Lámpamodell nélkül a telepítésben az Open Agus saját lámpája, amely éjjel világít
 Benches, bins, hydrants, bollards, post boxes	Padok, kukák, tűzcsapok, pollerek, postaládák
 Where OSM has them, turned to the street; each with a fitting model of the installation	Ahol az OSM tartalmazza őket, az utca felé fordítva; mindegyik a telepítés megfelelő modelljével
 Fences and walls	Kerítések és falak
@@ -6272,7 +6272,7 @@ AI paths object	MI-útvonal objektum
 AI paths object made, paths:	MI-útvonal objektum elkészült, útvonalak:
 splines without lanes:	sáv nélküli spline-ok:
 . The splines are kept: delete them if the object takes their place	. A spline-ok megmaradnak: töröld őket, ha az objektum helyettesíti őket
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Az openOMSI nem található: telepítsd az indítójával, vagy tedd az openomsi.exe-t az openMapper mellé
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	Az openOMSI nem található: telepítsd az indítójával, vagy tedd az openomsi.exe-t az Open Agus mellé
 The OMSI 2 folder is not set	Az OMSI 2 mappa nincs beállítva
 AI paths object from the splines	MI-útvonal objektum a spline-okból
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	A kijelölt spline-ok (láthatatlan MI-spline-ok vagy teljes utak) sávjai egy saját objektum, egy MI-kocka [path]-jai lesznek, önálló .sco-ként mentve és a kereszteződés-szerkesztőben megnyitva

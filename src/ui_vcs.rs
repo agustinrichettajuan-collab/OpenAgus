@@ -154,7 +154,7 @@ impl VcsWindow {
             return;
         }
         let repo = Repo::of(&doc.dir);
-        let msg = if repo.exists() { tr("Changes made outside openMapper", "Изменения, сделанные вне openMapper") } else { tr("The map when its history began", "Карта на момент начала истории") };
+        let msg = if repo.exists() { tr("Changes made outside Open Agus", "Изменения, сделанные вне Open Agus") } else { tr("The map when its history began", "Карта на момент начала истории") };
         self.repo = Some(repo);
         self.record(msg.to_string());
         self.stale = true;
@@ -800,7 +800,7 @@ impl VcsWindow {
             return;
         };
         let name = format!("{}.{}", self.branch.replace('/', "-"), vcs::patch::EXTENSION);
-        let Some(out) = rfd::FileDialog::new().add_filter(tr("openMapper proposal", "Предложение openMapper"), &[vcs::patch::EXTENSION]).set_file_name(name).set_title(tr("Send a proposal", "Отправить предложение")).save_file() else { return };
+        let Some(out) = rfd::FileDialog::new().add_filter(tr("Open Agus proposal", "Предложение Open Agus"), &[vcs::patch::EXTENSION]).set_file_name(name).set_title(tr("Send a proposal", "Отправить предложение")).save_file() else { return };
         match vcs::patch::export(repo, &tip, &base, &out) {
             Ok(n) => ed.toast(format!("{} {} ({n} {})", tr("Proposal saved:", "Предложение сохранено:"), out.display(), tr("files", "файлов"))),
             Err(e) => self.failed(ed, tr("Could not save the proposal", "Не удалось сохранить предложение"), e),
@@ -808,7 +808,7 @@ impl VcsWindow {
     }
 
     fn open_proposal(&mut self, ed: &mut Editor, repo: &Repo) {
-        let Some(p) = rfd::FileDialog::new().add_filter(tr("openMapper proposal", "Предложение openMapper"), &[vcs::patch::EXTENSION]).set_title(tr("Open a proposal", "Открыть предложение")).pick_file() else { return };
+        let Some(p) = rfd::FileDialog::new().add_filter(tr("Open Agus proposal", "Предложение Open Agus"), &[vcs::patch::EXTENSION]).set_title(tr("Open a proposal", "Открыть предложение")).pick_file() else { return };
         match vcs::patch::import(repo, &p) {
             Ok(imp) => {
                 if !imp.base_known {

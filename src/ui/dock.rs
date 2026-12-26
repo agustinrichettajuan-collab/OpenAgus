@@ -1115,6 +1115,17 @@ mod tests {
             if tab == Tab::Barriers { ed.level.settings.kind = Barrier::One }
             crate::editor::look_tests::look_ui(&format!("{out}/{name}.png"), w, h, |ctx| {
                 let mut ui = egui::Ui::new(ctx.clone(), Id::new("whole"), egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(egui::Pos2::ZERO, Vec2::new(w as f32, h as f32))));
+                // (`LOOK_BACK=picture.png`: a view drawn by `look`, under the window)
+                if let Some(p) = std::env::var_os("LOOK_BACK") {
+                    let id = Id::new("look back");
+                    let t = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)).unwrap_or_else(|| {
+                        let img = image::open(p).unwrap().to_rgba8();
+                        let t = ctx.load_texture("back", egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw()), Default::default());
+                        ctx.data_mut(|d| d.insert_temp(id, t.clone()));
+                        t
+                    });
+                    ui.painter().image(t.id(), ui.max_rect(), egui::Rect::from_min_max(egui::Pos2::ZERO, egui::pos2(1.0, 1.0)), Color32::WHITE);
+                }
                 frame(&mut ui, &mut st, &mut ed, &lib);
             });
         }

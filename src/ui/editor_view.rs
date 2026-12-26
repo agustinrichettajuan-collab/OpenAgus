@@ -347,7 +347,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                         actions.push(Action::SetOmsiControls(on));
                     }
                     let mut b = crate::controls::Preset::of(&prefs.keys_set, prefs.omsi_controls) == crate::controls::Preset::Blender;
-                    if check(ui, &mut b, tr("Blender's keys", "Клавиши Blender")).on_hover_text(tr("G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own", "G двигает выделенное, Shift+S масштабирует, X удаляет, Tab правит меш, Shift+A добавляет объект, Shift+D дублирует, F3 ищет, Num 7 смотрит сверху. W A S D и Q E двигают камеру, как всегда; мышь как у openMapper")).clicked() {
+                    if check(ui, &mut b, tr("Blender's keys", "Клавиши Blender")).on_hover_text(tr("G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own", "G двигает выделенное, Shift+S масштабирует, X удаляет, Tab правит меш, Shift+A добавляет объект, Shift+D дублирует, F3 ищет, Num 7 смотрит сверху. W A S D и Q E двигают камеру, как всегда; мышь как у Open Agus")).clicked() {
                         actions.push(Action::SetKeySet(if b { crate::controls::Preset::Blender } else { crate::controls::Preset::Mapper }));
                     }
                 });
@@ -374,7 +374,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                             actions.push(Action::SetGraphicsApi(a));
                         }
                     }
-                    ui.label(RichText::new(tr("DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).", "DirectX 12 обычно лучший выбор на Windows; если выбранный API не запустится, openMapper вернётся к автоматическому. Применяется после перезапуска (OPENMAPPER_BACKEND=dx12 на один запуск).")).small().color(pal().text_dim));
+                    ui.label(RichText::new(tr("DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).", "DirectX 12 обычно лучший выбор на Windows; если выбранный API не запустится, Open Agus вернётся к автоматическому. Применяется после перезапуска (OPENMAPPER_BACKEND=dx12 на один запуск).")).small().color(pal().text_dim));
                 });
                 ui.menu_button(icons::labelled(Icon::Quality, tr("Graphics quality", "Качество графики")), |ui| {
                     let now = crate::render::quality::Quality::from_code(&prefs.graphics);
@@ -544,7 +544,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Update, tr("Updates…", "Обновления…"), "", true) {
                     actions.push(Action::Updates);
                 }
-                if menu_item(ui, Icon::Info, tr("About openMapper", "О программе"), "", true) {
+                if menu_item(ui, Icon::Info, tr("About Open Agus", "О программе"), "", true) {
                     st.about_open = true;
                 }
             });

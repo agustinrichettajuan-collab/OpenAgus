@@ -21,7 +21,7 @@ Copy-Item docs\TUTORIAL.md (Join-Path $dir "docs")
 if (Test-Path LICENSE) { Copy-Item LICENSE $dir }
 # which of the two downloads a PC needs (the usual "this app can't run on your PC" is the wrong one)
 @"
-openMapper $version for Windows ($arch)
+Open Agus $version for Windows ($arch)
 
 This is the $arch build. If Windows says "This app can't run on your PC", you have the
 wrong one: download the other zip from the Releases page.
@@ -36,7 +36,7 @@ Check yours in Settings > System > About > System type.
 Компьютер на ARM (Snapdragon): openMapper-$version-windows-arm64.zip.
 Проверить: Параметры > Система > О системе > Тип системы.
 
-If openMapper stops or does not start, the log is in %USERPROFILE%\.openomsi\logs\openmapper.log
+If Open Agus stops or does not start, the log is in %USERPROFILE%\.openomsi\logs\openmapper.log
 "@ | Set-Content -Encoding UTF8 (Join-Path $dir "WHICH-FILE.txt")
 $zip = Join-Path $out "$name.zip"
 if (Test-Path $zip) { Remove-Item $zip }

@@ -3,6 +3,17 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.8.1 - 2026-12-25
+
+### Nuevo
+- **El programa ahora se llama Open Agus**: editor de mapas para openOMSI y OMSI 2, basado en openMapper. El nombre está en la ventana, en la pantalla de inicio, en «Acerca de» y en los textos.
+- **Logo e icono propios.**
+- **La página de GitHub está en español**, con qué suma Open Agus, cómo instalarlo y los créditos.
+
+### A tener en cuenta
+- El archivo se sigue llamando `openmapper.exe`, y el `.zip` también, para que las versiones que ya tenés instaladas se actualicen solas.
+- La carpeta «openMapper» del contenido tampoco cambia: ahí están las calles, los cruces y los edificios de tus mapas.
+
 ## 0.8.0 - 2026-12-25
 
 ### Nuevo

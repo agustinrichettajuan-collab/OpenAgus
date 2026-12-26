@@ -245,7 +245,7 @@ impl Updater {
                         restart = true;
                     }
                     if unsaved && (self.asked || restart) {
-                        ui.label(RichText::new(tr("openMapper restarts when you save the map.", "openMapper перезапустится, когда вы сохраните карту.")).color(pal().text_dim));
+                        ui.label(RichText::new(tr("Open Agus restarts when you save the map.", "Open Agus перезапустится, когда вы сохраните карту.")).color(pal().text_dim));
                     }
                 }
                 State::Checking(_) => {

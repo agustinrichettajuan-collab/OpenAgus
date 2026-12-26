@@ -468,7 +468,7 @@ fn furniture(sc: &mut Scene, st: &PlanStyle, key: &[(String, Rgba)], title_size:
         let items = vec![
             Item::Text { at: DVec2::new(f[0], f[1] - header * 0.32), size: title_size, text: sc.title.clone(), anchor: Anchor::Start, angle: 0.0, bold: true, fill: ls.fill, halo: None },
             Item::Text { at: DVec2::new(f[0] + f[2], f[1] - header * 0.32), size: title_size * 0.45, text: format!("1:{}", nice_scale(sc.scale)), anchor: Anchor::End, angle: 0.0, bold: false, fill: ls.fill, halo: None },
-            Item::Text { at: DVec2::new(f[0], f[1] + f[3] + 3.0), size: 2.2, text: tr("Made with openMapper", "Сделано в openMapper").into(), anchor: Anchor::Start, angle: 0.0, bold: false, fill: ls.fill.with_alpha(140), halo: None },
+            Item::Text { at: DVec2::new(f[0], f[1] + f[3] + 3.0), size: 2.2, text: tr("Made with Open Agus", "Сделано в Open Agus").into(), anchor: Anchor::Start, angle: 0.0, bold: false, fill: ls.fill.with_alpha(140), halo: None },
         ];
         sc.layers.push(SLayer { id: Layer::Title.id(), label: Layer::Title.name().into(), clipped: false, paint: Paint::default(), under: None, items });
     }

@@ -151,7 +151,7 @@ Tiles with very many objects	Kacheln mit sehr vielen Objekten
 Objects linked to one that is gone	Objekte mit Verknüpfung zu einem entfernten Objekt
 Signal heads linked to no crossing	Signalköpfe ohne Kreuzung
 Depot files (destinations)	Betriebshofdateien (Ziele)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Die Karte verwendet ein Objekt (.sco), das nicht installiert ist. Das Spiel lässt es weg. Installiere den Mod, aus dem es stammt, oder lösche das Objekt. Eine Kreuzung von openMapper, deren Datei fehlt (die Karte wurde ohne sie verschoben), wird mit „Beheben“ für ihre Straßen neu erstellt.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Die Karte verwendet ein Objekt (.sco), das nicht installiert ist. Das Spiel lässt es weg. Installiere den Mod, aus dem es stammt, oder lösche das Objekt. Eine Kreuzung von Open Agus, deren Datei fehlt (die Karte wurde ohne sie verschoben), wird mit „Beheben“ für ihre Straßen neu erstellt.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Die Karte verwendet einen Straßen- oder Splinetyp (.sli), der nicht installiert ist: Diese Straße fehlt im Spiel, und Busse können dort nicht fahren.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Ein Objekt oder eine Straße nennt ein Bild, das nicht gefunden wird. Im Spiel erscheint es weiß oder schwarz.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Zwei Straßenenden liegen aufeinander, sind aber nicht verbunden. Der Verkehr findet trotzdem seinen Weg (das Spiel verbindet Spuren über ihre Enden), aber Reihen von Lampen und Pfosten sowie die Straßentextur laufen nicht durch, und der Editor behandelt sie nicht als eine Straße. „Verbinden“ verknüpft sie.
@@ -235,7 +235,7 @@ Join	Verbinden
 Fix	Beheben
 Click to fly there	Klicken, um dorthin zu fliegen
 Fixed:	Behoben:
-it has parts openMapper does not write	enthält Teile, die openMapper nicht schreibt
+it has parts Open Agus does not write	enthält Teile, die Open Agus nicht schreibt
 A host on the internet needs a password of at least	Ein Host im Internet braucht ein Passwort mit mindestens
 Type a password, or choose explicitly to host without one	Passwort eingeben oder ausdrücklich ohne eines hosten
 Could not listen on port	Port konnte nicht geöffnet werden
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Keine OMSI-2-Installation: Die
 The host sent no map	Der Host hat keine Karte gesendet
 The host's map could not be read	Die Karte des Hosts konnte nicht gelesen werden
 No connection	Keine Verbindung
-That address is not an openMapper host	Unter dieser Adresse ist kein openMapper-Host
+That address is not an Open Agus host	Unter dieser Adresse ist kein Open Agus-Host
 Wrong password	Falsches Passwort
 The session is full	Die Sitzung ist voll
 Type a name (up to 32 letters)	Namen eingeben (bis zu 32 Buchstaben)
-The host has another version of openMapper	Der Host hat eine andere Version von openMapper
+The host has another version of Open Agus	Der Host hat eine andere Version von Open Agus
 Move forward	Vorwärts
 Move back	Rückwärts
 Move left	Links
@@ -320,7 +320,7 @@ just now	gerade eben
 min ago	Min. her
 h ago	Std. her
 Unsaved changes found	Ungespeicherte Änderungen gefunden
-openMapper was closed without saving the map	openMapper wurde geschlossen, ohne die Karte zu speichern
+Open Agus was closed without saving the map	Open Agus wurde geschlossen, ohne die Karte zu speichern
 The changes kept by the autosave can be brought back. The map itself was not changed.	Die vom Autosave behaltenen Änderungen lassen sich wiederherstellen. Die Karte selbst wurde nicht geändert.
 Restore the changes	Änderungen wiederherstellen
 Drop them	Verwerfen
@@ -564,7 +564,7 @@ Full name (20 letters)	Vollständiger Name (20 Zeichen)
 Service trip	Dienstfahrt
 Special trip	Sonderfahrt
 Blank	Leer
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper kann diese Dateiart nicht importieren (verwende einen Ordner, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d oder ein Bild)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus kann diese Dateiart nicht importieren (verwende einen Ordner, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d oder ein Bild)
 Mod installed, files:	Mod installiert, Dateien:
 Objects added to	Objekte hinzugefügt zu
 Road types added to	Straßentypen hinzugefügt zu
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Wasser aus OpenStreetMap
 Give a distance	Einen Abstand angeben
 The bend is too tight for that distance on its inner side	Die Kurve ist für diesen Abstand auf ihrer Innenseite zu eng
 The copy leaves the map: add tiles there first	Die Kopie verlässt die Karte: Zuerst dort Kacheln hinzufügen
-Made with openMapper	Erstellt mit openMapper
+Made with Open Agus	Erstellt mit Open Agus
 Low (no shadows, rough edges, 3 km view)	Niedrig (keine Schatten, raue Kanten, 3 km Sicht)
 Medium (softer shadows, 8 km view)	Mittel (weichere Schatten, 8 km Sicht)
 High	Hoch
@@ -645,10 +645,10 @@ Quit	Beenden
 View	Ansicht
 Help	Hilfe
 Updates…	Updates…
-About openMapper	Über openMapper
+About Open Agus	Über Open Agus
 OMSI 2 not found	OMSI 2 nicht gefunden
 Map editor for openOMSI	Karteneditor für openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper erstellt Karten aus den Inhalten einer installierten OMSI 2. Wähle deren Ordner (den mit Omsi.exe, maps und Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus erstellt Karten aus den Inhalten einer installierten OMSI 2. Wähle deren Ordner (den mit Omsi.exe, maps und Vehicles).
 Choose OMSI 2 folder…	OMSI-2-Ordner wählen…
 Maps	Karten
 recent · OMSI 2	zuletzt · OMSI 2
@@ -659,7 +659,7 @@ Open	Öffnen
 Make a copy	Kopie erstellen
 A copy of the map in the content folder under a new name, to try something out	Eine Kopie der Karte im Inhaltsordner unter neuem Namen, um etwas auszuprobieren
 Show in the file manager	Im Dateimanager zeigen
-Move to openMapper's bin	In den openMapper-Papierkorb legen
+Move to Open Agus's bin	In den Open Agus-Papierkorb legen
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Ihr Ordner kommt nach openMapper\\bin im Inhaltsordner, von wo er von Hand zurückgeholt werden kann
 Browse…	Durchsuchen…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Doppelklick auf eine Karte öffnet sie. OMSI-2-Karten werden als Kopie im Inhaltsordner von openOMSI gespeichert; das Original bleibt unberührt.
@@ -991,7 +991,7 @@ PBR material…	PBR-Material…
 Delete…	Löschen…
 Not seen in the game (a helper).	Im Spiel nicht sichtbar (ein Helfer).
 Delete the asset?	Asset löschen?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Sein Ordner kommt in den Papierkorb von openMapper im Inhaltsordner (openMapper\\bin), von wo er von Hand zurückgeholt werden kann. Karten, die es verwenden, zeigen es als fehlend.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Sein Ordner kommt in den Papierkorb von Open Agus im Inhaltsordner (openMapper\\bin), von wo er von Hand zurückgeholt werden kann. Karten, die es verwenden, zeigen es als fehlend.
 Calendar and place	Kalender und Ort
 Place and time	Ort und Zeit
 Holidays	Feiertage
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Zuerst in der Ansicht auswählen, was beh
 No groups yet.	Noch keine Gruppen.
 thing	Ding
 things	Dinge
-Delete the group (to openMapper's bin)	Gruppe löschen (in den Papierkorb von openMapper)
+Delete the group (to Open Agus's bin)	Gruppe löschen (in den Papierkorb von Open Agus)
 Use	Verwenden
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	In die Zwischenablage: Strg+V legt sie am Cursor ab, beliebig oft
 is in the clipboard: Ctrl+V puts it at the cursor	ist in der Zwischenablage: Strg+V legt sie am Cursor ab
@@ -1564,7 +1564,7 @@ With the part	Mit dem Teil
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tipp: Das schneidende Teil ausblenden (sein Auge in der Liste), damit nur der Schnitt zu sehen ist
 Above the ground	Über dem Boden
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Jeder Vertex folgt dem Gelände darunter
-Mesh (openMapper object)	Mesh (openMapper-Objekt)
+Mesh (Open Agus object)	Mesh (Open Agus-Objekt)
 Shared by	Gemeinsam genutzt von
 objects on the map: changes apply to all	Objekten auf der Karte: Änderungen wirken auf alle
 Make this one single	Zu einem Einzelnen machen
@@ -1648,7 +1648,7 @@ Mesh	Mesh
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Für das Objekt wird eine eigene Kopie seines Typs erstellt, mit seinen Meshes, Materialien und Lampen zum Bearbeiten; das Original bleibt unverändert
 As a mesh	Als Mesh
 Copy as an object	Kopie als Objekt
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Ein openMapper-Objekt in seiner Form daneben, um es als Mesh zu bearbeiten (Vertices, Kanten, Flächen)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Ein Open Agus-Objekt in seiner Form daneben, um es als Mesh zu bearbeiten (Vertices, Kanten, Flächen)
 The same, the spline taken away (its lanes go with it)	Dasselbe, der Spline wird entfernt (seine Spuren gehen mit)
 Splines as a mesh	Splines als Mesh
 Copy as one object	Kopie als ein Objekt
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Einen Baum im Katalog wählen, dann mal
 Pick a tree in the catalogue, then click round the area	Einen Baum im Katalog wählen, dann um die Fläche klicken
 Pick a road type, click the centre, then the ring	Einen Straßentyp wählen, die Mitte anklicken, dann den Ring
 Select a road (double-click: all of it): its properties show its height profile	Eine Straße auswählen (Doppelklick: ganz): Ihre Eigenschaften zeigen ihr Höhenprofil
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Eine Kreuzung von openMapper auswählen: Ihre Eigenschaften enthalten Ampeln und Überwege
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Eine Kreuzung von Open Agus auswählen: Ihre Eigenschaften enthalten Ampeln und Überwege
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Den Signalkopf (oder eine Anzeige) auswählen: Verknüpfte Objekte in seinen Eigenschaften, dann seine Kreuzung anklicken
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Eine Straße auswählen, ein Objekt im Objektkatalog wählen: Objekte entlang der Straße in ihren Eigenschaften
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Ein Gleis auswählen (Doppelklick: ganz): Oberleitung unter Parallele Kopie in seinen Eigenschaften
@@ -2118,7 +2118,7 @@ Not now	Nicht jetzt
 What changed	Was sich geändert hat
 Downloading and installing	Wird heruntergeladen und installiert
 Installed version	Installierte Version
-openMapper restarts when you save the map.	openMapper startet neu, wenn du die Karte speicherst.
+Open Agus restarts when you save the map.	Open Agus startet neu, wenn du die Karte speicherst.
 Looking for a new version…	Suche nach einer neuen Version…
 This is the newest version.	Dies ist die neueste Version.
 Download it from GitHub by hand	Von GitHub von Hand herunterladen
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Das Paket steht nicht in SHA256
 The download does not match its checksum: not installed.	Der Download stimmt nicht mit seiner Prüfsumme überein: nicht installiert.
 Could not replace the program	Das Programm konnte nicht ersetzt werden
 The package has no program in it.	Das Paket enthält kein Programm.
-openMapper has stopped:	openMapper wurde beendet:
+Open Agus has stopped:	Open Agus wurde beendet:
 The log with the details:	Das Protokoll mit den Details:
 Light made: click where it goes; its script is in Map > Scripts	Licht erstellt: dorthin klicken, wo es hin soll; sein Skript steht unter Karte > Skripte
 Stops sharing a name	Haltestellen mit gleichem Namen
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Keines d
 At the start	Am Anfang
 At the end	Am Ende
 Junction pieces for it	Kreuzungsteile dafür
-made by openMapper	von openMapper erstellt
+made by Open Agus	von Open Agus erstellt
 Choose it in the catalogue to place on the map	Im Katalog auswählen, um es auf der Karte zu platzieren
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Teile mit einer Stelle für diesen Straßentyp. Das gewählte wird zuerst angeboten, wenn eine Kreuzung auf das Ende dieser Straße gesetzt wird (Straße auswählen: Kreuzung am Ende).
 No piece is made for this road type; the list holds every piece with places for roads.	Kein Teil ist für diesen Straßentyp gemacht; die Liste enthält alle Teile mit Stellen für Straßen.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	An die Straße hängen
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Es steht auf der nächsten Straße und folgt ihr (wie OMSIs [splineAttachement]); seine IDCode bleibt
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI-2-Editor: die mittlere Taste dreht, die rechte gedrückt und bewegt zoomt, ein Rechtsklick geht dorthin (Shift: Menü); G bewegt die Auswahl, N erstellt ein Objekt, Enter bestätigt, das Kachelgitter liegt auf Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMappers eigene Steuerung: die Kamera wie unter „Kamera“ gewählt, die Tasten wie unter „Ansicht → Steuerung“
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus eigene Steuerung: die Kamera wie unter „Kamera“ gewählt, die Tasten wie unter „Ansicht → Steuerung“
 OMSI 2's editor	OMSI-2-Editor
 Place a new object at the cursor	Ein neues Objekt am Cursor setzen
 Confirm (finish what is being drawn)	Bestätigen (beenden, was gezeichnet wird)
@@ -2525,7 +2525,7 @@ Point at the ground where the object is to stand	Auf den Boden zeigen, wo das Ob
 OMSI 2's editor: mouse and keys	OMSI-2-Editor: Maus und Tasten
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Auch seine Tasten: G bewegt die Auswahl, R dreht sie, N erstellt ein Objekt, Enter bestätigt, Entf löscht, das Kachelgitter liegt auf Shift+G
 Keys	Tasten
-openMapper's own keys	openMappers eigene Tasten
+Open Agus's own keys	Open Agus eigene Tasten
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G bewegt die Auswahl, R dreht sie, N erstellt ein Objekt, Enter bestätigt, Entf löscht, das Kachelgitter liegt auf Shift+G; die Maus auch wie im OMSI-2-Editor
 The keys as in View → Controls	Die Tasten wie unter „Ansicht → Steuerung“
 Blender's keys	Blenders Tasten
@@ -2533,7 +2533,7 @@ Grab	Greifen
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: Achse sperren, Zahlen: wie weit, Enter oder Klick: fertig, Esc: abbrechen
 Preset Key Shortcut (from other applications)	Tastenkürzel aus anderen Programmen
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Tasten wie in Blender: G verschiebt die Auswahl, Shift+S skaliert sie, X löscht, Tab bearbeitet das Mesh, Shift+A fügt ein Objekt hinzu, Shift+D dupliziert, F3 sucht. W A S D und Q E bewegen die Kamera wie immer
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G verschiebt die Auswahl, Shift+S skaliert sie, X löscht, Tab bearbeitet das Mesh, Shift+A fügt ein Objekt hinzu, Shift+D dupliziert, F3 sucht, Num 7 blickt nach unten. W A S D und Q E bewegen die Kamera wie immer; die Maus wie in openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G verschiebt die Auswahl, Shift+S skaliert sie, X löscht, Tab bearbeitet das Mesh, Shift+A fügt ein Objekt hinzu, Shift+D dupliziert, F3 sucht, Num 7 blickt nach unten. W A S D und Q E bewegen die Kamera wie immer; die Maus wie in Open Agus
 Connect to	Verbinden mit
 Click the other point (Esc cancels)	Klicken Sie den anderen Punkt (Esc bricht ab)
 Pick an end point of a path first	Zuerst einen Endpunkt eines Pfades wählen
@@ -2542,11 +2542,11 @@ Click an end point of a path	Einen Endpunkt eines Pfades anklicken
 Path connected	Pfad verbunden
 Connect the path	Pfad verbinden
 Click the other point	Den anderen Punkt anklicken
-The graphics API changes the next time openMapper starts	Die Grafik-API ändert sich beim nächsten Start von openMapper
+The graphics API changes the next time Open Agus starts	Die Grafik-API ändert sich beim nächsten Start von Open Agus
 Settings…	Einstellungen…
 Graphics API	Grafik-API
 Automatic	Automatisch
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 ist unter Windows die übliche Wahl; lässt sich die gewählte API nicht starten, nutzt openMapper die automatische. Gilt nach einem Neustart (OPENMAPPER_BACKEND=dx12 für einen Start).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 ist unter Windows die übliche Wahl; lässt sich die gewählte API nicht starten, nutzt Open Agus die automatische. Gilt nach einem Neustart (OPENMAPPER_BACKEND=dx12 für einen Start).
 Settings	Einstellungen
 General	Allgemein
 Graphics	Grafik
@@ -2558,7 +2558,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Große Karten
 Load a part of the tiles at a time (like OMSI 2's editor)	Nur einen Teil der Kacheln auf einmal laden (wie im Editor von OMSI 2)
 Auto (the best the system has)	Auto (das Beste, was das System hat)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Gilt nach einem Neustart. Lässt sich die gewählte API nicht starten, nutzt openMapper Auto. OPENMAPPER_BACKEND=dx12 setzt sie für einen Start.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Gilt nach einem Neustart. Lässt sich die gewählte API nicht starten, nutzt Open Agus Auto. OPENMAPPER_BACKEND=dx12 setzt sie für einen Start.
 Quality	Qualität
 Camera speed	Kamerageschwindigkeit
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Rechte Taste gehalten und W A S D (m/s); währenddessen ändert das Rad sie
@@ -2649,8 +2649,8 @@ Green and yellow	Grün und Gelb
 Off	Aus
 Select a crossing object, or pick one of these	Wähle ein Kreuzungsobjekt oder eines aus dieser Liste
 Pick a crossing object of the map	Nimm ein Kreuzungsobjekt der Karte
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Hier werden die Pfade, die Sperren und das Ampelprogramm einer vorhandenen Kreuzung bearbeitet. Das Objekt wird in openMappers eigenen Ordner kopiert; die Originaldatei bleibt, wie sie ist.
-openMapper's copy	openMappers Kopie
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Hier werden die Pfade, die Sperren und das Ampelprogramm einer vorhandenen Kreuzung bearbeitet. Das Objekt wird in Open Agus eigenen Ordner kopiert; die Originaldatei bleibt, wie sie ist.
+Open Agus's copy	Open Agus Kopie
 in its own file (a copy is made on saving)	in seiner eigenen Datei (beim Speichern wird eine Kopie angelegt)
 Paths	Pfade
 Add a path	Pfad hinzufügen
@@ -2679,8 +2679,8 @@ A helper	Ein Hilfspunkt
 At the picked end	Am gewählten Ende
 A helper where the picked path ends, facing out of the crossing	Ein Hilfspunkt am Ende des gewählten Pfads, aus der Kreuzung hinaus
 Save as a copy	Als Kopie speichern
-Write the paths into openMapper's copy of the object	Die Pfade in openMappers Kopie des Objekts schreiben
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Der Ordner des Objekts wird in openMappers Ordner kopiert, die Pfade dort geschrieben und das Objekt der Karte darauf verwiesen: die Originaldatei wird nicht angefasst
+Write the paths into Open Agus's copy of the object	Die Pfade in Open Agus Kopie des Objekts schreiben
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Der Ordner des Objekts wird in Open Agus Ordner kopiert, die Pfade dort geschrieben und das Objekt der Karte darauf verwiesen: die Originaldatei wird nicht angefasst
 Back to how the object was when it was opened (the file is not touched)	Zurück zu dem Stand beim Öffnen (die Datei wird nicht angefasst)
 Zoom out	Verkleinern
 Zoom in	Vergrößern
@@ -2717,7 +2717,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2822,7 +2822,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	Die beiden Enden treffen sich schon
 Select the splines whose free ends are to be joined	Die Splines auswählen, deren freie Enden verbunden werden sollen
 No piece of spline can join these two ends	Kein Splinestück kann diese beiden Enden verbinden
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	openMappers Kopie dieser Karte im Inhaltsordner geöffnet (die im OMSI-2-Ordner wird nie geschrieben)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Open Agus Kopie dieser Karte im Inhaltsordner geöffnet (die im OMSI-2-Ordner wird nie geschrieben)
 Read in again, changed on disk by another program:	Neu eingelesen, auf der Festplatte von einem anderen Programm geändert:
 Could not bring the changes over	Die Änderungen konnten nicht übernommen werden
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Die Dateien der Karte wurden nach dieser automatischen Sicherung geändert (von einem anderen Programm, etwa dem OMSI-2-Editor). Die Wiederherstellung legt die älteren Kacheln der Sicherung über diese Änderungen.
@@ -2837,10 +2837,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Die übrigen Änderungen von der Festplatte wurden bereits eingelesen.
 Keep mine	Meine behalten
 The map changed in OMSI 2's folder	Die Karte wurde im OMSI-2-Ordner geändert
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Die Kopie dieser Karte in der Installation wurde geändert, nachdem openMappers Kopie im Inhaltsordner gespeichert wurde, etwa vom OMSI-2-Editor
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Die Übernahme ersetzt diese Dateien in openMappers Kopie; die ersetzten Dateien bleiben in einer Sicherung (Datei > Frühere Versionen).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Die Kopie dieser Karte in der Installation wurde geändert, nachdem Open Agus Kopie im Inhaltsordner gespeichert wurde, etwa vom OMSI-2-Editor
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Die Übernahme ersetzt diese Dateien in Open Agus Kopie; die ersetzten Dateien bleiben in einer Sicherung (Datei > Frühere Versionen).
 Bring the changes over	Änderungen übernehmen
-Keep openMapper's copy	openMappers Kopie behalten
+Keep Open Agus's copy	Open Agus Kopie behalten
 its way has a gap after path	sein Weg hat eine Lücke nach Pfad
 its way does not pass	sein Weg führt nicht vorbei an
 On demand	Bei Bedarf
@@ -2889,7 +2889,7 @@ Paths of the way	Pfade des Wegs
 Cut before the first stop	Vor der ersten Haltestelle abschneiden
 Cut after the last stop	Nach der letzten Haltestelle abschneiden
 path	Pfad
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Eigene Steuerung von openMapper: die Kamera wie unter Kamera gewählt, die Tasten wie unter Ansicht > Steuerung
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Eigene Steuerung von Open Agus: die Kamera wie unter Kamera gewählt, die Tasten wie unter Ansicht > Steuerung
 The keys as in View > Controls	Die Tasten wie unter Ansicht > Steuerung
 A copy of its own was made for the script: the original type is unchanged	Für das Skript wurde eine eigene Kopie erstellt: Der ursprüngliche Typ bleibt unverändert
 Trolleybus wire the game cannot use	Oberleitung, die das Spiel nicht verwenden kann
@@ -3059,7 +3059,7 @@ Starts with the map	Startet mit der Karte
 Rename…	Umbenennen…
 Earlier in the order	Früher in der Reihenfolge
 Later in the order	Später in der Reihenfolge
-Delete (into openMapper's bin)	Löschen (in den Papierkorb von openMapper)
+Delete (into Open Agus's bin)	Löschen (in den Papierkorb von Open Agus)
 New script	Neues Skript
 New module	Neues Modul
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Jedes startet, wenn die Karte gespielt wird, in dieser Reihenfolge (Rechtsklick, um eines zu verschieben); scheitert eines, laufen die anderen weiter. map.on, map.every, map.after verwenden: Sie wirken nur auf diese Karte.
@@ -3067,9 +3067,9 @@ Modules	Module
 Code the scripts share: local util = require("modules.util")	Code, den die Skripte teilen: local util = require("modules.util")
 Data	Daten
 Files the scripts read (data/), pictures and sounds	Dateien, die die Skripte lesen (data/), Bilder und Töne
-Made by openMapper	Von openMapper erstellt
+Made by Open Agus	Von Open Agus erstellt
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Links ein Skript öffnen oder ein neues anlegen.\n\nF5 führt die Skripte hier im Editor aus, F9 setzt einen Haltepunkt, F10 / F11 gehen schrittweise,\nStrg+Leertaste ergänzt, Strg+F sucht, Strg+G springt zu einer Zeile, Strg+/ kommentiert aus.
-Read only: a file of the installation or made by openMapper	Nur lesen: eine Datei der Installation oder von openMapper erstellt
+Read only: a file of the installation or made by Open Agus	Nur lesen: eine Datei der Installation oder von Open Agus erstellt
 Problems	Probleme
 Console	Konsole
 Debugger	Debugger
@@ -3287,7 +3287,7 @@ History and branches…	Verlauf und Zweige…
 days ago	Tage her
 (no message)	(keine Beschreibung)
 someone	jemand
-Changes made outside openMapper	Änderungen außerhalb von openMapper
+Changes made outside Open Agus	Änderungen außerhalb von Open Agus
 The map when its history began	Die Karte zu Beginn ihres Verlaufs
 Could not keep the version in the map's history	Die Version konnte nicht im Verlauf der Karte gespeichert werden
 History and branches	Verlauf und Zweige
@@ -3349,7 +3349,7 @@ theirs	deren
 The map has unsaved changes: save it before merging.	Die Karte hat ungespeicherte Änderungen: vor dem Zusammenführen speichern.
 Merged	Zusammengeführt
 The branch has no changes to send	Der Zweig hat keine Änderungen zum Senden
-openMapper proposal	openMapper-Vorschlag
+Open Agus proposal	Open Agus-Vorschlag
 Send a proposal	Vorschlag senden
 Proposal saved:	Vorschlag gespeichert:
 Could not save the proposal	Vorschlag konnte nicht gespeichert werden
@@ -3385,7 +3385,7 @@ Save the map first	Zuerst die Karte speichern
 Type a name in the field first	Zuerst einen Namen in das Feld eingeben
 Save the map first, and type the new branch's name in the field above	Zuerst die Karte speichern und oben im Feld den Namen des neuen Zweigs eingeben
 The keys as in Help > Controls	Die Tasten wie unter Hilfe > Steuerung
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Eigene Steuerung von openMapper: die Kamera wie unter Kamera gewählt, die Tasten wie unter Hilfe > Steuerung
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Eigene Steuerung von Open Agus: die Kamera wie unter Kamera gewählt, die Tasten wie unter Hilfe > Steuerung
 Saved, but the scripts' loader could not be written:	Gespeichert, aber der Lader der Skripte konnte nicht geschrieben werden:
 The scripts' loader could not be written:	Der Lader der Skripte konnte nicht geschrieben werden:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Etwas anklicken, um es rechts zu ändern; Umschalt+Klick nimmt mehr dazu, Umschalt+Ziehen auf dem Boden wählt per Rahmen
@@ -3592,7 +3592,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Ei
 Concrete masts	Betonmasten
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Graue, eckige Betonmasten mit Auslegern, die Leitung etwas höher; Vororte und Depots
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Die Leitungen mit ihren Luftweichen und Isolatoren, ohne Halterung: unter Brücken oder über Masten, die auf der Karte stehen
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Die Oberleitung, unter der Oberleitungsbusse fahren. openMapper legt ihre Leitungs-Splines, Masten und Luftweichen auf die Karte, die OMSI 2 zeigt, und schreibt trolley.txt neben die Karte, nach der die Busse von openOMSI fahren.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Die Oberleitung, unter der Oberleitungsbusse fahren. Open Agus legt ihre Leitungs-Splines, Masten und Luftweichen auf die Karte, die OMSI 2 zeigt, und schreibt trolley.txt neben die Karte, nach der die Busse von openOMSI fahren.
 Make the map's wire with its first section; then lay it over roads	Die Leitung der Karte mit ihrem ersten Abschnitt anlegen; danach über Straßen verlegen
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Eine Karte für OMSI 2, die ihre Leitung schon mit Splines zeichnet (ein Paar dünner Drähte): ein Strang entlang jedem, wie openOMSI sie liest
 The wire set and laying the wire	Bausatz und Verlegen der Leitung
@@ -3670,7 +3670,7 @@ The name is the set's file: make a copy to rename it	Der Name ist die Datei des 
 Kept in the map's folder: only this map lists it	Im Ordner der Karte gespeichert: nur diese Karte listet ihn
 Kept in the content folder: every map can use it	Im Content-Ordner gespeichert: jede Karte kann ihn verwenden
 The set's .cfg file as text, to change it by hand	Die .cfg-Datei des Bausatzes als Text, zum Ändern von Hand
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper erzeugt den Leitungs-Spline sowie Masten, Luftweichen, Isolatoren und Kreuzungsstücke aus den Zahlen unten, für OMSI 2 und openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus erzeugt den Leitungs-Spline sowie Masten, Luftweichen, Isolatoren und Kreuzungsstücke aus den Zahlen unten, für OMSI 2 und openOMSI
 My own models	Eigene Modelle
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Nenne deinen eigenen Leitungs-Spline und deine Objekte, in Blender oder sonstwo erstellt und im Content-Ordner abgelegt
 The wire	Die Leitung
@@ -3724,7 +3724,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Wie weit die Masten entlang einer Straße auseinanderstehen und von der Leitung, die sie halten
 Metres between masts on a straight road	Meter zwischen den Masten auf einer geraden Straße
 Where your mast model's arm points	Wohin der Ausleger deines Mastmodells zeigt
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper kann diese Art von Datei nicht importieren (geeignet: ein Ordner, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg oder ein Bild)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus kann diese Art von Datei nicht importieren (geeignet: ein Ordner, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg oder ein Bild)
 A large mesh slows the game down	Ein großes Mesh bremst das Spiel aus
 Importing	Import läuft
 Import:	Import:
@@ -3863,7 +3863,7 @@ The STL file has no triangles	Die STL-Datei hat keine Dreiecke
 Its text is left out: turn it into paths (outlines) in the drawing program	Der Text wird ausgelassen: Im Zeichenprogramm in Pfade (Konturen) umwandeln
 Pictures inside the drawing are left out	Bilder in der Zeichnung werden ausgelassen
 The drawing has no filled shapes or lines	Die Zeichnung hat keine gefüllten Formen oder Linien
-openMapper cannot import this kind of file	openMapper kann diese Art von Datei nicht importieren
+Open Agus cannot import this kind of file	Open Agus kann diese Art von Datei nicht importieren
 Writing the textures	Texturen werden geschrieben
 Writing the meshes	Meshes werden geschrieben
 Imported:	Importiert:
@@ -4161,7 +4161,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Den Ort in der Ansicht anklicken… (Esc: abbrechen)
 Pick another place	Anderen Ort wählen
 Click the place on the map	Ort auf der Karte anklicken
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Dort klicken, wo die Straßen sich treffen. Straßenenden in der Nähe werden zu Zufahrten der Kreuzung, eine durchlaufende Straße wird zweigeteilt, und eine openMapper-Kreuzung dort wird übernommen (eine hier erstellte öffnet sich zum Ändern)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Dort klicken, wo die Straßen sich treffen. Straßenenden in der Nähe werden zu Zufahrten der Kreuzung, eine durchlaufende Straße wird zweigeteilt, und eine Open Agus-Kreuzung dort wird übernommen (eine hier erstellte öffnet sich zum Ändern)
 At the middle of the view	In der Mitte der Ansicht
 Start at the point the view looks at, from the roads there	Am Punkt beginnen, auf den die Ansicht blickt, mit den Straßen dort
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Den Ort für die Kreuzung wählen. Ihre Straßen werden dort gefunden; dann jede Zufahrt einstellen und bauen.
@@ -4473,7 +4473,7 @@ Join with the piece before	Mit dem vorherigen Stück verbinden
 Straighten	Begradigen
 Make a junction here	Hier eine Kreuzung anlegen
 Make the junctions round here again	Kreuzungen in diesem Bereich neu anlegen
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von openMapper im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Die Kreuzungen von Open Agus im Umkreis von 60 m um den Klick werden alle zusammen neu angelegt; zu dicht beieinander liegende werden zu einer. Ampeln und andere Einstellungen der alten gehen verloren
 Junctions made again	Kreuzungen neu angelegt
 Cutting with walls	Einschnitt mit Mauern
 Tunnel	Tunnel
@@ -4836,13 +4836,13 @@ Toolbox	Werkzeugkasten
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Das in der Ansicht Ausgewählte als Vorlage behalten: Objekte, Straßen mit ihren Verknüpfungen, Übergänge, Ampeln und Pfade
 Select what to keep in the view first	Zuerst in der Ansicht auswählen, was behalten werden soll
 Take in presets shared as .ompreset files	Als .ompreset-Dateien geteilte Vorlagen übernehmen
-openMapper preset	openMapper-Vorlage
+Open Agus preset	Open Agus-Vorlage
 Presets taken in:	Vorlagen übernommen:
 Read the presets folder again	Vorlagenordner neu einlesen
 Search by name, category or tag	Nach Name, Kategorie oder Tag suchen
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Noch keine Vorlagen: Wähle Dinge in der Ansicht aus (eine Haltestelle mit ihrem Wartehäuschen, einen Übergang mit seinen Ampeln) und speichere sie als Vorlage.
 Shapes	Formen
-Made by openMapper as objects of the map, to change after	Von openMapper als Kartenobjekte erstellt, danach änderbar
+Made by Open Agus as objects of the map, to change after	Von Open Agus als Kartenobjekte erstellt, danach änderbar
 Putting down	Platzieren
 Stop putting it down (Esc)	Platzieren beenden (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	In die Ansicht klicken, um sie zu platzieren. R / Umschalt+R oder Strg+Mausrad drehen sie; ein freies Straßenende in der Nähe fängt sie ein (Umschalt: frei platzieren)
@@ -4866,7 +4866,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Zuerst in der Ansicht auswählen, was sie enthalten soll
 Save it as one .ompreset file to share	Als eine .ompreset-Datei zum Teilen speichern
 Preset saved:	Vorlage gespeichert:
-Move it to openMapper's bin	In den openMapper-Papierkorb legen
+Move it to Open Agus's bin	In den Open Agus-Papierkorb legen
 Update preset	Vorlage aktualisieren
 Save as preset	Als Vorlage speichern
 drawing…	wird gezeichnet…
@@ -4889,7 +4889,7 @@ Preset	Vorlage
 Presets of one category are listed together	Vorlagen einer Kategorie werden zusammen aufgelistet
 Keep the changes	Änderungen übernehmen
 Delete preset	Vorlage löschen
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	kommt in den Papierkorb von openMapper (content/openMapper/bin/presets), von wo sie zurückgeholt werden kann.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	kommt in den Papierkorb von Open Agus (content/openMapper/bin/presets), von wo sie zurückgeholt werden kann.
 Move the preset to the bin	Vorlage in den Papierkorb legen
 Keep the preset	Vorlage behalten
 N	N
@@ -4947,7 +4947,7 @@ Area and page	Fläche und Seite
 Background	Hintergrund
 Line colours	Linienfarben
 Style	Stil
-A style that comes with openMapper	Ein Stil, der mit openMapper mitkommt
+A style that comes with Open Agus	Ein Stil, der mit Open Agus mitkommt
 A style you saved	Ein von dir gespeicherter Stil
 Start from a ready style: every setting below changes to it (the area stays)	Mit einem fertigen Stil beginnen: Alle Einstellungen unten wechseln zu seinen (die Fläche bleibt)
 Name of your style	Name deines Stils
@@ -5189,7 +5189,7 @@ Edit…	Bearbeiten…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Diesen Straßentyp im Spline-Editor öffnen: Flächen, Texturen, Spuren und Höhen (ein Spline der OMSI-2-Installation wird in den Content-Ordner gespeichert)
 Draw roads of this type with the Roads tool	Straßen dieses Typs mit dem Straßen-Werkzeug zeichnen
 Pick a road type on the left, or start a new spline.	Links einen Straßentyp wählen oder einen neuen Spline beginnen.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Das Kreuzungsteil, das für diesen Straßentyp zuerst angeboten wird: eines der Installation oder eines, das openMapper nach Maß macht
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Das Kreuzungsteil, das für diesen Straßentyp zuerst angeboten wird: eines der Installation oder eines, das Open Agus nach Maß macht
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Aus: Straßen dieses Typs führen ohne Kreuzung über andere hinweg (eine Brücke, eine Autobahn)
 How large the kerb's curve is at this road type's junction corners	Wie groß der Bogen des Bordsteins an den Kreuzungsecken dieses Straßentyps ist
 Its junctions get traffic lights and their program when they are made	Seine Kreuzungen bekommen beim Erstellen Ampeln und ihr Programm
@@ -5245,7 +5245,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Eine 
 Right end	Rechtes Ende
 What comes after it stands at the bar's right end	Was danach kommt, steht am rechten Ende der Leiste
 Reset to default	Auf Standard zurücksetzen
-The bar's buttons as openMapper first had them	Die Schaltflächen der Leiste, wie openMapper sie anfangs hatte
+The bar's buttons as Open Agus first had them	Die Schaltflächen der Leiste, wie Open Agus sie anfangs hatte
 Layout	Anordnung
 A new layout, starting from this one: switch between them by right-clicking the bar	Eine neue Anordnung, ausgehend von dieser: per Rechtsklick auf die Leiste zwischen ihnen wechseln
 Delete this layout	Diese Anordnung löschen
@@ -5477,7 +5477,7 @@ This road has no lanes for cars	Diese Straße hat keine Fahrspuren für Autos
 The road has that already	Die Straße hat das schon
 Road pieces changed:	Geänderte Straßenstücke:
 The arm has that sign already	Diese Einfahrt hat dieses Schild schon
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klicken Sie eine Straße dort an, wo sie in eine von openMapper gebaute Kreuzung mündet, oder ziehen Sie ein Schild darauf
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Klicken Sie eine Straße dort an, wo sie in eine von Open Agus gebaute Kreuzung mündet, oder ziehen Sie ein Schild darauf
 Traffic rules	Verkehrsregeln
 No overtaking	Überholen verboten
 Right of way	Vorfahrt
@@ -5510,7 +5510,7 @@ Automatic: each lane leads on as the junction matches them	Automatisch: jede Spu
 Lanes coming in that lead nowhere:	Ankommende Spuren, die nirgendwohin führen:
 Reset to automatic	Auf automatisch zurücksetzen
 Junction lanes leading nowhere	Kreuzungsspuren, die nirgendwohin führen
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Die Spuren durch eine Kreuzung von openMapper sind von Hand gewählt, und eine ankommende Spur führt zu keiner abgehenden: Der Verkehr darauf bleibt an der Kreuzung stehen. Wähle die Kreuzung aus und verbinde die Spur unter „Spuren durch die Kreuzung“ mit einer abgehenden, oder setze sie auf automatisch zurück.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Die Spuren durch eine Kreuzung von Open Agus sind von Hand gewählt, und eine ankommende Spur führt zu keiner abgehenden: Der Verkehr darauf bleibt an der Kreuzung stehen. Wähle die Kreuzung aus und verbinde die Spur unter „Spuren durch die Kreuzung“ mit einer abgehenden, oder setze sie auf automatisch zurück.
 lane from the right	Spur von rechts
 no lane beside it: the car stays put	keine Spur daneben: das Auto bleibt stehen
 in the lane	auf der Spur
@@ -5612,8 +5612,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Auf alle Straßen dieses Typs legen
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Diese Reihen in einem Schritt entlang aller Straßen dieses Typs auf der Karte legen: anstelle der dortigen Reihen dieses Typs
 Rebuild junctions of this type	Kreuzungen dieses Typs neu bauen
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Nachdem der Straßentyp geändert wurde (Breiten, Spuren oder Bordsteine): die openMapper-Kreuzungen, in die seine Straßen münden, in einem Schritt für den jetzigen Typ neu bauen
-No junction of openMapper's has a road of this type	Keine openMapper-Kreuzung hat eine Straße dieses Typs
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Nachdem der Straßentyp geändert wurde (Breiten, Spuren oder Bordsteine): die Open Agus-Kreuzungen, in die seine Straßen münden, in einem Schritt für den jetzigen Typ neu bauen
+No junction of Open Agus's has a road of this type	Keine Open Agus-Kreuzung hat eine Straße dieses Typs
 Traffic light conflicts	Ampelkonflikte
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Das Ampelprogramm einer Kreuzung lässt sich kreuzende Ströme gleichzeitig fahren, lässt zu wenig Zeit zwischen dem Grün eines Stroms und dem eines kreuzenden oder gibt einem Strom nie Grün. Wähle die Kreuzung und sieh dir ihren Signalplan an, oder öffne sie im Kreuzungseditor: seine Zeitleiste markiert die Stellen.
 The crossing's plate needs a content folder to be written into	Die Platte des Überwegs braucht einen Inhaltsordner, in den sie geschrieben wird
@@ -5725,7 +5725,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Schilder der Straßenregeln, eine Reihe auf jedem Stück
 Crossing editor: traffic lights…	Crossing editor: Ampeln…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Die Phasen der Ampeln einer Kreuzung werden im Crossing editor auf der Seite Ampeln bearbeitet: welche Richtung wann fährt, die Konflikte eines Plans, die Fußgängerampeln. Zuerst die Kreuzung auswählen oder sie dort aus der Liste wählen
-no arm of a junction made by openMapper here	hier ist keine Zufahrt einer von openMapper gebauten Kreuzung
+no arm of a junction made by Open Agus here	hier ist keine Zufahrt einer von Open Agus gebauten Kreuzung
 The arm under the cursor:	Die Zufahrt unter dem Cursor:
 automatic, from the main road	automatisch, nach der Hauptstraße
 Point at a junction's arm: the tile of what it has now gets a tick	Auf die Zufahrt einer Kreuzung zeigen: die Kachel dessen, was sie jetzt hat, bekommt einen Haken
@@ -5741,8 +5741,8 @@ Raise, lower and smooth the ground	Gelände anheben, absenken und glätten
 Paint the ground with textures	Gelände mit Texturen bemalen
 Grow the map; water and imagery of a tile	Karte erweitern; Wasser und Luftbilder einer Kachel
 Automation	Automatik
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Was openMapper beim Bauen von selbst erledigt. Nur für das, was ab jetzt gebaut wird; Vorhandenes ändert sich nicht
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatik: was openMapper beim Bauen von selbst erledigt (Kreuzungen, Übergänge, Weichen, dem Gelände folgen, Objekte ausrichten)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Was Open Agus beim Bauen von selbst erledigt. Nur für das, was ab jetzt gebaut wird; Vorhandenes ändert sich nicht
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatik: was Open Agus beim Bauen von selbst erledigt (Kreuzungen, Übergänge, Weichen, dem Gelände folgen, Objekte ausrichten)
 A global.cfg from anywhere on the disk	Eine global.cfg von irgendwo auf der Festplatte
 First steps	Erste Schritte
 Make a new map or open one	Lege eine neue Karte an oder öffne eine
@@ -5771,7 +5771,7 @@ Look put on:	Aussehen angelegt auf:
 Look deleted; back to the original:	Aussehen gelöscht; zurück zum Original:
 The look could not be deleted	Das Aussehen konnte nicht gelöscht werden
 Export tiles	Kacheln exportieren
-This object has no openMapper source	Dieses Objekt hat keine openMapper-Quelle
+This object has no Open Agus source	Dieses Objekt hat keine Open Agus-Quelle
 painted	Bemalung
 Hide the selection	Auswahl ausblenden
 Hide everything else (isolate the selection)	Alles andere ausblenden (nur die Auswahl zeigen)
@@ -5894,7 +5894,7 @@ Switch branches leading nowhere	Weichenzweige, die nirgendwohin führen
 Switches whose data cannot work	Weichen, deren Daten nicht funktionieren können
 Tracks parting without a switch	Gleise, die sich ohne Weiche trennen
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Hier endet ein Gleis, ohne an ein anderes angeschlossen zu sein (die Enden müssen sich innerhalb von 1,5 m treffen und innerhalb von 40° weiterlaufen), abseits vom Kartenrand und von jedem Prellbock: eine Straßenbahn oder ein Zug fährt über sein Ende hinaus. Schließe es an das Gleis an, auf das es weiterfahren soll, oder setze dort einen Prellbock.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Ein Zweig eines Weichenobjekts führt auf kein Gleis: ein dorthin geschickter Zug fährt über sein Ende hinaus. Lege ein Gleis vom Zweig aus, oder zeichne das Gleis von einem anderen ab, damit openMapper die Weiche legt.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Ein Zweig eines Weichenobjekts führt auf kein Gleis: ein dorthin geschickter Zug fährt über sein Ende hinaus. Lege ein Gleis vom Zweig aus, oder zeichne das Gleis von einem anderen ab, damit Open Agus die Weiche legt.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Die Datei eines Weichenobjekts stimmt nicht: seine Pfade stellen die Weiche ([switchdir] nach einem [path]) so, dass das Spiel einen Zug nicht in beide Richtungen schicken kann. Es braucht mindestens zwei Gleise, die sich an seiner Spitze trennen, jedes mit eigenem [switchdir] innerhalb der Positionen des [switch]. Nimm eine andere Weiche oder bring die Datei in Ordnung.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Vom Ende eines Gleises gehen zwei oder mehr Gleise weiter, und dort steht kein Weichenobjekt, das festlegt welches: Straßenbahnen und Züge lassen sich nicht in die eine oder die andere Richtung schicken. Zeichne den Zweig mit dem Werkzeug Gleise vom Gleis ab (es legt eine Weiche), oder setze dort ein Weichenobjekt und schließe die Gleise daran an.
 Tile back as saved	Kachel auf den gespeicherten Stand zurück
@@ -6114,13 +6114,13 @@ ground textures	Bodentexturen
 asphalt found	Asphalt gefunden
 no asphalt texture	keine Asphalttextur
 A street lamp model was found	Ein Modell einer Straßenlaterne wurde gefunden
-No street lamp model: openMapper's own lamp is made	Kein Modell einer Straßenlaterne: die eigene Lampe von openMapper wird erstellt
+No street lamp model: Open Agus's own lamp is made	Kein Modell einer Straßenlaterne: die eigene Lampe von Open Agus wird erstellt
 What to make	Was erstellt wird
 Roads and junctions	Straßen und Kreuzungen
 Footpaths and cycleways	Fußwege und Radwege
 Zebra crossings at junctions	Zebrastreifen an Kreuzungen
 Street lamps	Straßenlaternen
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Entlang jeder Straße am Bordstein, bei breiten und getrennten auf beiden Seiten; die eigenen Lampen aus OSM, wo eine Straße sie hat. Ohne Lampenmodell in der Installation die eigene Lampe von openMapper, die nachts leuchtet
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Entlang jeder Straße am Bordstein, bei breiten und getrennten auf beiden Seiten; die eigenen Lampen aus OSM, wo eine Straße sie hat. Ohne Lampenmodell in der Installation die eigene Lampe von Open Agus, die nachts leuchtet
 Benches, bins, hydrants, bollards, post boxes	Bänke, Mülleimer, Hydranten, Poller, Briefkästen
 Where OSM has them, turned to the street; each with a fitting model of the installation	Wo OSM sie hat, zur Straße gedreht; jeweils mit einem passenden Modell der Installation
 Fences and walls	Zäune und Mauern
@@ -6270,7 +6270,7 @@ AI paths object	KI-Pfad-Objekt
 AI paths object made, paths:	KI-Pfad-Objekt erstellt, Pfade:
 splines without lanes:	Splines ohne Spuren:
 . The splines are kept: delete them if the object takes their place	. Die Splines bleiben: lösche sie, wenn das Objekt sie ersetzt
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI nicht gefunden: installiere es mit seinem Launcher oder lege openomsi.exe neben openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI nicht gefunden: installiere es mit seinem Launcher oder lege openomsi.exe neben Open Agus
 The OMSI 2 folder is not set	Der OMSI-2-Ordner ist nicht gesetzt
 AI paths object from the splines	KI-Pfad-Objekt aus den Splines
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Die Spuren der gewählten Splines (unsichtbare KI-Splines oder ganze Straßen) werden zu den [path]s eines eigenen Objekts, eines KI-Würfels, als eigenständige .sco gespeichert und im Kreuzungseditor geöffnet

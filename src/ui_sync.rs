@@ -226,10 +226,10 @@ pub fn window(ctx: &egui::Context, sync: &MapSync) -> Option<bool> {
         ),
         Ask::Twin { files, .. } => (
             tr("The map changed in OMSI 2's folder", "Карта изменилась в папке OMSI 2"),
-            format!("{} ({} {}).", tr("The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say", "Копия этой карты в установке OMSI 2 изменена после сохранения копии openMapper в папке контента, например редактором OMSI 2"), files.len(), tr("files", "файлов")),
-            tr("Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).", "Перенос заменит эти файлы в копии openMapper; заменённые файлы сохраняются в резервной копии (Файл > Прошлые версии)."),
+            format!("{} ({} {}).", tr("The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say", "Копия этой карты в установке OMSI 2 изменена после сохранения копии Open Agus в папке контента, например редактором OMSI 2"), files.len(), tr("files", "файлов")),
+            tr("Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).", "Перенос заменит эти файлы в копии Open Agus; заменённые файлы сохраняются в резервной копии (Файл > Прошлые версии)."),
             tr("Bring the changes over", "Перенести изменения"),
-            tr("Keep openMapper's copy", "Оставить копию openMapper"),
+            tr("Keep Open Agus's copy", "Оставить копию Open Agus"),
         ),
     };
     egui::Window::new(title).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).show(ctx, |ui| {

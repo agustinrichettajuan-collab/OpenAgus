@@ -119,7 +119,7 @@ pub fn take_out(dir: &Path, file: &str, part: Part) -> anyhow::Result<()> {
         std::fs::remove_file(&p)?;
         return Ok(());
     }
-    let text = patch_text(&t).ok_or_else(|| anyhow::anyhow!("{}: {}", p.display(), crate::i18n::tr("it has parts openMapper does not write", "в нём есть то, что openMapper не пишет")))?;
+    let text = patch_text(&t).ok_or_else(|| anyhow::anyhow!("{}: {}", p.display(), crate::i18n::tr("it has parts Open Agus does not write", "в нём есть то, что Open Agus не пишет")))?;
     crate::doc::safe::write_atomic(&p, &utf16(&text))?;
     Ok(())
 }
@@ -263,7 +263,7 @@ pub fn end(doc: &mut Document, s: Session) -> anyhow::Result<usize> {
             }
             continue;
         }
-        let text = patch_text(&patch).ok_or_else(|| anyhow::anyhow!("{}: {}", p.display(), crate::i18n::tr("it has parts openMapper does not write", "в нём есть то, что openMapper не пишет")))?;
+        let text = patch_text(&patch).ok_or_else(|| anyhow::anyhow!("{}: {}", p.display(), crate::i18n::tr("it has parts Open Agus does not write", "в нём есть то, что Open Agus не пишет")))?;
         std::fs::create_dir_all(&s.dir)?;
         crate::doc::safe::write_atomic(&p, &utf16(&text))?;
     }

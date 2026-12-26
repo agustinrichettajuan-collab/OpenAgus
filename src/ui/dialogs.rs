@@ -84,9 +84,9 @@ pub(super) fn controls(ctx: &egui::Context, st: &mut UiState, prefs: &Prefs, act
             for p in crate::controls::Preset::ALL {
                 let r = ui.add(egui::Button::new(p.label()).selected(preset == p).min_size(Vec2::new(0.0, 22.0)));
                 let h = match p {
-                    crate::controls::Preset::Mapper => tr("openMapper's own keys", "Собственные клавиши openMapper"),
+                    crate::controls::Preset::Mapper => tr("Open Agus's own keys", "Собственные клавиши Open Agus"),
                     crate::controls::Preset::Omsi => tr("G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too", "G двигает выделенное, R поворачивает, N создаёт объект, Enter подтверждает, Del удаляет, сетка тайлов на Shift+G; мышь тоже как в редакторе OMSI 2"),
-                    crate::controls::Preset::Blender => tr("G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own", "G двигает выделенное, Shift+S масштабирует, X удаляет, Tab правит меш, Shift+A добавляет объект, Shift+D дублирует, F3 ищет, Num 7 смотрит сверху. W A S D и Q E двигают камеру, как всегда; мышь как у openMapper"),
+                    crate::controls::Preset::Blender => tr("G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own", "G двигает выделенное, Shift+S масштабирует, X удаляет, Tab правит меш, Shift+A добавляет объект, Shift+D дублирует, F3 ищет, Num 7 смотрит сверху. W A S D и Q E двигают камеру, как всегда; мышь как у Open Agus"),
                 };
                 help(st, &r, h);
                 if r.clicked() && preset != p {
@@ -255,7 +255,7 @@ pub(super) fn settings_graphics(ui: &mut egui::Ui, prefs: &Prefs, actions: &mut 
             actions.push(Action::SetGraphicsApi(a));
         }
     }
-    ui.label(RichText::new(tr("Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.", "Применяется после перезапуска. Если выбранный API не запустится, openMapper вернётся к Авто. OPENMAPPER_BACKEND=dx12 задаёт его на один запуск.")).small().color(pal().text_dim));
+    ui.label(RichText::new(tr("Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.", "Применяется после перезапуска. Если выбранный API не запустится, Open Agus вернётся к Авто. OPENMAPPER_BACKEND=dx12 задаёт его на один запуск.")).small().color(pal().text_dim));
     ui.add_space(8.0);
     ui.label(RichText::new(tr("Quality", "Качество")).strong().color(pal().accent));
     let q = crate::render::quality::Quality::from_code(&prefs.graphics);

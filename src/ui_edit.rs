@@ -269,7 +269,7 @@ fn auto_switches(ui: &mut egui::Ui, ed: &mut Editor) {
     // (left-aligned: in a menu's justified layout the wrapped lines were spread word from word)
     ui.with_layout(egui::Layout::top_down(egui::Align::Min), |ui| {
         ui.label(RichText::new(tr("Automation", "Автоматика")).strong().color(pal().text_strong));
-        ui.label(RichText::new(tr("What openMapper does by itself as you build. Only what is built from now on; nothing already there changes", "Что openMapper делает сам, пока вы строите. Только для нового; уже построенное не меняется")).small().color(pal().text_dim));
+        ui.label(RichText::new(tr("What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes", "Что Open Agus делает сам, пока вы строите. Только для нового; уже построенное не меняется")).small().color(pal().text_dim));
         ui.add_space(4.0);
         let row = |ui: &mut egui::Ui, on: &mut bool, name: &str, what: &str| {
             check(ui, on, name);
@@ -323,7 +323,7 @@ fn snap_unit(ui: &mut egui::Ui, ed: &mut Editor, i: usize, in_menu: bool) {
         _ => {
             let on = [ed.auto_junctions, ed.auto_adapt, ed.auto_switches, ed.auto_terrain, ed.align_to_road].iter().filter(|b| **b).count();
             let r = chip(ui, on > 0, Icon::AutoFix, &auto_label(on), true);
-            let r = r.on_hover_text(tr("Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)", "Автоматика: что openMapper делает сам, пока вы строите (перекрёстки, переходы, стрелки, рельеф, выравнивание объектов)"));
+            let r = r.on_hover_text(tr("Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)", "Автоматика: что Open Agus делает сам, пока вы строите (перекрёстки, переходы, стрелки, рельеф, выравнивание объектов)"));
             egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| auto_switches(ui, ed));
         }
     }

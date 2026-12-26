@@ -306,7 +306,7 @@ impl ZoneUi {
                     self.make = true;
                 }
             }
-            if ui.add_enabled(self.zone.is_some(), egui::Button::new(icons::labelled(Icon::Building, tr("Bring those already here up to the street", "Bring those already here up to the street")))).on_hover_text(tr("The buildings openMapper made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step", "The buildings openMapper made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step")).clicked() {
+            if ui.add_enabled(self.zone.is_some(), egui::Button::new(icons::labelled(Icon::Building, tr("Bring those already here up to the street", "Bring those already here up to the street")))).on_hover_text(tr("The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step", "The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step")).clicked() {
                 self.line_up = true;
             }
             if ui.button(crate::icons::labelled(crate::icons::Icon::Road, tr("Garage entrances before the gates", "Въезды перед гаражными воротами"))).on_hover_text(tr("Before every garage gate of the buildings made here that has a kerb in front, all over the map. Where there is one already none is put", "Перед каждыми гаражными воротами построенных здесь зданий, перед которыми есть бордюр, по всей карте. Где уже есть, не ставится")).clicked() {

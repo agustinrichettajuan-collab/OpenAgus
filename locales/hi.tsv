@@ -151,7 +151,7 @@ Tiles with very many objects	बहुत ज़्यादा ऑब्जे�
 Objects linked to one that is gone	गायब ऑब्जेक्ट से जुड़े ऑब्जेक्ट
 Signal heads linked to no crossing	बिना चौराहे से जुड़े सिग्नल हेड
 Depot files (destinations)	डिपो फ़ाइलें (गंतव्य)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	मैप ऐसा ऑब्जेक्ट (.sco) इस्तेमाल करता है जो इंस्टॉल नहीं है। गेम उसे छोड़ देगा। जिस मॉड से वह आता है उसे इंस्टॉल करें या ऑब्जेक्ट हटाएँ। openMapper का जंक्शन जिसकी फ़ाइल गायब है (मैप उसके बिना ले जाया गया) उसकी सड़कों के लिए "ठीक करें" से फिर बन जाता है।
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	मैप ऐसा ऑब्जेक्ट (.sco) इस्तेमाल करता है जो इंस्टॉल नहीं है। गेम उसे छोड़ देगा। जिस मॉड से वह आता है उसे इंस्टॉल करें या ऑब्जेक्ट हटाएँ। Open Agus का जंक्शन जिसकी फ़ाइल गायब है (मैप उसके बिना ले जाया गया) उसकी सड़कों के लिए "ठीक करें" से फिर बन जाता है।
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	मैप ऐसा सड़क या स्प्लाइन प्रकार (.sli) इस्तेमाल करता है जो इंस्टॉल नहीं है: वह सड़क गेम में नहीं होगी और बसें वहाँ नहीं चल सकेंगी।
 An object or road names a picture that cannot be found. It will look white or black in the game.	कोई ऑब्जेक्ट या सड़क ऐसी तस्वीर बताती है जो नहीं मिल रही। गेम में वह सफ़ेद या काली दिखेगी।
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	दो सड़कों के सिरे एक-दूसरे पर हैं पर जुड़े नहीं हैं। ट्रैफ़िक फिर भी रास्ता खोज लेगा (गेम लेन को सिरों से जोड़ता है), पर लैंप और खंभों की कतारें और सड़क का टेक्सचर आगे नहीं जाते, और एडिटर इन्हें एक सड़क नहीं मानता। "जोड़ें" इन्हें जोड़ देता है।
@@ -235,7 +235,7 @@ Join	जोड़ें
 Fix	ठीक करें
 Click to fly there	वहाँ उड़कर जाने के लिए क्लिक करें
 Fixed:	ठीक किया:
-it has parts openMapper does not write	इसमें ऐसा हिस्सा है जो openMapper नहीं लिखता
+it has parts Open Agus does not write	इसमें ऐसा हिस्सा है जो Open Agus नहीं लिखता
 A host on the internet needs a password of at least	इंटरनेट पर होस्ट को कम से कम इतना लंबा पासवर्ड चाहिए
 Type a password, or choose explicitly to host without one	पासवर्ड लिखें, या बिना पासवर्ड के होस्ट करना स्पष्ट रूप से चुनें
 Could not listen on port	पोर्ट पर सुन नहीं सका
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	OMSI 2 इंस्टॉल �
 The host sent no map	होस्ट ने मैप नहीं भेजा
 The host's map could not be read	होस्ट का मैप पढ़ा नहीं जा सका
 No connection	कनेक्शन नहीं
-That address is not an openMapper host	इस पते पर openMapper होस्ट नहीं है
+That address is not an Open Agus host	इस पते पर Open Agus होस्ट नहीं है
 Wrong password	गलत पासवर्ड
 The session is full	सेशन भरा हुआ है
 Type a name (up to 32 letters)	नाम लिखें (32 अक्षर तक)
-The host has another version of openMapper	होस्ट के पास openMapper का दूसरा संस्करण है
+The host has another version of Open Agus	होस्ट के पास Open Agus का दूसरा संस्करण है
 Move forward	आगे
 Move back	पीछे
 Move left	बाएँ
@@ -320,7 +320,7 @@ just now	अभी-अभी
 min ago	मिनट पहले
 h ago	घंटे पहले
 Unsaved changes found	बिना सेव किए बदलाव मिले
-openMapper was closed without saving the map	openMapper मैप सेव किए बिना बंद हुआ
+Open Agus was closed without saving the map	Open Agus मैप सेव किए बिना बंद हुआ
 The changes kept by the autosave can be brought back. The map itself was not changed.	ऑटोसेव में रखे बदलाव वापस लाए जा सकते हैं। मैप खुद नहीं बदला।
 Restore the changes	बदलाव वापस लाएँ
 Drop them	छोड़ दें
@@ -564,7 +564,7 @@ Full name (20 letters)	पूरा नाम (20 अक्षर)
 Service trip	डिपो ट्रिप
 Special trip	विशेष ट्रिप
 Blank	खाली
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता (फ़ोल्डर, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d या तस्वीर इस्तेमाल करें)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता (फ़ोल्डर, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d या तस्वीर इस्तेमाल करें)
 Mod installed, files:	मॉड इंस्टॉल हुआ, फ़ाइलें:
 Objects added to	ऑब्जेक्ट जोड़े गए:
 Road types added to	सड़क प्रकार जोड़े गए:
@@ -620,7 +620,7 @@ Water from OpenStreetMap	OpenStreetMap से पानी
 Give a distance	दूरी दें
 The bend is too tight for that distance on its inner side	भीतरी ओर इस दूरी के लिए मोड़ बहुत तंग है
 The copy leaves the map: add tiles there first	कॉपी मैप से बाहर जाती है: पहले वहाँ टाइलें जोड़ें
-Made with openMapper	openMapper से बना
+Made with Open Agus	Open Agus से बना
 Low (no shadows, rough edges, 3 km view)	कम (कोई छाया नहीं, खुरदरे किनारे, 3 km व्यू)
 Medium (softer shadows, 8 km view)	मध्यम (नरम छाया, 8 km व्यू)
 High	हाई
@@ -645,10 +645,10 @@ Quit	बाहर निकलें
 View	दृश्य
 Help	मदद
 Updates…	अपडेट…
-About openMapper	openMapper के बारे में
+About Open Agus	Open Agus के बारे में
 OMSI 2 not found	OMSI 2 नहीं मिला
 Map editor for openOMSI	openOMSI के लिए मैप एडिटर
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper इंस्टॉल किए OMSI 2 की सामग्री से मैप बनाता है। उसका फ़ोल्डर चुनें (जिसमें Omsi.exe, maps और Vehicles हैं)।
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus इंस्टॉल किए OMSI 2 की सामग्री से मैप बनाता है। उसका फ़ोल्डर चुनें (जिसमें Omsi.exe, maps और Vehicles हैं)।
 Choose OMSI 2 folder…	OMSI 2 फ़ोल्डर चुनें…
 Maps	नक्शे
 recent · OMSI 2	हाल का · OMSI 2
@@ -659,7 +659,7 @@ Open	खोलें
 Make a copy	कॉपी बनाएँ
 A copy of the map in the content folder under a new name, to try something out	कंटेंट फ़ोल्डर में नए नाम से मैप की कॉपी, कुछ आज़माने के लिए
 Show in the file manager	फ़ाइल मैनेजर में दिखाएँ
-Move to openMapper's bin	openMapper के बिन में डालें
+Move to Open Agus's bin	Open Agus के बिन में डालें
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	इसका फ़ोल्डर कंटेंट फ़ोल्डर में openMapper\\bin में चला जाता है, जहाँ से उसे हाथ से वापस रखा जा सकता है
 Browse…	ब्राउज़…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	मैप खोलने के लिए डबल-क्लिक करें। OMSI 2 के मैप openOMSI के कंटेंट फ़ोल्डर में कॉपी के रूप में सेव होते हैं; मूल अछूता रहता है।
@@ -991,7 +991,7 @@ PBR material…	PBR मटीरियल…
 Delete…	हटाएँ…
 Not seen in the game (a helper).	गेम में नहीं दिखता (सहायक)।
 Delete the asset?	एसेट हटाएँ?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	इसका फ़ोल्डर कंटेंट फ़ोल्डर में openMapper के बिन (openMapper\\bin) में चला जाता है, जहाँ से उसे हाथ से वापस रखा जा सकता है। जिन मैप में यह है वे इसे गायब दिखाएँगे।
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	इसका फ़ोल्डर कंटेंट फ़ोल्डर में Open Agus के बिन (openMapper\\bin) में चला जाता है, जहाँ से उसे हाथ से वापस रखा जा सकता है। जिन मैप में यह है वे इसे गायब दिखाएँगे।
 Calendar and place	कैलेंडर और जगह
 Place and time	जगह और समय
 Holidays	छुट्टियाँ
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	पहले व्यू में व�
 No groups yet.	अभी कोई ग्रुप नहीं।
 thing	चीज़
 things	चीज़ें
-Delete the group (to openMapper's bin)	ग्रुप हटाएँ (openMapper के बिन में)
+Delete the group (to Open Agus's bin)	ग्रुप हटाएँ (Open Agus के बिन में)
 Use	लें
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	क्लिपबोर्ड में: Ctrl+V उसे कर्सर पर रखता है, जितनी बार चाहें
 is in the clipboard: Ctrl+V puts it at the cursor	क्लिपबोर्ड में है: Ctrl+V उसे कर्सर पर रखता है
@@ -1564,7 +1564,7 @@ With the part	हिस्से के साथ
 Tip: hide the cutting part (its eye in the list) so only the cut shows	सुझाव: काटने वाला हिस्सा छिपाएँ (सूची में उसकी आँख) ताकि सिर्फ़ कट दिखे
 Above the ground	ज़मीन से ऊपर
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	हर वर्टेक्स अपने नीचे के भूभाग के साथ चलता है
-Mesh (openMapper object)	मेश (openMapper ऑब्जेक्ट)
+Mesh (Open Agus object)	मेश (Open Agus ऑब्जेक्ट)
 Shared by	साझा है
 objects on the map: changes apply to all	मैप के ऑब्जेक्ट में: बदलाव सब पर लागू होंगे
 Make this one single	इसे अलग कॉपी बनाएँ
@@ -1648,7 +1648,7 @@ Mesh	मेश
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	इस ऑब्जेक्ट के प्रकार की अपनी कॉपी बनती है, बदलने के लिए उसके मेश, मटीरियल और लैंप के साथ; मूल जैसा है वैसा रहता है
 As a mesh	मेश के रूप में
 Copy as an object	ऑब्जेक्ट के रूप में कॉपी
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	उसी आकार का openMapper ऑब्जेक्ट उसके बगल में, मेश (वर्टेक्स, एज, फ़ेस) के रूप में बदलने के लिए
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	उसी आकार का Open Agus ऑब्जेक्ट उसके बगल में, मेश (वर्टेक्स, एज, फ़ेस) के रूप में बदलने के लिए
 The same, the spline taken away (its lanes go with it)	वही, स्प्लाइन हटा दिया जाता है (उसकी लेन भी साथ जाती हैं)
 Splines as a mesh	मेश के रूप में स्प्लाइन
 Copy as one object	एक ऑब्जेक्ट के रूप में कॉपी
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	कैटलॉग में पेड�
 Pick a tree in the catalogue, then click round the area	कैटलॉग में पेड़ चुनें, फिर क्षेत्र के चारों ओर क्लिक करें
 Pick a road type, click the centre, then the ring	सड़क प्रकार चुनें, केंद्र पर क्लिक करें, फिर रिंग पर
 Select a road (double-click: all of it): its properties show its height profile	सड़क चुनें (डबल-क्लिक: पूरी): उसके गुणों में उसकी ऊँचाई प्रोफ़ाइल है
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	openMapper का जंक्शन चुनें: उसके गुणों में ट्रैफ़िक लाइटें और क्रॉसिंग हैं
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Open Agus का जंक्शन चुनें: उसके गुणों में ट्रैफ़िक लाइटें और क्रॉसिंग हैं
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	सिग्नल हेड (या डिस्प्ले) चुनें: गुणों में "जुड़े ऑब्जेक्ट", फिर उसके चौराहे पर क्लिक करें
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	सड़क चुनें, ऑब्जेक्ट कैटलॉग में ऑब्जेक्ट चुनें: उसके गुणों में "सड़क के साथ ऑब्जेक्ट"
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	ट्रैक चुनें (डबल-क्लिक: पूरा): उसके गुणों में "समानांतर कॉपी" के नीचे "ओवरहेड तार"
@@ -2118,7 +2118,7 @@ Not now	अभी नहीं
 What changed	क्या बदला
 Downloading and installing	डाउनलोड और इंस्टॉल हो रहा है
 Installed version	इंस्टॉल किया संस्करण
-openMapper restarts when you save the map.	मैप सेव करने पर openMapper रीस्टार्ट होगा।
+Open Agus restarts when you save the map.	मैप सेव करने पर Open Agus रीस्टार्ट होगा।
 Looking for a new version…	नया संस्करण खोजा जा रहा है…
 This is the newest version.	यह सबसे नया संस्करण है।
 Download it from GitHub by hand	GitHub से हाथ से डाउनलोड करें
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	पैकेज SHA256SUMS म�
 The download does not match its checksum: not installed.	डाउनलोड चेकसम से मेल नहीं खाता: इंस्टॉल नहीं किया।
 Could not replace the program	प्रोग्राम बदला नहीं जा सका
 The package has no program in it.	पैकेज में कोई प्रोग्राम नहीं है।
-openMapper has stopped:	openMapper रुक गया:
+Open Agus has stopped:	Open Agus रुक गया:
 The log with the details:	विवरण वाला लॉग:
 Light made: click where it goes; its script is in Map > Scripts	रोशनी बन गई: जहाँ लगानी है वहाँ क्लिक करें; उसकी स्क्रिप्ट नक्शा > स्क्रिप्ट में है
 Stops sharing a name	एक ही नाम वाले बस स्टॉप
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	इस �
 At the start	शुरुआत पर
 At the end	अंत पर
 Junction pieces for it	इसके लिए जंक्शन हिस्से
-made by openMapper	openMapper द्वारा बनाया गया
+made by Open Agus	Open Agus द्वारा बनाया गया
 Choose it in the catalogue to place on the map	नक्शे पर लगाने के लिए कैटलॉग में चुनें
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	इस सड़क प्रकार के लिए जगह वाले हिस्से। चुना हुआ हिस्सा सबसे पहले सुझाया जाता है जब इस सड़क के सिरे पर जंक्शन लगाया जाता है (सड़क चुनें: सिरे पर जंक्शन)।
 No piece is made for this road type; the list holds every piece with places for roads.	इस सड़क प्रकार के लिए कोई हिस्सा नहीं बना है; सूची में सड़कों के लिए जगह वाले सभी हिस्से हैं।
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	सड़क से जोड़ें
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	यह सबसे नज़दीकी सड़क पर रहता है और उसका पीछा करता है (OMSI के [splineAttachement] की तरह); इसका IDCode वही रहता है
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 का एडिटर: बीच का बटन घुमाता है, दायाँ दबाकर खींचने से ज़ूम होता है, दायाँ क्लिक वहाँ जाता है (Shift: मेन्यू); G चयन को हिलाता है, N नया ऑब्जेक्ट बनाता है, Enter पुष्टि करता है, टाइल ग्रिड Shift+G पर है
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMapper के अपने नियंत्रण: कैमरा वैसा जैसा «कैमरा» में चुना है, कुंजियाँ वैसी जैसी «देखें → नियंत्रण» में
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus के अपने नियंत्रण: कैमरा वैसा जैसा «कैमरा» में चुना है, कुंजियाँ वैसी जैसी «देखें → नियंत्रण» में
 OMSI 2's editor	OMSI 2 का एडिटर
 Place a new object at the cursor	कर्सर पर नया ऑब्जेक्ट रखें
 Confirm (finish what is being drawn)	पुष्टि करें (जो बन रहा है उसे पूरा करें)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	उस ज़मीन पर �
 OMSI 2's editor: mouse and keys	OMSI 2 का एडिटर: माउस और कुंजियाँ
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	उसकी कुंजियाँ भी: G चयन को हिलाता है, R उसे घुमाता है, N नया ऑब्जेक्ट बनाता है, Enter पुष्टि करता है, Del मिटाता है, टाइल ग्रिड Shift+G पर है
 Keys	कुंजियाँ
-openMapper's own keys	openMapper की अपनी कुंजियाँ
+Open Agus's own keys	Open Agus की अपनी कुंजियाँ
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G चयन को हिलाता है, R उसे घुमाता है, N नया ऑब्जेक्ट बनाता है, Enter पुष्टि करता है, Del मिटाता है, टाइल ग्रिड Shift+G पर है; माउस भी OMSI 2 के एडिटर जैसा
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blender की कुंजियाँ: G चयन को हिलाता है, S उसका आकार बदलता है, X मिटाता है, A सब चुनता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D प्रतिलिपि बनाता है, F3 खोजता है। W A S D इनके लिए खाली हैं: कैमरा तीरों से चलता है
 The keys as in View → Controls	कुंजियाँ वैसी जैसी «देखें → नियंत्रण» में
 Blender's keys	Blender की कुंजियाँ
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G चयन को हिलाता है, S उसका आकार बदलता है, X मिटाता है, A सब चुनता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D प्रतिलिपि बनाता है, F3 खोजता है, Num 7 ऊपर से देखता है। W A S D इनके लिए खाली हैं, इसलिए कैमरा तीरों से चलता है; माउस openMapper की तरह
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G चयन को हिलाता है, S उसका आकार बदलता है, X मिटाता है, A सब चुनता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D प्रतिलिपि बनाता है, F3 खोजता है, Num 7 ऊपर से देखता है। W A S D इनके लिए खाली हैं, इसलिए कैमरा तीरों से चलता है; माउस Open Agus की तरह
 Grab	पकड़ें
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: अक्ष लॉक करें, अंक: कितना दूर, Enter या क्लिक: हो गया, Esc: रद्द करें
 Preset Key Shortcut (from other applications)	दूसरे प्रोग्रामों के शॉर्टकट
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender की कुंजियाँ: G चयन को हिलाता है, Shift+S उसका आकार बदलता है, X मिटाता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D नकल बनाता है, F3 खोजता है। W A S D और Q E कैमरा हमेशा की तरह हिलाते हैं
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G चयन को हिलाता है, Shift+S उसका आकार बदलता है, X मिटाता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D नकल बनाता है, F3 खोजता है, Num 7 नीचे देखता है। W A S D और Q E कैमरा हमेशा की तरह हिलाते हैं; माउस openMapper जैसा
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G चयन को हिलाता है, Shift+S उसका आकार बदलता है, X मिटाता है, Tab मेश संपादित करता है, Shift+A ऑब्जेक्ट जोड़ता है, Shift+D नकल बनाता है, F3 खोजता है, Num 7 नीचे देखता है। W A S D और Q E कैमरा हमेशा की तरह हिलाते हैं; माउस Open Agus जैसा
 Connect to	इससे जोड़ें
 Click the other point (Esc cancels)	दूसरा बिंदु चुनें (Esc रद्द करता है)
 Pick an end point of a path first	पहले पथ का एक छोर चुनें
@@ -2544,11 +2544,11 @@ Click an end point of a path	पथ का एक छोर चुनें
 Path connected	पथ जुड़ गया
 Connect the path	पथ जोड़ें
 Click the other point	दूसरा बिंदु चुनें
-The graphics API changes the next time openMapper starts	ग्राफ़िक्स API openMapper के अगली बार शुरू होने पर बदलेगा
+The graphics API changes the next time Open Agus starts	ग्राफ़िक्स API Open Agus के अगली बार शुरू होने पर बदलेगा
 Settings…	सेटिंग…
 Graphics API	ग्राफ़िक्स API
 Automatic	स्वचालित
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows पर आम तौर पर DirectX 12 चुना जाता है; अगर चुना हुआ API शुरू न हो सके, तो openMapper स्वचालित API पर लौट आता है। रीस्टार्ट के बाद लागू होगा (एक बार चलाने के लिए OPENMAPPER_BACKEND=dx12)।
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows पर आम तौर पर DirectX 12 चुना जाता है; अगर चुना हुआ API शुरू न हो सके, तो Open Agus स्वचालित API पर लौट आता है। रीस्टार्ट के बाद लागू होगा (एक बार चलाने के लिए OPENMAPPER_BACKEND=dx12)।
 Settings	सेटिंग
 General	सामान्य
 Graphics	ग्राफ़िक्स
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	बड़े मैप
 Load a part of the tiles at a time (like OMSI 2's editor)	एक बार में टाइलों का कुछ हिस्सा लोड करें (OMSI 2 के एडिटर की तरह)
 Auto (the best the system has)	ऑटो (सिस्टम में उपलब्ध सबसे अच्छा)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	रीस्टार्ट के बाद लागू होगा। अगर चुना हुआ API शुरू न हो सके, तो openMapper ऑटो पर लौट आता है। OPENMAPPER_BACKEND=dx12 इसे एक बार चलाने के लिए तय करता है।
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	रीस्टार्ट के बाद लागू होगा। अगर चुना हुआ API शुरू न हो सके, तो Open Agus ऑटो पर लौट आता है। OPENMAPPER_BACKEND=dx12 इसे एक बार चलाने के लिए तय करता है।
 Quality	गुणवत्ता
 Camera speed	कैमरा गति
 Right button held and W A S D (m/s); the wheel changes it meanwhile	दायाँ बटन दबाए रखें और W A S D (m/s); इस दौरान व्हील से इसे बदला जा सकता है
@@ -2651,8 +2651,8 @@ Green and yellow	हरा और पीला
 Off	बंद
 Select a crossing object, or pick one of these	कोई चौराहा ऑब्जेक्ट चुनें, या इनमें से एक लें
 Pick a crossing object of the map	नक्शे से चौराहा ऑब्जेक्ट लें
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	यहाँ किसी मौजूदा चौराहे के पथ, रोक और सिग्नल कार्यक्रम संपादित होते हैं। ऑब्जेक्ट openMapper के अपने फ़ोल्डर में प्रतिलिपित होता है; मूल फ़ाइल जैसी है वैसी रहती है।
-openMapper's copy	openMapper की प्रति
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	यहाँ किसी मौजूदा चौराहे के पथ, रोक और सिग्नल कार्यक्रम संपादित होते हैं। ऑब्जेक्ट Open Agus के अपने फ़ोल्डर में प्रतिलिपित होता है; मूल फ़ाइल जैसी है वैसी रहती है।
+Open Agus's copy	Open Agus की प्रति
 in its own file (a copy is made on saving)	अपनी फ़ाइल में (सहेजते समय प्रति बनती है)
 Paths	पथ
 Add a path	पथ जोड़ें
@@ -2681,8 +2681,8 @@ A helper	जोड़ बिंदु
 At the picked end	चुने हुए सिरे पर
 A helper where the picked path ends, facing out of the crossing	जहाँ चुना पथ समाप्त होता है, चौराहे से बाहर की ओर एक जोड़ बिंदु
 Save as a copy	प्रति के रूप में सहेजें
-Write the paths into openMapper's copy of the object	पथ openMapper की ऑब्जेक्ट प्रति में लिखें
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	ऑब्जेक्ट का फ़ोल्डर openMapper में प्रतिलिपित होता है, पथ वहाँ लिखे जाते हैं, और नक्शे का ऑब्जेक्ट उसी की ओर इशारा करता है: मूल फ़ाइल को छुआ नहीं जाता
+Write the paths into Open Agus's copy of the object	पथ Open Agus की ऑब्जेक्ट प्रति में लिखें
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	ऑब्जेक्ट का फ़ोल्डर Open Agus में प्रतिलिपित होता है, पथ वहाँ लिखे जाते हैं, और नक्शे का ऑब्जेक्ट उसी की ओर इशारा करता है: मूल फ़ाइल को छुआ नहीं जाता
 Back to how the object was when it was opened (the file is not touched)	ऑब्जेक्ट जैसा खोलते समय था वैसा करें (फ़ाइल को छुआ नहीं जाता)
 Zoom out	दूर करें
 Zoom in	पास लाएँ
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	ये दोनों सिरे पहले से मिलते हैं
 Select the splines whose free ends are to be joined	वे स्प्लाइनें चुनें जिनके खुले सिरे जोड़ने हैं
 No piece of spline can join these two ends	स्प्लाइन का कोई टुकड़ा इन दो सिरों को नहीं जोड़ सकता
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	इस मैप की openMapper प्रति कंटेंट फ़ोल्डर में खोली गई (OMSI 2 फ़ोल्डर वाली कभी नहीं लिखी जाती)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	इस मैप की Open Agus प्रति कंटेंट फ़ोल्डर में खोली गई (OMSI 2 फ़ोल्डर वाली कभी नहीं लिखी जाती)
 Read in again, changed on disk by another program:	फिर से पढ़ा गया, डिस्क पर किसी दूसरे प्रोग्राम ने बदला:
 Could not bring the changes over	बदलाव नहीं लाए जा सके
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	इस ऑटोसेव के बाद मैप की फ़ाइलें बदली गईं (किसी दूसरे प्रोग्राम से, जैसे OMSI 2 का एडिटर)। पुनर्स्थापित करने से ऑटोसेव की पुरानी टाइलें उन बदलावों के ऊपर आ जाएँगी।
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	डिस्क के बाकी बदलाव पहले ही पढ़ लिए गए।
 Keep mine	मेरे रखें
 The map changed in OMSI 2's folder	मैप OMSI 2 फ़ोल्डर में बदल गया
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	इंस्टॉलेशन में इस मैप की प्रति, कंटेंट फ़ोल्डर में openMapper की प्रति सहेजे जाने के बाद बदली गई, जैसे OMSI 2 के एडिटर से
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	बदलाव लाने से openMapper की प्रति की वे फ़ाइलें बदल जाएँगी; बदली गई फ़ाइलें बैकअप में रहती हैं (फ़ाइल > पिछले संस्करण)।
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	इंस्टॉलेशन में इस मैप की प्रति, कंटेंट फ़ोल्डर में Open Agus की प्रति सहेजे जाने के बाद बदली गई, जैसे OMSI 2 के एडिटर से
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	बदलाव लाने से Open Agus की प्रति की वे फ़ाइलें बदल जाएँगी; बदली गई फ़ाइलें बैकअप में रहती हैं (फ़ाइल > पिछले संस्करण)।
 Bring the changes over	बदलाव लाएँ
-Keep openMapper's copy	openMapper की प्रति रखें
+Keep Open Agus's copy	Open Agus की प्रति रखें
 its way has a gap after path	इसके रास्ते में इस पाथ के बाद अंतर है:
 its way does not pass	इसका रास्ता इसके पास से नहीं जाता:
 On demand	माँग पर
@@ -2891,7 +2891,7 @@ Paths of the way	रास्ते के पाथ
 Cut before the first stop	पहले स्टॉप से पहले काटें
 Cut after the last stop	आखिरी स्टॉप के बाद काटें
 path	पाथ
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper का अपना नियंत्रण: कैमरा जैसा कैमरा में चुना गया, कुंजियाँ जैसी दृश्य > नियंत्रण में
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Open Agus का अपना नियंत्रण: कैमरा जैसा कैमरा में चुना गया, कुंजियाँ जैसी दृश्य > नियंत्रण में
 The keys as in View > Controls	कुंजियाँ जैसी दृश्य > नियंत्रण में
 A copy of its own was made for the script: the original type is unchanged	स्क्रिप्ट के लिए इसकी अपनी कॉपी बनाई गई: मूल टाइप नहीं बदला
 Trolleybus wire the game cannot use	ट्रॉलीबस तार जिसे गेम इस्तेमाल नहीं कर सकता
@@ -3061,7 +3061,7 @@ Starts with the map	नक्शे के साथ शुरू होती �
 Rename…	नाम बदलें…
 Earlier in the order	क्रम में पहले
 Later in the order	क्रम में बाद में
-Delete (into openMapper's bin)	हटाएँ (openMapper के बिन में)
+Delete (into Open Agus's bin)	हटाएँ (Open Agus के बिन में)
 New script	नई स्क्रिप्ट
 New module	नया मॉड्यूल
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	नक्शा खेलते समय हर एक इसी क्रम में शुरू होती है (किसी को खिसकाने के लिए राइट-क्लिक करें); जो विफल हो, वह बाकी को चलने देती है। map.on, map.every, map.after का इस्तेमाल करें: ये सिर्फ़ इसी नक्शे पर काम करते हैं।
@@ -3069,9 +3069,9 @@ Modules	मॉड्यूल
 Code the scripts share: local util = require("modules.util")	स्क्रिप्ट द्वारा साझा कोड: local util = require("modules.util")
 Data	डेटा
 Files the scripts read (data/), pictures and sounds	फ़ाइलें जो स्क्रिप्ट पढ़ती हैं (data/), तस्वीरें और ध्वनियाँ
-Made by openMapper	openMapper द्वारा बनाया गया
+Made by Open Agus	Open Agus द्वारा बनाया गया
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	बाईं ओर कोई स्क्रिप्ट खोलें, या नई बनाएँ।\n\nF5 स्क्रिप्ट को यहीं एडिटर में चलाता है, F9 ब्रेकपॉइंट लगाता है, F10 / F11 स्टेप करते हैं,\nCtrl+Space पूरा करता है, Ctrl+F खोजता है, Ctrl+G लाइन पर जाता है, Ctrl+/ कमेंट करता है।
-Read only: a file of the installation or made by openMapper	सिर्फ़ पढ़ने के लिए: इंस्टॉलेशन की या openMapper द्वारा बनाई गई फ़ाइल
+Read only: a file of the installation or made by Open Agus	सिर्फ़ पढ़ने के लिए: इंस्टॉलेशन की या Open Agus द्वारा बनाई गई फ़ाइल
 Problems	समस्याएँ
 Console	कंसोल
 Debugger	डीबगर
@@ -3289,7 +3289,7 @@ History and branches…	इतिहास और ब्रांच…
 days ago	दिन पहले
 (no message)	(कोई विवरण नहीं)
 someone	कोई
-Changes made outside openMapper	openMapper के बाहर किए गए बदलाव
+Changes made outside Open Agus	Open Agus के बाहर किए गए बदलाव
 The map when its history began	इतिहास शुरू होने के समय का मैप
 Could not keep the version in the map's history	संस्करण को मैप के इतिहास में नहीं रखा जा सका
 History and branches	इतिहास और ब्रांच
@@ -3351,7 +3351,7 @@ theirs	उनका
 The map has unsaved changes: save it before merging.	मैप में बिना सेव किए बदलाव हैं: मिलाने से पहले उसे सेव करें।
 Merged	मिला दिया गया
 The branch has no changes to send	ब्रांच में भेजने लायक कोई बदलाव नहीं
-openMapper proposal	openMapper प्रस्ताव
+Open Agus proposal	Open Agus प्रस्ताव
 Send a proposal	प्रस्ताव भेजें
 Proposal saved:	प्रस्ताव सेव हुआ:
 Could not save the proposal	प्रस्ताव सेव नहीं हो सका
@@ -3387,7 +3387,7 @@ Save the map first	पहले मानचित्र सेव करें
 Type a name in the field first	पहले फ़ील्ड में नाम लिखें
 Save the map first, and type the new branch's name in the field above	पहले मानचित्र सेव करें, और ऊपर के फ़ील्ड में नई ब्रांच का नाम लिखें
 The keys as in Help > Controls	कुंजियाँ जैसी मदद > नियंत्रण में
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper का अपना नियंत्रण: कैमरा जैसा कैमरा में चुना गया, कुंजियाँ जैसी मदद > नियंत्रण में
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Open Agus का अपना नियंत्रण: कैमरा जैसा कैमरा में चुना गया, कुंजियाँ जैसी मदद > नियंत्रण में
 Saved, but the scripts' loader could not be written:	सहेजा गया, पर स्क्रिप्टों का लोडर नहीं लिखा जा सका:
 The scripts' loader could not be written:	स्क्रिप्टों का लोडर नहीं लिखा जा सका:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	किसी चीज़ पर क्लिक करें और उसे दाईं ओर बदलें; Shift+क्लिक और जोड़ता है, ज़मीन पर Shift+खींचना एक आयत से चुनता है
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	�
 Concrete masts	कंक्रीट के खंभे
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	भुजा वाले स्लेटी चौकोर कंक्रीट के खंभे, तार थोड़ा ऊँचा; उपनगर और डिपो
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	फ़्रॉग और इंसुलेटर सहित तार, बिना किसी सहारे के: पुलों के नीचे, या नक्शे पर मौजूद खंभों के ऊपर
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	वह ओवरहेड तार जिसके नीचे ट्रॉलीबसें चलती हैं। openMapper नक्शे पर तार स्प्लाइन, खंभे और फ़्रॉग बिछाता है, जिन्हें OMSI 2 दिखाता है, और नक्शे के बगल में trolley.txt लिखता है, जिस पर openOMSI की ट्रॉलीबसें चलती हैं।
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	वह ओवरहेड तार जिसके नीचे ट्रॉलीबसें चलती हैं। Open Agus नक्शे पर तार स्प्लाइन, खंभे और फ़्रॉग बिछाता है, जिन्हें OMSI 2 दिखाता है, और नक्शे के बगल में trolley.txt लिखता है, जिस पर openOMSI की ट्रॉलीबसें चलती हैं।
 Make the map's wire with its first section; then lay it over roads	नक्शे का तार उसके पहले सेक्शन के साथ बनाएँ; फिर उसे सड़कों के ऊपर बिछाएँ
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	OMSI 2 के लिए बना नक्शा जिसमें तार पहले से स्प्लाइन से बना है (पतले तारों की जोड़ी): हर एक के साथ एक स्पैन, जैसे openOMSI उन्हें पढ़ता है
 The wire set and laying the wire	किट और तार बिछाना
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	नाम किट की 
 Kept in the map's folder: only this map lists it	नक्शे के फ़ोल्डर में रखा है: सिर्फ़ यही नक्शा इसे सूचीबद्ध करता है
 Kept in the content folder: every map can use it	कंटेंट फ़ोल्डर में रखा है: हर नक्शा इसका उपयोग कर सकता है
 The set's .cfg file as text, to change it by hand	किट की .cfg फ़ाइल टेक्स्ट के रूप में, हाथ से बदलने के लिए
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper नीचे की संख्याओं से तार स्प्लाइन और खंभे, फ़्रॉग, इंसुलेटर और क्रॉसिंग पीस बनाता है, OMSI 2 और openOMSI के लिए
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus नीचे की संख्याओं से तार स्प्लाइन और खंभे, फ़्रॉग, इंसुलेटर और क्रॉसिंग पीस बनाता है, OMSI 2 और openOMSI के लिए
 My own models	मेरे अपने मॉडल
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	अपना तार स्प्लाइन और ऑब्जेक्ट बताएँ, जो Blender या कहीं भी बने हों और कंटेंट फ़ोल्डर में रखे हों
 The wire	तार
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	सड़क के साथ खंभे कितनी दूरी पर खड़े हों, और जिस तार को थामते हैं उससे कितनी दूर
 Metres between masts on a straight road	सीधी सड़क पर खंभों के बीच मीटर
 Where your mast model's arm points	आपके खंभे के मॉडल की भुजा किधर इशारा करती है
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता (फ़ोल्डर, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg या तस्वीर इस्तेमाल करें)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता (फ़ोल्डर, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg या तस्वीर इस्तेमाल करें)
 A large mesh slows the game down	बड़ा मेश गेम को धीमा कर देता है
 Importing	इम्पोर्ट हो रहा है
 Import:	इम्पोर्ट:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	STL फ़ाइल में कोई त्र�
 Its text is left out: turn it into paths (outlines) in the drawing program	इसका टेक्स्ट छोड़ दिया गया: ड्रॉइंग प्रोग्राम में इसे पाथ (आउटलाइन) में बदलें
 Pictures inside the drawing are left out	ड्रॉइंग के अंदर की तस्वीरें छोड़ दी गईं
 The drawing has no filled shapes or lines	ड्रॉइंग में कोई भरी हुई आकृति या रेखा नहीं है
-openMapper cannot import this kind of file	openMapper इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता
+Open Agus cannot import this kind of file	Open Agus इस तरह की फ़ाइल इम्पोर्ट नहीं कर सकता
 Writing the textures	टेक्सचर लिखे जा रहे हैं
 Writing the meshes	मेश लिखे जा रहे हैं
 Imported:	इम्पोर्ट हुआ:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	व्यू में जगह पर क्लिक करें… (Esc: रोकें)
 Pick another place	दूसरी जगह चुनें
 Click the place on the map	नक्शे पर जगह पर क्लिक करें
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	जहाँ सड़कें मिलती हैं वहाँ क्लिक करें। पास के सड़क-सिरे जंक्शन के आर्म बन जाते हैं, पास से गुज़रती सड़क दो हिस्सों में कट जाती है, और वहाँ का openMapper जंक्शन ले लिया जाता है (यहाँ बना जंक्शन बदलने के लिए खुलता है)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	जहाँ सड़कें मिलती हैं वहाँ क्लिक करें। पास के सड़क-सिरे जंक्शन के आर्म बन जाते हैं, पास से गुज़रती सड़क दो हिस्सों में कट जाती है, और वहाँ का Open Agus जंक्शन ले लिया जाता है (यहाँ बना जंक्शन बदलने के लिए खुलता है)
 At the middle of the view	व्यू के बीच में
 Start at the point the view looks at, from the roads there	उस बिंदु से शुरू करें जिसे व्यू देख रहा है, वहाँ की सड़कों से
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	वह जगह चुनें जहाँ जंक्शन बनेगा। वहाँ की सड़कें अपने आप मिल जाती हैं; फिर हर आर्म सेट करें और उसे बनाएँ।
@@ -4475,7 +4475,7 @@ Join with the piece before	पिछले टुकड़े से जोड�
 Straighten	सीधा करें
 Make a junction here	यहाँ जंक्शन बनाएँ
 Make the junctions round here again	आसपास के जंक्शन फिर से बनाएँ
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर openMapper के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	क्लिक के 60 m के भीतर Open Agus के जंक्शन सब एक साथ फिर से बनते हैं; जो एक-दूसरे के बहुत पास हैं वे एक हो जाते हैं। पुराने जंक्शनों की ट्रैफ़िक लाइटें और अन्य सेटिंग्स खो जाती हैं
 Junctions made again	जंक्शन फिर से बनाए गए
 Cutting with walls	दीवारों वाली कटाई
 Tunnel	सुरंग
@@ -4838,13 +4838,13 @@ Toolbox	टूलबॉक्स
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	व्यू में चुनी गई चीज़ों को प्रीसेट के रूप में रखें: ऑब्जेक्ट, अपने लिंक के साथ सड़कें, चौराहे, सिग्नल और पथ
 Select what to keep in the view first	पहले व्यू में वह चुनें जो रखना है
 Take in presets shared as .ompreset files	.ompreset फ़ाइलों के रूप में साझा किए गए प्रीसेट इम्पोर्ट करें
-openMapper preset	openMapper प्रीसेट
+Open Agus preset	Open Agus प्रीसेट
 Presets taken in:	इम्पोर्ट हुए प्रीसेट:
 Read the presets folder again	प्रीसेट फ़ोल्डर फिर से पढ़ें
 Search by name, category or tag	नाम, श्रेणी या टैग से खोजें
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	अभी कोई प्रीसेट नहीं: व्यू में चीज़ें चुनें (शेल्टर वाला स्टॉप, लाइटों वाला चौराहा) और उन्हें प्रीसेट के रूप में सेव करें।
 Shapes	आकार
-Made by openMapper as objects of the map, to change after	openMapper इन्हें मैप के ऑब्जेक्ट के रूप में बनाता है, बाद में बदले जा सकते हैं
+Made by Open Agus as objects of the map, to change after	Open Agus इन्हें मैप के ऑब्जेक्ट के रूप में बनाता है, बाद में बदले जा सकते हैं
 Putting down	रखा जा रहा है
 Stop putting it down (Esc)	रखना बंद करें (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	रखने के लिए व्यू में क्लिक करें। R / Shift+R या Ctrl+व्हील से घुमाएँ; पास आने पर सड़क का खुला सिरा इसे पकड़ लेता है (Shift: खुला रखें)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	पहले व्यू में वह चुनें जो इसमें होना चाहिए
 Save it as one .ompreset file to share	साझा करने के लिए एक .ompreset फ़ाइल के रूप में सेव करें
 Preset saved:	प्रीसेट सेव हुआ:
-Move it to openMapper's bin	openMapper के बिन में डालें
+Move it to Open Agus's bin	Open Agus के बिन में डालें
 Update preset	प्रीसेट अपडेट करें
 Save as preset	प्रीसेट के रूप में सेव करें
 drawing…	बन रहा है…
@@ -4891,7 +4891,7 @@ Preset	प्रीसेट
 Presets of one category are listed together	एक श्रेणी के प्रीसेट साथ में दिखते हैं
 Keep the changes	बदलाव रखें
 Delete preset	प्रीसेट हटाएँ
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	openMapper के बिन (content/openMapper/bin/presets) में चला जाता है, जहाँ से इसे वापस लिया जा सकता है।
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	Open Agus के बिन (content/openMapper/bin/presets) में चला जाता है, जहाँ से इसे वापस लिया जा सकता है।
 Move the preset to the bin	प्रीसेट को बिन में डालें
 Keep the preset	प्रीसेट रहने दें
 N	उ
@@ -4949,7 +4949,7 @@ Area and page	क्षेत्र और पेज
 Background	पृष्ठभूमि
 Line colours	लाइनों के रंग
 Style	शैली
-A style that comes with openMapper	openMapper के साथ आने वाली शैली
+A style that comes with Open Agus	Open Agus के साथ आने वाली शैली
 A style you saved	आपकी सहेजी शैली
 Start from a ready style: every setting below changes to it (the area stays)	किसी तैयार शैली से शुरू करें: नीचे की हर सेटिंग उसके अनुसार बदल जाती है (क्षेत्र वही रहता है)
 Name of your style	आपकी शैली का नाम
@@ -5191,7 +5191,7 @@ Edit…	संपादित करें…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	इस सड़क प्रकार को स्प्लाइन संपादक में खोलें: इसकी सतहें, टेक्सचर, लेन और ऊँचाइयाँ (OMSI 2 इंस्टॉलेशन की स्प्लाइन कंटेंट फ़ोल्डर में सहेजी जाती है)
 Draw roads of this type with the Roads tool	इस प्रकार की सड़कें सड़क टूल से बनाएँ
 Pick a road type on the left, or start a new spline.	बाईं ओर एक सड़क प्रकार चुनें, या नई स्प्लाइन शुरू करें।
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	इस सड़क प्रकार के लिए सबसे पहले सुझाया जाने वाला जंक्शन हिस्सा: इंस्टॉलेशन का कोई एक, या openMapper द्वारा नाप से बना
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	इस सड़क प्रकार के लिए सबसे पहले सुझाया जाने वाला जंक्शन हिस्सा: इंस्टॉलेशन का कोई एक, या Open Agus द्वारा नाप से बना
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	बंद: इस प्रकार की सड़कें बिना जंक्शन के दूसरी सड़कों के ऊपर से गुज़रती हैं (पुल, एक्सप्रेसवे)
 How large the kerb's curve is at this road type's junction corners	इस सड़क प्रकार के जंक्शन कोनों पर कर्ब का घुमाव कितना बड़ा है
 Its junctions get traffic lights and their program when they are made	इसके जंक्शन बनते समय ट्रैफ़िक लाइट और उनका प्रोग्राम पाते हैं
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	क�
 Right end	दायाँ छोर
 What comes after it stands at the bar's right end	इसके बाद आने वाले बार के दाएँ छोर पर रहते हैं
 Reset to default	डिफ़ॉल्ट पर लौटाएँ
-The bar's buttons as openMapper first had them	बार के बटन जैसे openMapper में शुरू में थे
+The bar's buttons as Open Agus first had them	बार के बटन जैसे Open Agus में शुरू में थे
 Layout	लेआउट
 A new layout, starting from this one: switch between them by right-clicking the bar	इसी से शुरू होने वाला नया लेआउट: बार पर राइट-क्लिक करके बदलें
 Delete this layout	यह लेआउट हटाएँ
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	इस सड़क में कारों �
 The road has that already	सड़क पर यह पहले से है
 Road pieces changed:	बदले गए सड़क टुकड़े:
 The arm has that sign already	इस प्रवेश पर यह चिह्न पहले से है
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	सड़क पर वहाँ क्लिक करें जहाँ वह openMapper के बनाए जंक्शन में आती है, या उस पर कोई चिह्न खींचें
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	सड़क पर वहाँ क्लिक करें जहाँ वह Open Agus के बनाए जंक्शन में आती है, या उस पर कोई चिह्न खींचें
 Traffic rules	यातायात नियम
 No overtaking	ओवरटेक मना है
 Right of way	रास्ते का अधिकार
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	स्वचालि
 Lanes coming in that lead nowhere:	आने वाली लेनें जो कहीं नहीं जातीं:
 Reset to automatic	स्वचालित पर लौटाएँ
 Junction lanes leading nowhere	जंक्शनों की लेनें जो कहीं नहीं जातीं
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper के एक जंक्शन से होकर लेनें हाथ से चुनी गई हैं, और एक आने वाली लेन किसी जाने वाली लेन तक नहीं जाती: उस पर ट्रैफ़िक जंक्शन पर रुक जाता है। जंक्शन चुनें और «जंक्शन से होकर लेन» में लेन को किसी जाने वाली लेन से जोड़ें, या उन्हें स्वचालित पर लौटाएँ।
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Open Agus के एक जंक्शन से होकर लेनें हाथ से चुनी गई हैं, और एक आने वाली लेन किसी जाने वाली लेन तक नहीं जाती: उस पर ट्रैफ़िक जंक्शन पर रुक जाता है। जंक्शन चुनें और «जंक्शन से होकर लेन» में लेन को किसी जाने वाली लेन से जोड़ें, या उन्हें स्वचालित पर लौटाएँ।
 lane from the right	दाईं ओर से लेन
 no lane beside it: the car stays put	बगल में कोई लेन नहीं: कार अपनी जगह खड़ी रहती है
 in the lane	लेन में
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	इस प्रकार की सभी सड़कों पर बिछाएँ
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	नक्शे पर इस प्रकार की हर सड़क के साथ ये पंक्तियाँ एक चरण में बिछाएँ: वहाँ इस प्रकार की पंक्तियों की जगह
 Rebuild junctions of this type	इस प्रकार के चौराहे फिर से बनाएँ
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	सड़क प्रकार बदलने के बाद (चौड़ाई, लेन या कर्ब): जिन openMapper चौराहों में इसकी सड़कें आती हैं, उन्हें अभी के प्रकार के लिए एक चरण में फिर से बनाएँ
-No junction of openMapper's has a road of this type	openMapper के किसी चौराहे में इस प्रकार की सड़क नहीं है
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	सड़क प्रकार बदलने के बाद (चौड़ाई, लेन या कर्ब): जिन Open Agus चौराहों में इसकी सड़कें आती हैं, उन्हें अभी के प्रकार के लिए एक चरण में फिर से बनाएँ
+No junction of Open Agus's has a road of this type	Open Agus के किसी चौराहे में इस प्रकार की सड़क नहीं है
 Traffic light conflicts	ट्रैफ़िक लाइट टकराव
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	किसी जंक्शन का लाइट प्रोग्राम एक-दूसरे को काटने वाली धाराओं को एक साथ जाने देता है, एक धारा की हरी और उसे काटने वाली धारा की हरी के बीच बहुत कम समय छोड़ता है, या किसी धारा को कभी जाने नहीं देता। जंक्शन चुनें और उसकी सिग्नल योजना देखें, या क्रॉसिंग को क्रॉसिंग संपादक में खोलें: उसकी समय-रेखा जगह दिखाती है।
 The crossing's plate needs a content folder to be written into	क्रॉसिंग की प्लेट को लिखने के लिए एक कंटेंट फ़ोल्डर चाहिए
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	सड़कों के नियमों के चिह्न, हर टुकड़े पर एक पंक्ति
 Crossing editor: traffic lights…	Crossing editor: ट्रैफ़िक लाइटें…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	किसी चौराहे की बत्तियों के चरण Crossing editor में, उसके ट्रैफ़िक लाइटें पृष्ठ पर संपादित होते हैं: कौन-सी दिशा कब चलती है, योजना के टकराव, पैदल यात्रियों की बत्तियाँ। पहले चौराहा चुनें, या वहाँ की सूची से उसे लें
-no arm of a junction made by openMapper here	यहाँ openMapper से बने किसी जंक्शन की भुजा नहीं है
+no arm of a junction made by Open Agus here	यहाँ Open Agus से बने किसी जंक्शन की भुजा नहीं है
 The arm under the cursor:	कर्सर के नीचे की भुजा:
 automatic, from the main road	स्वचालित, मुख्य सड़क के अनुसार
 Point at a junction's arm: the tile of what it has now gets a tick	किसी चौराहे की भुजा पर ले जाएँ: उस पर अभी जो है उसकी टाइल पर सही का निशान लगेगा
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	ज़मीन ऊँची, नीची �
 Paint the ground with textures	ज़मीन को टेक्सचर से रंगें
 Grow the map; water and imagery of a tile	मानचित्र बढ़ाएँ; टाइल का पानी और चित्र
 Automation	स्वचालन
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	आप बनाते समय openMapper अपने-आप क्या करता है। केवल अब से बनने वाली चीज़ों पर; जो पहले से है वह नहीं बदलता
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	स्वचालन: आप बनाते समय openMapper अपने-आप क्या करता है (जंक्शन, संक्रमण, स्विच, ज़मीन का अनुसरण, ऑब्जेक्ट सीध में करना)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	आप बनाते समय Open Agus अपने-आप क्या करता है। केवल अब से बनने वाली चीज़ों पर; जो पहले से है वह नहीं बदलता
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	स्वचालन: आप बनाते समय Open Agus अपने-आप क्या करता है (जंक्शन, संक्रमण, स्विच, ज़मीन का अनुसरण, ऑब्जेक्ट सीध में करना)
 A global.cfg from anywhere on the disk	डिस्क पर कहीं से भी global.cfg
 First steps	पहले कदम
 Make a new map or open one	नया मानचित्र बनाएँ या कोई खोलें
@@ -5773,7 +5773,7 @@ Look put on:	रूप लगाया गया:
 Look deleted; back to the original:	रूप हटाया गया; मूल पर वापस:
 The look could not be deleted	रूप हटाया नहीं जा सका
 Export tiles	टाइलें एक्सपोर्ट करें
-This object has no openMapper source	इस ऑब्जेक्ट का openMapper स्रोत नहीं है
+This object has no Open Agus source	इस ऑब्जेक्ट का Open Agus स्रोत नहीं है
 painted	रंगा हुआ
 Hide the selection	चयन छिपाएँ
 Hide everything else (isolate the selection)	बाकी सब छिपाएँ (चयन को अलग रखें)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	कहीं नहीं जाती स्व
 Switches whose data cannot work	ऐसे स्विच जिनका डेटा काम नहीं कर सकता
 Tracks parting without a switch	बिना स्विच के अलग होते ट्रैक
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	एक ट्रैक यहाँ समाप्त होता है और किसी अन्य से नहीं जुड़ा (सिरे 1.5 मी के भीतर मिलें और 40° के भीतर आगे बढ़ें), मानचित्र के किनारे और किसी बफर अवरोध से दूर: ट्राम या ट्रेन उसके सिरे से बाहर निकल जाती है। इसे उस ट्रैक से जोड़ें जिस पर इसे चलना चाहिए, या वहाँ बफर अवरोध रखें।
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	एक स्विच ऑब्जेक्ट की शाखा किसी ट्रैक पर नहीं जाती: उस ओर भेजी ट्रेन उसके सिरे से बाहर निकल जाती है। शाखा से ट्रैक बिछाएँ, या किसी अन्य से ट्रैक खींचें ताकि openMapper स्विच रखे।
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	एक स्विच ऑब्जेक्ट की शाखा किसी ट्रैक पर नहीं जाती: उस ओर भेजी ट्रेन उसके सिरे से बाहर निकल जाती है। शाखा से ट्रैक बिछाएँ, या किसी अन्य से ट्रैक खींचें ताकि Open Agus स्विच रखे।
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	एक स्विच ऑब्जेक्ट की फ़ाइल सही नहीं है: उसके पथ स्विच को ऐसे सेट करते हैं ([path] के बाद [switchdir]) कि खेल ट्रेन को दोनों दिशाओं में नहीं भेज सकता। इसकी नोक पर कम से कम दो ट्रैक अलग होने चाहिए, प्रत्येक का अपना [switchdir] [switch] की स्थितियों के भीतर हो। दूसरा स्विच लें, या फ़ाइल ठीक करें।
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	एक ट्रैक के सिरे से दो या अधिक आगे जाते हैं, और वहाँ यह तय करने वाला कोई स्विच ऑब्जेक्ट नहीं है: ट्राम और ट्रेन को एक या दूसरी दिशा नहीं भेजा जा सकता। ट्रैक उपकरण से ट्रैक से शाखा खींचें (वह स्विच रखता है), या वहाँ स्विच ऑब्जेक्ट रखें और ट्रैक उससे जोड़ें।
 Tile back as saved	टाइल सहेजे अनुसार वापस
@@ -6116,13 +6116,13 @@ ground textures	ज़मीन की बनावट
 asphalt found	डामर मिला
 no asphalt texture	डामर की बनावट नहीं
 A street lamp model was found	सड़क लैंप का एक मॉडल मिला
-No street lamp model: openMapper's own lamp is made	सड़क लैंप का मॉडल नहीं: openMapper का अपना लैंप बनाया जाता है
+No street lamp model: Open Agus's own lamp is made	सड़क लैंप का मॉडल नहीं: Open Agus का अपना लैंप बनाया जाता है
 What to make	क्या बनाना है
 Roads and junctions	सड़कें और चौराहे
 Footpaths and cycleways	पैदल मार्ग और साइकिल मार्ग
 Zebra crossings at junctions	चौराहों पर पैदल पार पथ
 Street lamps	सड़क लैंप
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	हर सड़क के किनारे पर, चौड़ी और विभाजित सड़कों के दोनों ओर; जहाँ सड़क पर OSM के अपने लैंप हों, वहाँ वे। इंस्टॉलेशन में लैंप मॉडल न हो तो openMapper का अपना लैंप, जो रात में जलता है
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	हर सड़क के किनारे पर, चौड़ी और विभाजित सड़कों के दोनों ओर; जहाँ सड़क पर OSM के अपने लैंप हों, वहाँ वे। इंस्टॉलेशन में लैंप मॉडल न हो तो Open Agus का अपना लैंप, जो रात में जलता है
 Benches, bins, hydrants, bollards, post boxes	बेंच, कूड़ेदान, हाइड्रेंट, बोलार्ड, डाक पेटियाँ
 Where OSM has them, turned to the street; each with a fitting model of the installation	जहाँ OSM में हों, सड़क की ओर मुड़े; प्रत्येक के लिए इंस्टॉलेशन का उपयुक्त मॉडल
 Fences and walls	बाड़ और दीवारें
@@ -6272,7 +6272,7 @@ AI paths object	AI पथ ऑब्जेक्ट
 AI paths object made, paths:	AI पथ ऑब्जेक्ट बना, पथ:
 splines without lanes:	बिना लेन वाले स्प्लाइन:
 . The splines are kept: delete them if the object takes their place	. स्प्लाइन बने रहते हैं: यदि ऑब्जेक्ट उनकी जगह लेता है तो उन्हें हटाएँ
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI नहीं मिला: इसे इसके लॉन्चर से इंस्टॉल करें, या openomsi.exe को openMapper के पास रखें
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI नहीं मिला: इसे इसके लॉन्चर से इंस्टॉल करें, या openomsi.exe को Open Agus के पास रखें
 The OMSI 2 folder is not set	OMSI 2 फ़ोल्डर सेट नहीं है
 AI paths object from the splines	स्प्लाइन से AI पथ ऑब्जेक्ट
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	चुने गए स्प्लाइन (अदृश्य AI स्प्लाइन या पूरी सड़कें) की लेन एक अलग ऑब्जेक्ट (AI क्यूब) के [path] बनती हैं, जो स्वतंत्र .sco के रूप में सहेजा जाता है और चौराहा संपादक में खुलता है

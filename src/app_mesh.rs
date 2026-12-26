@@ -547,7 +547,7 @@ impl App {
         if simple && format == Format::X {
             let binary = rfd::MessageDialog::new()
                 .set_level(rfd::MessageLevel::Info)
-                .set_title("openMapper")
+                .set_title("Open Agus")
                 .set_buttons(rfd::MessageButtons::YesNo)
                 .set_description(tr("Write the .x file in its binary form? No: as text, which OMSI 2 and openOMSI read.", "Записать файл .x в двоичном виде? Нет: текстом, как читают OMSI 2 и openOMSI."))
                 .show();

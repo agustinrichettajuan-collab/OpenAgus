@@ -469,7 +469,7 @@ impl AssetBrowser {
         let mut close = false;
         egui::Window::new(icons::labelled(Icon::Delete, tr("Delete the asset?", "Удалить ассет?"))).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
             ui.label(format!("{name}\n{rel}"));
-            ui.label(RichText::new(tr("Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.", "Его папка переносится в корзину openMapper в папке контента (openMapper\\bin), откуда её можно вернуть вручную. Карты, где он стоит, покажут его отсутствующим.")).small());
+            ui.label(RichText::new(tr("Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.", "Его папка переносится в корзину Open Agus в папке контента (openMapper\\bin), откуда её можно вернуть вручную. Карты, где он стоит, покажут его отсутствующим.")).small());
             ui.horizontal(|ui| {
                 if ui.button(icons::labelled(Icon::Delete, tr("Delete", "Удалить"))).clicked() {
                     actions.push(Action::DeleteAsset(rel.clone()));

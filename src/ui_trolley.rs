@@ -257,7 +257,7 @@ impl TrolleyWindow {
         let (span_sel, switch_sel) = (&mut ed.wire.span, &mut ed.wire.switch);
         egui::Window::new(icons::labelled(Icon::Cable, tr("Trolleybus wire", "Контактная сеть троллейбуса"))).id(egui::Id::new("trolley wire")).open(&mut open).default_pos([330.0, 90.0]).default_size([480.0, 600.0]).resizable(true).show(ctx, |ui| {
             if !exists {
-                ui.label(RichText::new(tr("The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.", "Контактная сеть, под которой ездят троллейбусы. openMapper кладёт на карту сплайны провода, опоры и стрелки, которые показывает OMSI 2, и пишет рядом с картой trolley.txt, по которому ездят троллейбусы openOMSI.")).color(pal().text_dim));
+                ui.label(RichText::new(tr("The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.", "Контактная сеть, под которой ездят троллейбусы. Open Agus кладёт на карту сплайны провода, опоры и стрелки, которые показывает OMSI 2, и пишет рядом с картой trolley.txt, по которому ездят троллейбусы openOMSI.")).color(pal().text_dim));
                 ui.add_space(8.0);
                 if ui.button(icons::labelled(Icon::Add, tr("Start a wire for this map", "Начать контактную сеть карты"))).on_hover_text(tr("Make the map's wire with its first section; then lay it over roads", "Создать сеть карты с первой секцией; затем проложить её над дорогами")).clicked() {
                     exists = true;

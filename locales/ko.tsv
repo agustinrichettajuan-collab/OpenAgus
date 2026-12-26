@@ -151,7 +151,7 @@ Tiles with very many objects	오브젝트가 매우 많은 타일
 Objects linked to one that is gone	사라진 오브젝트에 연결된 오브젝트
 Signal heads linked to no crossing	교차로에 연결되지 않은 신호등
 Depot files (destinations)	차고지 파일(행선지)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	맵이 설치되지 않은 오브젝트(.sco)를 사용합니다. 게임은 이를 건너뜁니다. 해당 모드를 설치하거나 오브젝트를 삭제하세요. 파일이 사라진 openMapper 교차로(파일 없이 맵을 옮긴 경우)는 "수정"으로 해당 도로에 맞춰 다시 만듭니다.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	맵이 설치되지 않은 오브젝트(.sco)를 사용합니다. 게임은 이를 건너뜁니다. 해당 모드를 설치하거나 오브젝트를 삭제하세요. 파일이 사라진 Open Agus 교차로(파일 없이 맵을 옮긴 경우)는 "수정"으로 해당 도로에 맞춰 다시 만듭니다.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	맵이 설치되지 않은 도로 또는 스플라인 유형(.sli)을 사용합니다. 게임에서 그 도로가 없어져 버스가 다닐 수 없습니다.
 An object or road names a picture that cannot be found. It will look white or black in the game.	오브젝트나 도로가 찾을 수 없는 이미지를 지정합니다. 게임에서 흰색이나 검은색으로 보입니다.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	도로 끝 두 곳이 겹쳐 있지만 연결되어 있지 않습니다. 교통은 지나갈 수 있지만(게임은 끝을 기준으로 차선을 잇습니다) 가로등과 기둥의 줄, 도로 텍스처가 이어지지 않고 편집기도 하나의 도로로 보지 않습니다. "연결"로 잇습니다.
@@ -235,7 +235,7 @@ Join	연결
 Fix	수정
 Click to fly there	클릭하면 그곳으로 이동
 Fixed:	수정됨:
-it has parts openMapper does not write	openMapper가 쓰지 않는 부분이 있습니다
+it has parts Open Agus does not write	openMapper가 쓰지 않는 부분이 있습니다
 A host on the internet needs a password of at least	인터넷 호스트는 다음 이상 길이의 비밀번호가 필요합니다:
 Type a password, or choose explicitly to host without one	비밀번호를 입력하거나, 비밀번호 없이 열기를 명시적으로 선택하세요
 Could not listen on port	포트를 열 수 없습니다
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	OMSI 2가 설치되어 있지 
 The host sent no map	호스트가 맵을 보내지 않았습니다
 The host's map could not be read	호스트의 맵을 읽을 수 없습니다
 No connection	연결 없음
-That address is not an openMapper host	해당 주소는 openMapper 호스트가 아닙니다
+That address is not an Open Agus host	해당 주소는 Open Agus 호스트가 아닙니다
 Wrong password	비밀번호가 틀렸습니다
 The session is full	세션이 가득 찼습니다
 Type a name (up to 32 letters)	이름을 입력하세요 (최대 32자)
-The host has another version of openMapper	호스트의 openMapper 버전이 다릅니다
+The host has another version of Open Agus	호스트의 Open Agus 버전이 다릅니다
 Move forward	앞으로 이동
 Move back	뒤로 이동
 Move left	왼쪽으로 이동
@@ -320,7 +320,7 @@ just now	방금
 min ago	분 전
 h ago	시간 전
 Unsaved changes found	저장하지 않은 변경 사항 발견
-openMapper was closed without saving the map	openMapper가 맵을 저장하지 않고 종료되었습니다
+Open Agus was closed without saving the map	openMapper가 맵을 저장하지 않고 종료되었습니다
 The changes kept by the autosave can be brought back. The map itself was not changed.	자동 저장된 변경 사항을 복원할 수 있습니다. 맵 자체는 변경되지 않았습니다.
 Restore the changes	변경 사항 복원
 Drop them	버리기
@@ -564,7 +564,7 @@ Full name (20 letters)	전체 이름(20자)
 Service trip	회차
 Special trip	임시 운행
 Blank	비어 있음
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	이 파일 형식은 가져올 수 없습니다(폴더, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d 또는 이미지 사용)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	이 파일 형식은 가져올 수 없습니다(폴더, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d 또는 이미지 사용)
 Mod installed, files:	모드를 설치했습니다. 파일:
 Objects added to	오브젝트를 추가한 곳:
 Road types added to	도로 유형을 추가한 곳:
@@ -620,7 +620,7 @@ Water from OpenStreetMap	OpenStreetMap의 물
 Give a distance	거리를 지정하세요
 The bend is too tight for that distance on its inner side	안쪽에서 그 거리로는 커브가 너무 급합니다
 The copy leaves the map: add tiles there first	복사본이 맵 밖으로 나갑니다. 먼저 그곳에 타일을 추가하세요
-Made with openMapper	openMapper로 제작
+Made with Open Agus	openMapper로 제작
 Low (no shadows, rough edges, 3 km view)	낮음(그림자 없음, 거친 가장자리, 시야 3 km)
 Medium (softer shadows, 8 km view)	중간(부드러운 그림자, 시야 8 km)
 High	높음
@@ -645,10 +645,10 @@ Quit	종료
 View	보기
 Help	도움말
 Updates…	업데이트…
-About openMapper	openMapper 정보
+About Open Agus	Open Agus 정보
 OMSI 2 not found	OMSI 2를 찾을 수 없습니다
 Map editor for openOMSI	openOMSI용 맵 편집기
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper는 설치된 OMSI 2의 콘텐츠로 맵을 만듭니다. 폴더(Omsi.exe, maps, Vehicles가 있는 곳)를 선택하세요.
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper는 설치된 OMSI 2의 콘텐츠로 맵을 만듭니다. 폴더(Omsi.exe, maps, Vehicles가 있는 곳)를 선택하세요.
 Choose OMSI 2 folder…	OMSI 2 폴더 선택…
 Maps	지도 목록
 recent · OMSI 2	최근 · OMSI 2
@@ -659,7 +659,7 @@ Open	열기
 Make a copy	사본 만들기
 A copy of the map in the content folder under a new name, to try something out	시험해 볼 수 있도록 콘텐츠 폴더에 새 이름으로 맵 사본을 만듭니다
 Show in the file manager	파일 관리자에서 보기
-Move to openMapper's bin	openMapper 휴지통으로 이동
+Move to Open Agus's bin	Open Agus 휴지통으로 이동
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	폴더가 콘텐츠 폴더의 openMapper\\bin으로 이동되며 거기서 직접 복원할 수 있습니다
 Browse…	찾아보기…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	맵을 더블 클릭해 엽니다. OMSI 2 맵은 openOMSI 콘텐츠 폴더에 사본으로 저장되며 원본은 그대로입니다.
@@ -991,7 +991,7 @@ PBR material…	PBR 머티리얼…
 Delete…	삭제…
 Not seen in the game (a helper).	게임에서 보이지 않습니다(보조 요소).
 Delete the asset?	에셋을 삭제할까요?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	폴더가 콘텐츠 폴더의 openMapper 휴지통(openMapper\\bin)으로 이동되며 거기서 직접 복원할 수 있습니다. 이를 쓰는 맵에는 없는 것으로 표시됩니다.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	폴더가 콘텐츠 폴더의 Open Agus 휴지통(openMapper\\bin)으로 이동되며 거기서 직접 복원할 수 있습니다. 이를 쓰는 맵에는 없는 것으로 표시됩니다.
 Calendar and place	달력 및 장소
 Place and time	장소와 시간
 Holidays	휴일
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	먼저 뷰에서 저장할 항목을 선�
 No groups yet.	아직 그룹이 없습니다.
 thing	개
 things	개
-Delete the group (to openMapper's bin)	그룹 삭제(openMapper 휴지통으로)
+Delete the group (to Open Agus's bin)	그룹 삭제(Open Agus 휴지통으로)
 Use	사용
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	클립보드로: Ctrl+V로 커서 위치에 원하는 만큼 놓을 수 있습니다
 is in the clipboard: Ctrl+V puts it at the cursor	클립보드에 있음: Ctrl+V로 커서 위치에 놓습니다
@@ -1564,7 +1564,7 @@ With the part	대상 부분
 Tip: hide the cutting part (its eye in the list) so only the cut shows	팁: 자르는 부분을 숨기면(목록의 눈 아이콘) 잘린 결과만 보입니다
 Above the ground	지면 위
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	모든 정점이 아래 지형을 따릅니다
-Mesh (openMapper object)	메시 (openMapper 오브젝트)
+Mesh (Open Agus object)	메시 (Open Agus 오브젝트)
 Shared by	공유 중:
 objects on the map: changes apply to all	맵 오브젝트가 공유합니다. 변경 사항이 모두에 적용됩니다
 Make this one single	이것만 단독으로 만들기
@@ -1648,7 +1648,7 @@ Mesh	메시
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	오브젝트에 이 유형의 별도 사본이 만들어져 메시, 머티리얼, 램프를 편집할 수 있습니다. 원본은 그대로입니다
 As a mesh	메시로
 Copy as an object	오브젝트로 복사
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	같은 모양의 openMapper 오브젝트를 옆에 만들어 메시(정점, 엣지, 면)로 편집합니다
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	같은 모양의 Open Agus 오브젝트를 옆에 만들어 메시(정점, 엣지, 면)로 편집합니다
 The same, the spline taken away (its lanes go with it)	같지만 스플라인은 제거됩니다(차선도 함께)
 Splines as a mesh	스플라인을 메시로
 Copy as one object	하나의 오브젝트로 복사
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	카탈로그에서 나무를 고른 뒤
 Pick a tree in the catalogue, then click round the area	카탈로그에서 나무를 고른 뒤 구역 둘레를 클릭하세요
 Pick a road type, click the centre, then the ring	도로 유형을 고르고 중심을 클릭한 뒤 고리를 클릭하세요
 Select a road (double-click: all of it): its properties show its height profile	도로를 선택하세요(더블 클릭: 전체). 속성에 높이 프로필이 표시됩니다
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	openMapper 교차로를 선택하세요. 속성에 신호등과 횡단보도가 있습니다
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Open Agus 교차로를 선택하세요. 속성에 신호등과 횡단보도가 있습니다
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	신호등 헤드(또는 표시판)를 선택하세요. 속성의 연결된 오브젝트에서 교차로를 클릭하세요
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	도로를 선택하고 오브젝트 카탈로그에서 오브젝트를 고르세요. 속성에서 도로를 따라 놓인 오브젝트를 설정합니다
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	선로를 선택하세요(더블 클릭: 전체). 속성의 평행 복사 아래에 가공선이 있습니다
@@ -2118,7 +2118,7 @@ Not now	나중에
 What changed	변경 사항
 Downloading and installing	내려받아 설치하는 중
 Installed version	설치된 버전
-openMapper restarts when you save the map.	맵을 저장하면 openMapper가 다시 시작됩니다.
+Open Agus restarts when you save the map.	맵을 저장하면 openMapper가 다시 시작됩니다.
 Looking for a new version…	새 버전 확인 중…
 This is the newest version.	최신 버전입니다.
 Download it from GitHub by hand	GitHub에서 직접 내려받기
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	패키지가 SHA256SUMS에 없�
 The download does not match its checksum: not installed.	내려받은 파일이 체크섬과 일치하지 않아 설치하지 않았습니다.
 Could not replace the program	프로그램을 교체할 수 없습니다
 The package has no program in it.	패키지에 프로그램이 없습니다.
-openMapper has stopped:	openMapper가 중지되었습니다:
+Open Agus has stopped:	openMapper가 중지되었습니다:
 The log with the details:	자세한 내용이 담긴 로그:
 Light made: click where it goes; its script is in Map > Scripts	신호등이 만들어졌습니다. 놓을 곳을 클릭하세요. 스크립트는 지도 > 스크립트에 있습니다
 Stops sharing a name	이름이 같은 정류장
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	이 도�
 At the start	시작 지점
 At the end	끝 지점
 Junction pieces for it	사용할 부품
-made by openMapper	openMapper가 만듦
+made by Open Agus	openMapper가 만듦
 Choose it in the catalogue to place on the map	카탈로그에서 선택하면 지도에 배치할 수 있습니다
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	이 도로 유형에 맞는 자리가 있는 부품입니다. 선택한 부품은 이 도로의 끝에 교차로를 놓을 때 가장 먼저 제안됩니다(도로 선택: 도로 끝의 교차로).
 No piece is made for this road type; the list holds every piece with places for roads.	이 도로 유형에 맞는 부품이 없습니다. 목록에는 도로를 연결할 자리가 있는 모든 부품이 있습니다.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	도로에 붙이기
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	가장 가까운 도로 위에 서서 그 길을 따릅니다 (OMSI의 [splineAttachement]처럼). IDCode는 그대로입니다
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 편집기: 가운데 버튼으로 회전, 오른쪽 버튼을 누른 채 움직이면 확대, 오른쪽 클릭으로 그곳으로 이동(Shift: 메뉴). G는 선택 이동, N은 새 오브젝트, Enter는 확인, 타일 격자는 Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMapper 자체 조작: 카메라는 «카메라»에서 고른 대로, 키는 «보기 → 조작»대로
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus 자체 조작: 카메라는 «카메라»에서 고른 대로, 키는 «보기 → 조작»대로
 OMSI 2's editor	OMSI 2 편집기
 Place a new object at the cursor	커서 위치에 새 오브젝트 놓기
 Confirm (finish what is being drawn)	확인(그리던 것 마무리)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	오브젝트가 설 지면을 �
 OMSI 2's editor: mouse and keys	OMSI 2 편집기: 마우스와 키
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	키도 같습니다: G는 선택 이동, R은 회전, N은 새 오브젝트, Enter는 확인, Del은 삭제, 타일 격자는 Shift+G
 Keys	키
-openMapper's own keys	openMapper 자체 키
+Open Agus's own keys	Open Agus 자체 키
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G는 선택 이동, R은 회전, N은 새 오브젝트, Enter는 확인, Del은 삭제, 타일 격자는 Shift+G; 마우스도 OMSI 2 편집기처럼
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blender 키: G는 선택 이동, S는 크기 조절, X는 삭제, A는 전체 선택, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색입니다. W A S D는 이를 위해 비워 두었습니다: 카메라는 방향키로 움직입니다
 The keys as in View → Controls	키는 «보기 → 조작»대로
 Blender's keys	Blender 키
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G는 선택 이동, S는 크기 조절, X는 삭제, A는 전체 선택, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색, Num 7은 위에서 내려다봅니다. W A S D는 이를 위해 비워 두었으므로 카메라는 방향키로 움직입니다; 마우스는 openMapper 자체 방식
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G는 선택 이동, S는 크기 조절, X는 삭제, A는 전체 선택, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색, Num 7은 위에서 내려다봅니다. W A S D는 이를 위해 비워 두었으므로 카메라는 방향키로 움직입니다; 마우스는 Open Agus 자체 방식
 Grab	잡기
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: 축 고정, 숫자: 거리, Enter 또는 클릭: 완료, Esc: 취소
 Preset Key Shortcut (from other applications)	다른 프로그램의 단축키
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender 키: G는 선택 항목 이동, Shift+S는 크기 조절, X는 삭제, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색. W A S D와 Q E는 늘 그렇듯 카메라를 움직입니다
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G는 선택 항목 이동, Shift+S는 크기 조절, X는 삭제, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색, Num 7은 아래를 봅니다. W A S D와 Q E는 늘 그렇듯 카메라를 움직입니다. 마우스는 openMapper 그대로
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G는 선택 항목 이동, Shift+S는 크기 조절, X는 삭제, Tab은 메시 편집, Shift+A는 오브젝트 추가, Shift+D는 복제, F3은 검색, Num 7은 아래를 봅니다. W A S D와 Q E는 늘 그렇듯 카메라를 움직입니다. 마우스는 Open Agus 그대로
 Connect to	연결
 Click the other point (Esc cancels)	다른 점을 클릭 (Esc 는 취소)
 Pick an end point of a path first	먼저 경로의 끝점을 고르세요
@@ -2544,11 +2544,11 @@ Click an end point of a path	경로의 끝점을 클릭
 Path connected	경로가 연결됨
 Connect the path	경로 연결
 Click the other point	다른 점을 클릭
-The graphics API changes the next time openMapper starts	그래픽 API는 openMapper를 다음에 시작할 때 바뀝니다
+The graphics API changes the next time Open Agus starts	그래픽 API는 openMapper를 다음에 시작할 때 바뀝니다
 Settings…	설정…
 Graphics API	그래픽 API
 Automatic	자동
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows에서는 보통 DirectX 12를 선택합니다. 선택한 API를 시작할 수 없으면 openMapper가 자동으로 전환합니다. 다시 시작한 후 적용됩니다(한 번만 쓰려면 OPENMAPPER_BACKEND=dx12).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows에서는 보통 DirectX 12를 선택합니다. 선택한 API를 시작할 수 없으면 openMapper가 자동으로 전환합니다. 다시 시작한 후 적용됩니다(한 번만 쓰려면 OPENMAPPER_BACKEND=dx12).
 Settings	설정
 General	일반
 Graphics	그래픽
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	큰 맵
 Load a part of the tiles at a time (like OMSI 2's editor)	한 번에 타일 일부만 불러오기(OMSI 2 에디터와 같음)
 Auto (the best the system has)	자동(시스템에서 가장 좋은 것)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	다시 시작한 후 적용됩니다. 선택한 API를 시작할 수 없으면 openMapper가 자동으로 전환합니다. OPENMAPPER_BACKEND=dx12로 한 번만 지정할 수 있습니다.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	다시 시작한 후 적용됩니다. 선택한 API를 시작할 수 없으면 openMapper가 자동으로 전환합니다. OPENMAPPER_BACKEND=dx12로 한 번만 지정할 수 있습니다.
 Quality	품질
 Camera speed	카메라 속도
 Right button held and W A S D (m/s); the wheel changes it meanwhile	오른쪽 버튼을 누른 채 W A S D(m/s). 그동안 휠로 조절할 수 있습니다
@@ -2651,8 +2651,8 @@ Green and yellow	녹색과 황색
 Off	소등
 Select a crossing object, or pick one of these	교차로 오브젝트를 선택하거나 다음 중 하나를 고르세요
 Pick a crossing object of the map	지도에서 교차로 오브젝트 고르기
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	기존 교차로의 경로, 차단, 신호등 프로그램을 여기서 편집합니다. 오브젝트는 openMapper 자체 폴더로 복사되며 원본 파일은 그대로 남습니다.
-openMapper's copy	openMapper의 사본
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	기존 교차로의 경로, 차단, 신호등 프로그램을 여기서 편집합니다. 오브젝트는 Open Agus 자체 폴더로 복사되며 원본 파일은 그대로 남습니다.
+Open Agus's copy	openMapper의 사본
 in its own file (a copy is made on saving)	자체 파일로 (저장할 때 사본을 만듭니다)
 Paths	경로
 Add a path	경로 추가
@@ -2681,8 +2681,8 @@ A helper	연결점
 At the picked end	선택한 끝에
 A helper where the picked path ends, facing out of the crossing	선택한 경로가 끝나는 곳, 교차로 바깥을 향한 연결점
 Save as a copy	사본으로 저장
-Write the paths into openMapper's copy of the object	오브젝트의 openMapper 사본에 경로 쓰기
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	오브젝트 폴더를 openMapper로 복사하고 그곳에 경로를 쓰며 지도의 오브젝트가 그곳을 가리키게 합니다. 원본 파일은 건드리지 않습니다
+Write the paths into Open Agus's copy of the object	오브젝트의 Open Agus 사본에 경로 쓰기
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	오브젝트 폴더를 openMapper로 복사하고 그곳에 경로를 쓰며 지도의 오브젝트가 그곳을 가리키게 합니다. 원본 파일은 건드리지 않습니다
 Back to how the object was when it was opened (the file is not touched)	열었을 때의 상태로 되돌리기 (파일은 건드리지 않음)
 Zoom out	축소
 Zoom in	확대
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	두 끝이 이미 만납니다
 Select the splines whose free ends are to be joined	빈 끝을 이을 스플라인을 선택하세요
 No piece of spline can join these two ends	이 두 끝을 이을 수 있는 스플라인 조각이 없습니다
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	이 맵의 openMapper 사본을 콘텐츠 폴더에서 열었습니다(OMSI 2 폴더의 맵은 절대 기록하지 않음)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	이 맵의 Open Agus 사본을 콘텐츠 폴더에서 열었습니다(OMSI 2 폴더의 맵은 절대 기록하지 않음)
 Read in again, changed on disk by another program:	다시 읽음, 다른 프로그램이 디스크에서 변경:
 Could not bring the changes over	변경 사항을 가져오지 못했습니다
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	이 자동 저장 이후 맵 파일이 변경되었습니다(다른 프로그램, 예: OMSI 2 편집기). 복원하면 자동 저장의 오래된 타일이 그 변경 위에 놓입니다.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	디스크의 나머지 변경 사항은 이미 읽었습니다.
 Keep mine	내 것 유지
 The map changed in OMSI 2's folder	OMSI 2 폴더에서 맵이 변경됨
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	콘텐츠 폴더의 openMapper 사본을 저장한 뒤 설치 폴더의 이 맵이 변경되었습니다(예: OMSI 2 편집기)
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	가져오면 openMapper 사본의 해당 파일이 바뀝니다. 바뀐 파일은 백업에 보관됩니다(파일 > 이전 버전).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	콘텐츠 폴더의 Open Agus 사본을 저장한 뒤 설치 폴더의 이 맵이 변경되었습니다(예: OMSI 2 편집기)
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	가져오면 Open Agus 사본의 해당 파일이 바뀝니다. 바뀐 파일은 백업에 보관됩니다(파일 > 이전 버전).
 Bring the changes over	변경 사항 가져오기
-Keep openMapper's copy	openMapper 사본 유지
+Keep Open Agus's copy	Open Agus 사본 유지
 its way has a gap after path	경로가 끊김, 다음 패스 뒤:
 its way does not pass	경로가 지나가지 않는 정류장:
 On demand	요청 시
@@ -2891,7 +2891,7 @@ Paths of the way	경로의 패스
 Cut before the first stop	첫 정류장 앞 자르기
 Cut after the last stop	마지막 정류장 뒤 자르기
 path	패스
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper 자체 조작: 카메라는 '카메라'에서 고른 대로, 키는 '보기 > 조작'에 따름
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Open Agus 자체 조작: 카메라는 '카메라'에서 고른 대로, 키는 '보기 > 조작'에 따름
 The keys as in View > Controls	키는 '보기 > 조작'에 따름
 A copy of its own was made for the script: the original type is unchanged	스크립트용 사본을 따로 만들었습니다. 원래 유형은 바뀌지 않았습니다
 Trolleybus wire the game cannot use	게임이 사용할 수 없는 트롤리버스 가선
@@ -3061,7 +3061,7 @@ Starts with the map	맵과 함께 시작
 Rename…	이름 바꾸기…
 Earlier in the order	순서 앞으로
 Later in the order	순서 뒤로
-Delete (into openMapper's bin)	삭제 (openMapper 휴지통으로)
+Delete (into Open Agus's bin)	삭제 (Open Agus 휴지통으로)
 New script	새 스크립트
 New module	새 모듈
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	맵을 플레이하면 각각 이 순서대로 시작합니다(오른쪽 클릭으로 이동). 하나가 실패해도 나머지는 계속 실행됩니다. map.on, map.every, map.after를 쓰세요. 이들은 이 맵에서만 동작합니다.
@@ -3069,9 +3069,9 @@ Modules	모듈
 Code the scripts share: local util = require("modules.util")	스크립트가 공유하는 코드: local util = require("modules.util")
 Data	데이터
 Files the scripts read (data/), pictures and sounds	스크립트가 읽는 파일(data/), 이미지와 소리
-Made by openMapper	openMapper가 만듦
+Made by Open Agus	openMapper가 만듦
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	왼쪽에서 스크립트를 열거나 새로 만드세요.\n\nF5는 여기 편집기에서 스크립트 실행, F9는 중단점 설정, F10 / F11은 단계 실행,\nCtrl+Space는 자동 완성, Ctrl+F는 찾기, Ctrl+G는 줄로 이동, Ctrl+/는 주석 처리.
-Read only: a file of the installation or made by openMapper	읽기 전용: 설치본의 파일이거나 openMapper가 만든 파일
+Read only: a file of the installation or made by Open Agus	읽기 전용: 설치본의 파일이거나 openMapper가 만든 파일
 Problems	문제
 Console	콘솔
 Debugger	디버거
@@ -3289,7 +3289,7 @@ History and branches…	기록과 브랜치…
 days ago	일 전
 (no message)	(메시지 없음)
 someone	누군가
-Changes made outside openMapper	openMapper 밖에서 이루어진 변경
+Changes made outside Open Agus	Open Agus 밖에서 이루어진 변경
 The map when its history began	기록이 시작될 때의 지도
 Could not keep the version in the map's history	지도의 기록에 버전을 보관하지 못했습니다
 History and branches	기록과 브랜치
@@ -3351,7 +3351,7 @@ theirs	상대 것
 The map has unsaved changes: save it before merging.	지도에 저장하지 않은 변경이 있습니다. 병합하기 전에 저장하세요.
 Merged	병합됨
 The branch has no changes to send	브랜치에 보낼 변경이 없습니다
-openMapper proposal	openMapper 제안
+Open Agus proposal	Open Agus 제안
 Send a proposal	제안 보내기
 Proposal saved:	제안을 저장했습니다:
 Could not save the proposal	제안을 저장하지 못했습니다
@@ -3387,7 +3387,7 @@ Save the map first	먼저 지도를 저장하세요
 Type a name in the field first	먼저 필드에 이름을 입력하세요
 Save the map first, and type the new branch's name in the field above	먼저 지도를 저장하고, 위의 필드에 새 브랜치의 이름을 입력하세요
 The keys as in Help > Controls	키는 '도움말 > 조작'에 따름
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper 자체 조작: 카메라는 '카메라'에서 고른 대로, 키는 '도움말 > 조작'에 따름
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Open Agus 자체 조작: 카메라는 '카메라'에서 고른 대로, 키는 '도움말 > 조작'에 따름
 Saved, but the scripts' loader could not be written:	저장했지만 스크립트 로더를 쓸 수 없습니다:
 The scripts' loader could not be written:	스크립트 로더를 쓸 수 없습니다:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	클릭하면 오른쪽에서 바꿀 수 있습니다. Shift+클릭은 더하고, 땅에서 Shift+드래그는 사각형으로 선택합니다
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	�
 Concrete masts	콘크리트 지주
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	암이 달린 회색 사각 콘크리트 기둥, 가선이 약간 높음. 교외와 차고지용
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	분기 장치와 절연기가 있고 받치는 것은 없는 가선: 다리 아래, 또는 지도에 지주가 이미 있는 곳
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	트롤리버스가 달리는 가공선입니다. openMapper가 가선 스플라인, 지주, 분기 장치를 지도에 배치하고(OMSI 2가 표시), 지도 옆에 trolley.txt를 기록합니다(openOMSI의 트롤리버스가 이로 운행).
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	트롤리버스가 달리는 가공선입니다. openMapper가 가선 스플라인, 지주, 분기 장치를 지도에 배치하고(OMSI 2가 표시), 지도 옆에 trolley.txt를 기록합니다(openOMSI의 트롤리버스가 이로 운행).
 Make the map's wire with its first section; then lay it over roads	첫 섹션과 함께 지도의 가선을 만든 다음 도로 위에 놓기
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	이미 가선이 스플라인(가는 선 한 쌍)으로 그려진 OMSI 2용 지도: openOMSI가 읽는 방식대로 각 스플라인을 따라 스팬 하나
 The wire set and laying the wire	키트와 가선 놓기
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	이름이 곧 키트 파일
 Kept in the map's folder: only this map lists it	지도 폴더에 보관: 이 지도의 목록에만 표시됩니다
 Kept in the content folder: every map can use it	콘텐츠 폴더에 보관: 모든 지도에서 사용할 수 있습니다
 The set's .cfg file as text, to change it by hand	키트의 .cfg 파일을 텍스트로 표시, 직접 수정 가능
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper가 아래 수치로 OMSI 2와 openOMSI용 가선 스플라인, 지주, 분기 장치, 절연기, 교차 장치를 만듭니다
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper가 아래 수치로 OMSI 2와 openOMSI용 가선 스플라인, 지주, 분기 장치, 절연기, 교차 장치를 만듭니다
 My own models	내 모델
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Blender 등으로 만들어 콘텐츠 폴더에 넣은 나만의 가선 스플라인과 오브젝트 지정
 The wire	가선
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	도로를 따라 지주가 서는 간격과 지주가 받치는 가선에서의 거리
 Metres between masts on a straight road	직선 도로에서 지주 사이의 거리(미터)
 Where your mast model's arm points	내 지주 모델의 암이 향하는 방향
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper는 이 종류의 파일을 가져올 수 없습니다 (폴더, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg 또는 이미지를 사용하세요)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper는 이 종류의 파일을 가져올 수 없습니다 (폴더, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg 또는 이미지를 사용하세요)
 A large mesh slows the game down	큰 메시는 게임을 느리게 합니다
 Importing	가져오는 중
 Import:	가져오기:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	STL 파일에 삼각형이 없습니다
 Its text is left out: turn it into paths (outlines) in the drawing program	텍스트는 제외됩니다: 그리기 프로그램에서 패스(윤곽선)로 변환하세요
 Pictures inside the drawing are left out	그림 안의 이미지는 제외됩니다
 The drawing has no filled shapes or lines	그림에 채운 도형이나 선이 없습니다
-openMapper cannot import this kind of file	openMapper는 이 종류의 파일을 가져올 수 없습니다
+Open Agus cannot import this kind of file	openMapper는 이 종류의 파일을 가져올 수 없습니다
 Writing the textures	텍스처를 기록하는 중
 Writing the meshes	메시를 기록하는 중
 Imported:	가져옴:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	뷰에서 위치를 클릭하세요… (Esc: 중지)
 Pick another place	다른 위치 고르기
 Click the place on the map	지도에서 위치 클릭
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	도로가 만나는 곳을 클릭하세요. 근처의 도로 끝은 교차로의 접속부가 되고, 그곳을 지나는 도로는 둘로 잘리며, 그곳의 openMapper 교차로는 넘겨받습니다(여기서 만든 교차로는 편집용으로 열립니다)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	도로가 만나는 곳을 클릭하세요. 근처의 도로 끝은 교차로의 접속부가 되고, 그곳을 지나는 도로는 둘로 잘리며, 그곳의 Open Agus 교차로는 넘겨받습니다(여기서 만든 교차로는 편집용으로 열립니다)
 At the middle of the view	뷰 중앙에서
 Start at the point the view looks at, from the roads there	뷰가 바라보는 지점에서, 그곳의 도로로 시작합니다
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	교차로를 놓을 위치를 고르세요. 그곳의 도로는 자동으로 찾아집니다. 그런 다음 각 접속부를 설정하고 만드세요.
@@ -4475,7 +4475,7 @@ Join with the piece before	앞 조각과 연결
 Straighten	직선화
 Make a junction here	여기에 교차로 만들기
 Make the junctions round here again	이 주변 교차로 다시 만들기
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 openMapper 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	클릭 지점 60 m 이내의 Open Agus 교차로를 모두 함께 다시 만듭니다. 서로 너무 가까운 것은 하나가 됩니다. 이전 교차로의 신호등과 기타 설정은 사라집니다
 Junctions made again	교차로를 다시 만들었습니다
 Cutting with walls	벽이 있는 지하차도
 Tunnel	터널
@@ -4838,13 +4838,13 @@ Toolbox	도구 상자
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	뷰에서 선택한 항목을 프리셋으로 저장합니다: 오브젝트, 연결을 포함한 도로, 교차로, 신호, 경로
 Select what to keep in the view first	먼저 뷰에서 저장할 항목을 선택하세요
 Take in presets shared as .ompreset files	.ompreset 파일로 공유된 프리셋 가져오기
-openMapper preset	openMapper 프리셋
+Open Agus preset	Open Agus 프리셋
 Presets taken in:	가져온 프리셋:
 Read the presets folder again	프리셋 폴더 다시 읽기
 Search by name, category or tag	이름, 카테고리 또는 태그로 검색
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	아직 프리셋이 없습니다. 뷰에서 항목(쉼터가 있는 정류장, 신호등이 있는 교차로)을 선택해 프리셋으로 저장하세요.
 Shapes	도형
-Made by openMapper as objects of the map, to change after	openMapper가 맵 오브젝트로 만들며, 나중에 수정할 수 있습니다
+Made by Open Agus as objects of the map, to change after	openMapper가 맵 오브젝트로 만들며, 나중에 수정할 수 있습니다
 Putting down	놓는 중
 Stop putting it down (Esc)	놓기 중지 (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	뷰를 클릭해 놓습니다. R / Shift+R 또는 Ctrl+휠로 회전하며, 가까이 간 도로의 열린 끝에 붙습니다(Shift: 자유 배치)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	먼저 뷰에서 담을 항목을 선택하세요
 Save it as one .ompreset file to share	공유용 .ompreset 파일 하나로 저장
 Preset saved:	프리셋 저장됨:
-Move it to openMapper's bin	openMapper 휴지통으로 이동
+Move it to Open Agus's bin	Open Agus 휴지통으로 이동
 Update preset	프리셋 업데이트
 Save as preset	프리셋으로 저장
 drawing…	그리는 중…
@@ -4891,7 +4891,7 @@ Preset	프리셋
 Presets of one category are listed together	같은 카테고리의 프리셋은 함께 표시됩니다
 Keep the changes	변경 내용 저장
 Delete preset	프리셋 삭제
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	openMapper 휴지통(content/openMapper/bin/presets)으로 이동하며, 거기서 되돌릴 수 있습니다.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	Open Agus 휴지통(content/openMapper/bin/presets)으로 이동하며, 거기서 되돌릴 수 있습니다.
 Move the preset to the bin	프리셋을 휴지통으로 이동
 Keep the preset	프리셋 유지
 N	북
@@ -4949,7 +4949,7 @@ Area and page	영역과 페이지
 Background	배경
 Line colours	노선 색상
 Style	스타일
-A style that comes with openMapper	openMapper에 포함된 스타일
+A style that comes with Open Agus	openMapper에 포함된 스타일
 A style you saved	저장한 스타일
 Start from a ready style: every setting below changes to it (the area stays)	준비된 스타일로 시작: 아래 설정이 모두 그 스타일 값으로 바뀝니다(영역은 그대로)
 Name of your style	스타일 이름
@@ -5191,7 +5191,7 @@ Edit…	편집…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	이 도로 유형을 스플라인 편집기에서 열기: 면, 텍스처, 차로, 높이 (OMSI 2 설치의 스플라인은 콘텐츠 폴더에 저장됩니다)
 Draw roads of this type with the Roads tool	이 유형의 도로를 도로 도구로 그리기
 Pick a road type on the left, or start a new spline.	왼쪽에서 도로 유형을 고르거나 새 스플라인을 시작하세요.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	이 도로 유형에 가장 먼저 제안되는 교차로 부품: 설치에 있는 것 또는 openMapper가 치수에 맞춰 만드는 것
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	이 도로 유형에 가장 먼저 제안되는 교차로 부품: 설치에 있는 것 또는 openMapper가 치수에 맞춰 만드는 것
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	끔: 이 유형의 도로는 교차로 없이 다른 도로 위를 지나갑니다 (다리, 고속도로)
 How large the kerb's curve is at this road type's junction corners	이 도로 유형의 교차로 모서리에서 연석 곡선의 크기
 Its junctions get traffic lights and their program when they are made	교차로를 만들 때 신호등과 그 프로그램을 받습니다
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	명�
 Right end	오른쪽 끝
 What comes after it stands at the bar's right end	그 뒤에 오는 것은 바의 오른쪽 끝에 놓입니다
 Reset to default	기본값으로 되돌리기
-The bar's buttons as openMapper first had them	openMapper에 처음 있던 바의 버튼
+The bar's buttons as Open Agus first had them	openMapper에 처음 있던 바의 버튼
 Layout	레이아웃
 A new layout, starting from this one: switch between them by right-clicking the bar	이것을 바탕으로 한 새 레이아웃: 바를 오른쪽 클릭하여 전환합니다
 Delete this layout	이 레이아웃 삭제
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	이 도로에는 자동차 차선이 없습니�
 The road has that already	도로에 이미 있습니다
 Road pieces changed:	바뀐 도로 구간:
 The arm has that sign already	이 진입로에는 이미 그 표지가 있습니다
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	openMapper가 만든 교차로로 들어가는 곳에서 도로를 클릭하거나 표지를 끌어다 놓으세요
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	openMapper가 만든 교차로로 들어가는 곳에서 도로를 클릭하거나 표지를 끌어다 놓으세요
 Traffic rules	교통 규칙
 No overtaking	앞지르기 금지
 Right of way	통행 우선권
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	자동: 각 차선은
 Lanes coming in that lead nowhere:	아무 데도 이어지지 않는 들어오는 차선:
 Reset to automatic	자동으로 되돌리기
 Junction lanes leading nowhere	아무 데도 이어지지 않는 교차로 차선
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	openMapper 교차로를 지나는 차선을 직접 골랐는데, 들어오는 차선 하나가 어떤 나가는 차선으로도 이어지지 않습니다. 그 차선의 차량은 교차로에서 멈춰 섭니다. 교차로를 선택하고 「교차로를 지나는 차선」에서 그 차선을 나가는 차선에 잇거나, 자동으로 되돌리세요.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Open Agus 교차로를 지나는 차선을 직접 골랐는데, 들어오는 차선 하나가 어떤 나가는 차선으로도 이어지지 않습니다. 그 차선의 차량은 교차로에서 멈춰 섭니다. 교차로를 선택하고 「교차로를 지나는 차선」에서 그 차선을 나가는 차선에 잇거나, 자동으로 되돌리세요.
 lane from the right	오른쪽부터 차선
 no lane beside it: the car stays put	옆에 차선 없음: 차가 그대로 서 있습니다
 in the lane	차선 위
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	이 유형의 모든 도로에 놓기
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	이 줄들을 지도의 이 유형 모든 도로를 따라 한 번에 놓기: 거기 있는 이 유형의 줄 대신
 Rebuild junctions of this type	이 유형의 교차로 다시 만들기
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	도로 유형을 바꾼 뒤 (폭, 차로, 연석): 그 도로가 들어가는 openMapper 교차로를 지금의 유형에 맞게 한 번에 다시 만들기
-No junction of openMapper's has a road of this type	이 유형의 도로가 들어가는 openMapper 교차로가 없습니다
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	도로 유형을 바꾼 뒤 (폭, 차로, 연석): 그 도로가 들어가는 Open Agus 교차로를 지금의 유형에 맞게 한 번에 다시 만들기
+No junction of Open Agus's has a road of this type	이 유형의 도로가 들어가는 Open Agus 교차로가 없습니다
 Traffic light conflicts	신호 충돌
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	교차로의 신호 프로그램이 서로 교차하는 흐름을 동시에 보내거나, 한 흐름의 녹색과 그것을 가로지르는 흐름의 녹색 사이에 시간을 너무 적게 두거나, 어떤 흐름을 한 번도 보내지 않습니다. 교차로를 선택해 신호 계획을 보거나 교차로 편집기에서 여세요. 타임라인에 위치가 표시됩니다.
 The crossing's plate needs a content folder to be written into	횡단보도 판을 기록할 콘텐츠 폴더가 필요합니다
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	도로 규칙 표지, 구간마다 한 줄
 Crossing editor: traffic lights…	교차로 편집기: 신호등…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	교차로 신호의 현시는 교차로 편집기의 신호등 페이지에서 편집합니다: 어느 방향이 언제 가는지, 계획의 충돌, 보행자 신호. 먼저 교차로를 선택하거나 거기 목록에서 고르세요
-no arm of a junction made by openMapper here	여기에는 openMapper가 만든 교차로 진입로가 없습니다
+no arm of a junction made by Open Agus here	여기에는 openMapper가 만든 교차로 진입로가 없습니다
 The arm under the cursor:	커서 아래 진입로:
 automatic, from the main road	자동, 주도로에 따름
 Point at a junction's arm: the tile of what it has now gets a tick	교차로 진입로를 가리키면 지금 설정된 타일에 체크가 표시됩니다
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	지면 올리기, 내리기, 다듬기
 Paint the ground with textures	지면에 텍스처 칠하기
 Grow the map; water and imagery of a tile	맵 확장, 타일의 물과 항공 사진
 Automation	자동화
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	만드는 동안 openMapper가 스스로 하는 일. 지금부터 만드는 것에만 적용되며 이미 있는 것은 바뀌지 않습니다
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	자동화: 만드는 동안 openMapper가 스스로 하는 일 (교차로, 폭 전환, 분기기, 지형 따르기, 오브젝트 정렬)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	만드는 동안 openMapper가 스스로 하는 일. 지금부터 만드는 것에만 적용되며 이미 있는 것은 바뀌지 않습니다
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	자동화: 만드는 동안 openMapper가 스스로 하는 일 (교차로, 폭 전환, 분기기, 지형 따르기, 오브젝트 정렬)
 A global.cfg from anywhere on the disk	디스크 어디에 있든 global.cfg
 First steps	첫걸음
 Make a new map or open one	새 맵을 만들거나 엽니다
@@ -5773,7 +5773,7 @@ Look put on:	외형을 적용:
 Look deleted; back to the original:	외형을 삭제함; 원래대로:
 The look could not be deleted	외형을 삭제하지 못했습니다
 Export tiles	타일 내보내기
-This object has no openMapper source	이 오브젝트에는 openMapper 원본이 없습니다
+This object has no Open Agus source	이 오브젝트에는 Open Agus 원본이 없습니다
 painted	칠함
 Hide the selection	선택 숨기기
 Hide everything else (isolate the selection)	나머지 모두 숨기기 (선택만 남기기)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	아무 데도 이어지지 않는 분기기 가�
 Switches whose data cannot work	데이터가 작동할 수 없는 분기기
 Tracks parting without a switch	분기기 없이 갈라지는 선로
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	선로가 여기서 끝나고 다른 선로와 이어지지 않습니다(끝은 1.5 m 안에서 만나야 하고, 진행은 40° 안에서 이어져야 합니다). 지도 가장자리와 어떤 차막이에서도 떨어져 있습니다. 노면전차나 열차가 끝에서 벗어납니다. 이어져야 할 선로에 연결하거나 그곳에 차막이를 두세요.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	분기기 오브젝트의 가지가 어떤 선로로도 이어지지 않습니다. 그쪽으로 보낸 열차는 끝에서 벗어납니다. 가지에서 선로를 놓거나, 다른 선로에서 그려 openMapper가 분기기를 놓게 하세요.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	분기기 오브젝트의 가지가 어떤 선로로도 이어지지 않습니다. 그쪽으로 보낸 열차는 끝에서 벗어납니다. 가지에서 선로를 놓거나, 다른 선로에서 그려 openMapper가 분기기를 놓게 하세요.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	분기기 오브젝트의 파일이 올바르지 않습니다. 경로가 분기기를 ([path] 다음의 [switchdir]) 게임이 열차를 양방향으로 보낼 수 없게 정합니다. 선단에서 갈라지는 선로가 적어도 두 개 필요하고, 각각 [switch]의 위치 안에 자기 [switchdir]가 있어야 합니다. 다른 분기기를 쓰거나 파일을 고치세요.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	한 선로의 끝에서 둘 이상의 선로가 이어지고, 어느 쪽인지 정하는 분기기 오브젝트가 없습니다. 노면전차와 열차를 어느 한쪽으로도 보낼 수 없습니다. 선로 도구로 선로에서 가지를 그리거나(분기기를 놓습니다), 그곳에 분기기 오브젝트를 두고 선로를 연결하세요.
 Tile back as saved	타일을 저장한 대로 되돌리기
@@ -6116,13 +6116,13 @@ ground textures	지면 텍스처
 asphalt found	아스팔트 있음
 no asphalt texture	아스팔트 텍스처 없음
 A street lamp model was found	가로등 모델이 있습니다
-No street lamp model: openMapper's own lamp is made	가로등 모델이 없습니다. openMapper 자체의 가로등을 만듭니다
+No street lamp model: Open Agus's own lamp is made	가로등 모델이 없습니다. Open Agus 자체의 가로등을 만듭니다
 What to make	만들 항목
 Roads and junctions	도로와 교차로
 Footpaths and cycleways	보도와 자전거 도로
 Zebra crossings at junctions	교차로의 횡단보도
 Street lamps	가로등
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	모든 도로의 연석을 따라, 넓거나 분리된 도로는 양쪽에 둡니다. 도로에 OSM 자체의 가로등이 있으면 그것을 따릅니다. 설치본에 가로등 모델이 없으면 밤에 켜지는 openMapper 자체의 가로등입니다
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	모든 도로의 연석을 따라, 넓거나 분리된 도로는 양쪽에 둡니다. 도로에 OSM 자체의 가로등이 있으면 그것을 따릅니다. 설치본에 가로등 모델이 없으면 밤에 켜지는 Open Agus 자체의 가로등입니다
 Benches, bins, hydrants, bollards, post boxes	벤치, 쓰레기통, 소화전, 볼라드, 우체통
 Where OSM has them, turned to the street; each with a fitting model of the installation	OSM에 있는 곳에 도로를 향해 둡니다. 각각 설치본의 알맞은 모델로
 Fences and walls	울타리와 벽
@@ -6272,7 +6272,7 @@ AI paths object	AI 경로 오브젝트
 AI paths object made, paths:	AI 경로 오브젝트를 만들었습니다. 경로:
 splines without lanes:	차선이 없는 스플라인:
 . The splines are kept: delete them if the object takes their place	. 스플라인은 그대로 있습니다. 오브젝트로 대체한다면 삭제하세요
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI를 찾을 수 없습니다. 런처로 설치하거나 openomsi.exe를 openMapper 옆에 두세요
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI를 찾을 수 없습니다. 런처로 설치하거나 openomsi.exe를 Open Agus 옆에 두세요
 The OMSI 2 folder is not set	OMSI 2 폴더가 설정되지 않았습니다
 AI paths object from the splines	스플라인에서 AI 경로 오브젝트
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	선택한 스플라인(보이지 않는 AI 스플라인 또는 도로 전체)의 차선이 별도 오브젝트(AI 큐브)의 [path]가 되어 독립 .sco로 저장되고 교차로 편집기에서 열립니다

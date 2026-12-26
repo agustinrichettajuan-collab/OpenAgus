@@ -11,7 +11,8 @@ use crate::render::Renderer;
 /// day, written to `out`.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn look(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, out: &str, at: DVec3, far: f64, yaw: f64, pitch: f64, hour: f32) {
-    let (w, h) = (1280u32, 720u32);
+    // (`LOOK_WIDE`: as large as the pictures of the whole window)
+    let (w, h) = if std::env::var_os("LOOK_WIDE").is_some() { (1920u32, 1000u32) } else { (1280, 720) };
     let quality = crate::render::quality::Quality::High;
     let gpu = Gpu::headless(w, h, quality.samples()).unwrap();
     let mut r = Renderer::new(&gpu, quality);

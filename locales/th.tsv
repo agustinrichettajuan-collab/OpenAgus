@@ -151,7 +151,7 @@ Tiles with very many objects	ไทล์ที่มีวัตถุมาก
 Objects linked to one that is gone	วัตถุที่เชื่อมกับสิ่งที่หายไป
 Signal heads linked to no crossing	หัวสัญญาณที่ไม่เชื่อมกับทางแยก
 Depot files (destinations)	ไฟล์ดีโป (ปลายทาง)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	แผนที่ใช้วัตถุ (.sco) ที่ไม่ได้ติดตั้ง เกมจะข้ามวัตถุนั้น ติดตั้งม็อดที่วัตถุนี้มาจาก หรือลบวัตถุทิ้ง ทางแยกของ openMapper ที่ไฟล์หายไป (ย้ายแผนที่โดยไม่มีไฟล์) จะถูกสร้างใหม่ให้ถนนของมันด้วย "แก้ไข"
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	แผนที่ใช้วัตถุ (.sco) ที่ไม่ได้ติดตั้ง เกมจะข้ามวัตถุนั้น ติดตั้งม็อดที่วัตถุนี้มาจาก หรือลบวัตถุทิ้ง ทางแยกของ Open Agus ที่ไฟล์หายไป (ย้ายแผนที่โดยไม่มีไฟล์) จะถูกสร้างใหม่ให้ถนนของมันด้วย "แก้ไข"
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	แผนที่ใช้ชนิดถนนหรือสไปลน์ (.sli) ที่ไม่ได้ติดตั้ง: ถนนนั้นจะหายไปในเกม และรถบัสขับผ่านไม่ได้
 An object or road names a picture that cannot be found. It will look white or black in the game.	วัตถุหรือถนนอ้างถึงรูปภาพที่ไม่พบ ในเกมจะเป็นสีขาวหรือสีดำ
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	ปลายถนนสองเส้นซ้อนกันแต่ไม่ได้เชื่อมกัน การจราจรยังไปได้ (เกมเชื่อมเลนตามปลาย) แต่แถวเสาไฟ เสา และพื้นผิวถนนจะไม่ต่อเนื่องข้ามจุดนั้น และตัวแก้ไขไม่ถือว่าเป็นถนนเส้นเดียว "เชื่อม" จะเชื่อมให้
@@ -235,7 +235,7 @@ Join	เชื่อม
 Fix	แก้ไข
 Click to fly there	คลิกเพื่อบินไปที่นั่น
 Fixed:	แก้ไขแล้ว:
-it has parts openMapper does not write	มีส่วนที่ openMapper ไม่เขียน
+it has parts Open Agus does not write	มีส่วนที่ Open Agus ไม่เขียน
 A host on the internet needs a password of at least	โฮสต์บนอินเทอร์เน็ตต้องมีรหัสผ่านอย่างน้อย
 Type a password, or choose explicitly to host without one	ใส่รหัสผ่าน หรือเลือกโฮสต์โดยไม่มีรหัสผ่านอย่างชัดเจน
 Could not listen on port	เปิดพอร์ตไม่ได้
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	ไม่มีการติ
 The host sent no map	โฮสต์ไม่ได้ส่งแผนที่มา
 The host's map could not be read	อ่านแผนที่ของโฮสต์ไม่ได้
 No connection	ไม่มีการเชื่อมต่อ
-That address is not an openMapper host	ที่อยู่นั้นไม่ใช่โฮสต์ openMapper
+That address is not an Open Agus host	ที่อยู่นั้นไม่ใช่โฮสต์ Open Agus
 Wrong password	รหัสผ่านไม่ถูกต้อง
 The session is full	เซสชันเต็ม
 Type a name (up to 32 letters)	ใส่ชื่อ (ไม่เกิน 32 ตัวอักษร)
-The host has another version of openMapper	โฮสต์ใช้ openMapper คนละเวอร์ชัน
+The host has another version of Open Agus	โฮสต์ใช้ Open Agus คนละเวอร์ชัน
 Move forward	เดินหน้า
 Move back	ถอยหลัง
 Move left	ไปทางซ้าย
@@ -320,7 +320,7 @@ just now	เมื่อสักครู่
 min ago	นาทีที่แล้ว
 h ago	ชม.ที่แล้ว
 Unsaved changes found	พบการแก้ไขที่ยังไม่ได้บันทึก
-openMapper was closed without saving the map	openMapper ถูกปิดโดยไม่ได้บันทึกแผนที่
+Open Agus was closed without saving the map	Open Agus ถูกปิดโดยไม่ได้บันทึกแผนที่
 The changes kept by the autosave can be brought back. The map itself was not changed.	กู้คืนการแก้ไขที่เก็บโดยบันทึกอัตโนมัติได้ ตัวแผนที่เองไม่ได้เปลี่ยน
 Restore the changes	กู้คืนการแก้ไข
 Drop them	ทิ้ง
@@ -564,7 +564,7 @@ Full name (20 letters)	ชื่อเต็ม (20 ตัวอักษร)
 Service trip	เที่ยวเข้าดีโป
 Special trip	เที่ยวพิเศษ
 Blank	ว่าง
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper นำเข้าไฟล์ชนิดนี้ไม่ได้ (ใช้โฟลเดอร์, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d หรือรูปภาพ)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus นำเข้าไฟล์ชนิดนี้ไม่ได้ (ใช้โฟลเดอร์, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d หรือรูปภาพ)
 Mod installed, files:	ติดตั้งม็อดแล้ว ไฟล์:
 Objects added to	เพิ่มวัตถุไปที่
 Road types added to	เพิ่มชนิดถนนไปที่
@@ -620,7 +620,7 @@ Water from OpenStreetMap	น้ำจาก OpenStreetMap
 Give a distance	ระบุระยะทาง
 The bend is too tight for that distance on its inner side	โค้งแคบเกินไปสำหรับระยะทางนี้ด้านใน
 The copy leaves the map: add tiles there first	สำเนาออกนอกแผนที่: เพิ่มไทล์ตรงนั้นก่อน
-Made with openMapper	สร้างด้วย openMapper
+Made with Open Agus	สร้างด้วย Open Agus
 Low (no shadows, rough edges, 3 km view)	ต่ำ (ไม่มีเงา ขอบหยาบ ทัศนวิสัย 3 กม.)
 Medium (softer shadows, 8 km view)	กลาง (เงานุ่มขึ้น ทัศนวิสัย 8 กม.)
 High	สูง
@@ -645,10 +645,10 @@ Quit	ออก
 View	มุมมอง
 Help	ช่วยเหลือ
 Updates…	อัปเดต…
-About openMapper	เกี่ยวกับ openMapper
+About Open Agus	เกี่ยวกับ Open Agus
 OMSI 2 not found	ไม่พบ OMSI 2
 Map editor for openOMSI	ตัวแก้ไขแผนที่สำหรับ openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper สร้างแผนที่จากเนื้อหาของ OMSI 2 ที่ติดตั้งไว้ เลือกโฟลเดอร์ของมัน (ที่มี Omsi.exe, maps และ Vehicles)
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus สร้างแผนที่จากเนื้อหาของ OMSI 2 ที่ติดตั้งไว้ เลือกโฟลเดอร์ของมัน (ที่มี Omsi.exe, maps และ Vehicles)
 Choose OMSI 2 folder…	เลือกโฟลเดอร์ OMSI 2…
 Maps	แผนที่
 recent · OMSI 2	ล่าสุด · OMSI 2
@@ -659,7 +659,7 @@ Open	เปิด
 Make a copy	ทำสำเนา
 A copy of the map in the content folder under a new name, to try something out	สำเนาของแผนที่ในโฟลเดอร์เนื้อหาภายใต้ชื่อใหม่ เพื่อลองอะไรบางอย่าง
 Show in the file manager	แสดงในตัวจัดการไฟล์
-Move to openMapper's bin	ย้ายไปถังขยะของ openMapper
+Move to Open Agus's bin	ย้ายไปถังขยะของ Open Agus
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	โฟลเดอร์ของมันจะถูกย้ายไป openMapper\\bin ในโฟลเดอร์เนื้อหา และนำกลับมาด้วยมือได้จากที่นั่น
 Browse…	เรียกดู…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	ดับเบิลคลิกแผนที่เพื่อเปิด แผนที่ของ OMSI 2 จะถูกบันทึกเป็นสำเนาในโฟลเดอร์เนื้อหาของ openOMSI; ต้นฉบับไม่เปลี่ยน
@@ -991,7 +991,7 @@ PBR material…	วัสดุ PBR…
 Delete…	ลบ…
 Not seen in the game (a helper).	ไม่เห็นในเกม (ตัวช่วย)
 Delete the asset?	ลบแอสเซ็ตหรือไม่?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	โฟลเดอร์ของมันจะถูกย้ายไปถังขยะของ openMapper ในโฟลเดอร์เนื้อหา (openMapper\\bin) และนำกลับมาด้วยมือได้ แผนที่ที่ใช้มันจะแสดงว่าขาดหาย
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	โฟลเดอร์ของมันจะถูกย้ายไปถังขยะของ Open Agus ในโฟลเดอร์เนื้อหา (openMapper\\bin) และนำกลับมาด้วยมือได้ แผนที่ที่ใช้มันจะแสดงว่าขาดหาย
 Calendar and place	ปฏิทินและสถานที่
 Place and time	สถานที่และเวลา
 Holidays	วันหยุด
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	เลือกสิ่งที่จ�
 No groups yet.	ยังไม่มีกลุ่ม
 thing	ชิ้น
 things	ชิ้น
-Delete the group (to openMapper's bin)	ลบกลุ่ม (ไปถังขยะของ openMapper)
+Delete the group (to Open Agus's bin)	ลบกลุ่ม (ไปถังขยะของ Open Agus)
 Use	ใช้
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	ใส่คลิปบอร์ด: Ctrl+V วางที่เคอร์เซอร์ กี่ครั้งก็ได้
 is in the clipboard: Ctrl+V puts it at the cursor	อยู่ในคลิปบอร์ด: Ctrl+V วางที่เคอร์เซอร์
@@ -1564,7 +1564,7 @@ With the part	กับส่วน
 Tip: hide the cutting part (its eye in the list) so only the cut shows	เคล็ดลับ: ซ่อนส่วนที่ตัด (ตาในรายการ) เพื่อให้เห็นเฉพาะรอยตัด
 Above the ground	เหนือพื้น
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	ทุกจุดยอดตามภูมิประเทศใต้มัน
-Mesh (openMapper object)	เมช (วัตถุ openMapper)
+Mesh (Open Agus object)	เมช (วัตถุ Open Agus)
 Shared by	ใช้ร่วมโดย
 objects on the map: changes apply to all	วัตถุบนแผนที่: การเปลี่ยนแปลงมีผลกับทั้งหมด
 Make this one single	ทำให้อันนี้เป็นอันเดี่ยว
@@ -1648,7 +1648,7 @@ Mesh	เมช
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	สร้างสำเนาชนิดของวัตถุนี้เป็นของตัวเอง พร้อมเมช วัสดุ และโคมไฟให้แก้ไข ต้นฉบับไม่เปลี่ยน
 As a mesh	เป็นเมช
 Copy as an object	คัดลอกเป็นวัตถุ
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	วัตถุ openMapper รูปทรงเดียวกันข้างมัน เพื่อแก้ไขเป็นเมช (จุดยอด ขอบ หน้า)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	วัตถุ Open Agus รูปทรงเดียวกันข้างมัน เพื่อแก้ไขเป็นเมช (จุดยอด ขอบ หน้า)
 The same, the spline taken away (its lanes go with it)	เหมือนกัน แต่ลบสไปลน์ออก (เลนไปด้วย)
 Splines as a mesh	สไปลน์เป็นเมช
 Copy as one object	คัดลอกเป็นวัตถุเดียว
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	เลือกต้นไม้ใน
 Pick a tree in the catalogue, then click round the area	เลือกต้นไม้ในแค็ตตาล็อก แล้วคลิกล้อมพื้นที่
 Pick a road type, click the centre, then the ring	เลือกชนิดถนน คลิกศูนย์กลาง แล้วคลิกวง
 Select a road (double-click: all of it): its properties show its height profile	เลือกถนน (ดับเบิลคลิก: ทั้งเส้น): คุณสมบัติของมันแสดงโปรไฟล์ความสูง
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	เลือกทางแยกของ openMapper: คุณสมบัติของมันมีไฟจราจรและทางข้าม
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	เลือกทางแยกของ Open Agus: คุณสมบัติของมันมีไฟจราจรและทางข้าม
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	เลือกหัวสัญญาณ (หรือจอ): วัตถุที่เชื่อมโยงในคุณสมบัติ แล้วคลิกทางแยกของมัน
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	เลือกถนน เลือกวัตถุในแค็ตตาล็อกวัตถุ: วัตถุตามถนนในคุณสมบัติของมัน
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	เลือกราง (ดับเบิลคลิก: ทั้งเส้น): สายไฟเหนือหัวใต้สำเนาขนานในคุณสมบัติ
@@ -2118,7 +2118,7 @@ Not now	ไว้ทีหลัง
 What changed	มีอะไรเปลี่ยนบ้าง
 Downloading and installing	กำลังดาวน์โหลดและติดตั้ง
 Installed version	เวอร์ชันที่ติดตั้ง
-openMapper restarts when you save the map.	openMapper จะรีสตาร์ทเมื่อคุณบันทึกแผนที่
+Open Agus restarts when you save the map.	Open Agus จะรีสตาร์ทเมื่อคุณบันทึกแผนที่
 Looking for a new version…	กำลังหาเวอร์ชันใหม่…
 This is the newest version.	นี่คือเวอร์ชันล่าสุด
 Download it from GitHub by hand	ดาวน์โหลดจาก GitHub ด้วยตนเอง
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	แพ็กเกจไม่�
 The download does not match its checksum: not installed.	ไฟล์ที่ดาวน์โหลดไม่ตรงกับเช็กซัม: ไม่ได้ติดตั้ง
 Could not replace the program	แทนที่โปรแกรมไม่ได้
 The package has no program in it.	ในแพ็กเกจไม่มีโปรแกรม
-openMapper has stopped:	openMapper หยุดทำงาน:
+Open Agus has stopped:	Open Agus หยุดทำงาน:
 The log with the details:	บันทึกที่มีรายละเอียด:
 Light made: click where it goes; its script is in Map > Scripts	สร้างไฟแล้ว: คลิกตรงที่จะวาง สคริปต์ของไฟอยู่ใน แผนที่ > สคริปต์
 Stops sharing a name	ป้ายหยุดรถที่ใช้ชื่อซ้ำกัน
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	ไม�
 At the start	ที่จุดเริ่มต้น
 At the end	ที่ปลายทาง
 Junction pieces for it	ชิ้นส่วนที่ใช้ได้
-made by openMapper	สร้างโดย openMapper
+made by Open Agus	สร้างโดย Open Agus
 Choose it in the catalogue to place on the map	เลือกในแคตตาล็อกเพื่อวางบนแผนที่
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	ชิ้นส่วนที่มีตำแหน่งสำหรับถนนประเภทนี้ อันที่เลือกจะถูกเสนอเป็นอันแรกเมื่อวางทางแยกที่ปลายถนนนี้ (เลือกถนน: ทางแยกที่ปลายถนน)
 No piece is made for this road type; the list holds every piece with places for roads.	ไม่มีชิ้นส่วนที่ทำมาสำหรับถนนประเภทนี้ รายการจึงแสดงชิ้นส่วนทั้งหมดที่มีตำแหน่งสำหรับถนน
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	ผูกกับถนน
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	มันอยู่บนถนนที่ใกล้ที่สุดและตามถนนนั้น (เหมือน [splineAttachement] ของ OMSI) IDCode ของมันยังคงเดิม
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	โปรแกรมแก้ไขของ OMSI 2: ปุ่มกลางหมุน ปุ่มขวากดค้างแล้วเลื่อนเพื่อซูม คลิกขวาเพื่อไปที่นั่น (Shift: เมนู); G เลื่อนสิ่งที่เลือก N สร้างวัตถุ Enter ยืนยัน ตารางไทล์อยู่ที่ Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	การควบคุมของ openMapper เอง: กล้องตามที่เลือกใน «กล้อง» ปุ่มตามใน «มุมมอง → การควบคุม»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	การควบคุมของ Open Agus เอง: กล้องตามที่เลือกใน «กล้อง» ปุ่มตามใน «มุมมอง → การควบคุม»
 OMSI 2's editor	โปรแกรมแก้ไขของ OMSI 2
 Place a new object at the cursor	วางวัตถุใหม่ที่เคอร์เซอร์
 Confirm (finish what is being drawn)	ยืนยัน (ทำสิ่งที่กำลังวาดให้เสร็จ)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	ชี้พื้นดิน�
 OMSI 2's editor: mouse and keys	โปรแกรมแก้ไขของ OMSI 2: เมาส์และปุ่ม
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	ปุ่มของมันด้วย: G เลื่อนสิ่งที่เลือก R หมุน N สร้างวัตถุ Enter ยืนยัน Del ลบ ตารางไทล์อยู่ที่ Shift+G
 Keys	ปุ่ม
-openMapper's own keys	ปุ่มของ openMapper เอง
+Open Agus's own keys	ปุ่มของ Open Agus เอง
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G เลื่อนสิ่งที่เลือก R หมุน N สร้างวัตถุ Enter ยืนยัน Del ลบ ตารางไทล์อยู่ที่ Shift+G; เมาส์ก็เหมือนในโปรแกรมแก้ไขของ OMSI 2
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	ปุ่มของ Blender: G เลื่อนสิ่งที่เลือก S ย่อขยาย X ลบ A เลือกทั้งหมด Tab แก้ไขเมช Shift+A เพิ่มวัตถุ Shift+D ทำสำเนา F3 ค้นหา W A S D ว่างไว้ให้ปุ่มเหล่านี้: ลูกศรเลื่อนกล้อง
 The keys as in View → Controls	ปุ่มตามใน «มุมมอง → การควบคุม»
 Blender's keys	ปุ่มของ Blender
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G เลื่อนสิ่งที่เลือก S ย่อขยาย X ลบ A เลือกทั้งหมด Tab แก้ไขเมช Shift+A เพิ่มวัตถุ Shift+D ทำสำเนา F3 ค้นหา Num 7 มองจากด้านบน W A S D ว่างไว้ให้ปุ่มเหล่านี้ ลูกศรจึงเลื่อนกล้อง เมาส์เหมือนของ openMapper
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G เลื่อนสิ่งที่เลือก S ย่อขยาย X ลบ A เลือกทั้งหมด Tab แก้ไขเมช Shift+A เพิ่มวัตถุ Shift+D ทำสำเนา F3 ค้นหา Num 7 มองจากด้านบน W A S D ว่างไว้ให้ปุ่มเหล่านี้ ลูกศรจึงเลื่อนกล้อง เมาส์เหมือนของ Open Agus
 Grab	คว้า
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: ล็อกแกน, ตัวเลข: ไกลเท่าไร, Enter หรือคลิก: เสร็จ, Esc: ยกเลิก
 Preset Key Shortcut (from other applications)	ปุ่มลัดจากโปรแกรมอื่น
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	ปุ่มของ Blender: G เลื่อนสิ่งที่เลือก, Shift+S ย่อขยาย, X ลบ, Tab แก้ไขเมช, Shift+A เพิ่มวัตถุ, Shift+D ทำสำเนา, F3 ค้นหา W A S D และ Q E เลื่อนกล้องเหมือนเดิม
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G เลื่อนสิ่งที่เลือก, Shift+S ย่อขยาย, X ลบ, Tab แก้ไขเมช, Shift+A เพิ่มวัตถุ, Shift+D ทำสำเนา, F3 ค้นหา, Num 7 มองลง W A S D และ Q E เลื่อนกล้องเหมือนเดิม เมาส์เหมือน openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G เลื่อนสิ่งที่เลือก, Shift+S ย่อขยาย, X ลบ, Tab แก้ไขเมช, Shift+A เพิ่มวัตถุ, Shift+D ทำสำเนา, F3 ค้นหา, Num 7 มองลง W A S D และ Q E เลื่อนกล้องเหมือนเดิม เมาส์เหมือน Open Agus
 Connect to	เชื่อมไป
 Click the other point (Esc cancels)	คลิกจุดอีกจุด (Esc ยกเลิก)
 Pick an end point of a path first	เลือกจุดปลายของเส้นทางก่อน
@@ -2544,11 +2544,11 @@ Click an end point of a path	คลิกจุดปลายของเส้
 Path connected	เชื่อมเส้นทางแล้ว
 Connect the path	เชื่อมเส้นทาง
 Click the other point	คลิกจุดอีกจุด
-The graphics API changes the next time openMapper starts	API กราฟิกจะเปลี่ยนเมื่อเปิด openMapper ครั้งถัดไป
+The graphics API changes the next time Open Agus starts	API กราฟิกจะเปลี่ยนเมื่อเปิด Open Agus ครั้งถัดไป
 Settings…	การตั้งค่า…
 Graphics API	API กราฟิก
 Automatic	อัตโนมัติ
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 เป็นตัวเลือกที่ใช้กันทั่วไปบน Windows หากเริ่มต้น API ที่เลือกไม่ได้ openMapper จะใช้แบบอัตโนมัติแทน มีผลหลังรีสตาร์ท (OPENMAPPER_BACKEND=dx12 สำหรับการรันครั้งเดียว)
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 เป็นตัวเลือกที่ใช้กันทั่วไปบน Windows หากเริ่มต้น API ที่เลือกไม่ได้ Open Agus จะใช้แบบอัตโนมัติแทน มีผลหลังรีสตาร์ท (OPENMAPPER_BACKEND=dx12 สำหรับการรันครั้งเดียว)
 Settings	การตั้งค่า
 General	ทั่วไป
 Graphics	กราฟิก
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	แผนที่ขนาดใหญ่
 Load a part of the tiles at a time (like OMSI 2's editor)	โหลดไทล์ครั้งละบางส่วน (เหมือนตัวแก้ไขของ OMSI 2)
 Auto (the best the system has)	อัตโนมัติ (ดีที่สุดเท่าที่ระบบมี)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	มีผลหลังรีสตาร์ท หากเริ่มต้น API ที่เลือกไม่ได้ openMapper จะใช้ Auto แทน OPENMAPPER_BACKEND=dx12 ตั้งค่าสำหรับการรันครั้งเดียว
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	มีผลหลังรีสตาร์ท หากเริ่มต้น API ที่เลือกไม่ได้ Open Agus จะใช้ Auto แทน OPENMAPPER_BACKEND=dx12 ตั้งค่าสำหรับการรันครั้งเดียว
 Quality	คุณภาพ
 Camera speed	ความเร็วกล้อง
 Right button held and W A S D (m/s); the wheel changes it meanwhile	กดปุ่มขวาค้างไว้และ W A S D (m/s) ล้อเลื่อนปรับค่านี้ได้ในระหว่างนั้น
@@ -2651,8 +2651,8 @@ Green and yellow	เขียวและเหลือง
 Off	ดับ
 Select a crossing object, or pick one of these	เลือกออบเจกต์ทางแยก หรือเลือกหนึ่งในนี้
 Pick a crossing object of the map	เลือกออบเจกต์ทางแยกบนแผนที่
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	แก้ไขเส้นทาง การกั้น และโปรแกรมไฟจราจรของทางแยกที่มีอยู่ได้ที่นี่ ออบเจกต์จะถูกคัดลอกไปยังโฟลเดอร์ของ openMapper เอง ส่วนไฟล์ต้นฉบับคงไว้เหมือนเดิม
-openMapper's copy	สำเนาของ openMapper
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	แก้ไขเส้นทาง การกั้น และโปรแกรมไฟจราจรของทางแยกที่มีอยู่ได้ที่นี่ ออบเจกต์จะถูกคัดลอกไปยังโฟลเดอร์ของ Open Agus เอง ส่วนไฟล์ต้นฉบับคงไว้เหมือนเดิม
+Open Agus's copy	สำเนาของ Open Agus
 in its own file (a copy is made on saving)	ในไฟล์ของตัวเอง (สร้างสำเนาเมื่อบันทึก)
 Paths	เส้นทาง
 Add a path	เพิ่มเส้นทาง
@@ -2681,8 +2681,8 @@ A helper	จุดเชื่อม
 At the picked end	ที่ปลายที่เลือก
 A helper where the picked path ends, facing out of the crossing	จุดเชื่อมตรงปลายเส้นทางที่เลือก หันออกนอกทางแยก
 Save as a copy	บันทึกเป็นสำเนา
-Write the paths into openMapper's copy of the object	เขียนเส้นทางลงในสำเนาออบเจกต์ของ openMapper
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	โฟลเดอร์ของออบเจกต์จะถูกคัดลอกไปยัง openMapper เขียนเส้นทางไว้ที่นั่น และออบเจกต์บนแผนที่จะชี้ไปที่นั่น ไฟล์ต้นฉบับไม่ถูกแตะต้อง
+Write the paths into Open Agus's copy of the object	เขียนเส้นทางลงในสำเนาออบเจกต์ของ Open Agus
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	โฟลเดอร์ของออบเจกต์จะถูกคัดลอกไปยัง Open Agus เขียนเส้นทางไว้ที่นั่น และออบเจกต์บนแผนที่จะชี้ไปที่นั่น ไฟล์ต้นฉบับไม่ถูกแตะต้อง
 Back to how the object was when it was opened (the file is not touched)	กลับไปสู่สภาพตอนเปิดออบเจกต์ (ไฟล์ไม่ถูกแตะต้อง)
 Zoom out	ย่อ
 Zoom in	ขยาย
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	ปลายทั้งสองบรรจบกันอยู่แล้ว
 Select the splines whose free ends are to be joined	เลือกสไปลน์ที่ต้องการต่อปลายว่าง
 No piece of spline can join these two ends	ไม่มีชิ้นสไปลน์ใดต่อปลายทั้งสองนี้ได้
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	เปิดสำเนาของ openMapper สำหรับแผนที่นี้ในโฟลเดอร์เนื้อหาแล้ว (แผนที่ในโฟลเดอร์ OMSI 2 จะไม่ถูกเขียนทับ)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	เปิดสำเนาของ Open Agus สำหรับแผนที่นี้ในโฟลเดอร์เนื้อหาแล้ว (แผนที่ในโฟลเดอร์ OMSI 2 จะไม่ถูกเขียนทับ)
 Read in again, changed on disk by another program:	อ่านใหม่แล้ว โปรแกรมอื่นเปลี่ยนบนดิสก์:
 Could not bring the changes over	ไม่สามารถนำการเปลี่ยนแปลงมาได้
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	ไฟล์ของแผนที่ถูกเปลี่ยนหลังการบันทึกอัตโนมัตินี้ (โดยโปรแกรมอื่น เช่น ตัวแก้ไขของ OMSI 2) การกู้คืนจะวางไทล์ที่เก่ากว่าจากการบันทึกทับการเปลี่ยนแปลงเหล่านั้น
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	อ่านการเปลี่ยนแปลงอื่นบนดิสก์แล้ว
 Keep mine	เก็บของฉันไว้
 The map changed in OMSI 2's folder	แผนที่เปลี่ยนในโฟลเดอร์ OMSI 2
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	สำเนาของแผนที่นี้ในการติดตั้งถูกเปลี่ยนหลังจากบันทึกสำเนาของ openMapper ในโฟลเดอร์เนื้อหาแล้ว เช่น โดยตัวแก้ไขของ OMSI 2
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	การนำการเปลี่ยนแปลงมาจะแทนที่ไฟล์เหล่านั้นในสำเนาของ openMapper ไฟล์ที่ถูกแทนที่จะเก็บไว้ในข้อมูลสำรอง (ไฟล์ > เวอร์ชันก่อนหน้า)
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	สำเนาของแผนที่นี้ในการติดตั้งถูกเปลี่ยนหลังจากบันทึกสำเนาของ Open Agus ในโฟลเดอร์เนื้อหาแล้ว เช่น โดยตัวแก้ไขของ OMSI 2
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	การนำการเปลี่ยนแปลงมาจะแทนที่ไฟล์เหล่านั้นในสำเนาของ Open Agus ไฟล์ที่ถูกแทนที่จะเก็บไว้ในข้อมูลสำรอง (ไฟล์ > เวอร์ชันก่อนหน้า)
 Bring the changes over	นำการเปลี่ยนแปลงมา
-Keep openMapper's copy	เก็บสำเนาของ openMapper
+Keep Open Agus's copy	เก็บสำเนาของ Open Agus
 its way has a gap after path	เส้นทางขาดช่วงหลังพาธที่
 its way does not pass	เส้นทางไม่ผ่าน
 On demand	ตามคำขอ
@@ -2891,7 +2891,7 @@ Paths of the way	พาธของเส้นทาง
 Cut before the first stop	ตัดก่อนป้ายแรก
 Cut after the last stop	ตัดหลังป้ายสุดท้าย
 path	พาธ
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	การควบคุมของ openMapper เอง: กล้องตามที่เลือกใน กล้อง ปุ่มตาม มุมมอง > การควบคุม
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	การควบคุมของ Open Agus เอง: กล้องตามที่เลือกใน กล้อง ปุ่มตาม มุมมอง > การควบคุม
 The keys as in View > Controls	ปุ่มตาม มุมมอง > การควบคุม
 A copy of its own was made for the script: the original type is unchanged	สร้างสำเนาของตัวเองสำหรับสคริปต์แล้ว: ชนิดต้นฉบับไม่เปลี่ยน
 Trolleybus wire the game cannot use	สายไฟโทรลลีย์บัสที่เกมใช้ไม่ได้
@@ -3061,7 +3061,7 @@ Starts with the map	เริ่มพร้อมแผนที่
 Rename…	เปลี่ยนชื่อ…
 Earlier in the order	เลื่อนขึ้นในลำดับ
 Later in the order	เลื่อนลงในลำดับ
-Delete (into openMapper's bin)	ลบ (ไปถังขยะของ openMapper)
+Delete (into Open Agus's bin)	ลบ (ไปถังขยะของ Open Agus)
 New script	สคริปต์ใหม่
 New module	โมดูลใหม่
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	แต่ละสคริปต์เริ่มเมื่อเล่นแผนที่ ตามลำดับนี้ (คลิกขวาเพื่อย้าย) สคริปต์ที่ล้มเหลวไม่กระทบสคริปต์อื่น ใช้ map.on, map.every, map.after ซึ่งมีผลกับแผนที่นี้เท่านั้น
@@ -3069,9 +3069,9 @@ Modules	โมดูล
 Code the scripts share: local util = require("modules.util")	โค้ดที่สคริปต์ใช้ร่วมกัน: local util = require("modules.util")
 Data	ข้อมูล
 Files the scripts read (data/), pictures and sounds	ไฟล์ที่สคริปต์อ่าน (data/) รูปภาพและเสียง
-Made by openMapper	สร้างโดย openMapper
+Made by Open Agus	สร้างโดย Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	เปิดสคริปต์ทางซ้าย หรือสร้างใหม่\n\nF5 รันสคริปต์ที่นี่ในตัวแก้ไข F9 ตั้งเบรกพอยต์ F10 / F11 ทีละขั้น\nCtrl+Space เติมคำ Ctrl+F ค้นหา Ctrl+G ไปยังบรรทัด Ctrl+/ คอมเมนต์
-Read only: a file of the installation or made by openMapper	อ่านอย่างเดียว: ไฟล์ของการติดตั้งหรือที่ openMapper สร้าง
+Read only: a file of the installation or made by Open Agus	อ่านอย่างเดียว: ไฟล์ของการติดตั้งหรือที่ Open Agus สร้าง
 Problems	ปัญหา
 Console	คอนโซล
 Debugger	ดีบักเกอร์
@@ -3289,7 +3289,7 @@ History and branches…	ประวัติและสาขา…
 days ago	วันที่แล้ว
 (no message)	(ไม่มีข้อความ)
 someone	ใครบางคน
-Changes made outside openMapper	การเปลี่ยนแปลงที่ทำนอก openMapper
+Changes made outside Open Agus	การเปลี่ยนแปลงที่ทำนอก Open Agus
 The map when its history began	แผนที่ตอนเริ่มมีประวัติ
 Could not keep the version in the map's history	เก็บเวอร์ชันไว้ในประวัติของแผนที่ไม่ได้
 History and branches	ประวัติและสาขา
@@ -3351,7 +3351,7 @@ theirs	ของอีกฝั่ง
 The map has unsaved changes: save it before merging.	แผนที่มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก: บันทึกก่อนรวม
 Merged	รวมแล้ว
 The branch has no changes to send	สาขานี้ไม่มีการเปลี่ยนแปลงที่จะส่ง
-openMapper proposal	ข้อเสนอ openMapper
+Open Agus proposal	ข้อเสนอ Open Agus
 Send a proposal	ส่งข้อเสนอ
 Proposal saved:	บันทึกข้อเสนอแล้ว:
 Could not save the proposal	บันทึกข้อเสนอไม่ได้
@@ -3387,7 +3387,7 @@ Save the map first	บันทึกแผนที่ก่อน
 Type a name in the field first	พิมพ์ชื่อในช่องก่อน
 Save the map first, and type the new branch's name in the field above	บันทึกแผนที่ก่อน แล้วพิมพ์ชื่อสาขาใหม่ในช่องด้านบน
 The keys as in Help > Controls	ปุ่มตาม ช่วยเหลือ > การควบคุม
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	การควบคุมของ openMapper เอง: กล้องตามที่เลือกใน กล้อง ปุ่มตาม ช่วยเหลือ > การควบคุม
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	การควบคุมของ Open Agus เอง: กล้องตามที่เลือกใน กล้อง ปุ่มตาม ช่วยเหลือ > การควบคุม
 Saved, but the scripts' loader could not be written:	บันทึกแล้ว แต่เขียนตัวโหลดสคริปต์ไม่ได้:
 The scripts' loader could not be written:	เขียนตัวโหลดสคริปต์ไม่ได้:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	คลิกสิ่งใดเพื่อแก้ไขทางขวา; Shift+คลิก เพิ่มอีก, Shift+ลากบนพื้น เลือกเป็นกรอบ
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	�
 Concrete masts	เสาคอนกรีต
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	เสาคอนกรีตสี่เหลี่ยมสีเทาพร้อมแขน สายสูงขึ้นเล็กน้อย; ชานเมืองและอู่รถ
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	สายไฟพร้อมจุดแยกสายและฉนวนโดยไม่มีอะไรยึด: ใต้สะพาน หรือเหนือเสาที่แผนที่มีอยู่แล้ว
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	สายไฟเหนือหัวที่รถโทรลลีย์บัสวิ่งใต้ openMapper วางสไปลน์สายไฟ เสา และจุดแยกสายลงบนแผนที่ ซึ่ง OMSI 2 แสดงผล และเขียน trolley.txt ไว้ข้างแผนที่ ซึ่งรถโทรลลีย์บัสของ openOMSI ใช้วิ่ง
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	สายไฟเหนือหัวที่รถโทรลลีย์บัสวิ่งใต้ Open Agus วางสไปลน์สายไฟ เสา และจุดแยกสายลงบนแผนที่ ซึ่ง OMSI 2 แสดงผล และเขียน trolley.txt ไว้ข้างแผนที่ ซึ่งรถโทรลลีย์บัสของ openOMSI ใช้วิ่ง
 Make the map's wire with its first section; then lay it over roads	สร้างสายไฟของแผนที่พร้อมเซกชันแรก แล้ววางเหนือถนน
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	แผนที่ที่ทำสำหรับ OMSI 2 ซึ่งวาดสายไฟด้วยสไปลน์อยู่แล้ว (สายเส้นเล็กคู่หนึ่ง): ช่วงสายหนึ่งช่วงตามแต่ละสาย ตามที่ openOMSI อ่าน
 The wire set and laying the wire	ชุดและการวางสายไฟ
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	ชื่อคือไฟ
 Kept in the map's folder: only this map lists it	เก็บในโฟลเดอร์ของแผนที่: เฉพาะแผนที่นี้ที่เห็น
 Kept in the content folder: every map can use it	เก็บในโฟลเดอร์เนื้อหา: ทุกแผนที่ใช้ได้
 The set's .cfg file as text, to change it by hand	ไฟล์ .cfg ของชุดเป็นข้อความ เพื่อแก้ไขด้วยมือ
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper สร้างสไปลน์สายไฟและเสา จุดแยกสาย ฉนวน และจุดตัดสายจากตัวเลขด้านล่าง สำหรับ OMSI 2 และ openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus สร้างสไปลน์สายไฟและเสา จุดแยกสาย ฉนวน และจุดตัดสายจากตัวเลขด้านล่าง สำหรับ OMSI 2 และ openOMSI
 My own models	โมเดลของฉันเอง
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	ระบุสไปลน์สายไฟและวัตถุของคุณเอง ที่ทำใน Blender หรือที่ใดก็ได้และวางในโฟลเดอร์เนื้อหา
 The wire	สายไฟ
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	เสาตั้งห่างกันแค่ไหนตามถนน และห่างจากสายที่ยึดแค่ไหน
 Metres between masts on a straight road	ระยะเป็นเมตรระหว่างเสาบนถนนตรง
 Where your mast model's arm points	แขนของโมเดลเสาของคุณชี้ไปทางไหน
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper นำเข้าไฟล์ชนิดนี้ไม่ได้ (ใช้โฟลเดอร์, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg หรือรูปภาพ)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus นำเข้าไฟล์ชนิดนี้ไม่ได้ (ใช้โฟลเดอร์, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg หรือรูปภาพ)
 A large mesh slows the game down	เมชขนาดใหญ่ทำให้เกมช้าลง
 Importing	กำลังนำเข้า
 Import:	นำเข้า:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	ไฟล์ STL ไม่มีสามเหล
 Its text is left out: turn it into paths (outlines) in the drawing program	ข้อความถูกตัดออก: แปลงเป็นพาธ (เส้นขอบ) ในโปรแกรมวาดภาพ
 Pictures inside the drawing are left out	รูปภาพภายในภาพวาดถูกตัดออก
 The drawing has no filled shapes or lines	ภาพวาดไม่มีรูปทรงที่เติมสีหรือเส้น
-openMapper cannot import this kind of file	openMapper นำเข้าไฟล์ชนิดนี้ไม่ได้
+Open Agus cannot import this kind of file	Open Agus นำเข้าไฟล์ชนิดนี้ไม่ได้
 Writing the textures	กำลังเขียนพื้นผิว
 Writing the meshes	กำลังเขียนเมช
 Imported:	นำเข้าแล้ว:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	คลิกตำแหน่งในมุมมอง… (Esc: หยุด)
 Pick another place	เลือกตำแหน่งอื่น
 Click the place on the map	คลิกตำแหน่งบนแผนที่
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	คลิกตรงที่ถนนมาบรรจบกัน ปลายถนนที่อยู่ใกล้จะกลายเป็นแขนของทางแยก ถนนที่ผ่านตรงนั้นจะถูกตัดเป็นสองส่วน และทางแยก openMapper ที่อยู่ตรงนั้นจะถูกรับมาแทน (ทางแยกที่สร้างที่นี่จะเปิดขึ้นเพื่อแก้ไข)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	คลิกตรงที่ถนนมาบรรจบกัน ปลายถนนที่อยู่ใกล้จะกลายเป็นแขนของทางแยก ถนนที่ผ่านตรงนั้นจะถูกตัดเป็นสองส่วน และทางแยก Open Agus ที่อยู่ตรงนั้นจะถูกรับมาแทน (ทางแยกที่สร้างที่นี่จะเปิดขึ้นเพื่อแก้ไข)
 At the middle of the view	ที่กึ่งกลางมุมมอง
 Start at the point the view looks at, from the roads there	เริ่มที่จุดที่มุมมองมองอยู่ จากถนนตรงนั้น
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	เลือกตำแหน่งที่จะวางทางแยก ระบบจะหาถนนตรงนั้นเอง จากนั้นตั้งค่าแต่ละแขนแล้วสร้าง
@@ -4475,7 +4475,7 @@ Join with the piece before	ต่อกับชิ้นก่อนหน้�
 Straighten	ทำให้ตรง
 Make a junction here	สร้างทางแยกที่นี่
 Make the junctions round here again	สร้างทางแยกบริเวณนี้ใหม่
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ openMapper ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	ทางแยกของ Open Agus ภายใน 60 m จากจุดคลิกจะถูกสร้างใหม่ทั้งหมดพร้อมกัน ทางแยกที่อยู่ใกล้กันเกินไปจะรวมเป็นหนึ่งเดียว สัญญาณไฟจราจรและการตั้งค่าอื่นของทางแยกเดิมจะหายไป
 Junctions made again	สร้างทางแยกใหม่แล้ว
 Cutting with walls	ทางลอดมีกำแพง
 Tunnel	อุโมงค์
@@ -4838,13 +4838,13 @@ Toolbox	กล่องเครื่องมือ
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	เก็บสิ่งที่เลือกในมุมมองเป็นพรีเซ็ต: วัตถุ ถนนพร้อมการเชื่อมต่อ ทางแยก สัญญาณ และเส้นทาง
 Select what to keep in the view first	เลือกสิ่งที่จะเก็บในมุมมองก่อน
 Take in presets shared as .ompreset files	นำเข้าพรีเซ็ตที่แชร์เป็นไฟล์ .ompreset
-openMapper preset	พรีเซ็ต openMapper
+Open Agus preset	พรีเซ็ต Open Agus
 Presets taken in:	นำเข้าพรีเซ็ตแล้ว:
 Read the presets folder again	อ่านโฟลเดอร์พรีเซ็ตใหม่
 Search by name, category or tag	ค้นหาตามชื่อ หมวดหมู่ หรือแท็ก
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	ยังไม่มีพรีเซ็ต: เลือกสิ่งต่าง ๆ ในมุมมอง (ป้ายรถพร้อมศาลา ทางแยกพร้อมไฟจราจร) แล้วบันทึกเป็นพรีเซ็ต
 Shapes	รูปทรง
-Made by openMapper as objects of the map, to change after	openMapper สร้างเป็นวัตถุของแผนที่ แก้ไขได้ภายหลัง
+Made by Open Agus as objects of the map, to change after	Open Agus สร้างเป็นวัตถุของแผนที่ แก้ไขได้ภายหลัง
 Putting down	กำลังวาง
 Stop putting it down (Esc)	หยุดวาง (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	คลิกในมุมมองเพื่อวาง R / Shift+R หรือ Ctrl+ล้อเมาส์ หมุน; ปลายถนนที่ว่างที่เข้าใกล้จะดูดเข้าหา (Shift: วางอิสระ)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	เลือกสิ่งที่พรีเซ็ตนี้ควรมีในมุมมองก่อน
 Save it as one .ompreset file to share	บันทึกเป็นไฟล์ .ompreset ไฟล์เดียวเพื่อแชร์
 Preset saved:	บันทึกพรีเซ็ตแล้ว:
-Move it to openMapper's bin	ย้ายไปถังขยะของ openMapper
+Move it to Open Agus's bin	ย้ายไปถังขยะของ Open Agus
 Update preset	อัปเดตพรีเซ็ต
 Save as preset	บันทึกเป็นพรีเซ็ต
 drawing…	กำลังวาด…
@@ -4891,7 +4891,7 @@ Preset	พรีเซ็ต
 Presets of one category are listed together	พรีเซ็ตในหมวดหมู่เดียวกันจะแสดงไว้ด้วยกัน
 Keep the changes	เก็บการเปลี่ยนแปลง
 Delete preset	ลบพรีเซ็ต
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	จะไปอยู่ในถังขยะของ openMapper (content/openMapper/bin/presets) ซึ่งนำกลับมาได้
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	จะไปอยู่ในถังขยะของ Open Agus (content/openMapper/bin/presets) ซึ่งนำกลับมาได้
 Move the preset to the bin	ย้ายพรีเซ็ตไปถังขยะ
 Keep the preset	เก็บพรีเซ็ตไว้
 N	น
@@ -4949,7 +4949,7 @@ Area and page	พื้นที่และหน้า
 Background	พื้นหลัง
 Line colours	สีของสาย
 Style	สไตล์
-A style that comes with openMapper	สไตล์ที่มากับ openMapper
+A style that comes with Open Agus	สไตล์ที่มากับ Open Agus
 A style you saved	สไตล์ที่คุณบันทึกไว้
 Start from a ready style: every setting below changes to it (the area stays)	เริ่มจากสไตล์สำเร็จรูป: การตั้งค่าด้านล่างทั้งหมดจะเปลี่ยนตามสไตล์นั้น (พื้นที่คงเดิม)
 Name of your style	ชื่อสไตล์ของคุณ
@@ -5191,7 +5191,7 @@ Edit…	แก้ไข…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	เปิดชนิดถนนนี้ในตัวแก้ไข Spline: หน้า เท็กซ์เจอร์ ช่องจราจร และความสูง (spline จากการติดตั้ง OMSI 2 จะถูกบันทึกลงโฟลเดอร์คอนเทนต์)
 Draw roads of this type with the Roads tool	วาดถนนชนิดนี้ด้วยเครื่องมือถนน
 Pick a road type on the left, or start a new spline.	เลือกชนิดถนนทางซ้าย หรือเริ่ม spline ใหม่
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	ชิ้นส่วนทางแยกที่เสนอเป็นอันดับแรกสำหรับชนิดถนนนี้: ชิ้นหนึ่งจากการติดตั้ง หรือชิ้นที่ openMapper ทำตามขนาด
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	ชิ้นส่วนทางแยกที่เสนอเป็นอันดับแรกสำหรับชนิดถนนนี้: ชิ้นหนึ่งจากการติดตั้ง หรือชิ้นที่ Open Agus ทำตามขนาด
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	ปิด: ถนนชนิดนี้ผ่านเหนือถนนอื่นโดยไม่มีทางแยก (สะพาน ทางด่วน)
 How large the kerb's curve is at this road type's junction corners	ความโค้งของขอบทางที่มุมทางแยกของถนนชนิดนี้ใหญ่แค่ไหน
 Its junctions get traffic lights and their program when they are made	ทางแยกของมันได้ไฟจราจรพร้อมโปรแกรมเมื่อสร้าง
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	ป�
 Right end	ปลายด้านขวา
 What comes after it stands at the bar's right end	สิ่งที่อยู่ถัดไปจะอยู่ที่ปลายด้านขวาของแถบ
 Reset to default	คืนค่าเริ่มต้น
-The bar's buttons as openMapper first had them	ปุ่มของแถบแบบที่ openMapper มีตอนแรก
+The bar's buttons as Open Agus first had them	ปุ่มของแถบแบบที่ Open Agus มีตอนแรก
 Layout	เลย์เอาต์
 A new layout, starting from this one: switch between them by right-clicking the bar	เลย์เอาต์ใหม่ที่เริ่มจากอันนี้: สลับได้โดยคลิกขวาที่แถบ
 Delete this layout	ลบเลย์เอาต์นี้
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	ถนนนี้ไม่มีเลนสำ
 The road has that already	ถนนมีสิ่งนี้อยู่แล้ว
 Road pieces changed:	ช่วงถนนที่เปลี่ยน:
 The arm has that sign already	ทางเข้านี้มีป้ายนั้นอยู่แล้ว
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	คลิกถนนตรงที่เข้าสู่ทางแยกที่ openMapper สร้าง หรือลากป้ายไปวางบนนั้น
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	คลิกถนนตรงที่เข้าสู่ทางแยกที่ Open Agus สร้าง หรือลากป้ายไปวางบนนั้น
 Traffic rules	กฎจราจร
 No overtaking	ห้ามแซง
 Right of way	สิทธิ์ในการผ่าน
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	อัตโนมั
 Lanes coming in that lead nowhere:	เลนขาเข้าที่ไม่ไปไหน:
 Reset to automatic	รีเซ็ตเป็นอัตโนมัติ
 Junction lanes leading nowhere	เลนของทางแยกที่ไม่ไปไหน
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	เลนผ่านทางแยกของ openMapper ถูกเลือกเอง และเลนขาเข้าหนึ่งไม่ไปต่อยังเลนขาออกใดเลย: รถบนเลนนั้นจะหยุดนิ่งที่ทางแยก เลือกทางแยกแล้วเชื่อมเลนกับเลนขาออกใน «เลนผ่านทางแยก» หรือรีเซ็ตเป็นอัตโนมัติ
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	เลนผ่านทางแยกของ Open Agus ถูกเลือกเอง และเลนขาเข้าหนึ่งไม่ไปต่อยังเลนขาออกใดเลย: รถบนเลนนั้นจะหยุดนิ่งที่ทางแยก เลือกทางแยกแล้วเชื่อมเลนกับเลนขาออกใน «เลนผ่านทางแยก» หรือรีเซ็ตเป็นอัตโนมัติ
 lane from the right	เลนนับจากขวา
 no lane beside it: the car stays put	ไม่มีเลนข้าง ๆ: รถจอดนิ่งอยู่กับที่
 in the lane	อยู่ในเลน
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	วางบนถนนประเภทนี้ทุกเส้น
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	วางแถวเหล่านี้ตามถนนประเภทนี้ทุกเส้นบนแผนที่ในขั้นตอนเดียว: แทนแถวของประเภทนี้ที่มีอยู่
 Rebuild junctions of this type	สร้างทางแยกของประเภทนี้ใหม่
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	หลังจากเปลี่ยนประเภทถนน (ความกว้าง ช่องทาง หรือขอบทาง): สร้างทางแยกของ openMapper ที่ถนนของมันเข้ามาใหม่ตามประเภทในตอนนี้ ในขั้นตอนเดียว
-No junction of openMapper's has a road of this type	ไม่มีทางแยกของ openMapper ใดที่มีถนนประเภทนี้
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	หลังจากเปลี่ยนประเภทถนน (ความกว้าง ช่องทาง หรือขอบทาง): สร้างทางแยกของ Open Agus ที่ถนนของมันเข้ามาใหม่ตามประเภทในตอนนี้ ในขั้นตอนเดียว
+No junction of Open Agus's has a road of this type	ไม่มีทางแยกของ Open Agus ใดที่มีถนนประเภทนี้
 Traffic light conflicts	ความขัดแย้งของไฟจราจร
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	โปรแกรมไฟของทางแยกปล่อยให้กระแสที่ตัดกันไปพร้อมกัน เว้นเวลาน้อยเกินไประหว่างไฟเขียวของกระแสหนึ่งกับของกระแสที่ตัดมัน หรือไม่เคยปล่อยกระแสหนึ่งไปเลย เลือกทางแยกแล้วดูแผนสัญญาณ หรือเปิดวัตถุนั้นในตัวแก้ไขจุดตัด: เส้นเวลาจะทำเครื่องหมายตรงนั้น
 The crossing's plate needs a content folder to be written into	แผ่นพื้นของทางข้ามต้องมีโฟลเดอร์เนื้อหาให้เขียนลงไป
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	ป้ายกฎของถนน หนึ่งแถวบนแต่ละช่วง
 Crossing editor: traffic lights…	Crossing editor: ไฟจราจร…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	เฟสของไฟจราจรของทางแยกแก้ไขใน Crossing editor ที่หน้าไฟจราจร: ทิศไหนไปเมื่อไร ข้อขัดแย้งของแผน ไฟสำหรับคนเดินเท้า เลือกทางแยกก่อน หรือเลือกจากรายการที่นั่น
-no arm of a junction made by openMapper here	ที่นี่ไม่มีขาทางแยกที่ openMapper สร้าง
+no arm of a junction made by Open Agus here	ที่นี่ไม่มีขาทางแยกที่ Open Agus สร้าง
 The arm under the cursor:	ขาทางแยกใต้เคอร์เซอร์:
 automatic, from the main road	อัตโนมัติ ตามถนนสายหลัก
 Point at a junction's arm: the tile of what it has now gets a tick	ชี้ไปที่ขาทางแยก: ช่องของสิ่งที่มันมีอยู่ตอนนี้จะได้เครื่องหมายถูก
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	ยก ลด และปรับพื้�
 Paint the ground with textures	ระบายพื้นด้วยเท็กซ์เจอร์
 Grow the map; water and imagery of a tile	ขยายแผนที่ น้ำและภาพถ่ายของไทล์
 Automation	ระบบอัตโนมัติ
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	สิ่งที่ openMapper ทำเองขณะคุณสร้าง ใช้กับสิ่งที่สร้างต่อจากนี้เท่านั้น สิ่งที่มีอยู่แล้วไม่เปลี่ยน
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	ระบบอัตโนมัติ: สิ่งที่ openMapper ทำเองขณะคุณสร้าง (ทางแยก ช่วงเปลี่ยนความกว้าง ประแจราง การตามพื้น การจัดแนววัตถุ)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	สิ่งที่ Open Agus ทำเองขณะคุณสร้าง ใช้กับสิ่งที่สร้างต่อจากนี้เท่านั้น สิ่งที่มีอยู่แล้วไม่เปลี่ยน
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	ระบบอัตโนมัติ: สิ่งที่ Open Agus ทำเองขณะคุณสร้าง (ทางแยก ช่วงเปลี่ยนความกว้าง ประแจราง การตามพื้น การจัดแนววัตถุ)
 A global.cfg from anywhere on the disk	global.cfg จากที่ใดก็ได้บนดิสก์
 First steps	ขั้นตอนแรก
 Make a new map or open one	สร้างแผนที่ใหม่หรือเปิดแผนที่
@@ -5773,7 +5773,7 @@ Look put on:	ใส่รูปลักษณ์แล้ว:
 Look deleted; back to the original:	ลบรูปลักษณ์แล้ว; กลับเป็นต้นฉบับ:
 The look could not be deleted	ไม่สามารถลบรูปลักษณ์ได้
 Export tiles	ส่งออกไทล์
-This object has no openMapper source	วัตถุนี้ไม่มีต้นทางของ openMapper
+This object has no Open Agus source	วัตถุนี้ไม่มีต้นทางของ Open Agus
 painted	ระบายสี
 Hide the selection	ซ่อนส่วนที่เลือก
 Hide everything else (isolate the selection)	ซ่อนอย่างอื่นทั้งหมด (เหลือเฉพาะส่วนที่เลือก)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	กิ่งสวิตช์ที่ไม่
 Switches whose data cannot work	สวิตช์ที่ข้อมูลใช้งานไม่ได้
 Tracks parting without a switch	รางที่แยกโดยไม่มีสวิตช์
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	รางสิ้นสุดที่นี่โดยไม่ได้ต่อกับรางอื่น (ปลายต้องบรรจบภายใน 1.5 ม. และวิ่งต่อไปภายใน 40°) ห่างจากขอบแผนที่และจากเครื่องกั้นปลายรางใดๆ รถรางหรือรถไฟจะวิ่งหลุดปลาย ให้ต่อเข้ากับรางที่ควรวิ่งต่อไป หรือวางเครื่องกั้นปลายรางไว้ที่นั่น
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	กิ่งของวัตถุสวิตช์ไม่ต่อไปยังรางใด รถไฟที่ส่งไปทางนั้นจะวิ่งหลุดปลาย วางรางจากกิ่ง หรือวาดรางแยกจากอีกรางเพื่อให้ openMapper วางสวิตช์
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	กิ่งของวัตถุสวิตช์ไม่ต่อไปยังรางใด รถไฟที่ส่งไปทางนั้นจะวิ่งหลุดปลาย วางรางจากกิ่ง หรือวาดรางแยกจากอีกรางเพื่อให้ Open Agus วางสวิตช์
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	ไฟล์ของวัตถุสวิตช์ไม่ถูกต้อง เส้นทางตั้งค่าสวิตช์ ([switchdir] หลัง [path]) จนเกมส่งรถไฟได้ไม่ครบสองทาง ต้องมีรางอย่างน้อยสองเส้นที่แยกที่ปลายแหลม แต่ละเส้นมี [switchdir] ของตนภายในตำแหน่งของ [switch] ใช้สวิตช์อื่น หรือแก้ไขไฟล์
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	จากปลายรางหนึ่งมีรางสองเส้นขึ้นไปดำเนินต่อ และไม่มีวัตถุสวิตช์กำหนดว่าเส้นไหน รถรางและรถไฟจึงส่งไปทางใดทางหนึ่งไม่ได้ วาดกิ่งจากรางด้วยเครื่องมือราง (จะวางสวิตช์) หรือวางวัตถุสวิตช์ไว้ที่นั่นแล้วต่อรางเข้ากับมัน
 Tile back as saved	ไทล์กลับเป็นตอนที่บันทึก
@@ -6116,13 +6116,13 @@ ground textures	พื้นผิวพื้นดิน
 asphalt found	พบยางมะตอย
 no asphalt texture	ไม่มีพื้นผิวยางมะตอย
 A street lamp model was found	พบโมเดลโคมไฟถนน
-No street lamp model: openMapper's own lamp is made	ไม่มีโมเดลโคมไฟถนน: สร้างโคมไฟของ openMapper เอง
+No street lamp model: Open Agus's own lamp is made	ไม่มีโมเดลโคมไฟถนน: สร้างโคมไฟของ Open Agus เอง
 What to make	จะสร้างอะไร
 Roads and junctions	ถนนและทางแยก
 Footpaths and cycleways	ทางเท้าและทางจักรยาน
 Zebra crossings at junctions	ทางม้าลายที่ทางแยก
 Street lamps	โคมไฟถนน
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	ตามทุกถนนที่ขอบทาง ถนนกว้างและถนนแยกเป็นสองฝั่งทั้งสองข้าง โคมของ OSM เองในถนนที่มี หากการติดตั้งไม่มีโมเดลโคมไฟ จะใช้โคมของ openMapper ที่ติดไฟตอนกลางคืน
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	ตามทุกถนนที่ขอบทาง ถนนกว้างและถนนแยกเป็นสองฝั่งทั้งสองข้าง โคมของ OSM เองในถนนที่มี หากการติดตั้งไม่มีโมเดลโคมไฟ จะใช้โคมของ Open Agus ที่ติดไฟตอนกลางคืน
 Benches, bins, hydrants, bollards, post boxes	ม้านั่ง ถังขยะ หัวดับเพลิง หลักกั้น ตู้ไปรษณีย์
 Where OSM has them, turned to the street; each with a fitting model of the installation	ที่ OSM มี โดยหันเข้าถนน แต่ละชิ้นใช้โมเดลที่เหมาะจากการติดตั้ง
 Fences and walls	รั้วและกำแพง
@@ -6272,7 +6272,7 @@ AI paths object	วัตถุเส้นทาง AI
 AI paths object made, paths:	สร้างวัตถุเส้นทาง AI แล้ว เส้นทาง:
 splines without lanes:	สไปลน์ที่ไม่มีช่องจราจร:
 . The splines are kept: delete them if the object takes their place	. สไปลน์ยังอยู่: ลบทิ้งหากวัตถุใช้แทน
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	ไม่พบ openOMSI: ติดตั้งด้วยตัวเปิดของมัน หรือวาง openomsi.exe ไว้ข้าง openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	ไม่พบ openOMSI: ติดตั้งด้วยตัวเปิดของมัน หรือวาง openomsi.exe ไว้ข้าง Open Agus
 The OMSI 2 folder is not set	ยังไม่ได้ตั้งโฟลเดอร์ OMSI 2
 AI paths object from the splines	วัตถุเส้นทาง AI จากสไปลน์
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	ช่องจราจรของสไปลน์ที่เลือก (สไปลน์ AI ที่มองไม่เห็นหรือถนนทั้งเส้น) จะกลายเป็น [path] ของวัตถุแยก (ลูกบาศก์ AI) บันทึกเป็น .sco แยกต่างหาก และเปิดในตัวแก้ไขทางแยก

@@ -151,7 +151,7 @@ Tiles with very many objects	Ô có rất nhiều đối tượng
 Objects linked to one that is gone	Đối tượng liên kết tới đối tượng đã mất
 Signal heads linked to no crossing	Đèn tín hiệu không liên kết ngã tư
 Depot files (destinations)	Tệp depot (điểm đến)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Bản đồ dùng một đối tượng (.sco) chưa được cài. Trò chơi bỏ qua nó. Hãy cài mod chứa nó, hoặc xóa đối tượng. Nút giao của openMapper mà tệp đã mất (bản đồ bị chuyển đi mà không có nó) sẽ được tạo lại cho các đường của nó bằng "Sửa".
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Bản đồ dùng một đối tượng (.sco) chưa được cài. Trò chơi bỏ qua nó. Hãy cài mod chứa nó, hoặc xóa đối tượng. Nút giao của Open Agus mà tệp đã mất (bản đồ bị chuyển đi mà không có nó) sẽ được tạo lại cho các đường của nó bằng "Sửa".
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Bản đồ dùng một loại đường hoặc spline (.sli) chưa được cài: đường đó bị thiếu trong trò chơi và xe buýt không chạy được ở đó.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Một đối tượng hoặc đường nhắc tới hình ảnh không tìm thấy. Nó sẽ trắng hoặc đen trong trò chơi.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Hai đầu đường nằm chồng lên nhau nhưng chưa nối. Giao thông vẫn tìm được đường (trò chơi nối làn theo đầu làn), nhưng hàng đèn, cột và texture đường không chạy liền qua, và trình sửa không coi chúng là một đường. "Nối" sẽ liên kết chúng.
@@ -235,7 +235,7 @@ Join	Nối
 Fix	Sửa
 Click to fly there	Nhấp để bay tới đó
 Fixed:	Đã sửa:
-it has parts openMapper does not write	có phần openMapper không ghi
+it has parts Open Agus does not write	có phần Open Agus không ghi
 A host on the internet needs a password of at least	Máy chủ trên internet cần mật khẩu dài ít nhất
 Type a password, or choose explicitly to host without one	Hãy nhập mật khẩu, hoặc chọn rõ ràng để host không mật khẩu
 Could not listen on port	Không lắng nghe được trên cổng
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Không có bản cài OMSI 2: 
 The host sent no map	Chủ phòng không gửi bản đồ
 The host's map could not be read	Không đọc được bản đồ của chủ phòng
 No connection	Không có kết nối
-That address is not an openMapper host	Địa chỉ đó không phải máy chủ openMapper
+That address is not an Open Agus host	Địa chỉ đó không phải máy chủ Open Agus
 Wrong password	Sai mật khẩu
 The session is full	Phiên đã đầy
 Type a name (up to 32 letters)	Nhập tên (tối đa 32 chữ cái)
-The host has another version of openMapper	Chủ phòng dùng phiên bản openMapper khác
+The host has another version of Open Agus	Chủ phòng dùng phiên bản Open Agus khác
 Move forward	Tiến lên
 Move back	Lùi lại
 Move left	Sang trái
@@ -320,7 +320,7 @@ just now	vừa xong
 min ago	phút trước
 h ago	giờ trước
 Unsaved changes found	Tìm thấy thay đổi chưa lưu
-openMapper was closed without saving the map	openMapper đã đóng mà chưa lưu bản đồ
+Open Agus was closed without saving the map	Open Agus đã đóng mà chưa lưu bản đồ
 The changes kept by the autosave can be brought back. The map itself was not changed.	Có thể khôi phục các thay đổi do tự động lưu giữ lại. Bản thân bản đồ không bị thay đổi.
 Restore the changes	Khôi phục thay đổi
 Drop them	Bỏ chúng
@@ -564,7 +564,7 @@ Full name (20 letters)	Tên đầy đủ (20 chữ)
 Service trip	Chuyến phục vụ
 Special trip	Chuyến đặc biệt
 Blank	Trống
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper không nhập được loại tệp này (dùng thư mục, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d hoặc hình ảnh)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus không nhập được loại tệp này (dùng thư mục, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d hoặc hình ảnh)
 Mod installed, files:	Đã cài mod, tệp:
 Objects added to	Đối tượng đã thêm vào
 Road types added to	Loại đường đã thêm vào
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Nước từ OpenStreetMap
 Give a distance	Nhập khoảng cách
 The bend is too tight for that distance on its inner side	Khúc cua quá gắt cho khoảng cách đó ở phía trong
 The copy leaves the map: add tiles there first	Bản sao ra khỏi bản đồ: hãy thêm ô ở đó trước
-Made with openMapper	Tạo bằng openMapper
+Made with Open Agus	Tạo bằng Open Agus
 Low (no shadows, rough edges, 3 km view)	Thấp (không bóng, cạnh thô, tầm nhìn 3 km)
 Medium (softer shadows, 8 km view)	Trung bình (bóng mềm hơn, tầm nhìn 8 km)
 High	Cao
@@ -645,10 +645,10 @@ Quit	Thoát
 View	Xem
 Help	Trợ giúp
 Updates…	Cập nhật…
-About openMapper	Giới thiệu openMapper
+About Open Agus	Giới thiệu Open Agus
 OMSI 2 not found	Không tìm thấy OMSI 2
 Map editor for openOMSI	Trình sửa bản đồ cho openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper xây bản đồ từ nội dung của OMSI 2 đã cài. Hãy chọn thư mục của nó (thư mục có Omsi.exe, maps và Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus xây bản đồ từ nội dung của OMSI 2 đã cài. Hãy chọn thư mục của nó (thư mục có Omsi.exe, maps và Vehicles).
 Choose OMSI 2 folder…	Chọn thư mục OMSI 2…
 Maps	Bản đồ
 recent · OMSI 2	gần đây · OMSI 2
@@ -659,7 +659,7 @@ Open	Mở
 Make a copy	Tạo bản sao
 A copy of the map in the content folder under a new name, to try something out	Một bản sao của bản đồ trong thư mục nội dung dưới tên mới, để thử nghiệm
 Show in the file manager	Hiện trong trình quản lý tệp
-Move to openMapper's bin	Chuyển vào thùng bin của openMapper
+Move to Open Agus's bin	Chuyển vào thùng bin của Open Agus
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Thư mục của nó được chuyển vào openMapper\\bin trong thư mục nội dung, từ đó có thể đặt lại thủ công
 Browse…	Duyệt…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Nhấp đúp vào bản đồ để mở. Bản đồ của OMSI 2 được lưu thành bản sao vào thư mục nội dung của openOMSI; bản gốc không bị đụng tới.
@@ -991,7 +991,7 @@ PBR material…	Vật liệu PBR…
 Delete…	Xóa…
 Not seen in the game (a helper).	Không thấy trong trò chơi (vật phụ trợ).
 Delete the asset?	Xóa tài nguyên?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Thư mục của nó được chuyển vào bin của openMapper trong thư mục nội dung (openMapper\\bin), từ đó có thể đặt lại thủ công. Bản đồ dùng nó sẽ báo thiếu.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Thư mục của nó được chuyển vào bin của Open Agus trong thư mục nội dung (openMapper\\bin), từ đó có thể đặt lại thủ công. Bản đồ dùng nó sẽ báo thiếu.
 Calendar and place	Lịch và vị trí
 Place and time	Vị trí và thời gian
 Holidays	Ngày lễ
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Hãy chọn thứ cần giữ trong khung
 No groups yet.	Chưa có nhóm.
 thing	thứ
 things	thứ
-Delete the group (to openMapper's bin)	Xóa nhóm (vào bin của openMapper)
+Delete the group (to Open Agus's bin)	Xóa nhóm (vào bin của Open Agus)
 Use	Dùng
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Vào clipboard: Ctrl+V đặt nó tại con trỏ, bao nhiêu lần tùy ý
 is in the clipboard: Ctrl+V puts it at the cursor	đang trong clipboard: Ctrl+V đặt nó tại con trỏ
@@ -1564,7 +1564,7 @@ With the part	Với phần
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Mẹo: ẩn phần cắt (con mắt trong danh sách) để chỉ thấy phần đã cắt
 Above the ground	Trên mặt đất
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Mỗi đỉnh theo địa hình bên dưới (trong khung nhìn của trình sửa và trong tệp ghi tại nơi nó đứng)
-Mesh (openMapper object)	Lưới (đối tượng openMapper)
+Mesh (Open Agus object)	Lưới (đối tượng Open Agus)
 Shared by	Dùng chung bởi
 objects on the map: changes apply to all	đối tượng trên bản đồ: thay đổi áp dụng cho tất cả
 Make this one single	Làm riêng cái này
@@ -1648,7 +1648,7 @@ Mesh	Lưới
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Một bản sao riêng của loại đối tượng này được tạo cho nó, với lưới, vật liệu và đèn để sửa; bản gốc giữ nguyên
 As a mesh	Thành lưới
 Copy as an object	Sao chép thành đối tượng
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Một đối tượng openMapper có hình dạng đó đặt cạnh nó, để sửa như lưới (đỉnh, cạnh, mặt)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Một đối tượng Open Agus có hình dạng đó đặt cạnh nó, để sửa như lưới (đỉnh, cạnh, mặt)
 The same, the spline taken away (its lanes go with it)	Như vậy, spline bị bỏ (làn của nó đi theo)
 Splines as a mesh	Spline thành lưới
 Copy as one object	Sao chép thành một đối tượng
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Chọn một cây trong danh mục, r�
 Pick a tree in the catalogue, then click round the area	Chọn một cây trong danh mục, rồi nhấp quanh vùng
 Pick a road type, click the centre, then the ring	Chọn loại đường, nhấp tâm, rồi vòng
 Select a road (double-click: all of it): its properties show its height profile	Chọn một đường (nhấp đúp: toàn bộ): thuộc tính hiện biên dạng độ cao
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Chọn một nút giao của openMapper: thuộc tính có Đèn giao thông và vạch qua đường
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Chọn một nút giao của Open Agus: thuộc tính có Đèn giao thông và vạch qua đường
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Chọn đèn tín hiệu (hoặc màn hình): Đối tượng liên kết trong thuộc tính, rồi nhấp ngã tư của nó
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Chọn một đường, chọn đối tượng trong danh mục Đối tượng: Đối tượng dọc đường trong thuộc tính
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Chọn một ray (nhấp đúp: toàn bộ): Dây điện trên cao trong Bản sao song song ở thuộc tính
@@ -2118,7 +2118,7 @@ Not now	Để sau
 What changed	Có gì thay đổi
 Downloading and installing	Đang tải và cài đặt
 Installed version	Phiên bản đã cài
-openMapper restarts when you save the map.	openMapper khởi động lại khi bạn lưu bản đồ.
+Open Agus restarts when you save the map.	Open Agus khởi động lại khi bạn lưu bản đồ.
 Looking for a new version…	Đang tìm phiên bản mới…
 This is the newest version.	Đây là phiên bản mới nhất.
 Download it from GitHub by hand	Tải từ GitHub thủ công
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Gói không có trong SHA256SUM
 The download does not match its checksum: not installed.	Tệp tải về không khớp mã kiểm tra: chưa cài.
 Could not replace the program	Không thay được chương trình
 The package has no program in it.	Gói không chứa chương trình.
-openMapper has stopped:	openMapper đã dừng:
+Open Agus has stopped:	Open Agus đã dừng:
 The log with the details:	Nhật ký có chi tiết:
 Light made: click where it goes; its script is in Map > Scripts	Đã tạo đèn: nhấp vào nơi đặt đèn; tập lệnh của nó nằm trong Bản đồ > Tập lệnh
 Stops sharing a name	Các điểm dừng trùng tên
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Không m
 At the start	Ở điểm đầu
 At the end	Ở điểm cuối
 Junction pieces for it	Các mảnh nút giao cho nó
-made by openMapper	do openMapper tạo
+made by Open Agus	do Open Agus tạo
 Choose it in the catalogue to place on the map	Chọn trong danh mục để đặt lên bản đồ
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Các mảnh có chỗ nối làm cho loại đường này. Mảnh được chọn sẽ được đề xuất trước khi đặt nút giao vào đầu đường này (chọn đường: Nút giao ở đầu đường).
 No piece is made for this road type; the list holds every piece with places for roads.	Không có mảnh nào được làm cho loại đường này; danh sách gồm mọi mảnh có chỗ nối đường.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Gắn vào đường
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Nó đứng trên con đường gần nhất và đi theo (như [splineAttachement] của OMSI); IDCode của nó giữ nguyên
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	Trình biên tập của OMSI 2: nút giữa xoay, nút phải giữ và di chuyển để thu phóng, nhấp phải để đến đó (Shift: menu); G di chuyển vùng chọn, N tạo đối tượng, Enter xác nhận, lưới ô ở Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	Điều khiển riêng của openMapper: camera như chọn trong «Camera», phím như trong «Xem → Điều khiển»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Điều khiển riêng của Open Agus: camera như chọn trong «Camera», phím như trong «Xem → Điều khiển»
 OMSI 2's editor	Trình biên tập của OMSI 2
 Place a new object at the cursor	Đặt đối tượng mới tại con trỏ
 Confirm (finish what is being drawn)	Xác nhận (hoàn tất thứ đang vẽ)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Chỉ vào mặt đất nơi đ
 OMSI 2's editor: mouse and keys	Trình biên tập của OMSI 2: chuột và phím
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Cả phím của nó: G di chuyển vùng chọn, R xoay, N tạo đối tượng, Enter xác nhận, Del xoá, lưới ô ở Shift+G
 Keys	Phím
-openMapper's own keys	Phím riêng của openMapper
+Open Agus's own keys	Phím riêng của Open Agus
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G di chuyển vùng chọn, R xoay, N tạo đối tượng, Enter xác nhận, Del xoá, lưới ô ở Shift+G; chuột cũng như trong trình biên tập của OMSI 2
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Phím của Blender: G di chuyển vùng chọn, S đổi tỉ lệ, X xoá, A chọn tất cả, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm. W A S D được để trống cho chúng: phím mũi tên di chuyển camera
 The keys as in View → Controls	Phím như trong «Xem → Điều khiển»
 Blender's keys	Phím của Blender
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G di chuyển vùng chọn, S đổi tỉ lệ, X xoá, A chọn tất cả, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm, Num 7 nhìn từ trên xuống. W A S D được để trống cho chúng nên phím mũi tên di chuyển camera; chuột như của openMapper
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G di chuyển vùng chọn, S đổi tỉ lệ, X xoá, A chọn tất cả, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm, Num 7 nhìn từ trên xuống. W A S D được để trống cho chúng nên phím mũi tên di chuyển camera; chuột như của Open Agus
 Grab	Nắm
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: khóa trục, số: bao xa, Enter hoặc nhấp: xong, Esc: hủy
 Preset Key Shortcut (from other applications)	Phím tắt của chương trình khác
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Phím của Blender: G di chuyển vùng chọn, Shift+S đổi kích thước, X xóa, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm. W A S D và Q E di chuyển camera như thường lệ
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G di chuyển vùng chọn, Shift+S đổi kích thước, X xóa, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm, Num 7 nhìn thẳng xuống. W A S D và Q E di chuyển camera như thường lệ; chuột như của openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G di chuyển vùng chọn, Shift+S đổi kích thước, X xóa, Tab sửa lưới, Shift+A thêm đối tượng, Shift+D nhân bản, F3 tìm kiếm, Num 7 nhìn thẳng xuống. W A S D và Q E di chuyển camera như thường lệ; chuột như của Open Agus
 Connect to	Nối tới
 Click the other point (Esc cancels)	Nhấn điểm kia (Esc hủy)
 Pick an end point of a path first	Hãy chọn một đầu đường trước
@@ -2544,11 +2544,11 @@ Click an end point of a path	Nhấn một đầu đường
 Path connected	Đã nối đường
 Connect the path	Nối đường
 Click the other point	Nhấn điểm kia
-The graphics API changes the next time openMapper starts	API đồ họa sẽ thay đổi vào lần khởi động openMapper tiếp theo
+The graphics API changes the next time Open Agus starts	API đồ họa sẽ thay đổi vào lần khởi động Open Agus tiếp theo
 Settings…	Cài đặt…
 Graphics API	API đồ họa
 Automatic	Tự động
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 là lựa chọn thông thường trên Windows; nếu API đã chọn không khởi động được, openMapper sẽ quay về chế độ tự động. Có hiệu lực sau khi khởi động lại (OPENMAPPER_BACKEND=dx12 cho một lần chạy).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 là lựa chọn thông thường trên Windows; nếu API đã chọn không khởi động được, Open Agus sẽ quay về chế độ tự động. Có hiệu lực sau khi khởi động lại (OPENMAPPER_BACKEND=dx12 cho một lần chạy).
 Settings	Cài đặt
 General	Chung
 Graphics	Đồ họa
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Bản đồ lớn
 Load a part of the tiles at a time (like OMSI 2's editor)	Mỗi lần chỉ tải một phần các ô (như trình chỉnh sửa của OMSI 2)
 Auto (the best the system has)	Tự động (tốt nhất mà hệ thống có)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Có hiệu lực sau khi khởi động lại. Nếu API đã chọn không khởi động được, openMapper sẽ quay về Tự động. OPENMAPPER_BACKEND=dx12 đặt nó cho một lần chạy.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Có hiệu lực sau khi khởi động lại. Nếu API đã chọn không khởi động được, Open Agus sẽ quay về Tự động. OPENMAPPER_BACKEND=dx12 đặt nó cho một lần chạy.
 Quality	Chất lượng
 Camera speed	Tốc độ camera
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Giữ nút phải và W A S D (m/s); con lăn chỉnh tốc độ trong lúc đó
@@ -2651,8 +2651,8 @@ Green and yellow	Xanh và vàng
 Off	Tắt
 Select a crossing object, or pick one of these	Chọn một đối tượng giao lộ, hoặc lấy một trong những cái này
 Pick a crossing object of the map	Lấy một đối tượng giao lộ trên bản đồ
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Các làn, việc chặn và chương trình đèn tín hiệu của giao lộ có sẵn được sửa ở đây. Đối tượng được sao vào thư mục riêng của openMapper; tệp gốc giữ nguyên.
-openMapper's copy	bản sao của openMapper
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Các làn, việc chặn và chương trình đèn tín hiệu của giao lộ có sẵn được sửa ở đây. Đối tượng được sao vào thư mục riêng của Open Agus; tệp gốc giữ nguyên.
+Open Agus's copy	bản sao của Open Agus
 in its own file (a copy is made on saving)	trong tệp riêng (bản sao được tạo khi lưu)
 Paths	Các làn
 Add a path	Thêm làn
@@ -2681,8 +2681,8 @@ A helper	Điểm nối
 At the picked end	Ở đầu đã chọn
 A helper where the picked path ends, facing out of the crossing	Điểm nối nơi làn đã chọn kết thúc, hướng ra ngoài giao lộ
 Save as a copy	Lưu thành bản sao
-Write the paths into openMapper's copy of the object	Ghi các làn vào bản sao đối tượng của openMapper
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Thư mục của đối tượng được sao vào openMapper, các làn được ghi ở đó, và đối tượng trên bản đồ trỏ tới đó: tệp gốc không bị đụng tới
+Write the paths into Open Agus's copy of the object	Ghi các làn vào bản sao đối tượng của Open Agus
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Thư mục của đối tượng được sao vào Open Agus, các làn được ghi ở đó, và đối tượng trên bản đồ trỏ tới đó: tệp gốc không bị đụng tới
 Back to how the object was when it was opened (the file is not touched)	Trở về trạng thái đối tượng khi mở (tệp không bị đụng tới)
 Zoom out	Thu nhỏ
 Zoom in	Phóng to
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	Hai đầu đã gặp nhau
 Select the splines whose free ends are to be joined	Chọn các spline có đầu tự do cần nối
 No piece of spline can join these two ends	Không đoạn spline nào nối được hai đầu này
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Đã mở bản sao của openMapper cho bản đồ này trong thư mục nội dung (bản trong thư mục OMSI 2 không bao giờ bị ghi)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Đã mở bản sao của Open Agus cho bản đồ này trong thư mục nội dung (bản trong thư mục OMSI 2 không bao giờ bị ghi)
 Read in again, changed on disk by another program:	Đã đọc lại, bị chương trình khác thay đổi trên đĩa:
 Could not bring the changes over	Không thể đưa các thay đổi sang
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Các tệp của bản đồ đã bị thay đổi sau lần tự lưu này (bởi chương trình khác, ví dụ trình soạn thảo OMSI 2). Khôi phục sẽ đặt các ô cũ hơn của bản tự lưu lên trên những thay đổi đó.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Các thay đổi khác trên đĩa đã được đọc.
 Keep mine	Giữ của tôi
 The map changed in OMSI 2's folder	Bản đồ đã thay đổi trong thư mục OMSI 2
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Bản sao của bản đồ này trong bản cài đặt đã bị thay đổi sau khi bản sao của openMapper trong thư mục nội dung được lưu, ví dụ bởi trình soạn thảo OMSI 2
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Đưa thay đổi sang sẽ thay các tệp đó trong bản sao của openMapper; các tệp bị thay được giữ trong bản sao lưu (Tệp > Phiên bản cũ hơn).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Bản sao của bản đồ này trong bản cài đặt đã bị thay đổi sau khi bản sao của Open Agus trong thư mục nội dung được lưu, ví dụ bởi trình soạn thảo OMSI 2
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Đưa thay đổi sang sẽ thay các tệp đó trong bản sao của Open Agus; các tệp bị thay được giữ trong bản sao lưu (Tệp > Phiên bản cũ hơn).
 Bring the changes over	Đưa thay đổi sang
-Keep openMapper's copy	Giữ bản sao của openMapper
+Keep Open Agus's copy	Giữ bản sao của Open Agus
 its way has a gap after path	đường đi của nó bị hở sau làn
 its way does not pass	đường đi của nó không qua
 On demand	Theo yêu cầu
@@ -2891,7 +2891,7 @@ Paths of the way	Các làn của đường đi
 Cut before the first stop	Cắt trước điểm dừng đầu tiên
 Cut after the last stop	Cắt sau điểm dừng cuối cùng
 path	làn
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Điều khiển riêng của openMapper: camera như đã chọn ở Camera, phím như trong Xem > Điều khiển
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Điều khiển riêng của Open Agus: camera như đã chọn ở Camera, phím như trong Xem > Điều khiển
 The keys as in View > Controls	Phím như trong Xem > Điều khiển
 A copy of its own was made for the script: the original type is unchanged	Đã tạo một bản sao riêng cho tập lệnh: loại gốc không thay đổi
 Trolleybus wire the game cannot use	Dây trolleybus mà trò chơi không dùng được
@@ -3061,7 +3061,7 @@ Starts with the map	Khởi động cùng bản đồ
 Rename…	Đổi tên…
 Earlier in the order	Sớm hơn trong thứ tự
 Later in the order	Muộn hơn trong thứ tự
-Delete (into openMapper's bin)	Xóa (vào bin của openMapper)
+Delete (into Open Agus's bin)	Xóa (vào bin của Open Agus)
 New script	Tập lệnh mới
 New module	Mô-đun mới
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Mỗi tập lệnh khởi động khi chơi bản đồ, theo thứ tự này (nhấp chuột phải để di chuyển); tập lệnh bị lỗi không làm dừng các tập lệnh khác. Dùng map.on, map.every, map.after: chúng chỉ tác động lên bản đồ này.
@@ -3069,9 +3069,9 @@ Modules	Mô-đun
 Code the scripts share: local util = require("modules.util")	Mã dùng chung giữa các tập lệnh: local util = require("modules.util")
 Data	Dữ liệu
 Files the scripts read (data/), pictures and sounds	Tệp mà tập lệnh đọc (data/), hình ảnh và âm thanh
-Made by openMapper	Do openMapper tạo
+Made by Open Agus	Do Open Agus tạo
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Mở một tập lệnh bên trái, hoặc tạo mới.\n\nF5 chạy tập lệnh ngay trong trình chỉnh sửa, F9 đặt điểm ngắt, F10 / F11 chạy từng bước,\nCtrl+Space gợi ý hoàn thành, Ctrl+F tìm, Ctrl+G đến dòng, Ctrl+/ chú thích.
-Read only: a file of the installation or made by openMapper	Chỉ đọc: tệp của bản cài hoặc do openMapper tạo
+Read only: a file of the installation or made by Open Agus	Chỉ đọc: tệp của bản cài hoặc do Open Agus tạo
 Problems	Vấn đề
 Console	Console
 Debugger	Trình gỡ lỗi
@@ -3289,7 +3289,7 @@ History and branches…	Lịch sử và nhánh…
 days ago	ngày trước
 (no message)	(không có mô tả)
 someone	ai đó
-Changes made outside openMapper	Thay đổi thực hiện bên ngoài openMapper
+Changes made outside Open Agus	Thay đổi thực hiện bên ngoài Open Agus
 The map when its history began	Bản đồ khi lịch sử bắt đầu
 Could not keep the version in the map's history	Không thể lưu phiên bản vào lịch sử của bản đồ
 History and branches	Lịch sử và nhánh
@@ -3351,7 +3351,7 @@ theirs	của họ
 The map has unsaved changes: save it before merging.	Bản đồ có thay đổi chưa lưu: hãy lưu trước khi gộp.
 Merged	Đã gộp
 The branch has no changes to send	Nhánh không có thay đổi nào để gửi
-openMapper proposal	Đề xuất openMapper
+Open Agus proposal	Đề xuất Open Agus
 Send a proposal	Gửi đề xuất
 Proposal saved:	Đã lưu đề xuất:
 Could not save the proposal	Không thể lưu đề xuất
@@ -3387,7 +3387,7 @@ Save the map first	Hãy lưu bản đồ trước
 Type a name in the field first	Hãy nhập tên vào ô trước
 Save the map first, and type the new branch's name in the field above	Hãy lưu bản đồ trước, rồi nhập tên nhánh mới vào ô phía trên
 The keys as in Help > Controls	Phím như trong Trợ giúp > Điều khiển
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Điều khiển riêng của openMapper: camera như đã chọn ở Camera, phím như trong Trợ giúp > Điều khiển
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Điều khiển riêng của Open Agus: camera như đã chọn ở Camera, phím như trong Trợ giúp > Điều khiển
 Saved, but the scripts' loader could not be written:	Đã lưu, nhưng không ghi được trình nạp script:
 The scripts' loader could not be written:	Không ghi được trình nạp script:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Nhấp vào một thứ để sửa nó ở bên phải; Shift+nhấp để thêm, Shift+kéo trên mặt đất để chọn bằng khung
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Tr
 Concrete masts	Trụ bê tông
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Trụ bê tông vuông màu xám có tay đỡ, dây cao hơn một chút; vùng ngoại ô và bãi xe
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Dây cùng chạc rẽ và bộ cách điện, không có gì giữ: dưới cầu, hoặc trên các trụ đã có trên bản đồ
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Dây điện trên cao mà trolleybus chạy bên dưới. openMapper đặt spline dây, trụ và chạc rẽ lên bản đồ, được OMSI 2 hiển thị, và ghi trolley.txt cạnh bản đồ, được trolleybus của openOMSI dùng để chạy.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Dây điện trên cao mà trolleybus chạy bên dưới. Open Agus đặt spline dây, trụ và chạc rẽ lên bản đồ, được OMSI 2 hiển thị, và ghi trolley.txt cạnh bản đồ, được trolleybus của openOMSI dùng để chạy.
 Make the map's wire with its first section; then lay it over roads	Tạo dây của bản đồ cùng phân đoạn đầu tiên; sau đó đặt nó trên các đường
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Bản đồ làm cho OMSI 2 đã vẽ dây bằng spline (một cặp dây mảnh): một nhịp dọc theo mỗi dây, như openOMSI đọc chúng
 The wire set and laying the wire	Bộ và việc đặt dây
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	Tên là tệp của bộ: 
 Kept in the map's folder: only this map lists it	Lưu trong thư mục của bản đồ: chỉ bản đồ này liệt kê nó
 Kept in the content folder: every map can use it	Lưu trong thư mục nội dung: mọi bản đồ đều dùng được
 The set's .cfg file as text, to change it by hand	Tệp .cfg của bộ dưới dạng văn bản, để sửa thủ công
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper tạo spline dây, trụ, chạc rẽ, bộ cách điện và bộ giao dây từ các số bên dưới, cho OMSI 2 và openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus tạo spline dây, trụ, chạc rẽ, bộ cách điện và bộ giao dây từ các số bên dưới, cho OMSI 2 và openOMSI
 My own models	Mô hình của tôi
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Chỉ định spline dây và các đối tượng của bạn, làm trong Blender hoặc bất cứ đâu và đặt vào thư mục nội dung
 The wire	Dây
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Các trụ đứng cách nhau bao xa dọc đường, và cách dây chúng giữ bao xa
 Metres between masts on a straight road	Số mét giữa các trụ trên đường thẳng
 Where your mast model's arm points	Tay đỡ của mô hình trụ của bạn chỉ về đâu
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper không thể nhập loại tệp này (hãy dùng thư mục, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg hoặc hình ảnh)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus không thể nhập loại tệp này (hãy dùng thư mục, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg hoặc hình ảnh)
 A large mesh slows the game down	Lưới lớn làm trò chơi chậm đi
 Importing	Đang nhập
 Import:	Nhập:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	Tệp STL không có tam giác nào
 Its text is left out: turn it into paths (outlines) in the drawing program	Văn bản bị bỏ qua: hãy chuyển nó thành path (đường viền) trong chương trình vẽ
 Pictures inside the drawing are left out	Hình ảnh bên trong bản vẽ bị bỏ qua
 The drawing has no filled shapes or lines	Bản vẽ không có hình tô hoặc nét nào
-openMapper cannot import this kind of file	openMapper không thể nhập loại tệp này
+Open Agus cannot import this kind of file	Open Agus không thể nhập loại tệp này
 Writing the textures	Đang ghi texture
 Writing the meshes	Đang ghi lưới
 Imported:	Đã nhập:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Nhấp vị trí trong khung nhìn… (Esc: dừng)
 Pick another place	Chọn vị trí khác
 Click the place on the map	Nhấp vị trí trên bản đồ
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Nhấp nơi các đường gặp nhau. Các đầu đường gần đó thành nhánh của nút giao, đường chạy ngang qua bị cắt làm hai, và nút giao openMapper ở đó được tiếp quản (nút giao làm ở đây sẽ mở ra để sửa)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Nhấp nơi các đường gặp nhau. Các đầu đường gần đó thành nhánh của nút giao, đường chạy ngang qua bị cắt làm hai, và nút giao Open Agus ở đó được tiếp quản (nút giao làm ở đây sẽ mở ra để sửa)
 At the middle of the view	Ở giữa khung nhìn
 Start at the point the view looks at, from the roads there	Bắt đầu tại điểm khung nhìn đang hướng tới, từ các đường ở đó
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Chọn nơi đặt nút giao. Các đường ở đó tự được tìm thấy; sau đó thiết lập từng nhánh và xây nó.
@@ -4475,7 +4475,7 @@ Join with the piece before	Nối với đoạn trước
 Straighten	Làm thẳng
 Make a junction here	Tạo nút giao tại đây
 Make the junctions round here again	Tạo lại các nút giao quanh đây
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của openMapper trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Các nút giao của Open Agus trong 60 m quanh chỗ nhấp được tạo lại tất cả cùng lúc; những nút quá gần nhau trở thành một. Đèn giao thông và các thiết lập khác của nút cũ sẽ mất
 Junctions made again	Đã tạo lại các nút giao
 Cutting with walls	Hầm chui có tường
 Tunnel	Hầm
@@ -4838,13 +4838,13 @@ Toolbox	Hộp công cụ
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Lưu những gì đang chọn trong khung nhìn thành mẫu đặt sẵn: đối tượng, đường cùng các liên kết, vạch qua đường, đèn tín hiệu và lối đi
 Select what to keep in the view first	Hãy chọn trước trong khung nhìn những gì cần lưu
 Take in presets shared as .ompreset files	Lấy các mẫu đặt sẵn được chia sẻ dưới dạng tệp .ompreset
-openMapper preset	Mẫu đặt sẵn openMapper
+Open Agus preset	Mẫu đặt sẵn Open Agus
 Presets taken in:	Đã lấy mẫu đặt sẵn:
 Read the presets folder again	Đọc lại thư mục mẫu đặt sẵn
 Search by name, category or tag	Tìm theo tên, danh mục hoặc thẻ
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Chưa có mẫu đặt sẵn: hãy chọn các thứ trong khung nhìn (điểm dừng cùng nhà chờ, ngã tư cùng đèn) và lưu thành mẫu đặt sẵn.
 Shapes	Hình khối
-Made by openMapper as objects of the map, to change after	Do openMapper tạo thành đối tượng của bản đồ, có thể sửa sau
+Made by Open Agus as objects of the map, to change after	Do Open Agus tạo thành đối tượng của bản đồ, có thể sửa sau
 Putting down	Đang đặt
 Stop putting it down (Esc)	Ngừng đặt (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Nhấp trong khung nhìn để đặt. R / Shift+R hoặc Ctrl+con lăn để xoay; đầu đường tự do ở gần sẽ bắt dính nó (Shift: đặt tự do)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Hãy chọn trước trong khung nhìn những gì nó cần chứa
 Save it as one .ompreset file to share	Lưu thành một tệp .ompreset để chia sẻ
 Preset saved:	Đã lưu mẫu đặt sẵn:
-Move it to openMapper's bin	Chuyển vào thùng bin của openMapper
+Move it to Open Agus's bin	Chuyển vào thùng bin của Open Agus
 Update preset	Cập nhật mẫu đặt sẵn
 Save as preset	Lưu thành mẫu đặt sẵn
 drawing…	đang vẽ…
@@ -4891,7 +4891,7 @@ Preset	Mẫu đặt sẵn
 Presets of one category are listed together	Các mẫu đặt sẵn cùng danh mục được liệt kê cùng nhau
 Keep the changes	Giữ các thay đổi
 Delete preset	Xóa mẫu đặt sẵn
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	sẽ được chuyển vào thùng bin của openMapper (content/openMapper/bin/presets), từ đó có thể lấy lại.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	sẽ được chuyển vào thùng bin của Open Agus (content/openMapper/bin/presets), từ đó có thể lấy lại.
 Move the preset to the bin	Chuyển mẫu đặt sẵn vào thùng bin
 Keep the preset	Giữ mẫu đặt sẵn
 N	B
@@ -4949,7 +4949,7 @@ Area and page	Vùng và trang
 Background	Nền
 Line colours	Màu tuyến
 Style	Kiểu
-A style that comes with openMapper	Kiểu có sẵn trong openMapper
+A style that comes with Open Agus	Kiểu có sẵn trong Open Agus
 A style you saved	Kiểu bạn đã lưu
 Start from a ready style: every setting below changes to it (the area stays)	Bắt đầu từ một kiểu có sẵn: mọi thiết lập bên dưới đổi theo nó (vùng giữ nguyên)
 Name of your style	Tên kiểu của bạn
@@ -5191,7 +5191,7 @@ Edit…	Sửa…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Mở loại đường này trong trình chỉnh sửa spline: các mặt, vân bề mặt, làn và độ cao (spline của bản cài OMSI 2 được lưu vào thư mục nội dung)
 Draw roads of this type with the Roads tool	Vẽ đường loại này bằng công cụ Đường
 Pick a road type on the left, or start a new spline.	Chọn một loại đường ở bên trái, hoặc bắt đầu một spline mới.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Mảnh nút giao được đề xuất trước tiên cho loại đường này: một mảnh của bản cài, hoặc mảnh openMapper làm theo kích thước
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Mảnh nút giao được đề xuất trước tiên cho loại đường này: một mảnh của bản cài, hoặc mảnh Open Agus làm theo kích thước
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Tắt: đường loại này đi qua trên các đường khác mà không có nút giao (cầu, đường cao tốc)
 How large the kerb's curve is at this road type's junction corners	Độ lớn của đường cong bó vỉa ở các góc nút giao của loại đường này
 Its junctions get traffic lights and their program when they are made	Các nút giao của nó có đèn giao thông và chương trình đèn khi được tạo
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Nút 
 Right end	Đầu bên phải
 What comes after it stands at the bar's right end	Những gì sau nó nằm ở đầu bên phải của thanh
 Reset to default	Đưa về mặc định
-The bar's buttons as openMapper first had them	Các nút của thanh như openMapper có lúc đầu
+The bar's buttons as Open Agus first had them	Các nút của thanh như Open Agus có lúc đầu
 Layout	Bố cục
 A new layout, starting from this one: switch between them by right-clicking the bar	Bố cục mới dựa trên bố cục này: chuyển đổi bằng cách nhấp phải vào thanh
 Delete this layout	Xóa bố cục này
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Đường này không có làn cho ô tô
 The road has that already	Đường đã có điều đó
 Road pieces changed:	Đoạn đường đã đổi:
 The arm has that sign already	Lối vào này đã có biển đó
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Nhấp vào một con đường ở chỗ nó đi vào nút giao do openMapper tạo, hoặc kéo một biển báo lên đó
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Nhấp vào một con đường ở chỗ nó đi vào nút giao do Open Agus tạo, hoặc kéo một biển báo lên đó
 Traffic rules	Luật giao thông
 No overtaking	Cấm vượt xe
 Right of way	Quyền ưu tiên
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Tự động: mỗi l
 Lanes coming in that lead nowhere:	Làn đi vào không dẫn đến đâu:
 Reset to automatic	Đặt lại tự động
 Junction lanes leading nowhere	Làn nút giao không dẫn đến đâu
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Các làn qua một nút giao của openMapper được chọn thủ công, và một làn đi vào không dẫn tới làn đi ra nào: xe trên đó dừng hẳn tại nút giao. Chọn nút giao và nối làn đó với một làn đi ra trong «Làn qua nút giao», hoặc đặt lại tự động.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Các làn qua một nút giao của Open Agus được chọn thủ công, và một làn đi vào không dẫn tới làn đi ra nào: xe trên đó dừng hẳn tại nút giao. Chọn nút giao và nối làn đó với một làn đi ra trong «Làn qua nút giao», hoặc đặt lại tự động.
 lane from the right	làn tính từ phải
 no lane beside it: the car stays put	không có làn bên cạnh: xe đứng yên
 in the lane	trong làn
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Đặt lên mọi con đường loại này
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Đặt các hàng này dọc mọi con đường loại này trên bản đồ trong một bước: thay cho các hàng của loại này ở đó
 Rebuild junctions of this type	Làm lại các nút giao của loại này
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Sau khi loại đường đã đổi (bề rộng, làn hoặc bó vỉa): làm lại trong một bước các nút giao của openMapper mà các con đường của nó đi vào, theo loại đường như hiện giờ
-No junction of openMapper's has a road of this type	Không nút giao nào của openMapper có con đường loại này
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Sau khi loại đường đã đổi (bề rộng, làn hoặc bó vỉa): làm lại trong một bước các nút giao của Open Agus mà các con đường của nó đi vào, theo loại đường như hiện giờ
+No junction of Open Agus's has a road of this type	Không nút giao nào của Open Agus có con đường loại này
 Traffic light conflicts	Xung đột đèn giao thông
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Chương trình đèn của một nút giao cho các luồng cắt nhau đi cùng lúc, để quá ít thời gian giữa đèn xanh của một luồng và của luồng cắt nó, hoặc không bao giờ cho một luồng đi. Chọn nút giao và xem kế hoạch tín hiệu của nó, hoặc mở đối tượng đó trong trình sửa giao cắt: dòng thời gian sẽ đánh dấu chỗ đó.
 The crossing's plate needs a content folder to be written into	Tấm mặt của lối qua đường cần một thư mục nội dung để ghi vào
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Biển báo quy tắc của đường, một hàng trên mỗi đoạn
 Crossing editor: traffic lights…	Crossing editor: đèn giao thông…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Các pha đèn của một nút giao được sửa trong Crossing editor, ở trang Đèn giao thông: hướng nào đi khi nào, các xung đột của một kế hoạch, đèn cho người đi bộ. Hãy chọn nút giao trước, hoặc chọn nó từ danh sách ở đó
-no arm of a junction made by openMapper here	ở đây không có nhánh của nút giao do openMapper làm
+no arm of a junction made by Open Agus here	ở đây không có nhánh của nút giao do Open Agus làm
 The arm under the cursor:	Nhánh dưới con trỏ:
 automatic, from the main road	tự động, theo đường chính
 Point at a junction's arm: the tile of what it has now gets a tick	Trỏ vào một nhánh của nút giao: ô của thứ nó đang có sẽ được đánh dấu
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	Nâng, hạ và làm mịn mặt đất
 Paint the ground with textures	Tô mặt đất bằng texture
 Grow the map; water and imagery of a tile	Mở rộng bản đồ; nước và ảnh của một ô
 Automation	Tự động hóa
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Những gì openMapper tự làm khi bạn xây dựng. Chỉ áp dụng cho những gì xây từ bây giờ; những gì đã có không thay đổi
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Tự động hóa: những gì openMapper tự làm khi bạn xây dựng (nút giao, đoạn chuyển, ghi, bám mặt đất, căn thẳng đối tượng)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Những gì Open Agus tự làm khi bạn xây dựng. Chỉ áp dụng cho những gì xây từ bây giờ; những gì đã có không thay đổi
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Tự động hóa: những gì Open Agus tự làm khi bạn xây dựng (nút giao, đoạn chuyển, ghi, bám mặt đất, căn thẳng đối tượng)
 A global.cfg from anywhere on the disk	Một global.cfg ở bất kỳ đâu trên ổ đĩa
 First steps	Những bước đầu
 Make a new map or open one	Tạo bản đồ mới hoặc mở một bản đồ
@@ -5773,7 +5773,7 @@ Look put on:	Đã gắn diện mạo cho:
 Look deleted; back to the original:	Đã xóa diện mạo; trở lại bản gốc:
 The look could not be deleted	Không xóa được diện mạo
 Export tiles	Xuất các ô
-This object has no openMapper source	Đối tượng này không có nguồn openMapper
+This object has no Open Agus source	Đối tượng này không có nguồn Open Agus
 painted	đã vẽ
 Hide the selection	Ẩn vùng chọn
 Hide everything else (isolate the selection)	Ẩn mọi thứ khác (chỉ giữ vùng chọn)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Nhánh ghi không dẫn đi đâu
 Switches whose data cannot work	Ghi có dữ liệu không thể hoạt động
 Tracks parting without a switch	Đường ray tách mà không có ghi
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Một đường ray kết thúc tại đây mà không nối với đường nào khác (hai đầu phải gặp nhau trong 1,5 m và tiếp tục trong 40°), xa mép bản đồ và mọi ụ chắn: tàu điện hoặc tàu hỏa chạy khỏi đầu mút. Hãy nối nó với đường ray mà nó phải chạy tiếp, hoặc đặt một ụ chắn ở đó.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Một nhánh của đối tượng ghi không dẫn tới đường ray nào: tàu được gửi theo hướng đó chạy khỏi đầu mút. Hãy đặt đường ray từ nhánh, hoặc vẽ đường ray tách từ đường khác để openMapper đặt ghi.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Một nhánh của đối tượng ghi không dẫn tới đường ray nào: tàu được gửi theo hướng đó chạy khỏi đầu mút. Hãy đặt đường ray từ nhánh, hoặc vẽ đường ray tách từ đường khác để Open Agus đặt ghi.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Tệp của một đối tượng ghi không đúng: các đường của nó đặt ghi ([switchdir] sau một [path]) khiến trò chơi không thể cho tàu đi cả hai hướng. Cần ít nhất hai đường ray tách tại mũi, mỗi đường có [switchdir] riêng trong các vị trí của [switch]. Hãy dùng ghi khác, hoặc sửa tệp.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Từ đầu một đường ray có hai đường trở lên tiếp tục, và không có đối tượng ghi nào đứng đó để chọn đường nào: không thể cho tàu điện và tàu hỏa đi hướng này hay hướng kia. Hãy vẽ nhánh từ đường ray bằng công cụ Đường ray (nó đặt một ghi), hoặc đặt một đối tượng ghi ở đó và nối các đường ray vào nó.
 Tile back as saved	Ô trở lại như đã lưu
@@ -6116,13 +6116,13 @@ ground textures	kết cấu mặt đất
 asphalt found	đã có nhựa đường
 no asphalt texture	không có kết cấu nhựa đường
 A street lamp model was found	Đã tìm thấy mô hình đèn đường
-No street lamp model: openMapper's own lamp is made	Không có mô hình đèn đường: tạo đèn riêng của openMapper
+No street lamp model: Open Agus's own lamp is made	Không có mô hình đèn đường: tạo đèn riêng của Open Agus
 What to make	Tạo gì
 Roads and junctions	Đường và ngã tư
 Footpaths and cycleways	Đường đi bộ và đường xe đạp
 Zebra crossings at junctions	Vạch qua đường tại ngã tư
 Street lamps	Đèn đường
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Dọc mỗi phố ở mép lề, hai bên với phố rộng và có dải phân cách; đèn riêng của OSM ở phố nào có. Không có mô hình đèn trong bản cài đặt thì dùng đèn riêng của openMapper, sáng vào ban đêm
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Dọc mỗi phố ở mép lề, hai bên với phố rộng và có dải phân cách; đèn riêng của OSM ở phố nào có. Không có mô hình đèn trong bản cài đặt thì dùng đèn riêng của Open Agus, sáng vào ban đêm
 Benches, bins, hydrants, bollards, post boxes	Ghế, thùng rác, trụ nước, cột chắn, hộp thư
 Where OSM has them, turned to the street; each with a fitting model of the installation	Ở nơi OSM có chúng, quay về phía phố; mỗi cái một mô hình phù hợp của bản cài đặt
 Fences and walls	Hàng rào và tường
@@ -6272,7 +6272,7 @@ AI paths object	Đối tượng đường AI
 AI paths object made, paths:	Đã tạo đối tượng đường AI, số đường:
 splines without lanes:	spline không có làn:
 . The splines are kept: delete them if the object takes their place	. Các spline vẫn được giữ: hãy xóa chúng nếu đối tượng thay thế chúng
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	Không tìm thấy openOMSI: hãy cài bằng trình khởi chạy của nó, hoặc đặt openomsi.exe cạnh openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	Không tìm thấy openOMSI: hãy cài bằng trình khởi chạy của nó, hoặc đặt openomsi.exe cạnh Open Agus
 The OMSI 2 folder is not set	Chưa đặt thư mục OMSI 2
 AI paths object from the splines	Đối tượng đường AI từ các spline
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Các làn của spline đã chọn (spline AI vô hình hoặc cả con đường) trở thành các [path] của một đối tượng riêng, một khối AI, được lưu thành .sco độc lập và mở trong trình sửa giao lộ

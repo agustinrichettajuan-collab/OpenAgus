@@ -124,7 +124,7 @@ impl Preset {
 
     pub fn label(self) -> &'static str {
         match self {
-            Preset::Mapper => "openMapper",
+            Preset::Mapper => "Open Agus",
             Preset::Omsi => tr("OMSI 2's editor", "Редактор OMSI 2"),
             Preset::Blender => "Blender",
         }

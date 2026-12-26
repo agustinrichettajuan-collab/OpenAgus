@@ -119,9 +119,9 @@ impl RoadTypes {
         let preferred = ed.road_styles.piece(rel).map(str::to_string);
         let mut pick = preferred.clone();
         ui.horizontal(|ui| {
-            let shown = preferred.as_deref().and_then(|p| lib.find(p)).map(|a| a.name.clone()).unwrap_or_else(|| tr("made by openMapper", "делает openMapper").to_string());
+            let shown = preferred.as_deref().and_then(|p| lib.find(p)).map(|a| a.name.clone()).unwrap_or_else(|| tr("made by Open Agus", "делает Open Agus").to_string());
             egui::ComboBox::from_id_salt("preferred piece").width(260.0).height(300.0).selected_text(shown).show_ui(ui, |ui| {
-                if ui.selectable_label(preferred.is_none(), tr("made by openMapper", "делает openMapper")).clicked() {
+                if ui.selectable_label(preferred.is_none(), tr("made by Open Agus", "делает Open Agus")).clicked() {
                     pick = None;
                 }
                 for a in pieces.iter().take(300) {
@@ -131,7 +131,7 @@ impl RoadTypes {
                 }
             })
             .response
-            .on_hover_text(tr("The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure", "Перекрёсток, предлагаемый первым для этого типа дороги: из установки или сделанный openMapper по мерке"));
+            .on_hover_text(tr("The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure", "Перекрёсток, предлагаемый первым для этого типа дороги: из установки или сделанный Open Agus по мерке"));
             if let Some(p) = preferred.as_deref() {
                 if ui.button(icons::labelled(Icon::Junction, tr("Place it", "Поставить"))).on_hover_text(tr("Choose it in the catalogue to place on the map", "Выбрать в каталоге для установки на карту")).clicked() {
                     actions.push(Action::PlaceAsset(p.to_string()));

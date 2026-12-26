@@ -57,7 +57,7 @@ impl App {
             if let Some(g) = &mut self.gfx {
                 g.renderer.refresh_models(Some(read.as_slice()));
             }
-            self.ed.toast(tr("The buildings of openMapper on this map have new fronts, from real photographs: {n}", "Здания openMapper на этой карте получили новые фасады с настоящих фотографий: {n}").replace("{n}", &n.to_string()));
+            self.ed.toast(tr("The buildings of Open Agus on this map have new fronts, from real photographs: {n}", "Здания Open Agus на этой карте получили новые фасады с настоящих фотографий: {n}").replace("{n}", &n.to_string()));
         }
         // (the switches on offer, once the library is read)
         // (once per library: a library with no switch in it is not looked through every frame)
@@ -887,8 +887,8 @@ impl App {
             }
         }
         let title = match &self.ed.doc {
-            Some(d) => format!("{}{} - openMapper", if d.is_dirty() { "• " } else { "" }, d.display_name()),
-            None => "openMapper".to_string(),
+            Some(d) => format!("{}{} - Open Agus", if d.is_dirty() { "• " } else { "" }, d.display_name()),
+            None => format!("Open Agus - {}", tr("Map editor for openOMSI and OMSI 2", "Редактор карт для openOMSI и OMSI 2")),
         };
         g.window.set_title(&title);
         self.gfx = Some(g);

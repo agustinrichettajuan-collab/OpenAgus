@@ -115,3 +115,17 @@ fn roads_panel_to_look_at() {
         });
     }
 }
+
+/// The start page and the About window, to look at (`LOOK_OUT=dir`).
+#[test]
+fn start_page_to_look_at() {
+    let Ok(out) = std::env::var("LOOK_OUT") else { return };
+    crate::i18n::set(crate::i18n::from_code("es"));
+    for about in [false, true] {
+        let mut st = UiState { about_open: about, ..Default::default() };
+        crate::editor::look_tests::look_ui(&format!("{out}/start{}.png", if about { "_about" } else { "" }), 1366, 768, |ctx| {
+            let mut ui = egui::Ui::new(ctx.clone(), egui::Id::new("whole"), egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1366.0, 768.0))));
+            welcome(&mut ui, &mut st, &Prefs::default(), Some(std::path::Path::new("C:\\OMSI 2")), &mut Vec::new());
+        });
+    }
+}

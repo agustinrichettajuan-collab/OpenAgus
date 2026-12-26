@@ -142,7 +142,7 @@ impl MapgenUi {
                     tr("ground textures", "текстур земли"),
                     if c.asphalt.is_some() { tr("asphalt found", "асфальт найден") } else { tr("no asphalt texture", "нет текстуры асфальта") }
                 ))
-                .on_hover_text(if lamp { tr("A street lamp model was found", "Найдена модель фонаря") } else { tr("No street lamp model: openMapper's own lamp is made", "Модели фонаря нет: будет сделан свой фонарь openMapper") });
+                .on_hover_text(if lamp { tr("A street lamp model was found", "Найдена модель фонаря") } else { tr("No street lamp model: Open Agus's own lamp is made", "Модели фонаря нет: будет сделан свой фонарь Open Agus") });
             }
             ui.separator();
             // 2. what to make, grouped by what a mapper thinks of
@@ -210,7 +210,7 @@ impl MapgenUi {
                 // the street
                 ui.label(egui::RichText::new(tr("Street", "Улица")).strong());
                 ui.vertical(|ui| {
-                    ui.checkbox(&mut o.lamps, tr("Street lamps", "Фонари")).on_hover_text(tr("Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night", "Вдоль каждой улицы у бордюра, на широких и разделённых — с обеих сторон; где в OSM есть свои фонари — по ним. Если в установке нет модели фонаря, ставится свой фонарь openMapper, который светит ночью"));
+                    ui.checkbox(&mut o.lamps, tr("Street lamps", "Фонари")).on_hover_text(tr("Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night", "Вдоль каждой улицы у бордюра, на широких и разделённых — с обеих сторон; где в OSM есть свои фонари — по ним. Если в установке нет модели фонаря, ставится свой фонарь Open Agus, который светит ночью"));
                     ui.checkbox(&mut o.furniture, tr("Benches, bins, hydrants, bollards, post boxes", "Скамейки, урны, гидранты, столбики, почтовые ящики")).on_hover_text(tr("Where OSM has them, turned to the street; each with a fitting model of the installation", "Там, где они есть в OSM, повёрнутые к улице; для каждого — подходящая модель установки"));
                     ui.checkbox(&mut o.barriers, tr("Fences and walls", "Заборы и стены")).on_hover_text(tr("Where OSM draws them, with the installation's fence and wall splines; cut where they would cross a road", "Там, где они нарисованы в OSM, сплайнами заборов и стен из установки; обрезаются там, где пересекли бы дорогу"));
                     ui.checkbox(&mut o.stops, tr("Bus and tram stops", "Автобусные и трамвайные остановки"));

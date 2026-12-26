@@ -100,7 +100,7 @@ pub fn load(path: &Path, progress: &Progress) -> anyhow::Result<scene::Scene> {
         "ply" => from_ply::load(path, progress),
         "svg" => from_svg::load(path),
         e if PICTURES.contains(&e) => from_picture::load(path),
-        _ => anyhow::bail!("{}", tr("openMapper cannot import this kind of file", "Этот тип файла не импортируется")),
+        _ => anyhow::bail!("{}", tr("Open Agus cannot import this kind of file", "Этот тип файла не импортируется")),
     }
 }
 

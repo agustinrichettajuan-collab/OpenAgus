@@ -21,7 +21,7 @@ impl App {
         // folder; what OMSI 2's editor changed in the installation's since is offered then
         let copy = crate::doc::sync::copy_of(roots, cfg);
         if copy.is_some() {
-            self.ed.toast(tr("Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)", "Открыта копия этой карты openMapper в папке контента (карта в папке OMSI 2 не изменяется)"));
+            self.ed.toast(tr("Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)", "Открыта копия этой карты Open Agus в папке контента (карта в папке OMSI 2 не изменяется)"));
         }
         let cfg = copy.as_deref().unwrap_or(cfg);
         let loaded = Document::load(roots, cfg, |_| {});
@@ -52,7 +52,7 @@ impl App {
         }
         let yes = rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Info)
-            .set_title("openMapper")
+            .set_title("Open Agus")
             .set_buttons(rfd::MessageButtons::YesNo)
             .set_description(tr(
                 "Load a big map 100 tiles at a time, as OMSI 2's own editor does?\n\nOnly the 100 tiles round the camera are kept in graphics memory; the others load as you go there. It keeps very big maps light. You can change it any time in View > Load all tiles at once (off).",
@@ -1022,7 +1022,7 @@ impl App {
         }
         // (every way out says why: a click on Start that does nothing is the worst answer, #184)
         let Some(game) = self.game.clone() else {
-            self.ed.error(tr("openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper", "openOMSI не найден: установите его через лаунчер или положите openomsi.exe рядом с openMapper"));
+            self.ed.error(tr("openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus", "openOMSI не найден: установите его через лаунчер или положите openomsi.exe рядом с Open Agus"));
             return false;
         };
         let Some(roots) = self.roots.clone() else {
@@ -1072,7 +1072,7 @@ impl App {
         if !self.prefs.omsi2_copy_ok {
             let yes = rfd::MessageDialog::new()
                 .set_level(rfd::MessageLevel::Warning)
-                .set_title("openMapper")
+                .set_title("Open Agus")
                 .set_buttons(rfd::MessageButtons::YesNo)
                 .set_description(format!(
                     "{}\n\n{}",
@@ -1904,7 +1904,7 @@ impl App {
                 self.ed.toast(if on {
                     tr("OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G", "Редактор OMSI 2: средняя кнопка вращает, правая зажатая с движением приближает, правый клик переходит туда (Shift: меню); G двигает выделенное, N создаёт объект, Enter подтверждает, сетка тайлов на Shift+G").to_string()
                 } else {
-                    tr("openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls", "Собственное управление openMapper: камера как выбрано в «Камера», клавиши как в «Справка > Управление»").to_string()
+                    tr("Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls", "Собственное управление Open Agus: камера как выбрано в «Камера», клавиши как в «Справка > Управление»").to_string()
                 });
             }
             Action::SetKeySet(p) => {
@@ -1928,7 +1928,7 @@ impl App {
             Action::SetGraphicsApi(a) => {
                 self.prefs.graphics_api = a.code().to_string();
                 self.prefs.save();
-                self.ed.toast(tr("The graphics API changes the next time openMapper starts", "Графический API сменится при следующем запуске openMapper").to_string());
+                self.ed.toast(tr("The graphics API changes the next time Open Agus starts", "Графический API сменится при следующем запуске Open Agus").to_string());
             }
             Action::SetCamera(c) => {
                 self.prefs.camera = c;

@@ -36,7 +36,7 @@ pub fn welcome(root: &mut egui::Ui, st: &mut UiState, prefs: &Prefs, omsi: Optio
                 if menu_item(ui, Icon::Update, tr("Updates…", "Обновления…"), "", true) {
                     actions.push(Action::Updates);
                 }
-                if menu_item(ui, Icon::Info, tr("About openMapper", "О программе"), "", true) {
+                if menu_item(ui, Icon::Info, tr("About Open Agus", "О программе"), "", true) {
                     st.about_open = true;
                 }
             });
@@ -63,14 +63,15 @@ pub fn welcome(root: &mut egui::Ui, st: &mut UiState, prefs: &Prefs, omsi: Optio
                         ui.add(egui::Image::new((logo(ui.ctx()).id(), Vec2::splat(44.0))));
                         ui.add_space(4.0);
                         ui.vertical(|ui| {
-                            ui.label(RichText::new("openMapper").size(20.0).strong().color(pal().text_strong));
-                            ui.label(RichText::new(format!("{} · v{}", tr("Map editor for openOMSI", "Редактор карт для openOMSI"), env!("CARGO_PKG_VERSION"))).small().color(pal().text_dim));
+                            ui.label(RichText::new("Open Agus").size(20.0).strong().color(pal().text_strong));
+                            ui.label(RichText::new(format!("{} · v{}", tr("Map editor for openOMSI and OMSI 2", "Редактор карт для openOMSI и OMSI 2"), env!("CARGO_PKG_VERSION"))).small().color(pal().text_dim));
+                            ui.label(RichText::new(tr("Based on openMapper", "На основе openMapper")).small().color(pal().text_dim));
                         });
                     });
                 });
                 Frame::new().inner_margin(Margin::same(18)).show(ui, |ui| {
                     if omsi.is_none() {
-                        ui.label(tr("openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).", "openMapper строит карты из контента установленной OMSI 2. Укажите её папку (где лежат Omsi.exe, maps и Vehicles)."));
+                        ui.label(tr("Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).", "Open Agus строит карты из контента установленной OMSI 2. Укажите её папку (где лежат Omsi.exe, maps и Vehicles)."));
                         ui.add_space(8.0);
                         if ui.button(icons::labelled(Icon::Open, tr("Choose OMSI 2 folder…", "Выбрать папку OMSI 2…"))).clicked() {
                             actions.push(Action::ChooseOmsi);
@@ -174,7 +175,7 @@ pub fn welcome(root: &mut egui::Ui, st: &mut UiState, prefs: &Prefs, omsi: Optio
                                             }
                                             if in_content {
                                                 ui.separator();
-                                                if ui.button(icons::labelled(Icon::Delete, tr("Move to openMapper's bin", "Убрать в корзину openMapper"))).on_hover_text(tr("Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand", "Её папка переносится в openMapper\\bin в папке контента, откуда её можно вернуть вручную")).clicked() {
+                                                if ui.button(icons::labelled(Icon::Delete, tr("Move to Open Agus's bin", "Убрать в корзину Open Agus"))).on_hover_text(tr("Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand", "Её папка переносится в openMapper\\bin в папке контента, откуда её можно вернуть вручную")).clicked() {
                                                     actions.push(Action::BinMap(cfg.clone()));
                                                     ui.close();
                                                 }
@@ -268,12 +269,20 @@ fn logo(ctx: &egui::Context) -> egui::TextureHandle {
 
 pub(super) fn about(ctx: &egui::Context, st: &mut UiState) {
     let mut open = st.about_open;
-    egui::Window::new(icons::labelled(Icon::Info, tr("About openMapper", "О программе"))).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
-        ui.label(RichText::new(format!("openMapper {}", env!("CARGO_PKG_VERSION"))).strong());
-        ui.label(tr("A simple map editor for openOMSI.", "Простой редактор карт для openOMSI."));
-        ui.hyperlink_to("turbo-devv.github.io/openMapper", "https://turbo-devv.github.io/openMapper/");
+    egui::Window::new(icons::labelled(Icon::Info, tr("About Open Agus", "О программе"))).open(&mut open).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
+        ui.horizontal(|ui| {
+            ui.add(egui::Image::new((logo(ui.ctx()).id(), Vec2::splat(72.0))));
+            ui.add_space(4.0);
+            ui.vertical(|ui| {
+                ui.label(RichText::new(format!("Open Agus {}", env!("CARGO_PKG_VERSION"))).size(16.0).strong().color(pal().text_strong));
+                ui.label(tr("Map editor for openOMSI and OMSI 2", "Редактор карт для openOMSI и OMSI 2"));
+                ui.hyperlink_to("github.com/agustinrichettajuan-collab/OpenAgus", "https://github.com/agustinrichettajuan-collab/OpenAgus");
+            });
+        });
+        ui.add_space(6.0);
+        ui.label(tr("A modified version of openMapper, by turbo-devv and its contributors. Licence AGPL-3.0.", "Изменённая версия openMapper (turbo-devv и участники). Лицензия AGPL-3.0."));
         ui.hyperlink_to("github.com/turbo-devv/openMapper", "https://github.com/turbo-devv/openMapper");
-        ui.label(RichText::new("Icons: Material Symbols (Google, Apache 2.0)").small().color(pal().text_dim));
+        ui.label(RichText::new(tr("Icons: Material Symbols (Google, Apache 2.0)", "Icons: Material Symbols (Google, Apache 2.0)")).small().color(pal().text_dim));
     });
     st.about_open = open;
 }

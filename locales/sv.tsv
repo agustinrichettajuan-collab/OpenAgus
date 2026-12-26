@@ -151,7 +151,7 @@ Tiles with very many objects	Kartrutor med mycket många objekt
 Objects linked to one that is gone	Objekt länkade till ett som är borta
 Signal heads linked to no crossing	Signalhuvuden länkade till ingen korsning
 Depot files (destinations)	Depåfiler (destinationer)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Kartan använder ett objekt (.sco) som inte är installerat. Spelet utelämnar det. Installera modden det kommer från, eller ta bort objektet. En openMapper-korsning vars fil är borta (kartan flyttades utan den) görs om för sina vägar med ”Åtgärda”.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Kartan använder ett objekt (.sco) som inte är installerat. Spelet utelämnar det. Installera modden det kommer från, eller ta bort objektet. En Open Agus-korsning vars fil är borta (kartan flyttades utan den) görs om för sina vägar med ”Åtgärda”.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Kartan använder en väg- eller splinetyp (.sli) som inte är installerad: vägen saknas i spelet och bussar kan inte köra där.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Ett objekt eller en väg anger en bild som inte hittas. Den blir vit eller svart i spelet.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Två vägändar ligger på varandra men är inte sammanfogade. Trafiken hittar ändå fram (spelet kopplar ihop filer via deras ändar), men rader av lyktor och stolpar och vägens textur fortsätter inte över, och redigeraren behandlar dem inte som en väg. ”Sammanfoga” länkar dem.
@@ -235,7 +235,7 @@ Join	Sammanfoga
 Fix	Åtgärda
 Click to fly there	Klicka för att flyga dit
 Fixed:	Åtgärdat:
-it has parts openMapper does not write	den har delar som openMapper inte skriver
+it has parts Open Agus does not write	den har delar som Open Agus inte skriver
 A host on the internet needs a password of at least	En värd på internet behöver ett lösenord på minst
 Type a password, or choose explicitly to host without one	Skriv ett lösenord, eller välj uttryckligen att vara värd utan ett
 Could not listen on port	Kunde inte lyssna på port
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Ingen OMSI 2-installation: kar
 The host sent no map	Värden skickade ingen karta
 The host's map could not be read	Värdens karta kunde inte läsas
 No connection	Ingen anslutning
-That address is not an openMapper host	Den adressen är ingen openMapper-värd
+That address is not an Open Agus host	Den adressen är ingen Open Agus-värd
 Wrong password	Fel lösenord
 The session is full	Sessionen är full
 Type a name (up to 32 letters)	Skriv ett namn (upp till 32 bokstäver)
-The host has another version of openMapper	Värden har en annan version av openMapper
+The host has another version of Open Agus	Värden har en annan version av Open Agus
 Move forward	Flytta framåt
 Move back	Flytta bakåt
 Move left	Flytta åt vänster
@@ -320,7 +320,7 @@ just now	nyss
 min ago	min sedan
 h ago	tim sedan
 Unsaved changes found	Osparade ändringar hittades
-openMapper was closed without saving the map	openMapper stängdes utan att spara kartan
+Open Agus was closed without saving the map	Open Agus stängdes utan att spara kartan
 The changes kept by the autosave can be brought back. The map itself was not changed.	Ändringarna som autosparningen behöll kan återställas. Själva kartan ändrades inte.
 Restore the changes	Återställ ändringarna
 Drop them	Släng dem
@@ -564,7 +564,7 @@ Full name (20 letters)	Fullständigt namn (20 tecken)
 Service trip	Tur till depån
 Special trip	Specialtur
 Blank	Tom
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper kan inte importera den här filtypen (använd en mapp, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d eller en bild)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus kan inte importera den här filtypen (använd en mapp, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d eller en bild)
 Mod installed, files:	Modd installerad, filer:
 Objects added to	Objekt tillagda i
 Road types added to	Vägtyper tillagda i
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Vatten från OpenStreetMap
 Give a distance	Ange ett avstånd
 The bend is too tight for that distance on its inner side	Kurvan är för snäv för det avståndet på sin insida
 The copy leaves the map: add tiles there first	Kopian lämnar kartan: lägg till kartrutor där först
-Made with openMapper	Gjord med openMapper
+Made with Open Agus	Gjord med Open Agus
 Low (no shadows, rough edges, 3 km view)	Låg (inga skuggor, grova kanter, 3 km sikt)
 Medium (softer shadows, 8 km view)	Medel (mjukare skuggor, 8 km sikt)
 High	Hög
@@ -645,10 +645,10 @@ Quit	Avsluta
 View	Visa
 Help	Hjälp
 Updates…	Uppdateringar…
-About openMapper	Om openMapper
+About Open Agus	Om Open Agus
 OMSI 2 not found	OMSI 2 hittades inte
 Map editor for openOMSI	Kartredigerare för openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper bygger kartor av innehållet i en installerad OMSI 2. Välj dess mapp (den med Omsi.exe, maps och Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus bygger kartor av innehållet i en installerad OMSI 2. Välj dess mapp (den med Omsi.exe, maps och Vehicles).
 Choose OMSI 2 folder…	Välj OMSI 2-mapp…
 Maps	Kartor
 recent · OMSI 2	senaste · OMSI 2
@@ -659,7 +659,7 @@ Open	Öppna
 Make a copy	Gör en kopia
 A copy of the map in the content folder under a new name, to try something out	En kopia av kartan i innehållsmappen under ett nytt namn, för att prova något
 Show in the file manager	Visa i filhanteraren
-Move to openMapper's bin	Flytta till openMapper-papperskorgen
+Move to Open Agus's bin	Flytta till Open Agus-papperskorgen
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Dess mapp flyttas till openMapper\\bin i innehållsmappen, varifrån den kan sättas tillbaka för hand
 Browse…	Bläddra…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Dubbelklicka på en karta för att öppna den. OMSI 2:s kartor sparas som en kopia i openOMSI:s innehållsmapp; originalet förblir orört.
@@ -991,7 +991,7 @@ PBR material…	PBR-material…
 Delete…	Ta bort…
 Not seen in the game (a helper).	Syns inte i spelet (ett hjälpmedel).
 Delete the asset?	Ta bort tillgången?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Dess mapp flyttas till openMapper-papperskorgen i innehållsmappen (openMapper\\bin), varifrån den kan sättas tillbaka för hand. Kartor som använder den visar den som saknad.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Dess mapp flyttas till Open Agus-papperskorgen i innehållsmappen (openMapper\\bin), varifrån den kan sättas tillbaka för hand. Kartor som använder den visar den som saknad.
 Calendar and place	Kalender och plats
 Place and time	Plats och tid
 Holidays	Helgdagar
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Markera först i vyn det som ska sparas.
 No groups yet.	Inga grupper ännu.
 thing	sak
 things	saker
-Delete the group (to openMapper's bin)	Ta bort gruppen (till openMapper-papperskorgen)
+Delete the group (to Open Agus's bin)	Ta bort gruppen (till Open Agus-papperskorgen)
 Use	Använd
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Till urklipp: Ctrl+V sätter ned den vid markören, så ofta du vill
 is in the clipboard: Ctrl+V puts it at the cursor	finns i urklipp: Ctrl+V sätter den vid markören
@@ -1564,7 +1564,7 @@ With the part	Med delen
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tips: dölj den skärande delen (dess öga i listan) så att bara snittet syns
 Above the ground	Över marken
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Varje hörn följer terrängen under det
-Mesh (openMapper object)	Mesh (openMapper-objekt)
+Mesh (Open Agus object)	Mesh (Open Agus-objekt)
 Shared by	Delas av
 objects on the map: changes apply to all	objekt på kartan: ändringar gäller alla
 Make this one single	Gör den här enskild
@@ -1648,7 +1648,7 @@ Mesh	Mesh
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	En egen kopia av det här objektets typ görs åt det, med dess meshar, material och lampor att redigera; originalet förblir som det är
 As a mesh	Som mesh
 Copy as an object	Kopia som objekt
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Ett openMapper-objekt med dess form bredvid den, att redigera som mesh (hörn, kanter, ytor)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Ett Open Agus-objekt med dess form bredvid den, att redigera som mesh (hörn, kanter, ytor)
 The same, the spline taken away (its lanes go with it)	Samma, splinen tas bort (dess körfält försvinner med den)
 Splines as a mesh	Splines som mesh
 Copy as one object	Kopia som ett objekt
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Välj ett träd i katalogen och måla s
 Pick a tree in the catalogue, then click round the area	Välj ett träd i katalogen och klicka sedan runt området
 Pick a road type, click the centre, then the ring	Välj en vägtyp, klicka i mitten, sedan på ringen
 Select a road (double-click: all of it): its properties show its height profile	Markera en väg (dubbelklicka: hela): dess egenskaper visar dess höjdprofil
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Markera en av openMappers korsningar: dess egenskaper har Trafikljus och övergångsställen
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Markera en av Open Agus korsningar: dess egenskaper har Trafikljus och övergångsställen
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Markera signalhuvudet (eller en display): Länkade objekt i dess egenskaper, klicka sedan på dess korsning
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Markera en väg, välj ett objekt i Objekt-katalogen: Objekt längs vägen i dess egenskaper
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Markera ett spår (dubbelklicka: hela): Kontaktledning under Parallell kopia i dess egenskaper
@@ -2118,7 +2118,7 @@ Not now	Inte nu
 What changed	Vad som ändrats
 Downloading and installing	Laddar ned och installerar
 Installed version	Installerad version
-openMapper restarts when you save the map.	openMapper startar om när du sparar kartan.
+Open Agus restarts when you save the map.	Open Agus startar om när du sparar kartan.
 Looking for a new version…	Söker efter en ny version…
 This is the newest version.	Det här är den senaste versionen.
 Download it from GitHub by hand	Ladda ned den från GitHub för hand
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Paketet finns inte i SHA256SUMS
 The download does not match its checksum: not installed.	Nedladdningen stämmer inte med sin kontrollsumma: inte installerad.
 Could not replace the program	Kunde inte ersätta programmet
 The package has no program in it.	Paketet innehåller inget program.
-openMapper has stopped:	openMapper har stoppat:
+Open Agus has stopped:	Open Agus har stoppat:
 The log with the details:	Loggen med detaljerna:
 Light made: click where it goes; its script is in Map > Scripts	Ljus skapat: klicka där det ska stå; dess skript finns i Karta > Skript
 Stops sharing a name	Hållplatser med samma namn
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Ingen av
 At the start	Vid början
 At the end	Vid slutet
 Junction pieces for it	Korsningsdelar för den
-made by openMapper	gjord av openMapper
+made by Open Agus	gjord av Open Agus
 Choose it in the catalogue to place on the map	Välj den i katalogen för att placera den på kartan
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Delar med en plats gjord för den här vägtypen. Den valda erbjuds först när en korsning sätts på den här vägens ände (markera vägen: Korsning på en ände).
 No piece is made for this road type; the list holds every piece with places for roads.	Ingen del är gjord för den här vägtypen; listan visar alla delar med platser för vägar.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Fäst på vägen
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Det står på närmaste väg och följer den (som OMSI:s [splineAttachement]); dess IDCode är kvar
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2:s redigerare: mittenknappen vriden, högerknappen hållen och flyttad zoomar, en högerklickning går dit (Shift: meny); G flyttar markeringen, N skapar ett objekt, Enter bekräftar, rutnätet ligger på Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMappers egen styrning: kameran som vald under ”Kamera”, tangenterna som under ”Visa → Styrning”
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus egen styrning: kameran som vald under ”Kamera”, tangenterna som under ”Visa → Styrning”
 OMSI 2's editor	OMSI 2:s redigerare
 Place a new object at the cursor	Sätt ett nytt objekt vid markören
 Confirm (finish what is being drawn)	Bekräfta (avsluta det som ritas)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Peka på marken där objektet s
 OMSI 2's editor: mouse and keys	OMSI 2:s redigerare: mus och tangenter
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Dess tangenter också: G flyttar markeringen, R vrider den, N skapar ett objekt, Enter bekräftar, Del tar bort, rutnätet ligger på Shift+G
 Keys	Tangenter
-openMapper's own keys	openMappers egna tangenter
+Open Agus's own keys	Open Agus egna tangenter
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G flyttar markeringen, R vrider den, N skapar ett objekt, Enter bekräftar, Del tar bort, rutnätet ligger på Shift+G; musen också som i OMSI 2:s redigerare
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blenders tangenter: G flyttar markeringen, S skalar den, X tar bort, A markerar allt, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker. W A S D är fria för dem: pilarna flyttar kameran
 The keys as in View → Controls	Tangenterna som under ”Visa → Styrning”
 Blender's keys	Blenders tangenter
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G flyttar markeringen, S skalar den, X tar bort, A markerar allt, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker, Num 7 ser rakt ner. W A S D är fria för dem, så pilarna flyttar kameran; musen som openMappers egen
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G flyttar markeringen, S skalar den, X tar bort, A markerar allt, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker, Num 7 ser rakt ner. W A S D är fria för dem, så pilarna flyttar kameran; musen som Open Agus egen
 Grab	Greppa
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: lås axeln, siffror: hur långt, Enter eller ett klick: klart, Esc: avbryt
 Preset Key Shortcut (from other applications)	Kortkommandon från andra program
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blenders tangenter: G flyttar markeringen, Shift+S skalar den, X tar bort, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker. W A S D och Q E flyttar kameran som vanligt
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G flyttar markeringen, Shift+S skalar den, X tar bort, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker, Num 7 tittar rakt ner. W A S D och Q E flyttar kameran som vanligt; musen som i openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G flyttar markeringen, Shift+S skalar den, X tar bort, Tab redigerar nätet, Shift+A lägger till ett objekt, Shift+D duplicerar, F3 söker, Num 7 tittar rakt ner. W A S D och Q E flyttar kameran som vanligt; musen som i Open Agus
 Connect to	Koppla till
 Click the other point (Esc cancels)	Klicka den andra punkten (Esc avbryter)
 Pick an end point of a path first	Välj först en ändpunkt på en bana
@@ -2544,11 +2544,11 @@ Click an end point of a path	Klicka en ändpunkt på en bana
 Path connected	Banan kopplad
 Connect the path	Koppla banan
 Click the other point	Klicka den andra punkten
-The graphics API changes the next time openMapper starts	Grafik-API:et ändras nästa gång openMapper startar
+The graphics API changes the next time Open Agus starts	Grafik-API:et ändras nästa gång Open Agus startar
 Settings…	Inställningar…
 Graphics API	Grafik-API
 Automatic	Automatiskt
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 är det vanliga valet i Windows; om det valda API:et inte kan starta faller openMapper tillbaka på det automatiska. Gäller efter omstart (OPENMAPPER_BACKEND=dx12 för en körning).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 är det vanliga valet i Windows; om det valda API:et inte kan starta faller Open Agus tillbaka på det automatiska. Gäller efter omstart (OPENMAPPER_BACKEND=dx12 för en körning).
 Settings	Inställningar
 General	Allmänt
 Graphics	Grafik
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Stora kartor
 Load a part of the tiles at a time (like OMSI 2's editor)	Läs in en del av kartrutorna åt gången (som OMSI 2:s redigerare)
 Auto (the best the system has)	Auto (det bästa systemet har)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Gäller efter omstart. Om det valda API:et inte kan starta faller openMapper tillbaka på Auto. OPENMAPPER_BACKEND=dx12 anger det för en körning.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Gäller efter omstart. Om det valda API:et inte kan starta faller Open Agus tillbaka på Auto. OPENMAPPER_BACKEND=dx12 anger det för en körning.
 Quality	Kvalitet
 Camera speed	Kamerahastighet
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Högerknappen hållen och W A S D (m/s); hjulet ändrar den under tiden
@@ -2651,8 +2651,8 @@ Green and yellow	Grönt och gult
 Off	Släckt
 Select a crossing object, or pick one of these	Välj ett korsningsobjekt eller ta ett av dessa
 Pick a crossing object of the map	Ta ett korsningsobjekt från kartan
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Här redigeras fälten, spärrarna och trafikljusprogrammet hos en befintlig korsning. Objektet kopieras till openMappers egen mapp; originalfilen lämnas som den är.
-openMapper's copy	openMappers kopia
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Här redigeras fälten, spärrarna och trafikljusprogrammet hos en befintlig korsning. Objektet kopieras till Open Agus egen mapp; originalfilen lämnas som den är.
+Open Agus's copy	Open Agus kopia
 in its own file (a copy is made on saving)	i sin egen fil (en kopia görs vid sparning)
 Paths	Fält
 Add a path	Lägg till ett fält
@@ -2681,8 +2681,8 @@ A helper	En hjälppunkt
 At the picked end	Vid den valda änden
 A helper where the picked path ends, facing out of the crossing	En hjälppunkt där det valda fältet slutar, ut från korsningen
 Save as a copy	Spara som kopia
-Write the paths into openMapper's copy of the object	Skriv fälten i openMappers kopia av objektet
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Objektets mapp kopieras till openMappers, fälten skrivs där och kartans objekt pekas om dit: originalfilen rörs inte
+Write the paths into Open Agus's copy of the object	Skriv fälten i Open Agus kopia av objektet
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Objektets mapp kopieras till Open Agus, fälten skrivs där och kartans objekt pekas om dit: originalfilen rörs inte
 Back to how the object was when it was opened (the file is not touched)	Tillbaka till hur objektet var när det öppnades (filen rörs inte)
 Zoom out	Zooma ut
 Zoom in	Zooma in
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	De två ändarna möts redan
 Select the splines whose free ends are to be joined	Välj de spliner vars fria ändar ska sammanfogas
 No piece of spline can join these two ends	Ingen splinedel kan sammanfoga dessa två ändar
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Öppnade openMappers kopia av kartan i innehållsmappen (den i OMSI 2-mappen skrivs aldrig)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Öppnade Open Agus kopia av kartan i innehållsmappen (den i OMSI 2-mappen skrivs aldrig)
 Read in again, changed on disk by another program:	Inläst igen, ändrad på disken av ett annat program:
 Could not bring the changes over	Kunde inte föra över ändringarna
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Kartans filer ändrades efter denna autosparning (av ett annat program, t.ex. OMSI 2:s editor). Att återställa lägger autosparningens äldre rutor över de ändringarna.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Övriga ändringar på disken är redan inlästa.
 Keep mine	Behåll mina
 The map changed in OMSI 2's folder	Kartan ändrades i OMSI 2-mappen
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Kopian av kartan i installationen ändrades efter att openMappers kopia i innehållsmappen sparades, t.ex. av OMSI 2:s editor
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Att föra över ändringarna ersätter de filerna i openMappers kopia; de ersatta filerna sparas i en säkerhetskopia (Arkiv > Tidigare versioner).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Kopian av kartan i installationen ändrades efter att Open Agus kopia i innehållsmappen sparades, t.ex. av OMSI 2:s editor
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Att föra över ändringarna ersätter de filerna i Open Agus kopia; de ersatta filerna sparas i en säkerhetskopia (Arkiv > Tidigare versioner).
 Bring the changes over	För över ändringarna
-Keep openMapper's copy	Behåll openMappers kopia
+Keep Open Agus's copy	Behåll Open Agus kopia
 its way has a gap after path	dess väg har ett glapp efter körfält
 its way does not pass	dess väg passerar inte
 On demand	Vid behov
@@ -2891,7 +2891,7 @@ Paths of the way	Vägens körfält
 Cut before the first stop	Klipp före den första hållplatsen
 Cut after the last stop	Klipp efter den sista hållplatsen
 path	körfält
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMappers egna kontroller: kameran som valts under Kamera, tangenterna som i Visa > Kontroller
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Open Agus egna kontroller: kameran som valts under Kamera, tangenterna som i Visa > Kontroller
 The keys as in View > Controls	Tangenterna som i Visa > Kontroller
 A copy of its own was made for the script: the original type is unchanged	En egen kopia gjordes för skriptet: den ursprungliga typen är oförändrad
 Trolleybus wire the game cannot use	Kontaktledning som spelet inte kan använda
@@ -3061,7 +3061,7 @@ Starts with the map	Startar med kartan
 Rename…	Byt namn…
 Earlier in the order	Tidigare i ordningen
 Later in the order	Senare i ordningen
-Delete (into openMapper's bin)	Ta bort (till openMapper-papperskorgen)
+Delete (into Open Agus's bin)	Ta bort (till Open Agus-papperskorgen)
 New script	Nytt skript
 New module	Ny modul
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Vart och ett startar när kartan spelas, i den här ordningen (högerklicka för att flytta ett); ett som misslyckas låter de andra fortsätta. Använd map.on, map.every, map.after: de verkar bara på den här kartan.
@@ -3069,9 +3069,9 @@ Modules	Moduler
 Code the scripts share: local util = require("modules.util")	Kod som skripten delar: local util = require("modules.util")
 Data	Data
 Files the scripts read (data/), pictures and sounds	Filer som skripten läser (data/), bilder och ljud
-Made by openMapper	Skapat av openMapper
+Made by Open Agus	Skapat av Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Öppna ett skript till vänster, eller skapa ett nytt.\n\nF5 kör skripten här i editorn, F9 sätter en brytpunkt, F10 / F11 stegar,\nCtrl+Mellanslag kompletterar, Ctrl+F söker, Ctrl+G går till en rad, Ctrl+/ kommenterar bort.
-Read only: a file of the installation or made by openMapper	Skrivskyddad: en fil från installationen eller skapad av openMapper
+Read only: a file of the installation or made by Open Agus	Skrivskyddad: en fil från installationen eller skapad av Open Agus
 Problems	Problem
 Console	Konsol
 Debugger	Felsökare
@@ -3289,7 +3289,7 @@ History and branches…	Historik och grenar…
 days ago	dagar sedan
 (no message)	(inget meddelande)
 someone	någon
-Changes made outside openMapper	Ändringar gjorda utanför openMapper
+Changes made outside Open Agus	Ändringar gjorda utanför Open Agus
 The map when its history began	Kartan när historiken började
 Could not keep the version in the map's history	Det gick inte att spara versionen i kartans historik
 History and branches	Historik och grenar
@@ -3351,7 +3351,7 @@ theirs	deras
 The map has unsaved changes: save it before merging.	Kartan har osparade ändringar: spara den före sammanslagningen.
 Merged	Sammanslagen
 The branch has no changes to send	Grenen har inga ändringar att skicka
-openMapper proposal	openMapper-förslag
+Open Agus proposal	Open Agus-förslag
 Send a proposal	Skicka ett förslag
 Proposal saved:	Förslaget sparat:
 Could not save the proposal	Det gick inte att spara förslaget
@@ -3387,7 +3387,7 @@ Save the map first	Spara kartan först
 Type a name in the field first	Skriv först ett namn i fältet
 Save the map first, and type the new branch's name in the field above	Spara kartan först och skriv den nya grenens namn i fältet ovan
 The keys as in Help > Controls	Tangenterna som i Hjälp > Kontroller
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMappers egna kontroller: kameran som valts under Kamera, tangenterna som i Hjälp > Kontroller
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Open Agus egna kontroller: kameran som valts under Kamera, tangenterna som i Hjälp > Kontroller
 Saved, but the scripts' loader could not be written:	Sparat, men skriptens laddare kunde inte skrivas:
 The scripts' loader could not be written:	Skriptens laddare kunde inte skrivas:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Klicka på något för att ändra det till höger; Skift+klick lägger till fler, Skift+dra på marken väljer med en ruta
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	En
 Concrete masts	Betongstolpar
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Grå fyrkantiga betongstolpar med armar, en något högre ledning; förorter och depåer
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Ledningarna med sina luftväxlar och isolatorer och inget som håller dem: under broar, eller över stolpar som kartan redan har
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Kontaktledningen som trolleybussar går under. openMapper lägger ledningssplines, stolpar och luftväxlar på kartan, som OMSI 2 visar, och skriver trolley.txt bredvid kartan, som openOMSI:s trolleybussar går på.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Kontaktledningen som trolleybussar går under. Open Agus lägger ledningssplines, stolpar och luftväxlar på kartan, som OMSI 2 visar, och skriver trolley.txt bredvid kartan, som openOMSI:s trolleybussar går på.
 Make the map's wire with its first section; then lay it over roads	Skapa kartans ledning med dess första sektion; lägg den sedan över vägar
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	En karta gjord för OMSI 2 som redan ritar sin ledning med splines (ett par tunna ledningar): ett spann längs varje, så som openOMSI läser dem
 The wire set and laying the wire	Satsen och läggningen av ledningen
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	Namnet är satsens fil: gö
 Kept in the map's folder: only this map lists it	Ligger i kartans mapp: bara den här kartan listar den
 Kept in the content folder: every map can use it	Ligger i innehållsmappen: alla kartor kan använda den
 The set's .cfg file as text, to change it by hand	Satsens .cfg-fil som text, för att ändra den för hand
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper gör ledningssplinen och stolparna, luftväxlarna, isolatorerna och kryssdelarna utifrån talen nedan, för OMSI 2 och openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus gör ledningssplinen och stolparna, luftväxlarna, isolatorerna och kryssdelarna utifrån talen nedan, för OMSI 2 och openOMSI
 My own models	Mina egna modeller
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Ange din egen ledningsspline och dina objekt, gjorda i Blender eller var som helst och lagda i innehållsmappen
 The wire	Ledningen
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Hur långt från varandra stolpar står längs en väg, och från ledningen de håller
 Metres between masts on a straight road	Meter mellan stolpar på en rak väg
 Where your mast model's arm points	Dit din stolpmodells arm pekar
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper kan inte importera den här sortens fil (använd en mapp, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg eller en bild)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus kan inte importera den här sortens fil (använd en mapp, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg eller en bild)
 A large mesh slows the game down	En stor mesh gör spelet långsammare
 Importing	Importerar
 Import:	Import:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	STL-filen har inga trianglar
 Its text is left out: turn it into paths (outlines) in the drawing program	Dess text utelämnas: gör om den till banor (konturer) i ritprogrammet
 Pictures inside the drawing are left out	Bilder inuti teckningen utelämnas
 The drawing has no filled shapes or lines	Teckningen har inga fyllda former eller linjer
-openMapper cannot import this kind of file	openMapper kan inte importera den här sortens fil
+Open Agus cannot import this kind of file	Open Agus kan inte importera den här sortens fil
 Writing the textures	Skriver texturerna
 Writing the meshes	Skriver mesharna
 Imported:	Importerat:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Klicka på platsen i vyn… (Esc: avbryt)
 Pick another place	Välj en annan plats
 Click the place on the map	Klicka på platsen på kartan
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Klicka där vägarna möts. Vägändar i närheten blir korsningens armar, en väg som går förbi delas i två, och en openMapper-korsning där ersätts (en som gjorts här öppnas för ändring)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Klicka där vägarna möts. Vägändar i närheten blir korsningens armar, en väg som går förbi delas i två, och en Open Agus-korsning där ersätts (en som gjorts här öppnas för ändring)
 At the middle of the view	Mitt i vyn
 Start at the point the view looks at, from the roads there	Börja i punkten vyn tittar på, från vägarna där
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Välj platsen där korsningen ska ligga. Dess vägar hittas där; ställ sedan in varje arm och bygg den.
@@ -4475,7 +4475,7 @@ Join with the piece before	Förena med delen före
 Straighten	Räta ut
 Make a junction here	Skapa en korsning här
 Make the junctions round here again	Gör om korsningarna här omkring
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMappers korsningar inom 60 m från klicket görs om alla tillsammans; de som ligger för nära varandra blir en. Trafikljus och andra inställningar i de gamla går förlorade
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Open Agus korsningar inom 60 m från klicket görs om alla tillsammans; de som ligger för nära varandra blir en. Trafikljus och andra inställningar i de gamla går förlorade
 Junctions made again	Korsningar gjorda på nytt
 Cutting with walls	Skärning med murar
 Tunnel	Tunnel
@@ -4838,13 +4838,13 @@ Toolbox	Verktygslåda
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Spara det som är markerat i vyn som förval: objekt, vägar med sina kopplingar, övergångsställen, signaler och banor
 Select what to keep in the view first	Markera först i vyn det som ska sparas
 Take in presets shared as .ompreset files	Läs in förval som delats som .ompreset-filer
-openMapper preset	openMapper-förval
+Open Agus preset	Open Agus-förval
 Presets taken in:	Förval inlästa:
 Read the presets folder again	Läs in förvalsmappen igen
 Search by name, category or tag	Sök på namn, kategori eller tagg
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Inga förval än: markera saker i vyn (en hållplats med väderskydd, ett övergångsställe med trafikljus) och spara dem som förval.
 Shapes	Former
-Made by openMapper as objects of the map, to change after	Gjorda av openMapper som objekt i kartan, att ändra efteråt
+Made by Open Agus as objects of the map, to change after	Gjorda av Open Agus som objekt i kartan, att ändra efteråt
 Putting down	Placerar
 Stop putting it down (Esc)	Sluta placera (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Klicka i vyn för att placera. R / Shift+R eller Ctrl+hjul vrider; en fri vägände i närheten fångar det (Shift: placera fritt)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Markera först i vyn vad det ska innehålla
 Save it as one .ompreset file to share	Spara som en .ompreset-fil att dela
 Preset saved:	Förval sparat:
-Move it to openMapper's bin	Flytta till openMapper-papperskorgen
+Move it to Open Agus's bin	Flytta till Open Agus-papperskorgen
 Update preset	Uppdatera förval
 Save as preset	Spara som förval
 drawing…	ritar…
@@ -4891,7 +4891,7 @@ Preset	Förval
 Presets of one category are listed together	Förval i samma kategori listas tillsammans
 Keep the changes	Behåll ändringarna
 Delete preset	Ta bort förval
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	hamnar i openMapper-papperskorgen (content/openMapper/bin/presets), där det kan tas tillbaka.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	hamnar i Open Agus-papperskorgen (content/openMapper/bin/presets), där det kan tas tillbaka.
 Move the preset to the bin	Flytta förvalet till papperskorgen
 Keep the preset	Behåll förvalet
 N	N
@@ -4949,7 +4949,7 @@ Area and page	Område och sida
 Background	Bakgrund
 Line colours	Linjefärger
 Style	Stil
-A style that comes with openMapper	En stil som följer med openMapper
+A style that comes with Open Agus	En stil som följer med Open Agus
 A style you saved	En stil du har sparat
 Start from a ready style: every setting below changes to it (the area stays)	Börja från en färdig stil: alla inställningar nedan ändras till dess (området stannar)
 Name of your style	Namn på din stil
@@ -5191,7 +5191,7 @@ Edit…	Redigera…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Öppna den här vägtypen i spline-editorn: ytor, texturer, körfält och höjder (en spline från OMSI 2-installationen sparas i innehållsmappen)
 Draw roads of this type with the Roads tool	Rita vägar av den här typen med verktyget Vägar
 Pick a road type on the left, or start a new spline.	Välj en vägtyp till vänster eller börja en ny spline.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Korsningsdelen som erbjuds först för den här vägtypen: en från installationen eller en som openMapper gör på mått
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Korsningsdelen som erbjuds först för den här vägtypen: en från installationen eller en som Open Agus gör på mått
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Av: vägar av den här typen går över andra utan korsning (en bro, en motorväg)
 How large the kerb's curve is at this road type's junction corners	Hur stor kantstenens kurva är i korsningshörnen för den här vägtypen
 Its junctions get traffic lights and their program when they are made	Dess korsningar får trafikljus och deras program när de görs
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	En kn
 Right end	Högra änden
 What comes after it stands at the bar's right end	Det som kommer efter står vid fältets högra ände
 Reset to default	Återställ standard
-The bar's buttons as openMapper first had them	Fältets knappar som openMapper först hade dem
+The bar's buttons as Open Agus first had them	Fältets knappar som Open Agus först hade dem
 Layout	Layout
 A new layout, starting from this one: switch between them by right-clicking the bar	En ny layout utifrån denna: växla mellan dem genom att högerklicka på fältet
 Delete this layout	Ta bort denna layout
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Den här vägen har inga körfält för bilar
 The road has that already	Vägen har redan det
 Road pieces changed:	Ändrade vägbitar:
 The arm has that sign already	Den här infarten har redan den skylten
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klicka på en väg där den går in i en korsning som openMapper har gjort, eller dra en skylt till den
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Klicka på en väg där den går in i en korsning som Open Agus har gjort, eller dra en skylt till den
 Traffic rules	Trafikregler
 No overtaking	Omkörning förbjuden
 Right of way	Företräde
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Automatiskt: varje k�
 Lanes coming in that lead nowhere:	Inkommande körfält som inte leder någonstans:
 Reset to automatic	Återställ till automatiskt
 Junction lanes leading nowhere	Korsningskörfält som inte leder någonstans
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Körfälten genom en av openMappers korsningar är valda för hand, och ett inkommande körfält leder inte till något utgående: trafiken på det står still i korsningen. Markera korsningen och koppla körfältet till ett utgående under ”Körfält genom korsningen”, eller återställ dem till automatiskt.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Körfälten genom en av Open Agus korsningar är valda för hand, och ett inkommande körfält leder inte till något utgående: trafiken på det står still i korsningen. Markera korsningen och koppla körfältet till ett utgående under ”Körfält genom korsningen”, eller återställ dem till automatiskt.
 lane from the right	körfält från höger
 no lane beside it: the car stays put	inget körfält bredvid: bilen står kvar
 in the lane	i körfältet
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Lägg på alla vägar av denna typ
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Lägg dessa rader längs alla vägar av denna typ på kartan i ett steg: i stället för radernas av denna typ där
 Rebuild junctions of this type	Gör om korsningarna av denna typ
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Efter att vägtypen ändrats (bredder, körfält eller kantstenar): gör om openMappers korsningar som dess vägar går in i för typen som den är nu, i ett steg
-No junction of openMapper's has a road of this type	Ingen av openMappers korsningar har en väg av denna typ
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Efter att vägtypen ändrats (bredder, körfält eller kantstenar): gör om Open Agus korsningar som dess vägar går in i för typen som den är nu, i ett steg
+No junction of Open Agus's has a road of this type	Ingen av Open Agus korsningar har en väg av denna typ
 Traffic light conflicts	Trafikljuskonflikter
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	En korsnings ljusprogram släpper fram strömmar som korsar varandra samtidigt, lämnar för lite tid mellan en ströms grönt och en korsande ströms, eller släpper aldrig fram en ström. Markera korsningen och titta på dess signalplan, eller öppna den i korsningsredigeraren: dess tidslinje markerar var.
 The crossing's plate needs a content folder to be written into	Övergångens platta behöver en innehållsmapp att skrivas i
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Skyltar för vägarnas regler, en rad på varje bit
 Crossing editor: traffic lights…	Crossing editor: trafikljus…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Faserna för en korsnings trafikljus redigeras i Crossing editor, på sidan Trafikljus: vilken riktning kör när, en plans konflikter, ljusen för fotgängare. Markera korsningen först, eller välj den i listan där
-no arm of a junction made by openMapper here	här finns ingen infart till en korsning byggd av openMapper
+no arm of a junction made by Open Agus here	här finns ingen infart till en korsning byggd av Open Agus
 The arm under the cursor:	Infarten under markören:
 automatic, from the main road	automatiskt, efter huvudvägen
 Point at a junction's arm: the tile of what it has now gets a tick	Peka på en korsnings infart: rutan för det den har nu får en bock
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	Höj, sänk och jämna ut marken
 Paint the ground with textures	Måla marken med texturer
 Grow the map; water and imagery of a tile	Utöka kartan; vatten och flygbilder för en kartruta
 Automation	Automatik
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Det openMapper gör av sig självt medan du bygger. Bara för det som byggs från och med nu; det som redan finns ändras inte
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatik: det openMapper gör av sig självt medan du bygger (korsningar, övergångar, växlar, följa marken, rikta in objekt)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Det Open Agus gör av sig självt medan du bygger. Bara för det som byggs från och med nu; det som redan finns ändras inte
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatik: det Open Agus gör av sig självt medan du bygger (korsningar, övergångar, växlar, följa marken, rikta in objekt)
 A global.cfg from anywhere on the disk	En global.cfg var som helst på disken
 First steps	Första stegen
 Make a new map or open one	Skapa en ny karta eller öppna en
@@ -5773,7 +5773,7 @@ Look put on:	Utseende pålagt på:
 Look deleted; back to the original:	Utseende borttaget; tillbaka till originalet:
 The look could not be deleted	Utseendet kunde inte tas bort
 Export tiles	Exportera kartrutor
-This object has no openMapper source	Detta objekt har ingen openMapper-källa
+This object has no Open Agus source	Detta objekt har ingen Open Agus-källa
 painted	målad
 Hide the selection	Dölj markeringen
 Hide everything else (isolate the selection)	Dölj allt annat (lämna bara markeringen)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Växelgrenar som inte leder någonstans
 Switches whose data cannot work	Växlar vars data inte kan fungera
 Tracks parting without a switch	Spår som delar sig utan växel
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Ett spår slutar här utan att vara ihop med något annat (ändarna måste mötas inom 1,5 m och fortsätta inom 40°), bort från kartans kant och från varje stoppbock: en spårvagn eller ett tåg kör av dess ände. Koppla det till spåret det ska köra vidare på, eller sätt en stoppbock där.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	En gren av ett växelobjekt leder inte till något spår: ett tåg som skickas dit kör av dess ände. Lägg ett spår från grenen, eller rita spåret från ett annat så att openMapper lägger växeln.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	En gren av ett växelobjekt leder inte till något spår: ett tåg som skickas dit kör av dess ände. Lägg ett spår från grenen, eller rita spåret från ett annat så att Open Agus lägger växeln.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	En växelobjekts fil stämmer inte: dess banor ställer växeln ([switchdir] efter en [path]) så att spelet inte kan skicka ett tåg åt båda hållen. Det behövs minst två spår som delar sig vid spetsen, vart och ett med egen [switchdir] inom [switch]s positioner. Använd en annan växel, eller rätta filen.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Två eller fler spår går vidare från slutet av ett, och inget växelobjekt står där och anger vilket: spårvagnar och tåg kan inte skickas åt det ena eller det andra hållet. Rita grenen från spåret med verktyget Spår (det lägger en växel), eller sätt ett växelobjekt där och koppla spåren till det.
 Tile back as saved	Kartruta tillbaka som sparad
@@ -6116,13 +6116,13 @@ ground textures	marktexturer
 asphalt found	asfalt hittad
 no asphalt texture	ingen asfalttextur
 A street lamp model was found	En gatlyktsmodell hittades
-No street lamp model: openMapper's own lamp is made	Ingen gatlyktsmodell: openMappers egen lampa skapas
+No street lamp model: Open Agus's own lamp is made	Ingen gatlyktsmodell: Open Agus egen lampa skapas
 What to make	Vad som ska skapas
 Roads and junctions	Vägar och korsningar
 Footpaths and cycleways	Gångbanor och cykelvägar
 Zebra crossings at junctions	Övergångsställen vid korsningar
 Street lamps	Gatlyktor
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Längs varje gata vid kantstenen, på båda sidor av breda och delade; OSM:s egna lyktor där en gata har dem. Utan en lyktmodell i installationen skapas openMappers egen lampa som lyser på natten
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Längs varje gata vid kantstenen, på båda sidor av breda och delade; OSM:s egna lyktor där en gata har dem. Utan en lyktmodell i installationen skapas Open Agus egen lampa som lyser på natten
 Benches, bins, hydrants, bollards, post boxes	Bänkar, papperskorgar, brandposter, pollare, brevlådor
 Where OSM has them, turned to the street; each with a fitting model of the installation	Där OSM har dem, vända mot gatan; var och en med en passande modell från installationen
 Fences and walls	Staket och murar
@@ -6272,7 +6272,7 @@ AI paths object	AI-vägobjekt
 AI paths object made, paths:	AI-vägobjekt skapat, vägar:
 splines without lanes:	splines utan körfält:
 . The splines are kept: delete them if the object takes their place	. Splinesen finns kvar: ta bort dem om objektet ersätter dem
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI hittades inte: installera det med dess startprogram eller lägg openomsi.exe bredvid openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI hittades inte: installera det med dess startprogram eller lägg openomsi.exe bredvid Open Agus
 The OMSI 2 folder is not set	OMSI 2-mappen är inte vald
 AI paths object from the splines	AI-vägobjekt från splinesen
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Körfälten i de markerade splinesen (osynliga AI-splines eller hela vägar) blir [path] i ett eget objekt, en AI-kub, sparat som en fristående .sco och öppnat i korsningsredigeraren

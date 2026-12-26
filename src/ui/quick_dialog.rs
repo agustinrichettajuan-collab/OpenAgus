@@ -182,7 +182,7 @@ fn bar_column(ui: &mut egui::Ui, st: &mut UiState, cmds: &[Command], list_h: f32
         if ui.add_enabled(!has_space, egui::Button::new(icons::labelled(Icon::Right, tr("Right end", "Правый край")))).on_hover_text(tr("What comes after it stands at the bar's right end", "То, что после него, стоит у правого края панели")).clicked() {
             st.quick.add_item(Item::Spacer);
         }
-        if ui.add_enabled(!st.quick.is_default(), egui::Button::new(icons::labelled(Icon::Restart, tr("Reset to default", "По умолчанию")))).on_hover_text(tr("The bar's buttons as openMapper first had them", "Кнопки панели такими, какими они были изначально")).clicked() {
+        if ui.add_enabled(!st.quick.is_default(), egui::Button::new(icons::labelled(Icon::Restart, tr("Reset to default", "По умолчанию")))).on_hover_text(tr("The bar's buttons as Open Agus first had them", "Кнопки панели такими, какими они были изначально")).clicked() {
             st.quick.reset();
             st.quick_edit.target = None;
         }

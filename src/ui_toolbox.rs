@@ -384,7 +384,7 @@ impl Toolbox {
                 self.save_selection(ed, lib, None);
             }
             let import = icons::button(ui, Icon::Import, tr("Take in presets shared as .ompreset files", "Взять пресеты из файлов .ompreset")).clicked();
-            let files = if import { rfd::FileDialog::new().add_filter(tr("openMapper preset", "Пресет openMapper"), &[presets::EXT]).pick_files() } else { None };
+            let files = if import { rfd::FileDialog::new().add_filter(tr("Open Agus preset", "Пресет Open Agus"), &[presets::EXT]).pick_files() } else { None };
             if let Some(files) = files {
                 let mut n = 0;
                 for f in files {
@@ -439,7 +439,7 @@ impl Toolbox {
             }
             ui.add_space(6.0);
             egui::CollapsingHeader::new(icons::heading(Icon::Shapes, tr("Shapes", "Фигуры"))).id_salt("toolbox shapes").default_open(false).show(ui, |ui| {
-                ui.label(RichText::new(tr("Made by openMapper as objects of the map, to change after", "Создаются openMapper как объекты карты, их можно менять потом")).small().color(pal().text_dim));
+                ui.label(RichText::new(tr("Made by Open Agus as objects of the map, to change after", "Создаются Open Agus как объекты карты, их можно менять потом")).small().color(pal().text_dim));
                 crate::ui_mesh::primitives_grid(ui, actions);
                 crate::ui_shape::makers(ui, actions);
             });
@@ -560,7 +560,7 @@ impl Toolbox {
             if ui.button(icons::labelled(Icon::Share, tr("Export…", "Экспорт…"))).on_hover_text(tr("Save it as one .ompreset file to share", "Сохранить одним файлом .ompreset, чтобы поделиться")).clicked() {
                 ui.close();
                 let name = format!("{}.{}", presets::folder_name(&p.meta.name), presets::EXT);
-                if let Some(out) = rfd::FileDialog::new().set_file_name(&name).add_filter(tr("openMapper preset", "Пресет openMapper"), &[presets::EXT]).save_file() {
+                if let Some(out) = rfd::FileDialog::new().set_file_name(&name).add_filter(tr("Open Agus preset", "Пресет Open Agus"), &[presets::EXT]).save_file() {
                     match presets::export(&p.dir, &out) {
                         Ok(()) => ed.toast(format!("{} {}", tr("Preset saved:", "Пресет сохранён:"), out.display())),
                         Err(e) => ed.error(format!("{}: {e}", out.display())),
@@ -568,7 +568,7 @@ impl Toolbox {
                 }
             }
             ui.separator();
-            if ui.button(icons::labelled(Icon::Delete, tr("Delete…", "Удалить…"))).on_hover_text(tr("Move it to openMapper's bin", "Переместить в корзину openMapper")).clicked() {
+            if ui.button(icons::labelled(Icon::Delete, tr("Delete…", "Удалить…"))).on_hover_text(tr("Move it to Open Agus's bin", "Переместить в корзину Open Agus")).clicked() {
                 self.delete = Some((p.dir.clone(), p.meta.name.clone()));
                 ui.close();
             }
@@ -760,7 +760,7 @@ impl Toolbox {
         let Some((dir, name)) = self.delete.clone() else { return };
         let mut answer = None;
         egui::Window::new(icons::labelled(Icon::Delete, tr("Delete preset", "Удалить пресет"))).id(egui::Id::new("delete preset")).collapsible(false).resizable(true).anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO).show(ctx, |ui| {
-            ui.label(format!("«{name}» {}", tr("goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.", "переместится в корзину openMapper (content/openMapper/bin/presets), откуда его можно вернуть.")));
+            ui.label(format!("«{name}» {}", tr("goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.", "переместится в корзину Open Agus (content/openMapper/bin/presets), откуда его можно вернуть.")));
             ui.horizontal(|ui| {
                 if ui.button(icons::labelled(Icon::Delete, tr("Delete", "Удалить"))).on_hover_text(tr("Move the preset to the bin", "Переместить пресет в корзину")).clicked() {
                     answer = Some(true);

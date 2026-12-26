@@ -151,7 +151,7 @@ Tiles with very many objects	Tegels met zeer veel objecten
 Objects linked to one that is gone	Objecten gekoppeld aan een verdwenen object
 Signal heads linked to no crossing	Seinlichten zonder kruising
 Depot files (destinations)	Depotbestanden (bestemmingen)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	De kaart gebruikt een object (.sco) dat niet is geïnstalleerd. Het spel laat het weg. Installeer de mod waar het uit komt of verwijder het object. Een kruispunt van openMapper waarvan het bestand weg is (de kaart is zonder verplaatst) wordt met "Herstellen" opnieuw gemaakt voor zijn wegen.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	De kaart gebruikt een object (.sco) dat niet is geïnstalleerd. Het spel laat het weg. Installeer de mod waar het uit komt of verwijder het object. Een kruispunt van Open Agus waarvan het bestand weg is (de kaart is zonder verplaatst) wordt met "Herstellen" opnieuw gemaakt voor zijn wegen.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	De kaart gebruikt een weg- of splinetype (.sli) dat niet is geïnstalleerd: die weg ontbreekt in het spel en bussen kunnen er niet rijden.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Een object of weg noemt een afbeelding die niet te vinden is. In het spel ziet het er wit of zwart uit.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Twee wegeinden liggen op elkaar maar zijn niet verbonden. Het verkeer vindt nog steeds zijn weg (het spel verbindt rijstroken via hun uiteinden), maar rijen lantaarns en palen en de textuur van de weg lopen niet door, en de editor ziet ze niet als één weg. "Verbinden" koppelt ze.
@@ -235,7 +235,7 @@ Join	Verbinden
 Fix	Herstellen
 Click to fly there	Klik om erheen te vliegen
 Fixed:	Hersteld:
-it has parts openMapper does not write	hij bevat delen die openMapper niet schrijft
+it has parts Open Agus does not write	hij bevat delen die Open Agus niet schrijft
 A host on the internet needs a password of at least	Een host op internet heeft een wachtwoord nodig van minstens
 Type a password, or choose explicitly to host without one	Typ een wachtwoord, of kies uitdrukkelijk om zonder te hosten
 Could not listen on port	Kon niet luisteren op poort
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Geen OMSI 2-installatie: de ka
 The host sent no map	De host stuurde geen kaart
 The host's map could not be read	De kaart van de host kon niet worden gelezen
 No connection	Geen verbinding
-That address is not an openMapper host	Dat adres is geen openMapper-host
+That address is not an Open Agus host	Dat adres is geen Open Agus-host
 Wrong password	Verkeerd wachtwoord
 The session is full	De sessie is vol
 Type a name (up to 32 letters)	Typ een naam (max. 32 letters)
-The host has another version of openMapper	De host heeft een andere versie van openMapper
+The host has another version of Open Agus	De host heeft een andere versie van Open Agus
 Move forward	Vooruit
 Move back	Achteruit
 Move left	Naar links
@@ -320,7 +320,7 @@ just now	zojuist
 min ago	min geleden
 h ago	u geleden
 Unsaved changes found	Niet-opgeslagen wijzigingen gevonden
-openMapper was closed without saving the map	openMapper is gesloten zonder de kaart op te slaan
+Open Agus was closed without saving the map	Open Agus is gesloten zonder de kaart op te slaan
 The changes kept by the autosave can be brought back. The map itself was not changed.	De door de automatische opslag bewaarde wijzigingen kunnen worden teruggehaald. De kaart zelf is niet gewijzigd.
 Restore the changes	Wijzigingen herstellen
 Drop them	Weggooien
@@ -564,7 +564,7 @@ Full name (20 letters)	Volledige naam (20 tekens)
 Service trip	Dienstrit
 Special trip	Extra rit
 Blank	Leeg
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper kan dit soort bestand niet importeren (gebruik een map, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d of een afbeelding)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus kan dit soort bestand niet importeren (gebruik een map, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d of een afbeelding)
 Mod installed, files:	Mod geïnstalleerd, bestanden:
 Objects added to	Objecten toegevoegd aan
 Road types added to	Wegtypes toegevoegd aan
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Water uit OpenStreetMap
 Give a distance	Geef een afstand op
 The bend is too tight for that distance on its inner side	De bocht is te krap voor die afstand aan de binnenzijde
 The copy leaves the map: add tiles there first	De kopie verlaat de kaart: voeg daar eerst tegels toe
-Made with openMapper	Gemaakt met openMapper
+Made with Open Agus	Gemaakt met Open Agus
 Low (no shadows, rough edges, 3 km view)	Laag (geen schaduwen, ruwe randen, zicht 3 km)
 Medium (softer shadows, 8 km view)	Gemiddeld (zachtere schaduwen, zicht 8 km)
 High	Hoog
@@ -645,10 +645,10 @@ Quit	Afsluiten
 View	Beeld
 Help	Help
 Updates…	Updates…
-About openMapper	Over openMapper
+About Open Agus	Over Open Agus
 OMSI 2 not found	OMSI 2 niet gevonden
 Map editor for openOMSI	Kaarteditor voor openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper bouwt kaarten uit de content van een geïnstalleerde OMSI 2. Kies de map (die met Omsi.exe, maps en Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus bouwt kaarten uit de content van een geïnstalleerde OMSI 2. Kies de map (die met Omsi.exe, maps en Vehicles).
 Choose OMSI 2 folder…	OMSI 2-map kiezen…
 Maps	Kaarten
 recent · OMSI 2	recent · OMSI 2
@@ -659,7 +659,7 @@ Open	Openen
 Make a copy	Kopie maken
 A copy of the map in the content folder under a new name, to try something out	Een kopie van de kaart in de contentmap onder een nieuwe naam, om iets uit te proberen
 Show in the file manager	Tonen in bestandsbeheer
-Move to openMapper's bin	Naar de bin van openMapper verplaatsen
+Move to Open Agus's bin	Naar de bin van Open Agus verplaatsen
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Zijn map gaat naar openMapper\\bin in de contentmap, vanwaar hij met de hand kan worden teruggezet
 Browse…	Bladeren…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Dubbelklik op een kaart om hem te openen. Kaarten van OMSI 2 worden als kopie in de contentmap van openOMSI opgeslagen; het origineel blijft ongemoeid.
@@ -991,7 +991,7 @@ PBR material…	PBR-materiaal…
 Delete…	Verwijderen…
 Not seen in the game (a helper).	Niet zichtbaar in het spel (een hulpmiddel).
 Delete the asset?	Het asset verwijderen?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Zijn map gaat naar de bin van openMapper in de contentmap (openMapper\\bin), vanwaar hij met de hand kan worden teruggezet. Kaarten die het gebruiken tonen het als ontbrekend.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Zijn map gaat naar de bin van Open Agus in de contentmap (openMapper\\bin), vanwaar hij met de hand kan worden teruggezet. Kaarten die het gebruiken tonen het als ontbrekend.
 Calendar and place	Kalender en plaats
 Place and time	Plaats en tijd
 Holidays	Feestdagen
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Selecteer eerst in het beeld wat je wilt 
 No groups yet.	Nog geen groepen.
 thing	ding
 things	dingen
-Delete the group (to openMapper's bin)	De groep verwijderen (naar de bin van openMapper)
+Delete the group (to Open Agus's bin)	De groep verwijderen (naar de bin van Open Agus)
 Use	Gebruiken
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Naar het klembord: Ctrl+V zet haar bij de cursor neer, zo vaak als nodig
 is in the clipboard: Ctrl+V puts it at the cursor	staat op het klembord: Ctrl+V zet haar bij de cursor
@@ -1564,7 +1564,7 @@ With the part	Met het deel
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tip: verberg het snijdende deel (zijn oog in de lijst) zodat alleen de uitsnede zichtbaar is
 Above the ground	Boven de grond
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Elk hoekpunt volgt het terrein eronder
-Mesh (openMapper object)	Mesh (openMapper-object)
+Mesh (Open Agus object)	Mesh (Open Agus-object)
 Shared by	Gedeeld door
 objects on the map: changes apply to all	objecten op de kaart: wijzigingen gelden voor alle
 Make this one single	Dit los maken
@@ -1648,7 +1648,7 @@ Mesh	Mesh
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Er wordt een eigen kopie van het type van dit object gemaakt, met zijn meshes, materialen en lampen om te bewerken; het origineel blijft zoals het is
 As a mesh	Als mesh
 Copy as an object	Kopie als object
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Een openMapper-object van zijn vorm ernaast, om als mesh te bewerken (hoekpunten, randen, vlakken)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Een Open Agus-object van zijn vorm ernaast, om als mesh te bewerken (hoekpunten, randen, vlakken)
 The same, the spline taken away (its lanes go with it)	Hetzelfde, de spline weggehaald (zijn rijstroken gaan mee)
 Splines as a mesh	Splines als mesh
 Copy as one object	Kopie als één object
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Kies een boom in de catalogus en verf d
 Pick a tree in the catalogue, then click round the area	Kies een boom in de catalogus en klik dan rond het gebied
 Pick a road type, click the centre, then the ring	Kies een wegtype, klik op het midden, dan op de ring
 Select a road (double-click: all of it): its properties show its height profile	Selecteer een weg (dubbelklik: alles): zijn eigenschappen tonen zijn hoogteprofiel
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Selecteer een kruispunt van openMapper: zijn eigenschappen hebben Verkeerslichten en oversteken
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Selecteer een kruispunt van Open Agus: zijn eigenschappen hebben Verkeerslichten en oversteken
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Selecteer de seinkop (of een display): Gekoppelde objecten in zijn eigenschappen, klik dan op zijn kruising
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Selecteer een weg, kies een object in de catalogus Objecten: Objecten langs de weg in zijn eigenschappen
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Selecteer een spoor (dubbelklik: alles): Bovenleiding onder Parallelle kopie in zijn eigenschappen
@@ -2118,7 +2118,7 @@ Not now	Niet nu
 What changed	Wat is er gewijzigd
 Downloading and installing	Downloaden en installeren
 Installed version	Geïnstalleerde versie
-openMapper restarts when you save the map.	openMapper herstart als je de kaart opslaat.
+Open Agus restarts when you save the map.	Open Agus herstart als je de kaart opslaat.
 Looking for a new version…	Zoeken naar een nieuwe versie…
 This is the newest version.	Dit is de nieuwste versie.
 Download it from GitHub by hand	Met de hand downloaden van GitHub
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Het pakket staat niet in SHA256
 The download does not match its checksum: not installed.	De download komt niet overeen met zijn checksum: niet geïnstalleerd.
 Could not replace the program	Kon het programma niet vervangen
 The package has no program in it.	Het pakket bevat geen programma.
-openMapper has stopped:	openMapper is gestopt:
+Open Agus has stopped:	Open Agus is gestopt:
 The log with the details:	Het logboek met de details:
 Light made: click where it goes; its script is in Map > Scripts	Licht gemaakt: klik waar het moet komen; het script staat in Kaart > Scripts
 Stops sharing a name	Haltes met dezelfde naam
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Geen van
 At the start	Aan het begin
 At the end	Aan het einde
 Junction pieces for it	Kruispuntstukken ervoor
-made by openMapper	gemaakt door openMapper
+made by Open Agus	gemaakt door Open Agus
 Choose it in the catalogue to place on the map	Kies het in de catalogus om op de kaart te plaatsen
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Stukken met een plek gemaakt voor dit wegtype. Het gekozen stuk wordt als eerste aangeboden wanneer een kruispunt op het uiteinde van deze weg komt (selecteer de weg: Kruispunt op een uiteinde).
 No piece is made for this road type; the list holds every piece with places for roads.	Er is geen stuk gemaakt voor dit wegtype; de lijst bevat alle stukken met plekken voor wegen.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Aan de weg hangen
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Het staat op de dichtstbijzijnde weg en volgt die (zoals OMSI's [splineAttachement]); zijn IDCode blijft
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2's editor: de middelste knop draait, de rechter ingedrukt en bewogen zoomt, een rechtsklik gaat daarheen (Shift: menu); G verplaatst de selectie, N maakt een object, Enter bevestigt, het tegelraster staat op Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMappers eigen besturing: de camera zoals gekozen onder 'Camera', de toetsen zoals onder 'Beeld → Besturing'
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus eigen besturing: de camera zoals gekozen onder 'Camera', de toetsen zoals onder 'Beeld → Besturing'
 OMSI 2's editor	OMSI 2's editor
 Place a new object at the cursor	Een nieuw object bij de cursor zetten
 Confirm (finish what is being drawn)	Bevestigen (afmaken wat getekend wordt)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Wijs de grond aan waar het obje
 OMSI 2's editor: mouse and keys	OMSI 2's editor: muis en toetsen
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Ook zijn toetsen: G verplaatst de selectie, R draait hem, N maakt een object, Enter bevestigt, Del verwijdert, het tegelraster staat op Shift+G
 Keys	Toetsen
-openMapper's own keys	openMappers eigen toetsen
+Open Agus's own keys	Open Agus eigen toetsen
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G verplaatst de selectie, R draait hem, N maakt een object, Enter bevestigt, Del verwijdert, het tegelraster staat op Shift+G; de muis ook als in OMSI 2's editor
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blenders toetsen: G verplaatst de selectie, S schaalt hem, X verwijdert, A selecteert alles, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt. W A S D zijn daarvoor vrij: de pijltjes bewegen de camera
 The keys as in View → Controls	De toetsen zoals onder 'Beeld → Besturing'
 Blender's keys	Blenders toetsen
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G verplaatst de selectie, S schaalt hem, X verwijdert, A selecteert alles, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt, Num 7 kijkt van boven. W A S D zijn daarvoor vrij, dus de pijltjes bewegen de camera; de muis als openMappers eigen
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G verplaatst de selectie, S schaalt hem, X verwijdert, A selecteert alles, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt, Num 7 kijkt van boven. W A S D zijn daarvoor vrij, dus de pijltjes bewegen de camera; de muis als Open Agus eigen
 Grab	Vastpakken
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: as vastzetten, cijfers: hoe ver, Enter of een klik: klaar, Esc: annuleren
 Preset Key Shortcut (from other applications)	Sneltoetsen van andere programma's
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender-toetsen: G verplaatst de selectie, Shift+S schaalt hem, X verwijdert, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt. W A S D en Q E bewegen de camera zoals altijd
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G verplaatst de selectie, Shift+S schaalt hem, X verwijdert, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt, Num 7 kijkt recht naar beneden. W A S D en Q E bewegen de camera zoals altijd; de muis als in openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G verplaatst de selectie, Shift+S schaalt hem, X verwijdert, Tab bewerkt de mesh, Shift+A voegt een object toe, Shift+D dupliceert, F3 zoekt, Num 7 kijkt recht naar beneden. W A S D en Q E bewegen de camera zoals altijd; de muis als in Open Agus
 Connect to	Verbinden met
 Click the other point (Esc cancels)	Klik het andere punt (Esc annuleert)
 Pick an end point of a path first	Kies eerst een eindpunt van een pad
@@ -2544,11 +2544,11 @@ Click an end point of a path	Klik een eindpunt van een pad
 Path connected	Pad verbonden
 Connect the path	Pad verbinden
 Click the other point	Klik het andere punt
-The graphics API changes the next time openMapper starts	De grafische API verandert bij de volgende start van openMapper
+The graphics API changes the next time Open Agus starts	De grafische API verandert bij de volgende start van Open Agus
 Settings…	Instellingen…
 Graphics API	Grafische API
 Automatic	Automatisch
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 is de gebruikelijke keuze op Windows; als de gekozen API niet kan starten, valt openMapper terug op de automatische. Werkt na een herstart (OPENMAPPER_BACKEND=dx12 voor één keer).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 is de gebruikelijke keuze op Windows; als de gekozen API niet kan starten, valt Open Agus terug op de automatische. Werkt na een herstart (OPENMAPPER_BACKEND=dx12 voor één keer).
 Settings	Instellingen
 General	Algemeen
 Graphics	Grafisch
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Grote kaarten
 Load a part of the tiles at a time (like OMSI 2's editor)	Laad telkens een deel van de tegels (zoals de editor van OMSI 2)
 Auto (the best the system has)	Auto (het beste dat het systeem heeft)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Werkt na een herstart. Als de gekozen API niet kan starten, valt openMapper terug op Auto. OPENMAPPER_BACKEND=dx12 stelt het in voor één keer.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Werkt na een herstart. Als de gekozen API niet kan starten, valt Open Agus terug op Auto. OPENMAPPER_BACKEND=dx12 stelt het in voor één keer.
 Quality	Kwaliteit
 Camera speed	Camerasnelheid
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Rechterknop ingedrukt en W A S D (m/s); het wiel past het dan aan
@@ -2651,8 +2651,8 @@ Green and yellow	Groen en geel
 Off	Uit
 Select a crossing object, or pick one of these	Kies een kruispuntobject of een uit deze lijst
 Pick a crossing object of the map	Neem een kruispuntobject van de kaart
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Hier worden de paden, de blokkades en het verkeerslichtprogramma van een bestaand kruispunt bewerkt. Het object wordt naar openMappers eigen map gekopieerd; het originele bestand blijft zoals het is.
-openMapper's copy	openMappers kopie
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Hier worden de paden, de blokkades en het verkeerslichtprogramma van een bestaand kruispunt bewerkt. Het object wordt naar Open Agus eigen map gekopieerd; het originele bestand blijft zoals het is.
+Open Agus's copy	Open Agus kopie
 in its own file (a copy is made on saving)	in zijn eigen bestand (bij opslaan wordt een kopie gemaakt)
 Paths	Paden
 Add a path	Pad toevoegen
@@ -2681,8 +2681,8 @@ A helper	Een hulppunt
 At the picked end	Aan het gekozen uiteinde
 A helper where the picked path ends, facing out of the crossing	Een hulppunt waar het gekozen pad eindigt, naar buiten het kruispunt
 Save as a copy	Opslaan als kopie
-Write the paths into openMapper's copy of the object	De paden in openMappers kopie van het object schrijven
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	De map van het object wordt naar openMapper gekopieerd, de paden daar geschreven en het object van de kaart ernaar verwezen: het originele bestand wordt niet aangeraakt
+Write the paths into Open Agus's copy of the object	De paden in Open Agus kopie van het object schrijven
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	De map van het object wordt naar Open Agus gekopieerd, de paden daar geschreven en het object van de kaart ernaar verwezen: het originele bestand wordt niet aangeraakt
 Back to how the object was when it was opened (the file is not touched)	Terug naar hoe het object was bij het openen (het bestand wordt niet aangeraakt)
 Zoom out	Uitzoomen
 Zoom in	Inzoomen
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2825,7 +2825,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	De twee uiteinden raken elkaar al
 Select the splines whose free ends are to be joined	Selecteer de splines waarvan de vrije uiteinden verbonden moeten worden
 No piece of spline can join these two ends	Geen stuk spline kan deze twee uiteinden verbinden
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	openMappers kopie van deze kaart in de inhoudsmap geopend (die in de OMSI 2-map wordt nooit beschreven)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Open Agus kopie van deze kaart in de inhoudsmap geopend (die in de OMSI 2-map wordt nooit beschreven)
 Read in again, changed on disk by another program:	Opnieuw ingelezen, op schijf gewijzigd door een ander programma:
 Could not bring the changes over	De wijzigingen konden niet worden overgenomen
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	De bestanden van de kaart zijn na deze automatische opslag gewijzigd (door een ander programma, zoals de OMSI 2-editor). Herstellen legt de oudere tegels uit de opslag over die wijzigingen.
@@ -2840,10 +2840,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	De overige wijzigingen op schijf zijn al ingelezen.
 Keep mine	Mijne behouden
 The map changed in OMSI 2's folder	De kaart is gewijzigd in de OMSI 2-map
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	De kopie van deze kaart in de installatie is gewijzigd nadat openMappers kopie in de inhoudsmap was opgeslagen, bijvoorbeeld door de OMSI 2-editor
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Overnemen vervangt die bestanden in openMappers kopie; de vervangen bestanden blijven bewaard in een back-up (Bestand > Eerdere versies).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	De kopie van deze kaart in de installatie is gewijzigd nadat Open Agus kopie in de inhoudsmap was opgeslagen, bijvoorbeeld door de OMSI 2-editor
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Overnemen vervangt die bestanden in Open Agus kopie; de vervangen bestanden blijven bewaard in een back-up (Bestand > Eerdere versies).
 Bring the changes over	Wijzigingen overnemen
-Keep openMapper's copy	openMappers kopie behouden
+Keep Open Agus's copy	Open Agus kopie behouden
 its way has a gap after path	zijn route heeft een gat na pad
 its way does not pass	zijn route komt niet langs
 On demand	Op verzoek
@@ -2892,7 +2892,7 @@ Paths of the way	Paden van de route
 Cut before the first stop	Afknippen voor de eerste halte
 Cut after the last stop	Afknippen na de laatste halte
 path	pad
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Eigen besturing van openMapper: de camera zoals gekozen onder Camera, de toetsen zoals in Beeld > Besturing
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Eigen besturing van Open Agus: de camera zoals gekozen onder Camera, de toetsen zoals in Beeld > Besturing
 The keys as in View > Controls	De toetsen zoals in Beeld > Besturing
 A copy of its own was made for the script: the original type is unchanged	Er is een eigen kopie gemaakt voor het script: het oorspronkelijke type is ongewijzigd
 Trolleybus wire the game cannot use	Bovenleiding die het spel niet kan gebruiken
@@ -3062,7 +3062,7 @@ Starts with the map	Start met de kaart
 Rename…	Hernoemen…
 Earlier in the order	Eerder in de volgorde
 Later in the order	Later in de volgorde
-Delete (into openMapper's bin)	Verwijderen (naar de bin van openMapper)
+Delete (into Open Agus's bin)	Verwijderen (naar de bin van Open Agus)
 New script	Nieuw script
 New module	Nieuwe module
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Elk script start wanneer de kaart gespeeld wordt, in deze volgorde (rechtsklik om er een te verplaatsen); als er een faalt, blijven de andere draaien. Gebruik map.on, map.every, map.after: die werken alleen op deze kaart.
@@ -3070,9 +3070,9 @@ Modules	Modules
 Code the scripts share: local util = require("modules.util")	Code die de scripts delen: local util = require("modules.util")
 Data	Data
 Files the scripts read (data/), pictures and sounds	Bestanden die de scripts lezen (data/), afbeeldingen en geluiden
-Made by openMapper	Gemaakt door openMapper
+Made by Open Agus	Gemaakt door Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Open links een script, of maak een nieuw.\n\nF5 voert de scripts hier in de editor uit, F9 zet een onderbrekingspunt, F10 / F11 stappen,\nCtrl+Spatie vult aan, Ctrl+F zoekt, Ctrl+G gaat naar een regel, Ctrl+/ maakt commentaar.
-Read only: a file of the installation or made by openMapper	Alleen lezen: een bestand van de installatie of gemaakt door openMapper
+Read only: a file of the installation or made by Open Agus	Alleen lezen: een bestand van de installatie of gemaakt door Open Agus
 Problems	Problemen
 Console	Console
 Debugger	Debugger
@@ -3290,7 +3290,7 @@ History and branches…	Geschiedenis en vertakkingen…
 days ago	dagen geleden
 (no message)	(geen bericht)
 someone	iemand
-Changes made outside openMapper	Wijzigingen buiten openMapper
+Changes made outside Open Agus	Wijzigingen buiten Open Agus
 The map when its history began	De kaart toen de geschiedenis begon
 Could not keep the version in the map's history	Kon de versie niet bewaren in de geschiedenis van de kaart
 History and branches	Geschiedenis en vertakkingen
@@ -3352,7 +3352,7 @@ theirs	hun
 The map has unsaved changes: save it before merging.	De kaart heeft niet-opgeslagen wijzigingen: sla op voor het samenvoegen.
 Merged	Samengevoegd
 The branch has no changes to send	De vertakking heeft geen wijzigingen om te verzenden
-openMapper proposal	openMapper-voorstel
+Open Agus proposal	Open Agus-voorstel
 Send a proposal	Een voorstel verzenden
 Proposal saved:	Voorstel opgeslagen:
 Could not save the proposal	Kon het voorstel niet opslaan
@@ -3388,7 +3388,7 @@ Save the map first	Sla eerst de kaart op
 Type a name in the field first	Typ eerst een naam in het veld
 Save the map first, and type the new branch's name in the field above	Sla eerst de kaart op en typ de naam van de nieuwe vertakking in het veld hierboven
 The keys as in Help > Controls	De toetsen zoals in Help > Besturing
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Eigen besturing van openMapper: de camera zoals gekozen onder Camera, de toetsen zoals in Help > Besturing
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Eigen besturing van Open Agus: de camera zoals gekozen onder Camera, de toetsen zoals in Help > Besturing
 Saved, but the scripts' loader could not be written:	Opgeslagen, maar de lader van de scripts kon niet worden geschreven:
 The scripts' loader could not be written:	De lader van de scripts kon niet worden geschreven:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Klik iets aan om het rechts te wijzigen; Shift+klik voegt meer toe, Shift+slepen over de grond selecteert met een kader
@@ -3595,7 +3595,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Ee
 Concrete masts	Betonnen masten
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Grijze vierkante betonpalen met armen, een iets hogere draad; buitenwijken en remises
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	De draden met hun luchtwissels en isolatoren en niets dat ze vasthoudt: onder bruggen, of boven masten die de kaart heeft
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	De bovenleiding waaronder trolleybussen rijden. openMapper legt de draadsplines, masten en luchtwissels op de kaart, die OMSI 2 toont, en schrijft trolley.txt naast de kaart, waarop de trolleybussen van openOMSI rijden.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	De bovenleiding waaronder trolleybussen rijden. Open Agus legt de draadsplines, masten en luchtwissels op de kaart, die OMSI 2 toont, en schrijft trolley.txt naast de kaart, waarop de trolleybussen van openOMSI rijden.
 Make the map's wire with its first section; then lay it over roads	De draad van de kaart maken met zijn eerste sectie; daarna over wegen leggen
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Een kaart gemaakt voor OMSI 2 die zijn draad al met splines tekent (een paar dunne draden): een overspanning langs elk, zoals openOMSI ze leest
 The wire set and laying the wire	De set en het leggen van de draad
@@ -3673,7 +3673,7 @@ The name is the set's file: make a copy to rename it	De naam is het bestand van 
 Kept in the map's folder: only this map lists it	Bewaard in de map van de kaart: alleen deze kaart toont hem
 Kept in the content folder: every map can use it	Bewaard in de contentmap: elke kaart kan hem gebruiken
 The set's .cfg file as text, to change it by hand	Het .cfg-bestand van de set als tekst, om het met de hand te wijzigen
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper maakt de draadspline en de masten, luchtwissels, isolatoren en kruisstukken uit de getallen hieronder, voor OMSI 2 en openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus maakt de draadspline en de masten, luchtwissels, isolatoren en kruisstukken uit de getallen hieronder, voor OMSI 2 en openOMSI
 My own models	Mijn eigen modellen
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Geef je eigen draadspline en objecten op, gemaakt in Blender of waar dan ook en in de contentmap gezet
 The wire	De draad
@@ -3727,7 +3727,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Hoe ver masten van elkaar langs een weg staan, en van de draad die ze dragen
 Metres between masts on a straight road	Meter tussen masten op een rechte weg
 Where your mast model's arm points	Waarheen de arm van je mastmodel wijst
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper kan dit soort bestand niet importeren (gebruik een map, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg of een afbeelding)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus kan dit soort bestand niet importeren (gebruik een map, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg of een afbeelding)
 A large mesh slows the game down	Een grote mesh vertraagt het spel
 Importing	Importeren
 Import:	Import:
@@ -3866,7 +3866,7 @@ The STL file has no triangles	Het STL-bestand heeft geen driehoeken
 Its text is left out: turn it into paths (outlines) in the drawing program	De tekst wordt weggelaten: zet hem om in paden (contouren) in het tekenprogramma
 Pictures inside the drawing are left out	Afbeeldingen in de tekening worden weggelaten
 The drawing has no filled shapes or lines	De tekening heeft geen gevulde vormen of lijnen
-openMapper cannot import this kind of file	openMapper kan dit soort bestand niet importeren
+Open Agus cannot import this kind of file	Open Agus kan dit soort bestand niet importeren
 Writing the textures	Texturen schrijven
 Writing the meshes	Meshes schrijven
 Imported:	Geïmporteerd:
@@ -4164,7 +4164,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Klik op de plek in het beeld… (Esc: stoppen)
 Pick another place	Andere plek kiezen
 Click the place on the map	Plek op de kaart aanklikken
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Klik waar de wegen samenkomen. Wegeinden in de buurt worden de armen van het kruispunt, een weg die erlangs loopt wordt in tweeën gesneden en een openMapper-kruispunt daar wordt overgenomen (een hier gemaakt kruispunt opent om te wijzigen)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Klik waar de wegen samenkomen. Wegeinden in de buurt worden de armen van het kruispunt, een weg die erlangs loopt wordt in tweeën gesneden en een Open Agus-kruispunt daar wordt overgenomen (een hier gemaakt kruispunt opent om te wijzigen)
 At the middle of the view	In het midden van het beeld
 Start at the point the view looks at, from the roads there	Beginnen op het punt waar het beeld naar kijkt, met de wegen daar
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Kies de plek voor het kruispunt. De wegen daar worden gevonden; stel daarna elke arm in en bouw het.
@@ -4476,7 +4476,7 @@ Join with the piece before	Verbinden met het vorige stuk
 Straighten	Rechtmaken
 Make a junction here	Hier een kruispunt maken
 Make the junctions round here again	Kruispunten in deze omgeving opnieuw maken
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	De kruispunten van openMapper binnen 60 m van de klik worden allemaal samen opnieuw gemaakt; die te dicht bij elkaar liggen worden er één. Verkeerslichten en andere instellingen van de oude gaan verloren
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	De kruispunten van Open Agus binnen 60 m van de klik worden allemaal samen opnieuw gemaakt; die te dicht bij elkaar liggen worden er één. Verkeerslichten en andere instellingen van de oude gaan verloren
 Junctions made again	Kruispunten opnieuw gemaakt
 Cutting with walls	Verdiepte weg met muren
 Tunnel	Tunnel
@@ -4839,13 +4839,13 @@ Toolbox	Gereedschapskist
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Bewaar wat in het beeld geselecteerd is als voorinstelling: objecten, wegen met hun koppelingen, oversteekplaatsen, seinen en paden
 Select what to keep in the view first	Selecteer eerst in het beeld wat je wilt bewaren
 Take in presets shared as .ompreset files	Voorinstellingen inlezen die als .ompreset-bestanden gedeeld zijn
-openMapper preset	openMapper-voorinstelling
+Open Agus preset	Open Agus-voorinstelling
 Presets taken in:	Voorinstellingen ingelezen:
 Read the presets folder again	De map met voorinstellingen opnieuw inlezen
 Search by name, category or tag	Zoeken op naam, categorie of tag
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Nog geen voorinstellingen: selecteer dingen in het beeld (een halte met wachthuisje, een oversteekplaats met verkeerslichten) en sla ze op als voorinstelling.
 Shapes	Vormen
-Made by openMapper as objects of the map, to change after	Door openMapper gemaakt als objecten van de kaart, daarna aan te passen
+Made by Open Agus as objects of the map, to change after	Door Open Agus gemaakt als objecten van de kaart, daarna aan te passen
 Putting down	Plaatsen
 Stop putting it down (Esc)	Stoppen met plaatsen (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Klik in het beeld om te plaatsen. R / Shift+R of Ctrl+wiel draait; een vrij einde van een weg in de buurt vangt het (Shift: vrij plaatsen)
@@ -4869,7 +4869,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Selecteer eerst in het beeld wat erin moet
 Save it as one .ompreset file to share	Opslaan als één .ompreset-bestand om te delen
 Preset saved:	Voorinstelling opgeslagen:
-Move it to openMapper's bin	Naar de bin van openMapper verplaatsen
+Move it to Open Agus's bin	Naar de bin van Open Agus verplaatsen
 Update preset	Voorinstelling bijwerken
 Save as preset	Opslaan als voorinstelling
 drawing…	tekenen…
@@ -4892,7 +4892,7 @@ Preset	Voorinstelling
 Presets of one category are listed together	Voorinstellingen van één categorie staan bij elkaar
 Keep the changes	De wijzigingen bewaren
 Delete preset	Voorinstelling verwijderen
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	gaat naar de bin van openMapper (content/openMapper/bin/presets), waar het teruggehaald kan worden.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	gaat naar de bin van Open Agus (content/openMapper/bin/presets), waar het teruggehaald kan worden.
 Move the preset to the bin	De voorinstelling naar de bin verplaatsen
 Keep the preset	De voorinstelling behouden
 N	N
@@ -4950,7 +4950,7 @@ Area and page	Gebied en pagina
 Background	Achtergrond
 Line colours	Lijnkleuren
 Style	Stijl
-A style that comes with openMapper	Een stijl die bij openMapper hoort
+A style that comes with Open Agus	Een stijl die bij Open Agus hoort
 A style you saved	Een stijl die je hebt opgeslagen
 Start from a ready style: every setting below changes to it (the area stays)	Begin met een kant-en-klare stijl: alle instellingen hieronder nemen die van hem over (het gebied blijft)
 Name of your style	Naam van je stijl
@@ -5192,7 +5192,7 @@ Edit…	Bewerken…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Dit wegtype openen in de spline-editor: vlakken, texturen, rijstroken en hoogtes (een spline van de OMSI 2-installatie wordt in de contentmap opgeslagen)
 Draw roads of this type with the Roads tool	Wegen van dit type tekenen met het gereedschap Wegen
 Pick a road type on the left, or start a new spline.	Kies links een wegtype of begin een nieuwe spline.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Het kruispuntstuk dat voor dit wegtype het eerst wordt aangeboden: een uit de installatie of een dat openMapper op maat maakt
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Het kruispuntstuk dat voor dit wegtype het eerst wordt aangeboden: een uit de installatie of een dat Open Agus op maat maakt
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Uit: wegen van dit type gaan zonder kruispunt over andere heen (een brug, een snelweg)
 How large the kerb's curve is at this road type's junction corners	Hoe groot de bocht van de stoeprand is op de kruispunthoeken van dit wegtype
 Its junctions get traffic lights and their program when they are made	Zijn kruispunten krijgen bij het maken verkeerslichten en hun programma
@@ -5248,7 +5248,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Een k
 Right end	Rechtereinde
 What comes after it stands at the bar's right end	Wat erna komt, staat aan het rechtereinde van de balk
 Reset to default	Terugzetten naar standaard
-The bar's buttons as openMapper first had them	De knoppen van de balk zoals openMapper ze eerst had
+The bar's buttons as Open Agus first had them	De knoppen van de balk zoals Open Agus ze eerst had
 Layout	Indeling
 A new layout, starting from this one: switch between them by right-clicking the bar	Een nieuwe indeling, uitgaande van deze: wissel met een rechtsklik op de balk
 Delete this layout	Deze indeling verwijderen
@@ -5480,7 +5480,7 @@ This road has no lanes for cars	Deze weg heeft geen rijstroken voor auto's
 The road has that already	De weg heeft dat al
 Road pieces changed:	Gewijzigde wegstukken:
 The arm has that sign already	Deze inrit heeft dat bord al
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klik op een weg waar die een door openMapper gemaakt kruispunt in komt, of sleep er een bord op
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Klik op een weg waar die een door Open Agus gemaakt kruispunt in komt, of sleep er een bord op
 Traffic rules	Verkeersregels
 No overtaking	Inhalen verboden
 Right of way	Voorrang
@@ -5513,7 +5513,7 @@ Automatic: each lane leads on as the junction matches them	Automatisch: elke rij
 Lanes coming in that lead nowhere:	Inkomende rijstroken die nergens heen leiden:
 Reset to automatic	Terug naar automatisch
 Junction lanes leading nowhere	Rijstroken van kruispunten die nergens heen leiden
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	De rijstroken door een kruispunt van openMapper zijn met de hand gekozen, en een inkomende rijstrook leidt naar geen enkele uitgaande: het verkeer erop staat stil op het kruispunt. Selecteer het kruispunt en verbind de rijstrook met een uitgaande onder „Rijstroken door het kruispunt”, of zet ze terug naar automatisch.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	De rijstroken door een kruispunt van Open Agus zijn met de hand gekozen, en een inkomende rijstrook leidt naar geen enkele uitgaande: het verkeer erop staat stil op het kruispunt. Selecteer het kruispunt en verbind de rijstrook met een uitgaande onder „Rijstroken door het kruispunt”, of zet ze terug naar automatisch.
 lane from the right	rijstrook van rechts
 no lane beside it: the car stays put	geen rijstrook ernaast: de auto blijft staan
 in the lane	op de rijstrook
@@ -5615,8 +5615,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Op alle wegen van dit type leggen
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Deze rijen in één stap langs alle wegen van dit type op de kaart leggen: in plaats van de rijen van dit type daar
 Rebuild junctions of this type	Kruispunten van dit type opnieuw maken
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Nadat het wegtype is veranderd (breedtes, stroken of stoepranden): de kruispunten van openMapper waar zijn wegen in komen in één stap opnieuw maken voor het type zoals het nu is
-No junction of openMapper's has a road of this type	Geen kruispunt van openMapper heeft een weg van dit type
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Nadat het wegtype is veranderd (breedtes, stroken of stoepranden): de kruispunten van Open Agus waar zijn wegen in komen in één stap opnieuw maken voor het type zoals het nu is
+No junction of Open Agus's has a road of this type	Geen kruispunt van Open Agus heeft een weg van dit type
 Traffic light conflicts	Verkeerslichtconflicten
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Het verkeerslichtprogramma van een kruispunt laat stromen die elkaar kruisen tegelijk rijden, laat te weinig tijd tussen het groen van een stroom en dat van een kruisende, of laat een stroom nooit rijden. Selecteer het kruispunt en bekijk zijn regelplan, of open het in de kruispunteditor: de tijdlijn markeert waar.
 The crossing's plate needs a content folder to be written into	De plaat van de oversteek heeft een inhoudsmap nodig om in te schrijven
@@ -5728,7 +5728,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Borden van de regels van de wegen, een rij op elk stuk
 Crossing editor: traffic lights…	Crossing editor: verkeerslichten…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	De fasen van de verkeerslichten van een kruispunt bewerk je in de Crossing editor, op de pagina Verkeerslichten: welke richting wanneer rijdt, de conflicten van een plan, de lichten voor voetgangers. Selecteer eerst het kruispunt, of kies het daar uit de lijst
-no arm of a junction made by openMapper here	hier is geen toerit van een kruispunt gemaakt door openMapper
+no arm of a junction made by Open Agus here	hier is geen toerit van een kruispunt gemaakt door Open Agus
 The arm under the cursor:	De toerit onder de cursor:
 automatic, from the main road	automatisch, volgens de hoofdweg
 Point at a junction's arm: the tile of what it has now gets a tick	Wijs een toerit van een kruispunt aan: de tegel van wat hij nu heeft krijgt een vinkje
@@ -5744,8 +5744,8 @@ Raise, lower and smooth the ground	Grond ophogen, verlagen en gladmaken
 Paint the ground with textures	Grond schilderen met texturen
 Grow the map; water and imagery of a tile	De kaart vergroten; water en luchtfoto's van een tegel
 Automation	Automatisering
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Wat openMapper vanzelf doet terwijl je bouwt. Alleen voor wat je vanaf nu bouwt; wat er al is, blijft zoals het is
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatisering: wat openMapper vanzelf doet terwijl je bouwt (kruispunten, overgangen, wissels, het terrein volgen, objecten uitlijnen)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Wat Open Agus vanzelf doet terwijl je bouwt. Alleen voor wat je vanaf nu bouwt; wat er al is, blijft zoals het is
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Automatisering: wat Open Agus vanzelf doet terwijl je bouwt (kruispunten, overgangen, wissels, het terrein volgen, objecten uitlijnen)
 A global.cfg from anywhere on the disk	Een global.cfg van waar dan ook op de schijf
 First steps	Eerste stappen
 Make a new map or open one	Maak een nieuwe kaart of open er een
@@ -5774,7 +5774,7 @@ Look put on:	Uiterlijk gezet op:
 Look deleted; back to the original:	Uiterlijk verwijderd; terug naar het origineel:
 The look could not be deleted	Het uiterlijk kon niet worden verwijderd
 Export tiles	Tegels exporteren
-This object has no openMapper source	Dit object heeft geen openMapper-bron
+This object has no Open Agus source	Dit object heeft geen Open Agus-bron
 painted	geschilderd
 Hide the selection	Selectie verbergen
 Hide everything else (isolate the selection)	Al het andere verbergen (alleen de selectie)
@@ -5897,7 +5897,7 @@ Switch branches leading nowhere	Wisseltakken die nergens heen leiden
 Switches whose data cannot work	Wissels waarvan de gegevens niet kunnen werken
 Tracks parting without a switch	Sporen die zonder wissel splitsen
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Een spoor eindigt hier zonder aan een ander vast te zitten (de uiteinden moeten binnen 1,5 m samenkomen en binnen 40° doorlopen), weg van de rand van de kaart en van elk stootblok: een tram of trein rijdt van zijn einde af. Koppel het aan het spoor waarop het verder moet, of zet er een stootblok.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Een tak van een wisselobject leidt op geen spoor: een trein die daarheen wordt gestuurd, rijdt van zijn einde af. Leg een spoor vanaf de tak, of teken het spoor vanaf een ander zodat openMapper de wissel legt.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Een tak van een wisselobject leidt op geen spoor: een trein die daarheen wordt gestuurd, rijdt van zijn einde af. Leg een spoor vanaf de tak, of teken het spoor vanaf een ander zodat Open Agus de wissel legt.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Het bestand van een wisselobject klopt niet: zijn paden zetten de wissel ([switchdir] na een [path]) zo dat het spel een trein niet beide kanten op kan sturen. Er zijn minstens twee sporen nodig die aan de punt splitsen, elk met een eigen [switchdir] binnen de posities van de [switch]. Gebruik een andere wissel, of maak het bestand in orde.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Twee of meer sporen lopen door vanaf het einde van één spoor, en er staat geen wisselobject dat bepaalt welke: trams en treinen kunnen niet de ene of de andere kant op worden gestuurd. Teken de tak vanaf het spoor met het gereedschap Sporen (het legt een wissel), of zet er een wisselobject en koppel de sporen eraan.
 Tile back as saved	Tegel terug zoals opgeslagen
@@ -6117,13 +6117,13 @@ ground textures	grondtexturen
 asphalt found	asfalt gevonden
 no asphalt texture	geen asfalttextuur
 A street lamp model was found	Er is een model van een straatlantaarn gevonden
-No street lamp model: openMapper's own lamp is made	Geen model van een straatlantaarn: de eigen lamp van openMapper wordt gemaakt
+No street lamp model: Open Agus's own lamp is made	Geen model van een straatlantaarn: de eigen lamp van Open Agus wordt gemaakt
 What to make	Wat er gemaakt wordt
 Roads and junctions	Wegen en kruisingen
 Footpaths and cycleways	Voetpaden en fietspaden
 Zebra crossings at junctions	Zebrapaden bij kruisingen
 Street lamps	Straatlantaarns
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Langs elke straat bij de stoeprand, aan beide kanten bij brede en gescheiden straten; de eigen lantaarns van OSM waar een straat die heeft. Zonder lantaarnmodel in de installatie de eigen lamp van openMapper die 's nachts brandt
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Langs elke straat bij de stoeprand, aan beide kanten bij brede en gescheiden straten; de eigen lantaarns van OSM waar een straat die heeft. Zonder lantaarnmodel in de installatie de eigen lamp van Open Agus die 's nachts brandt
 Benches, bins, hydrants, bollards, post boxes	Banken, prullenbakken, brandkranen, paaltjes, brievenbussen
 Where OSM has them, turned to the street; each with a fitting model of the installation	Waar OSM ze heeft, naar de straat gekeerd; elk met een passend model van de installatie
 Fences and walls	Hekken en muren
@@ -6273,7 +6273,7 @@ AI paths object	AI-padenobject
 AI paths object made, paths:	AI-padenobject gemaakt, paden:
 splines without lanes:	splines zonder rijstroken:
 . The splines are kept: delete them if the object takes their place	. De splines blijven: verwijder ze als het object ze vervangt
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI niet gevonden: installeer het met de launcher, of zet openomsi.exe naast openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI niet gevonden: installeer het met de launcher, of zet openomsi.exe naast Open Agus
 The OMSI 2 folder is not set	De OMSI 2-map is niet ingesteld
 AI paths object from the splines	AI-padenobject uit de splines
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	De rijstroken van de geselecteerde splines (onzichtbare AI-splines of hele wegen) worden de [path]s van een eigen object, een AI-kubus, opgeslagen als losse .sco en geopend in de kruispunteditor

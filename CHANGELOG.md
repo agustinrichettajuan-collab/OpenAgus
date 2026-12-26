@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.1 - 2026-12-25
+
+### Changed
+- The program is called Open Agus: a map editor for openOMSI and OMSI 2, based on openMapper. Its window, start page, About and texts say so, with a logo and an icon of its own. The names of the program's file, its packages and its content folder stay, for updates and maps to go on working.
+- The README and the issue forms are in Spanish.
+
 ## 0.8.0 - 2026-12-25
 
 ### Added

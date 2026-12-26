@@ -37,7 +37,7 @@ pub fn import(path: &Path, content: &Path) -> anyhow::Result<Report> {
                 let dir = path.parent().ok_or_else(|| anyhow::anyhow!("no folder"))?;
                 import_folder(dir, content)
             }
-            _ => anyhow::bail!("{}", tr("openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)", "Этот тип файла не импортируется (подходят папка, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg, картинка)")),
+            _ => anyhow::bail!("{}", tr("Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)", "Этот тип файла не импортируется (подходят папка, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg, картинка)")),
         };
     }
     import_folder(path, content)

@@ -683,7 +683,7 @@ impl Editor {
                     self.toast(tr("The arm has that sign already", "У этого въезда уже этот знак"));
                 }
             }
-            None => self.toast(tr("Click a road where it comes into a junction made by openMapper, or drag a sign onto it", "Кликните дорогу там, где она входит в перекрёсток, построенный openMapper, или перетащите на неё знак")),
+            None => self.toast(tr("Click a road where it comes into a junction made by Open Agus, or drag a sign onto it", "Кликните дорогу там, где она входит в перекрёсток, построенный Open Agus, или перетащите на неё знак")),
         }
     }
 }

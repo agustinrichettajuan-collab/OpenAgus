@@ -171,10 +171,10 @@ pub fn section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, roots: &Roots,
             ed.toast(format!("{} {objects} ({} {n})", tr("Objects placed:", "Расставлено объектов:"), tr("rows:", "рядов:")));
         }
         let b = ui.add_enabled(ed.doc.is_some(), egui::Button::new(icons::labelled(Icon::Junction, tr("Rebuild junctions of this type", "Перестроить перекрёстки этого типа"))));
-        if b.on_hover_text(tr("After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step", "После изменения типа дороги (ширины, полос или бордюров): заново сделать перекрёстки openMapper, в которые входят его дороги, под него нынешнего, одним шагом")).clicked() {
+        if b.on_hover_text(tr("After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step", "После изменения типа дороги (ширины, полос или бордюров): заново сделать перекрёстки Open Agus, в которые входят его дороги, под него нынешнего, одним шагом")).clicked() {
             let n = ed.remake_junctions_of_type(rel);
             if n == 0 {
-                ed.toast(tr("No junction of openMapper's has a road of this type", "Ни в один перекрёсток openMapper не входит дорога этого типа"));
+                ed.toast(tr("No junction of Open Agus's has a road of this type", "Ни в один перекрёсток Open Agus не входит дорога этого типа"));
             } else {
                 ed.toast(format!("{} {n}", tr("Junctions made again:", "Перекрёстков сделано заново:")));
             }

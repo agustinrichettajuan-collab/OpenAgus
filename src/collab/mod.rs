@@ -485,11 +485,11 @@ fn keep_selection(ed: &mut Editor) {
 pub fn join_error(e: &JoinError) -> String {
     match e {
         JoinError::Io(e) => format!("{}: {e}", tr("No connection", "Нет связи")),
-        JoinError::NotAHost => tr("That address is not an openMapper host", "По этому адресу нет хоста openMapper").into(),
+        JoinError::NotAHost => tr("That address is not an Open Agus host", "По этому адресу нет хоста Open Agus").into(),
         JoinError::Refused(Refusal::Password) => tr("Wrong password", "Неверный пароль").into(),
         JoinError::Refused(Refusal::Full) => tr("The session is full", "Сессия заполнена").into(),
         JoinError::Refused(Refusal::Name) => tr("Type a name (up to 32 letters)", "Введите имя (до 32 букв)").into(),
-        JoinError::Refused(Refusal::Protocol(v)) => format!("{} ({v})", tr("The host has another version of openMapper", "У хоста другая версия openMapper")),
+        JoinError::Refused(Refusal::Protocol(v)) => format!("{} ({v})", tr("The host has another version of Open Agus", "У хоста другая версия Open Agus")),
     }
 }
 

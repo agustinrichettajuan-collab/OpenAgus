@@ -449,7 +449,7 @@ pub fn offer(ctx: &egui::Context, meta: &Meta) -> Option<bool> {
         ui.set_width(380.0);
         ui.label(format!(
             "{} «{}» ({}).",
-            tr("openMapper was closed without saving the map", "openMapper был закрыт, не сохранив карту"),
+            tr("Open Agus was closed without saving the map", "Open Agus был закрыт, не сохранив карту"),
             meta.name,
             meta.age()
         ));

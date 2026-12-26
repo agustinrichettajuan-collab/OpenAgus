@@ -155,7 +155,7 @@ Tiles with very many objects	物件非常多的圖塊
 Objects linked to one that is gone	連結到已不存在物件的物件
 Signal heads linked to no crossing	未連結任何路口的交通燈燈頭
 Depot files (destinations)	車廠檔案（終點站）
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	地圖使用了未安裝的物件 (.sco)。遊戲會略過它。請安裝其來源模組，或刪除該物件。openMapper 的路口若檔案遺失（地圖在沒有它的情況下被移動），可用「修正」依其道路重新建立。
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	地圖使用了未安裝的物件 (.sco)。遊戲會略過它。請安裝其來源模組，或刪除該物件。Open Agus 的路口若檔案遺失（地圖在沒有它的情況下被移動），可用「修正」依其道路重新建立。
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	地圖使用了未安裝的道路或Spline類型 (.sli)：遊戲中沒有該道路，巴士無法在那裡行駛。
 An object or road names a picture that cannot be found. It will look white or black in the game.	物件或道路指定的圖片找不到。在遊戲中會顯示為白色或黑色。
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	兩個道路端點相互重疊但未連接。交通仍可通行（遊戲依端點連接行車線），但成排的燈與柱以及道路貼圖不會延續過去，編輯器也不會將它們視為同一條道路。「連接」可將它們連起。
@@ -239,7 +239,7 @@ Join	連接
 Fix	修正
 Click to fly there	點擊以飛到該處
 Fixed:	已修正：
-it has parts openMapper does not write	其中有 openMapper 不會寫入的部分
+it has parts Open Agus does not write	其中有 Open Agus 不會寫入的部分
 A host on the internet needs a password of at least	網際網路上的主機需要至少
 Type a password, or choose explicitly to host without one	請輸入密碼，或明確選擇不設密碼來主持
 Could not listen on port	無法監聽連接埠
@@ -260,11 +260,11 @@ No OMSI 2 installation: the map has nowhere to go	沒有 OMSI 2 安裝：地圖�
 The host sent no map	主機沒有傳送地圖
 The host's map could not be read	無法讀取主機的地圖
 No connection	無連線
-That address is not an openMapper host	該位址不是 openMapper 主機
+That address is not an Open Agus host	該位址不是 Open Agus 主機
 Wrong password	密碼錯誤
 The session is full	工作階段已滿
 Type a name (up to 32 letters)	請輸入名稱（最多 32 個字元）
-The host has another version of openMapper	主機使用不同版本的 openMapper
+The host has another version of Open Agus	主機使用不同版本的 Open Agus
 Move forward	前進
 Move back	後退
 Move left	向左移動
@@ -324,7 +324,7 @@ just now	剛剛
 min ago	分鐘前
 h ago	小時前
 Unsaved changes found	發現未儲存的變更
-openMapper was closed without saving the map	openMapper 在未儲存地圖的情況下被關閉
+Open Agus was closed without saving the map	Open Agus 在未儲存地圖的情況下被關閉
 The changes kept by the autosave can be brought back. The map itself was not changed.	自動儲存保留的變更可以還原。地圖本身並未變更。
 Restore the changes	還原變更
 Drop them	捨棄
@@ -568,7 +568,7 @@ Full name (20 letters)	全名（20 字元）
 Service trip	回場班次
 Special trip	特別班次
 Blank	空白
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper 無法匯入此類檔案（請使用資料夾、.zip、.obj、.gltf、.glb、.fbx、.x、.o3d 或圖片）
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus 無法匯入此類檔案（請使用資料夾、.zip、.obj、.gltf、.glb、.fbx、.x、.o3d 或圖片）
 Mod installed, files:	模組已安裝，檔案數：
 Objects added to	物件已加入
 Road types added to	道路類型已加入
@@ -624,7 +624,7 @@ Water from OpenStreetMap	來自 OpenStreetMap 的水域
 Give a distance	請指定距離
 The bend is too tight for that distance on its inner side	以此距離而言，內側的彎道太緊
 The copy leaves the map: add tiles there first	複製品超出地圖範圍：請先在該處新增圖塊
-Made with openMapper	以 openMapper 製作
+Made with Open Agus	以 Open Agus 製作
 Low (no shadows, rough edges, 3 km view)	低（無陰影、邊緣粗糙、3 公里視距）
 Medium (softer shadows, 8 km view)	中（陰影較柔和、8 公里視距）
 High	高
@@ -649,10 +649,10 @@ Quit	離開
 View	檢視
 Help	說明
 Updates…	更新…
-About openMapper	關於 openMapper
+About Open Agus	關於 Open Agus
 OMSI 2 not found	找不到 OMSI 2
 Map editor for openOMSI	openOMSI 的地圖編輯器
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper 會用已安裝的 OMSI 2 的內容來建立地圖。請選擇其資料夾（含有 Omsi.exe、maps 和 Vehicles 的那個）。
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus 會用已安裝的 OMSI 2 的內容來建立地圖。請選擇其資料夾（含有 Omsi.exe、maps 和 Vehicles 的那個）。
 Choose OMSI 2 folder…	選擇 OMSI 2 資料夾…
 Maps	地圖
 recent · OMSI 2	最近 · OMSI 2
@@ -663,7 +663,7 @@ Open	打開
 Make a copy	建立副本
 A copy of the map in the content folder under a new name, to try something out	以新名稱在內容資料夾中建立地圖副本，用來試驗
 Show in the file manager	在檔案管理員中顯示
-Move to openMapper's bin	移至 openMapper 資源回收桶
+Move to Open Agus's bin	移至 Open Agus 資源回收桶
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	其資料夾會移至內容資料夾中的 openMapper\\bin，之後可手動還原
 Browse…	瀏覽…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	按兩下地圖即可開啟。OMSI 2 的地圖會以副本形式儲存到 openOMSI 的內容資料夾；原件不會變動。
@@ -995,7 +995,7 @@ PBR material…	PBR 材質…
 Delete…	刪除…
 Not seen in the game (a helper).	遊戲中看不到（輔助物件）。
 Delete the asset?	要刪除此資源嗎？
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	其資料夾會移至內容資料夾中的 openMapper 資源回收桶 (openMapper\\bin)，之後可手動還原。使用它的地圖會顯示其缺失。
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	其資料夾會移至內容資料夾中的 Open Agus 資源回收桶 (openMapper\\bin)，之後可手動還原。使用它的地圖會顯示其缺失。
 Calendar and place	日曆與地點
 Place and time	地點與時間
 Holidays	假日
@@ -1386,7 +1386,7 @@ Select what to keep in the view first.	請先在視圖中選取要保存的內�
 No groups yet.	尚無群組。
 thing	項
 things	項
-Delete the group (to openMapper's bin)	刪除群組（移至 openMapper 資源回收桶）
+Delete the group (to Open Agus's bin)	刪除群組（移至 Open Agus 資源回收桶）
 Use	使用
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	放入剪貼簿：Ctrl+V 可在游標處放下，次數不限
 is in the clipboard: Ctrl+V puts it at the cursor	已在剪貼簿中：Ctrl+V 可在游標處放下
@@ -1573,7 +1573,7 @@ With the part	與部件
 Tip: hide the cutting part (its eye in the list) so only the cut shows	提示：隱藏切割部件（清單中的眼睛圖示），這樣只會顯示切割結果
 Above the ground	離地
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	每個頂點都跟隨其下的地形
-Mesh (openMapper object)	網格（openMapper 物件）
+Mesh (Open Agus object)	網格（Open Agus 物件）
 Shared by	共用者
 objects on the map: changes apply to all	個地圖上的物件：變更會套用到全部
 Make this one single	設為獨立副本
@@ -1657,7 +1657,7 @@ Mesh	網格
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	會為此物件建立其類型的專屬副本，包含可編輯的網格、材質和燈；原件不變
 As a mesh	作為網格
 Copy as an object	複製為物件
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	旁邊建立同樣形狀的 openMapper 物件，可作為網格（頂點、邊、面）編輯
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	旁邊建立同樣形狀的 Open Agus 物件，可作為網格（頂點、邊、面）編輯
 The same, the spline taken away (its lanes go with it)	相同，但移除Spline（其行車線一併移除）
 Splines as a mesh	Spline作為網格
 Copy as one object	複製為單一物件
@@ -1842,7 +1842,7 @@ Pick a tree in the catalogue, then paint	在目錄中選取樹木，然後塗抹
 Pick a tree in the catalogue, then click round the area	在目錄中選取樹木，然後點擊圈出區域
 Pick a road type, click the centre, then the ring	選取道路類型，點擊中心，再點擊環道
 Select a road (double-click: all of it): its properties show its height profile	選取道路（按兩下：整條）：其屬性中有高度剖面
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	選取 openMapper 的路口：其屬性中有紅綠燈與行人穿越道
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	選取 Open Agus 的路口：其屬性中有紅綠燈與行人穿越道
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	選取交通燈燈頭（或顯示器）：在其屬性中的「連結的物件」，然後點擊其路口
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	選取道路，並在物件目錄中選取物件：其屬性中的「沿路物件」
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	選取軌道（按兩下：整條）：其屬性中「平行複製」下的「架空電線」
@@ -2127,7 +2127,7 @@ Not now	稍後
 What changed	更新內容
 Downloading and installing	正在下載並安裝
 Installed version	已安裝的版本
-openMapper restarts when you save the map.	儲存地圖後，openMapper 會重新啟動。
+Open Agus restarts when you save the map.	儲存地圖後，Open Agus 會重新啟動。
 Looking for a new version…	正在尋找新版本…
 This is the newest version.	這是最新版本。
 Download it from GitHub by hand	從 GitHub 手動下載
@@ -2145,7 +2145,7 @@ The package is not in SHA256SUMS: not installed.	套件不在 SHA256SUMS 中：�
 The download does not match its checksum: not installed.	下載內容與其檢查碼不符：未安裝。
 Could not replace the program	無法取代程式
 The package has no program in it.	套件中沒有程式。
-openMapper has stopped:	openMapper 已停止：
+Open Agus has stopped:	Open Agus 已停止：
 The log with the details:	附有詳細資料的記錄檔：
 Light made: click where it goes; its script is in Map > Scripts	號誌已建立:點擊要放置的位置;其腳本在 地圖 > 腳本
 Stops sharing a name	重名的站牌
@@ -2192,7 +2192,7 @@ None of the pieces is made for this road type: its first place is used.	沒有�
 At the start	起點處
 At the end	終點處
 Junction pieces for it	適用的零件
-made by openMapper	由 openMapper 製作
+made by Open Agus	由 Open Agus 製作
 Choose it in the catalogue to place on the map	在目錄中選擇後可放置到地圖上
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	具有適合此道路類型位置的零件。在此道路末端放置路口時,所選零件會優先提供(選取道路:路口接在道路末端)。
 No piece is made for this road type; the list holds every piece with places for roads.	沒有適合此道路類型的零件;清單中是所有具有道路連接位置的零件。
@@ -2526,7 +2526,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	依附到 Spline
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	它站在最近的道路上並跟著走（如同 OMSI 的 [splineAttachement]）；它的 IDCode 不變
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 編輯器：中鍵旋轉、右鍵按住拖動縮放、右鍵點地前往（Shift：選單）；G 移動選取、N 建立物件、Enter 確認，圖塊格線在 Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMapper 自己的操作：相機依「相機」所選，按鍵依「檢視 → 控制」
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus 自己的操作：相機依「相機」所選，按鍵依「檢視 → 控制」
 OMSI 2's editor	OMSI 2 編輯器
 Place a new object at the cursor	在游標處放置新物件
 Confirm (finish what is being drawn)	確認（完成正在繪製的內容）
@@ -2534,12 +2534,12 @@ Point at the ground where the object is to stand	指出物件要站立的地面
 OMSI 2's editor: mouse and keys	OMSI 2 編輯器：滑鼠與按鍵
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	它的按鍵也一樣：G 移動選取、R 旋轉、N 建立物件、Enter 確認、Del 刪除，圖塊格線在 Shift+G
 Keys	按鍵
-openMapper's own keys	openMapper 自己的按鍵
+Open Agus's own keys	Open Agus 自己的按鍵
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G 移動選取、R 旋轉、N 建立物件、Enter 確認、Del 刪除，圖塊格線在 Shift+G；滑鼠也如 OMSI 2 編輯器
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender 的按鍵：G 移動選取、Shift+S 縮放、X 刪除、Tab 編輯網格、Shift+A 新增物件、Shift+D 複製、F3 搜尋。W A S D 與 Q E 和平常一樣移動畫面
 The keys as in View → Controls	按鍵依「檢視 → 控制」
 Blender's keys	Blender 的按鍵
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G 移動選取、Shift+S 縮放、X 刪除、Tab 編輯網格、Shift+A 新增物件、Shift+D 複製、F3 搜尋、Num 7 由上往下看。W A S D 與 Q E 和平常一樣移動畫面；滑鼠同 openMapper 本身
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G 移動選取、Shift+S 縮放、X 刪除、Tab 編輯網格、Shift+A 新增物件、Shift+D 複製、F3 搜尋、Num 7 由上往下看。W A S D 與 Q E 和平常一樣移動畫面；滑鼠同 Open Agus 本身
 Grab	抓取
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z：鎖定軸向，數字：距離，Enter 或點擊：完成，Esc：取消
 Connect to	連到
@@ -2550,11 +2550,11 @@ Click an end point of a path	請點路徑的端點
 Path connected	路徑已連接
 Connect the path	連接路徑
 Click the other point	請點另一個點
-The graphics API changes the next time openMapper starts	圖形 API 將在下次啟動 openMapper 時變更
+The graphics API changes the next time Open Agus starts	圖形 API 將在下次啟動 Open Agus 時變更
 Settings…	設定…
 Graphics API	圖形 API
 Automatic	自動
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	在 Windows 上通常選擇 DirectX 12；若所選的 API 無法啟動，openMapper 會退回自動模式。重新啟動後生效（單次執行可用 OPENMAPPER_BACKEND=dx12）。
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	在 Windows 上通常選擇 DirectX 12；若所選的 API 無法啟動，Open Agus 會退回自動模式。重新啟動後生效（單次執行可用 OPENMAPPER_BACKEND=dx12）。
 Settings	設定
 General	一般
 Graphics	圖形
@@ -2566,7 +2566,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	大型地圖
 Load a part of the tiles at a time (like OMSI 2's editor)	每次只載入部分圖塊（如同 OMSI 2 的編輯器）
 Auto (the best the system has)	自動（系統可用的最佳選項）
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	重新啟動後生效。若所選的 API 無法啟動，openMapper 會退回自動。OPENMAPPER_BACKEND=dx12 可於單次執行時設定。
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	重新啟動後生效。若所選的 API 無法啟動，Open Agus 會退回自動。OPENMAPPER_BACKEND=dx12 可於單次執行時設定。
 Quality	品質
 Camera speed	攝影機速度
 Right button held and W A S D (m/s); the wheel changes it meanwhile	按住右鍵並使用 W A S D（m/s）；期間滾輪可調整速度
@@ -2652,8 +2652,8 @@ Green and yellow	綠與黃
 Off	熄滅
 Select a crossing object, or pick one of these	請在地圖選取路口物件，或從下方列表選擇
 Pick a crossing object of the map	在地圖上選取路口物件
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	在此編輯現有路口的行車路線、讓路／互斥規則及紅綠燈燈號階段。物件會複製到 openMapper 自己的資料夾，原始檔案維持不變。
-openMapper's copy	openMapper 的副本
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	在此編輯現有路口的行車路線、讓路／互斥規則及紅綠燈燈號階段。物件會複製到 Open Agus 自己的資料夾，原始檔案維持不變。
+Open Agus's copy	Open Agus 的副本
 in its own file (a copy is made on saving)	儲存至個人檔案（將建立副本）
 Paths	路徑
 Add a path	新增路徑
@@ -2682,8 +2682,8 @@ A helper	Spline 輔助點
 At the picked end	在所選端點
 A helper where the picked path ends, facing out of the crossing	在所選路徑終點、朝路口外側的輔助點
 Save as a copy	另存為副本
-Write the paths into openMapper's copy of the object	將路徑寫入物件在 openMapper 的副本
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	物件資料夾會複製到 openMapper 的資料庫，路徑寫入其中，地圖物件改指向該處：原始檔案不會被更動
+Write the paths into Open Agus's copy of the object	將路徑寫入物件在 Open Agus 的副本
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	物件資料夾會複製到 Open Agus 的資料庫，路徑寫入其中，地圖物件改指向該處：原始檔案不會被更動
 Back to how the object was when it was opened (the file is not touched)	還原初始狀態（不會更動檔案）
 Zoom out	縮小
 Zoom in	放大
@@ -2720,7 +2720,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	覆寫物件原檔（舊版本備份為 .bak）
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	地圖物件已指向此檔案：行車路線會覆寫其中，原檔會備份為同目錄的 .bak
 As a new file	另存為新檔案
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	整個物件會以獨立名稱複製到 openMapper 內容資料夾，地圖物件改為指向該副本
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	整個物件會以獨立名稱複製到 Open Agus 內容資料夾，地圖物件改為指向該副本
 Remove this file's .bak	刪除此檔案的 .bak
 Its .bak is gone	已刪除其 .bak
 Remove the .bak files this editor made	清除此編輯器建立的 .bak
@@ -2820,7 +2820,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	這兩端已經相接
 Select the splines whose free ends are to be joined	請選擇要接合空端的Spline
 No piece of spline can join these two ends	沒有任何Spline段能接合這兩端
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	已在內容資料夾中開啟此地圖的 openMapper 副本(OMSI 2 資料夾中的地圖從不寫入)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	已在內容資料夾中開啟此地圖的 Open Agus 副本(OMSI 2 資料夾中的地圖從不寫入)
 Read in again, changed on disk by another program:	已重新讀取,磁碟上被其他程式變更:
 Could not bring the changes over	無法匯入變更
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	此自動儲存之後,地圖檔案已被變更(由其他程式,例如 OMSI 2 編輯器)。還原會把自動儲存中較舊的地塊覆蓋到這些變更之上。
@@ -2835,10 +2835,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	磁碟上的其他變更已讀取。
 Keep mine	保留我的
 The map changed in OMSI 2's folder	地圖在 OMSI 2 資料夾中已變更
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	在內容資料夾中儲存 openMapper 副本之後,安裝目錄中的此地圖被變更了(例如由 OMSI 2 編輯器)
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	匯入變更會取代 openMapper 副本中的這些檔案;被取代的檔案保存在備份中(檔案 > 先前的版本)。
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	在內容資料夾中儲存 Open Agus 副本之後,安裝目錄中的此地圖被變更了(例如由 OMSI 2 編輯器)
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	匯入變更會取代 Open Agus 副本中的這些檔案;被取代的檔案保存在備份中(檔案 > 先前的版本)。
 Bring the changes over	匯入變更
-Keep openMapper's copy	保留 openMapper 副本
+Keep Open Agus's copy	保留 Open Agus 副本
 its way has a gap after path	其路線有斷口，在路徑之後：
 its way does not pass	其路線不經過
 On demand	按需停靠
@@ -2887,7 +2887,7 @@ Paths of the way	路線的路徑
 Cut before the first stop	剪掉第一站之前
 Cut after the last stop	剪掉最後一站之後
 path	路徑
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper 自己的操作方式：攝影機依「攝影機」中的選擇，按鍵依 檢視 > 操作方式
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Open Agus 自己的操作方式：攝影機依「攝影機」中的選擇，按鍵依 檢視 > 操作方式
 The keys as in View > Controls	按鍵依 檢視 > 操作方式
 A copy of its own was made for the script: the original type is unchanged	已為腳本建立專屬副本：原始類型未變
 Trolleybus wire the game cannot use	遊戲無法使用的無軌電車架空線
@@ -3057,7 +3057,7 @@ Starts with the map	隨地圖啟動
 Rename…	重新命名…
 Earlier in the order	在順序中提前
 Later in the order	在順序中延後
-Delete (into openMapper's bin)	刪除（移至 openMapper 資源回收桶）
+Delete (into Open Agus's bin)	刪除（移至 Open Agus 資源回收桶）
 New script	新增腳本
 New module	新增模組
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	遊玩這張地圖時，每個腳本依此順序啟動（按右鍵可移動）；一個失敗不影響其他繼續執行。請使用 map.on、map.every、map.after：它們只作用於這張地圖。
@@ -3065,9 +3065,9 @@ Modules	模組
 Code the scripts share: local util = require("modules.util")	腳本共用的程式碼：local util = require("modules.util")
 Data	資料
 Files the scripts read (data/), pictures and sounds	腳本讀取的檔案 (data/)、圖片與聲音
-Made by openMapper	由 openMapper 產生
+Made by Open Agus	由 Open Agus 產生
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	開啟左側的腳本，或新增一個。\n\nF5 在此編輯器中執行腳本，F9 設定中斷點，F10 / F11 逐步執行，\nCtrl+Space 自動完成，Ctrl+F 尋找，Ctrl+G 跳至某行，Ctrl+/ 註解。
-Read only: a file of the installation or made by openMapper	唯讀：安裝目錄中的檔案或由 openMapper 產生的檔案
+Read only: a file of the installation or made by Open Agus	唯讀：安裝目錄中的檔案或由 Open Agus 產生的檔案
 Problems	問題
 Console	主控台
 Debugger	偵錯工具
@@ -3285,7 +3285,7 @@ History and branches…	歷史與分支…
 days ago	天前
 (no message)	（無說明）
 someone	某人
-Changes made outside openMapper	在 openMapper 之外所做的變更
+Changes made outside Open Agus	在 Open Agus 之外所做的變更
 The map when its history began	歷史開始時的地圖
 Could not keep the version in the map's history	無法將此版本儲存到地圖的歷史中
 History and branches	歷史與分支
@@ -3347,7 +3347,7 @@ theirs	對方的
 The map has unsaved changes: save it before merging.	地圖有未儲存的變更：合併前請先儲存。
 Merged	已合併
 The branch has no changes to send	此分支沒有可傳送的變更
-openMapper proposal	openMapper 提案
+Open Agus proposal	Open Agus 提案
 Send a proposal	傳送提案
 Proposal saved:	提案已儲存：
 Could not save the proposal	無法儲存提案
@@ -3383,7 +3383,7 @@ Save the map first	請先儲存地圖
 Type a name in the field first	請先在欄位中輸入名稱
 Save the map first, and type the new branch's name in the field above	請先儲存地圖，並在上方欄位輸入新分支的名稱
 The keys as in Help > Controls	按鍵依 說明 > 操作方式
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper 自己的操作方式：攝影機依「攝影機」中的選擇，按鍵依 說明 > 操作方式
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Open Agus 自己的操作方式：攝影機依「攝影機」中的選擇，按鍵依 說明 > 操作方式
 Saved, but the scripts' loader could not be written:	已儲存，但無法寫入腳本的載入器：
 The scripts' loader could not be written:	無法寫入腳本的載入器：
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	點擊物件即可在右側修改；Shift+點擊加選，在地面上 Shift+拖動以框選
@@ -3590,7 +3590,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	�
 Concrete masts	混凝土立柱
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	附懸臂的灰色方形混凝土柱，架空線稍高；適用於郊區和車庫
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	附分線器和絕緣器、沒有任何支撐的架空線：用於橋下，或地圖上已有立柱的位置
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	無軌電車行駛其下的架空線。openMapper 在地圖上鋪設架空線Spline、立柱和分線器（OMSI 2 會顯示），並在地圖旁寫入 trolley.txt（openOMSI 的無軌電車據此運行）。
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	無軌電車行駛其下的架空線。Open Agus 在地圖上鋪設架空線Spline、立柱和分線器（OMSI 2 會顯示），並在地圖旁寫入 trolley.txt（openOMSI 的無軌電車據此運行）。
 Make the map's wire with its first section; then lay it over roads	建立地圖的架空線網及其第一個分區；然後將它鋪設到道路上方
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	為 OMSI 2 製作、已用Spline（一對細線）繪出架空線的地圖：沿每條Spline產生一條線段，與 openOMSI 的讀取方式一致
 The wire set and laying the wire	套件與鋪設架空線
@@ -3668,7 +3668,7 @@ The name is the set's file: make a copy to rename it	名稱即套件的檔名：
 Kept in the map's folder: only this map lists it	儲存在地圖資料夾中：僅此地圖的清單中可見
 Kept in the content folder: every map can use it	儲存在內容資料夾中：所有地圖都可以使用
 The set's .cfg file as text, to change it by hand	套件的 .cfg 檔案（文字形式），可手動修改
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper 根據下面的數值，為 OMSI 2 和 openOMSI 產生架空線Spline、立柱、分線器、絕緣器和交叉件
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus 根據下面的數值，為 OMSI 2 和 openOMSI 產生架空線Spline、立柱、分線器、絕緣器和交叉件
 My own models	我自己的模型
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	指定你自己的架空線Spline和物件，在 Blender 或其他軟體中製作並放入內容資料夾
 The wire	架空線
@@ -3722,7 +3722,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	立柱沿道路的間距，以及與其所托架空線的距離
 Metres between masts on a straight road	直線道路上立柱之間的距離，單位為公尺
 Where your mast model's arm points	你的立柱模型的懸臂指向哪裡
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper 無法匯入此類檔案（請使用資料夾、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg 或圖片）
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus 無法匯入此類檔案（請使用資料夾、.zip、.obj、.gltf、.glb、.fbx、.stl、.ply、.x、.o3d、.svg 或圖片）
 A large mesh slows the game down	大型網格會拖慢遊戲
 Importing	正在匯入
 Import:	匯入：
@@ -3861,7 +3861,7 @@ The STL file has no triangles	STL 檔案中沒有三角形
 Its text is left out: turn it into paths (outlines) in the drawing program	文字將被略過：請在繪圖軟體中將其轉為路徑（外框）
 Pictures inside the drawing are left out	圖形中的圖片將被略過
 The drawing has no filled shapes or lines	圖形中沒有填色形狀或線條
-openMapper cannot import this kind of file	openMapper 無法匯入此類檔案
+Open Agus cannot import this kind of file	Open Agus 無法匯入此類檔案
 Writing the textures	正在寫入貼圖
 Writing the meshes	正在寫入網格
 Imported:	已匯入：
@@ -4159,7 +4159,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	在視圖中點擊位置…（Esc：停止）
 Pick another place	另選位置
 Click the place on the map	在地圖上點擊位置
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	點擊道路交會處。附近的道路端點會成為路口的進出口，從旁經過的道路會被一分為二，該處的 openMapper 路口將被接管（在此建立的路口會開啟以供修改）
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	點擊道路交會處。附近的道路端點會成為路口的進出口，從旁經過的道路會被一分為二，該處的 Open Agus 路口將被接管（在此建立的路口會開啟以供修改）
 At the middle of the view	在視圖中心
 Start at the point the view looks at, from the roads there	從視圖所對的點開始，使用該處的道路
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	選擇路口所在位置。該處的道路會被自動找到；接著設定每個進出口並建造。
@@ -4470,7 +4470,7 @@ Join with the piece before	與前一段連接
 Straighten	拉直
 Make a junction here	在此建立路口
 Make the junctions round here again	重建此處附近的路口
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 openMapper 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	點擊處 60 m 範圍內由 Open Agus 建立的路口會一併重建；彼此太近的會合成一個。舊路口的交通燈及其他設定將會遺失
 Junctions made again	已重建路口
 Cutting with walls	設圍牆的下沉道路
 Tunnel	隧道
@@ -4833,13 +4833,13 @@ Toolbox	工具箱
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	將視圖中選取的內容保存為預設集：物件、道路及其連結、路口、交通燈和路徑
 Select what to keep in the view first	請先在視圖中選取要保存的內容
 Take in presets shared as .ompreset files	匯入以 .ompreset 檔案分享的預設集
-openMapper preset	openMapper 預設集
+Open Agus preset	Open Agus 預設集
 Presets taken in:	已匯入預設集：
 Read the presets folder again	重新讀取預設集資料夾
 Search by name, category or tag	按名稱、類別或標籤搜尋
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	尚無預設集：在視圖中選取內容（含候車亭的站牌、含紅綠燈的路口），再將其儲存為預設集。
 Shapes	形狀
-Made by openMapper as objects of the map, to change after	由 openMapper 建立為地圖物件，之後可再修改
+Made by Open Agus as objects of the map, to change after	由 Open Agus 建立為地圖物件，之後可再修改
 Putting down	正在放下
 Stop putting it down (Esc)	停止放下（Esc）
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	在視圖中點擊放下。R／Shift+R 或 Ctrl+滾輪旋轉；靠近道路的自由端時會被吸附（Shift：自由放置）
@@ -4863,7 +4863,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	請先在視圖中選取它應包含的內容
 Save it as one .ompreset file to share	儲存為單一 .ompreset 檔案以供分享
 Preset saved:	預設集已儲存：
-Move it to openMapper's bin	移至 openMapper 資源回收桶
+Move it to Open Agus's bin	移至 Open Agus 資源回收桶
 Update preset	更新預設集
 Save as preset	儲存為預設集
 drawing…	繪製中…
@@ -4886,7 +4886,7 @@ Preset	預設集
 Presets of one category are listed together	同一類別的預設集會列在一起
 Keep the changes	保留變更
 Delete preset	刪除預設集
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	會移至 openMapper 資源回收桶（content/openMapper/bin/presets），之後可從那裡取回。
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	會移至 Open Agus 資源回收桶（content/openMapper/bin/presets），之後可從那裡取回。
 Move the preset to the bin	將預設集移至資源回收桶
 Keep the preset	保留預設集
 N	北
@@ -4944,7 +4944,7 @@ Area and page	區域與頁面
 Background	背景
 Line colours	路線顏色
 Style	樣式
-A style that comes with openMapper	openMapper 內建的樣式
+A style that comes with Open Agus	Open Agus 內建的樣式
 A style you saved	你儲存的樣式
 Start from a ready style: every setting below changes to it (the area stays)	從現成樣式開始：下方所有設定都會改為該樣式的設定（區域保持不變）
 Name of your style	你的樣式名稱
@@ -5186,7 +5186,7 @@ Edit…	編輯…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	在 Spline 編輯器中開啟此道路類型：面、紋理、行車線和高度（OMSI 2 安裝中的 spline 會儲存到內容資料夾）
 Draw roads of this type with the Roads tool	用道路工具繪畫此類型的道路
 Pick a road type on the left, or start a new spline.	在左邊選擇道路類型，或開始新的 spline。
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	此道路類型首先建議的路口部件：安裝中的其中一個，或由 openMapper 度身製作的
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	此道路類型首先建議的路口部件：安裝中的其中一個，或由 Open Agus 度身製作的
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	關閉：此類型的道路在其他道路上方經過，不形成路口（橋樑、快速公路）
 How large the kerb's curve is at this road type's junction corners	此道路類型路口轉角處路邊石弧線的大小
 Its junctions get traffic lights and their program when they are made	其路口在建立時獲得紅綠燈及其程式
@@ -5242,7 +5242,7 @@ A button that opens a menu of commands: choose it, then add commands to it	開�
 Right end	右端
 What comes after it stands at the bar's right end	其後的項目位於工具列右端
 Reset to default	還原預設
-The bar's buttons as openMapper first had them	openMapper 最初的工具列按鈕
+The bar's buttons as Open Agus first had them	Open Agus 最初的工具列按鈕
 Layout	版面
 A new layout, starting from this one: switch between them by right-clicking the bar	以此為基礎的新版面：在工具列上按右鍵切換
 Delete this layout	刪除此版面
@@ -5474,7 +5474,7 @@ This road has no lanes for cars	這條道路沒有汽車行車線
 The road has that already	道路已經有了
 Road pieces changed:	已變更的道路段:
 The arm has that sign already	這個入口已經有這個標誌
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	在道路進入 openMapper 所建路口的地方點一下，或把標誌拖到上面
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	在道路進入 Open Agus 所建路口的地方點一下，或把標誌拖到上面
 Traffic rules	交通規則
 No overtaking	禁止超車
 Right of way	路權
@@ -5507,7 +5507,7 @@ Automatic: each lane leads on as the junction matches them	自動:每條行車�
 Lanes coming in that lead nowhere:	無處可去的駛入行車線:
 Reset to automatic	重設為自動
 Junction lanes leading nowhere	無處可去的路口行車線
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	通過某個 openMapper 路口的行車線是手動選擇的,而有一條駛入行車線不通往任何駛出行車線:其上的車流會停在路口。請選取該路口,在「通過路口的行車線」中把這條行車線連到一條駛出行車線,或重設為自動。
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	通過某個 Open Agus 路口的行車線是手動選擇的,而有一條駛入行車線不通往任何駛出行車線:其上的車流會停在路口。請選取該路口,在「通過路口的行車線」中把這條行車線連到一條駛出行車線,或重設為自動。
 lane from the right	從右數的行車線
 no lane beside it: the car stays put	旁邊沒有行車線：車輛停著不動
 in the lane	在行車線上
@@ -5609,8 +5609,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	鋪到此類型的所有道路上
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	一步內沿地圖上此類型的每條道路鋪設這些行：取代那裡此類型的行
 Rebuild junctions of this type	重建此類型的路口
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	修改道路類型後（闊度、行車線或路緣）：一步內按目前類型重建其道路進入的 openMapper 路口
-No junction of openMapper's has a road of this type	沒有任何 openMapper 路口有此類型的道路
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	修改道路類型後（闊度、行車線或路緣）：一步內按目前類型重建其道路進入的 Open Agus 路口
+No junction of Open Agus's has a road of this type	沒有任何 Open Agus 路口有此類型的道路
 Traffic light conflicts	紅綠燈衝突
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	路口的紅綠燈程式讓互相交叉的車流同時通行，在一股車流的綠燈和與之交叉的車流的綠燈之間留的時間太短，或者從不讓某股車流通行。選取路口查看其燈號配時方案，或在路口編輯器中打開它：時間軸會標出位置。
 The crossing's plate needs a content folder to be written into	斑馬線的路面需要一個用來寫入的內容資料夾
@@ -5722,7 +5722,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	道路規則標誌，每段一排
 Crossing editor: traffic lights…	路口編輯器：紅綠燈…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	路口紅綠燈的燈號階段在路口編輯器的「紅綠燈」頁面編輯：哪個方向何時通行、方案的衝突、行人號誌。請先選取路口，或從那裡的清單中選取
-no arm of a junction made by openMapper here	此處沒有 openMapper 建造的路口進口
+no arm of a junction made by Open Agus here	此處沒有 Open Agus 建造的路口進口
 The arm under the cursor:	游標下的進口：
 automatic, from the main road	自動，依主要道路
 Point at a junction's arm: the tile of what it has now gets a tick	指向路口的進口：其目前設定的圖塊會打勾
@@ -5738,8 +5738,8 @@ Raise, lower and smooth the ground	抬高、降低與平滑地面
 Paint the ground with textures	用紋理繪製地面
 Grow the map; water and imagery of a tile	擴大地圖；圖塊的水與影像
 Automation	自動化
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	建造時 openMapper 會自動做的事。只作用於之後建造的內容；已有的不會改變
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化：建造時 openMapper 會自動做的事（路口、闊度過渡、道岔、貼合地面、對齊物件）
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	建造時 Open Agus 會自動做的事。只作用於之後建造的內容；已有的不會改變
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	自動化：建造時 Open Agus 會自動做的事（路口、闊度過渡、道岔、貼合地面、對齊物件）
 A global.cfg from anywhere on the disk	磁碟上任何位置的 global.cfg
 First steps	入門步驟
 Make a new map or open one	新建地圖或開啟一張
@@ -5766,7 +5766,7 @@ Look put on:	已套用外觀：
 Look deleted; back to the original:	已刪除外觀；回到原本：
 The look could not be deleted	無法刪除外觀
 Export tiles	匯出圖塊
-This object has no openMapper source	此物件沒有 openMapper 來源
+This object has no Open Agus source	此物件沒有 Open Agus 來源
 painted	已上色
 Hide the selection	隱藏選取內容
 Hide everything else (isolate the selection)	隱藏其餘一切（只留選取內容）
@@ -5889,7 +5889,7 @@ Switch branches leading nowhere	沒有去向的轉轍器分支
 Switches whose data cannot work	資料無法運作的轉轍器
 Tracks parting without a switch	沒有轉轍器就分開的軌道
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	一條軌道在此終止，沒有接到任何其他軌道（兩端須在 1.5 米內相接，續行角度在 40° 以內），而且遠離地圖邊緣和任何車擋：電車或火車會衝出末端。請把它接到應繼續駛入的軌道，或在該處放置車擋。
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	一個轉轍器物件的分支沒有接到任何軌道：火車若被送到該方向會衝出末端。請從該分支鋪設軌道，或從另一條軌道畫出分支，讓 openMapper 鋪設轉轍器。
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	一個轉轍器物件的分支沒有接到任何軌道：火車若被送到該方向會衝出末端。請從該分支鋪設軌道，或從另一條軌道畫出分支，讓 Open Agus 鋪設轉轍器。
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	一個轉轍器物件的檔案不正確：它的路徑這樣設定轉轍器（[path] 之後的 [switchdir]），以致遊戲無法把火車送到兩個方向。它至少需要兩條軌道在轍尖處分開，每條在 [switch] 的位置範圍內各有自己的 [switchdir]。請改用另一個轉轍器，或修正該檔案。
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	一條軌道的末端有兩條或更多軌道繼續延伸，該處卻沒有轉轍器物件決定走哪一條：電車和火車無法被送到其中一個方向。請用軌道工具從軌道畫出分支（它會鋪設轉轍器），或在該處放置轉轍器物件並把軌道接到它。
 Tile back as saved	將圖塊復原至已儲存
@@ -6109,13 +6109,13 @@ ground textures	地面貼圖
 asphalt found	已找到柏油
 no asphalt texture	沒有柏油貼圖
 A street lamp model was found	已找到路燈模型
-No street lamp model: openMapper's own lamp is made	沒有路燈模型：會製作 openMapper 自己的路燈
+No street lamp model: Open Agus's own lamp is made	沒有路燈模型：會製作 Open Agus 自己的路燈
 What to make	要製作什麼
 Roads and junctions	道路與路口
 Footpaths and cycleways	行人路與單車徑
 Zebra crossings at junctions	路口的斑馬線
 Street lamps	路燈
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	沿每條道路的路緣，較闊與有分隔的道路兩側都放；道路在 OSM 有自己的路燈時依其放置。安裝內容沒有路燈模型時，使用夜間會亮的 openMapper 自己的路燈
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	沿每條道路的路緣，較闊與有分隔的道路兩側都放；道路在 OSM 有自己的路燈時依其放置。安裝內容沒有路燈模型時，使用夜間會亮的 Open Agus 自己的路燈
 Benches, bins, hydrants, bollards, post boxes	長椅、垃圾桶、消防栓、護柱、郵筒
 Where OSM has them, turned to the street; each with a fitting model of the installation	在 OSM 有它們的地方，朝向道路；各自使用安裝內容中合適的模型
 Fences and walls	圍欄與牆
@@ -6265,7 +6265,7 @@ AI paths object	AI 路徑物件
 AI paths object made, paths:	已建立 AI 路徑物件，路徑數：
 splines without lanes:	沒有行車線的 spline：
 . The splines are kept: delete them if the object takes their place	。spline 仍保留：若物件取代它們，請刪除
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	找不到 openOMSI：請用其啟動器安裝，或將 openomsi.exe 放在 openMapper 旁邊
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	找不到 openOMSI：請用其啟動器安裝，或將 openomsi.exe 放在 Open Agus 旁邊
 The OMSI 2 folder is not set	尚未設定 OMSI 2 資料夾
 AI paths object from the splines	由 spline 建立 AI 路徑物件
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	所選 spline（隱形 AI spline 或整條道路）的行車線成為一個獨立物件（AI 方塊）的 [path]，儲存為獨立的 .sco，並在路口編輯器中開啟

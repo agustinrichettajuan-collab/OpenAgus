@@ -251,7 +251,7 @@ impl PlanWindow {
             let mut pick: Option<PlanStyle> = None;
             egui::ComboBox::from_id_salt("plan style").selected_text(self.style.name.clone()).width(220.0).show_ui(ui, |ui| {
                 for s in style::presets() {
-                    if ui.selectable_label(self.style.name == s.name, &s.name).on_hover_text(tr("A style that comes with openMapper", "Стиль, входящий в openMapper")).clicked() {
+                    if ui.selectable_label(self.style.name == s.name, &s.name).on_hover_text(tr("A style that comes with Open Agus", "Стиль, входящий в Open Agus")).clicked() {
                         pick = Some(s);
                     }
                 }

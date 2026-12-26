@@ -151,7 +151,7 @@ Tiles with very many objects	Çok fazla nesneli karolar
 Objects linked to one that is gone	Kaybolmuş bir nesneye bağlı nesneler
 Signal heads linked to no crossing	Kavşağa bağlı olmayan sinyal başlıkları
 Depot files (destinations)	Garaj dosyaları (varış yerleri)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Harita kurulu olmayan bir nesne (.sco) kullanıyor. Oyun onu atlar. Geldiği modu kurun veya nesneyi silin. openMapper'a ait, dosyası kaybolmuş bir kavşak (harita onsuz taşınmış) "Düzelt" ile yolları için yeniden yapılır.
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Harita kurulu olmayan bir nesne (.sco) kullanıyor. Oyun onu atlar. Geldiği modu kurun veya nesneyi silin. Open Agus'a ait, dosyası kaybolmuş bir kavşak (harita onsuz taşınmış) "Düzelt" ile yolları için yeniden yapılır.
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Harita kurulu olmayan bir yol veya spline türü (.sli) kullanıyor: o yol oyunda eksik olur ve otobüsler orada gidemez.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Bir nesne veya yol bulunamayan bir resmi adlandırıyor. Oyunda beyaz ya da siyah görünür.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	İki yol ucu üst üste duruyor ama birleşmemiş. Trafik yine de yolunu bulur (oyun şeritleri uçlarından birleştirir), ancak lamba ve direk sıraları ile yolun dokusu karşıya devam etmez ve düzenleyici bunları tek yol saymaz. "Birleştir" bunları bağlar.
@@ -235,7 +235,7 @@ Join	Birleştir
 Fix	Düzelt
 Click to fly there	Oraya uçmak için tıklayın
 Fixed:	Düzeltildi:
-it has parts openMapper does not write	openMapper'ın yazmadığı kısımlar içeriyor
+it has parts Open Agus does not write	Open Agus'ın yazmadığı kısımlar içeriyor
 A host on the internet needs a password of at least	İnternetteki bir ana bilgisayarın parolası en az şu uzunlukta olmalı:
 Type a password, or choose explicitly to host without one	Bir parola yazın ya da parolasız açmayı açıkça seçin
 Could not listen on port	Bağlantı noktası dinlenemedi
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	OMSI 2 kurulumu yok: haritanı
 The host sent no map	Ana bilgisayar harita göndermedi
 The host's map could not be read	Ana bilgisayarın haritası okunamadı
 No connection	Bağlantı yok
-That address is not an openMapper host	Bu adreste bir openMapper ana bilgisayarı yok
+That address is not an Open Agus host	Bu adreste bir Open Agus ana bilgisayarı yok
 Wrong password	Yanlış parola
 The session is full	Oturum dolu
 Type a name (up to 32 letters)	Bir ad yazın (en çok 32 harf)
-The host has another version of openMapper	Ana bilgisayarda openMapper'ın başka bir sürümü var
+The host has another version of Open Agus	Ana bilgisayarda Open Agus'ın başka bir sürümü var
 Move forward	İleri git
 Move back	Geri git
 Move left	Sola git
@@ -320,7 +320,7 @@ just now	az önce
 min ago	dk önce
 h ago	sa önce
 Unsaved changes found	Kaydedilmemiş değişiklikler bulundu
-openMapper was closed without saving the map	openMapper harita kaydedilmeden kapatıldı
+Open Agus was closed without saving the map	Open Agus harita kaydedilmeden kapatıldı
 The changes kept by the autosave can be brought back. The map itself was not changed.	Otomatik kayıtta saklanan değişiklikler geri getirilebilir. Haritanın kendisi değişmedi.
 Restore the changes	Değişiklikleri geri yükle
 Drop them	Vazgeç
@@ -564,7 +564,7 @@ Full name (20 letters)	Tam ad (20 harf)
 Service trip	Garaja dönüş seferi
 Special trip	Özel sefer
 Blank	Boş
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper bu tür dosyayı içe aktaramaz (klasör, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d veya resim kullanın)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus bu tür dosyayı içe aktaramaz (klasör, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d veya resim kullanın)
 Mod installed, files:	Mod kuruldu, dosya:
 Objects added to	Nesneler şuraya eklendi:
 Road types added to	Yol türleri şuraya eklendi:
@@ -620,7 +620,7 @@ Water from OpenStreetMap	OpenStreetMap suyu
 Give a distance	Bir mesafe verin
 The bend is too tight for that distance on its inner side	Viraj, bu mesafe için iç tarafta çok dar
 The copy leaves the map: add tiles there first	Kopya haritadan çıkıyor: önce oraya karo ekleyin
-Made with openMapper	openMapper ile yapıldı
+Made with Open Agus	Open Agus ile yapıldı
 Low (no shadows, rough edges, 3 km view)	Düşük (gölgesiz, pürüzlü kenarlar, 3 km görüş)
 Medium (softer shadows, 8 km view)	Orta (yumuşak gölgeler, 8 km görüş)
 High	Yüksek
@@ -645,10 +645,10 @@ Quit	Çık
 View	Görünüm
 Help	Yardım
 Updates…	Güncellemeler…
-About openMapper	openMapper hakkında
+About Open Agus	Open Agus hakkında
 OMSI 2 not found	OMSI 2 bulunamadı
 Map editor for openOMSI	openOMSI için harita düzenleyici
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper, kurulu bir OMSI 2'nin içeriğinden harita yapar. Klasörünü seçin (Omsi.exe, maps ve Vehicles olan).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus, kurulu bir OMSI 2'nin içeriğinden harita yapar. Klasörünü seçin (Omsi.exe, maps ve Vehicles olan).
 Choose OMSI 2 folder…	OMSI 2 klasörünü seç…
 Maps	Haritalar
 recent · OMSI 2	son · OMSI 2
@@ -659,7 +659,7 @@ Open	Aç
 Make a copy	Kopya yap
 A copy of the map in the content folder under a new name, to try something out	Bir şey denemek için haritanın içerik klasöründe yeni adla kopyası
 Show in the file manager	Dosya yöneticisinde göster
-Move to openMapper's bin	openMapper çöp kutusuna taşı
+Move to Open Agus's bin	Open Agus çöp kutusuna taşı
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Klasörü içerik klasöründeki openMapper\\bin içine taşınır, oradan elle geri konabilir
 Browse…	Gözat…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Açmak için haritaya çift tıklayın. OMSI 2 haritaları openOMSI'nin içerik klasörüne kopya olarak kaydedilir; asıl harita değişmez.
@@ -991,7 +991,7 @@ PBR material…	PBR malzemesi…
 Delete…	Sil…
 Not seen in the game (a helper).	Oyunda görünmez (yardımcı).
 Delete the asset?	Varlık silinsin mi?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Klasörü içerik klasöründeki openMapper çöp kutusuna taşınır (openMapper\\bin), oradan elle geri konabilir. Bunu kullanan haritalarda eksik görünür.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Klasörü içerik klasöründeki Open Agus çöp kutusuna taşınır (openMapper\\bin), oradan elle geri konabilir. Bunu kullanan haritalarda eksik görünür.
 Calendar and place	Takvim ve yer
 Place and time	Yer ve saat
 Holidays	Tatiller
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Önce görünümde saklanacakları seçin
 No groups yet.	Henüz grup yok.
 thing	öğe
 things	öğe
-Delete the group (to openMapper's bin)	Grubu sil (openMapper çöp kutusuna)
+Delete the group (to Open Agus's bin)	Grubu sil (Open Agus çöp kutusuna)
 Use	Kullan
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Panoya: Ctrl+V imlecin olduğu yere, istediğiniz kadar koyar
 is in the clipboard: Ctrl+V puts it at the cursor	panoda: Ctrl+V imlecin olduğu yere koyar
@@ -1564,7 +1564,7 @@ With the part	Parça ile
 Tip: hide the cutting part (its eye in the list) so only the cut shows	İpucu: yalnızca kesik görünsün diye kesen parçayı gizleyin (listedeki göz simgesi)
 Above the ground	Zeminin üstünde
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Her köşe altındaki araziyi izler
-Mesh (openMapper object)	Ağ (openMapper nesnesi)
+Mesh (Open Agus object)	Ağ (Open Agus nesnesi)
 Shared by	Paylaşan:
 objects on the map: changes apply to all	haritadaki nesne: değişiklikler hepsini etkiler
 Make this one single	Bunu tekil yap
@@ -1648,7 +1648,7 @@ Mesh	Ağ
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Bu nesne için türünün kendine ait bir kopyası yapılır, düzenlenecek ağları, malzemeleri ve lambalarıyla; özgün olan olduğu gibi kalır
 As a mesh	Ağ olarak
 Copy as an object	Nesne olarak kopyala
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Yanında şeklinin bir openMapper nesnesi, ağ olarak düzenlemek için (köşeler, kenarlar, yüzler)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Yanında şeklinin bir Open Agus nesnesi, ağ olarak düzenlemek için (köşeler, kenarlar, yüzler)
 The same, the spline taken away (its lanes go with it)	Aynısı, spline kaldırılır (şeritleriyle birlikte)
 Splines as a mesh	Spline'lar ağ olarak
 Copy as one object	Tek nesne olarak kopyala
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Katalogdan bir ağaç seçin, sonra boy
 Pick a tree in the catalogue, then click round the area	Katalogdan bir ağaç seçin, sonra alanın çevresine tıklayın
 Pick a road type, click the centre, then the ring	Bir yol türü seçin, merkeze, sonra halkaya tıklayın
 Select a road (double-click: all of it): its properties show its height profile	Bir yol seçin (çift tık: tamamı): özellikleri yükseklik profilini gösterir
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	openMapper'ın bir kavşağını seçin: özelliklerinde Trafik ışıkları ve geçitler var
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Open Agus'ın bir kavşağını seçin: özelliklerinde Trafik ışıkları ve geçitler var
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Sinyal başlığını (veya ekranı) seçin: özelliklerinde Bağlı nesneler, sonra kavşağına tıklayın
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Bir yol seçin, Nesneler kataloğundan bir nesne seçin: özelliklerinde Yol boyunca nesneler
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Bir ray seçin (çift tık: tamamı): özelliklerinde Paralel kopya altında Havai hat
@@ -2118,7 +2118,7 @@ Not now	Şimdi değil
 What changed	Neler değişti
 Downloading and installing	İndiriliyor ve kuruluyor
 Installed version	Kurulu sürüm
-openMapper restarts when you save the map.	Haritayı kaydettiğinizde openMapper yeniden başlar.
+Open Agus restarts when you save the map.	Haritayı kaydettiğinizde Open Agus yeniden başlar.
 Looking for a new version…	Yeni sürüm aranıyor…
 This is the newest version.	Bu en yeni sürüm.
 Download it from GitHub by hand	GitHub'dan elle indir
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Paket SHA256SUMS içinde yok: k
 The download does not match its checksum: not installed.	İndirilen dosya sağlama toplamıyla eşleşmiyor: kurulmadı.
 Could not replace the program	Program değiştirilemedi
 The package has no program in it.	Pakette program yok.
-openMapper has stopped:	openMapper durdu:
+Open Agus has stopped:	Open Agus durdu:
 The log with the details:	Ayrıntıları içeren günlük:
 Light made: click where it goes; its script is in Map > Scripts	Işık oluşturuldu: konulacağı yere tıklayın; betiği Harita > Betikler içinde
 Stops sharing a name	Aynı adı taşıyan duraklar
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Parçala
 At the start	Başlangıçta
 At the end	Sonda
 Junction pieces for it	Bunun için kavşak parçaları
-made by openMapper	openMapper tarafından yapılır
+made by Open Agus	Open Agus tarafından yapılır
 Choose it in the catalogue to place on the map	Haritaya koymak için katalogdan seçin
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Bu yol türüne göre yapılmış yeri olan parçalar. Seçilen, bu yolun ucuna kavşak konurken ilk önerilir (yolu seçin: Yol ucunda kavşak).
 No piece is made for this road type; the list holds every piece with places for roads.	Bu yol türü için yapılmış parça yok; liste yollar için yeri olan her parçayı içerir.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Yola bağla
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	En yakın yolun üzerinde durur ve onu izler (OMSI'nin [splineAttachement] gibi); IDCode'u kalır
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	OMSI 2 düzenleyicisi: orta düğme döndürür, sağ düğme basılı tutulup hareket ettirilince yakınlaştırır, sağ tıklama oraya gider (Shift: menü); G seçimi taşır, N nesne oluşturur, Enter onaylar, karo ızgarası Shift+G'de
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	openMapper'ın kendi denetimleri: kamera «Kamera» altında seçildiği gibi, tuşlar «Görünüm → Denetimler» gibi
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Open Agus'ın kendi denetimleri: kamera «Kamera» altında seçildiği gibi, tuşlar «Görünüm → Denetimler» gibi
 OMSI 2's editor	OMSI 2 düzenleyicisi
 Place a new object at the cursor	İmleçte yeni bir nesne koy
 Confirm (finish what is being drawn)	Onayla (çizilmekte olanı bitir)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Nesnenin duracağı zemini gös
 OMSI 2's editor: mouse and keys	OMSI 2 düzenleyicisi: fare ve tuşlar
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Tuşları da: G seçimi taşır, R döndürür, N nesne oluşturur, Enter onaylar, Del siler, karo ızgarası Shift+G'de
 Keys	Tuşlar
-openMapper's own keys	openMapper'ın kendi tuşları
+Open Agus's own keys	Open Agus'ın kendi tuşları
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G seçimi taşır, R döndürür, N nesne oluşturur, Enter onaylar, Del siler, karo ızgarası Shift+G'de; fare de OMSI 2 düzenleyicisindeki gibi
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Blender'ın tuşları: G seçimi taşır, S ölçekler, X siler, A tümünü seçer, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar. W A S D bunlar için boştur: kamerayı oklar hareket ettirir
 The keys as in View → Controls	Tuşlar «Görünüm → Denetimler» gibi
 Blender's keys	Blender'ın tuşları
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G seçimi taşır, S ölçekler, X siler, A tümünü seçer, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar, Num 7 yukarıdan bakar. W A S D bunlar için boştur, bu yüzden kamerayı oklar hareket ettirir; fare openMapper'ınki gibi
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G seçimi taşır, S ölçekler, X siler, A tümünü seçer, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar, Num 7 yukarıdan bakar. W A S D bunlar için boştur, bu yüzden kamerayı oklar hareket ettirir; fare Open Agus'ınki gibi
 Grab	Kavra
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: ekseni kilitle, sayılar: ne kadar, Enter veya tıklama: tamam, Esc: iptal
 Preset Key Shortcut (from other applications)	Diğer programların kısayolları
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Blender tuşları: G seçimi taşır, Shift+S ölçekler, X siler, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar. W A S D ve Q E kamerayı her zamanki gibi hareket ettirir
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G seçimi taşır, Shift+S ölçekler, X siler, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar, Num 7 aşağı bakar. W A S D ve Q E kamerayı her zamanki gibi hareket ettirir; fare openMapper'daki gibi
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G seçimi taşır, Shift+S ölçekler, X siler, Tab ağı düzenler, Shift+A nesne ekler, Shift+D çoğaltır, F3 arar, Num 7 aşağı bakar. W A S D ve Q E kamerayı her zamanki gibi hareket ettirir; fare Open Agus'daki gibi
 Connect to	Şuna bağla
 Click the other point (Esc cancels)	Diğer noktaya tıklayın (Esc iptal eder)
 Pick an end point of a path first	Önce bir yolun uç noktasını seçin
@@ -2544,11 +2544,11 @@ Click an end point of a path	Bir yolun uç noktasına tıklayın
 Path connected	Yol bağlandı
 Connect the path	Yolu bağla
 Click the other point	Diğer noktaya tıklayın
-The graphics API changes the next time openMapper starts	Grafik API'si openMapper bir sonraki başlatıldığında değişir
+The graphics API changes the next time Open Agus starts	Grafik API'si Open Agus bir sonraki başlatıldığında değişir
 Settings…	Ayarlar…
 Graphics API	Grafik API'si
 Automatic	Otomatik
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows'ta genellikle DirectX 12 seçilir; seçilen API başlatılamazsa openMapper otomatik olana geri döner. Yeniden başlatmadan sonra geçerli olur (tek çalıştırma için OPENMAPPER_BACKEND=dx12).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	Windows'ta genellikle DirectX 12 seçilir; seçilen API başlatılamazsa Open Agus otomatik olana geri döner. Yeniden başlatmadan sonra geçerli olur (tek çalıştırma için OPENMAPPER_BACKEND=dx12).
 Settings	Ayarlar
 General	Genel
 Graphics	Grafik
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Büyük haritalar
 Load a part of the tiles at a time (like OMSI 2's editor)	Karoların bir kısmını her seferinde yükle (OMSI 2'nin düzenleyicisi gibi)
 Auto (the best the system has)	Otomatik (sistemdeki en iyisi)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Yeniden başlatmadan sonra geçerli olur. Seçilen API başlatılamazsa openMapper Otomatik'e geri döner. OPENMAPPER_BACKEND=dx12 bunu tek çalıştırma için ayarlar.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Yeniden başlatmadan sonra geçerli olur. Seçilen API başlatılamazsa Open Agus Otomatik'e geri döner. OPENMAPPER_BACKEND=dx12 bunu tek çalıştırma için ayarlar.
 Quality	Kalite
 Camera speed	Kamera hızı
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Sağ tuş basılıyken ve W A S D (m/s); bu sırada tekerlek hızı değiştirir
@@ -2651,8 +2651,8 @@ Green and yellow	Yeşil ve sarı
 Off	Kapalı
 Select a crossing object, or pick one of these	Bir kavşak nesnesi seçin veya bunlardan birini alın
 Pick a crossing object of the map	Haritadan bir kavşak nesnesi alın
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Burada mevcut bir kavşağın yolları, blokajları ve trafik lambası programı düzenlenir. Nesne openMapper'ın kendi klasörüne kopyalanır; özgün dosya olduğu gibi kalır.
-openMapper's copy	openMapper'ın kopyası
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Burada mevcut bir kavşağın yolları, blokajları ve trafik lambası programı düzenlenir. Nesne Open Agus'ın kendi klasörüne kopyalanır; özgün dosya olduğu gibi kalır.
+Open Agus's copy	Open Agus'ın kopyası
 in its own file (a copy is made on saving)	kendi dosyasında (kaydederken kopya çıkarılır)
 Paths	Yollar
 Add a path	Yol ekle
@@ -2681,8 +2681,8 @@ A helper	Bir bağlantı noktası
 At the picked end	Seçilen uçta
 A helper where the picked path ends, facing out of the crossing	Seçilen yolun bittiği yerde, kavşaktan dışarı bakan bir bağlantı noktası
 Save as a copy	Kopya olarak kaydet
-Write the paths into openMapper's copy of the object	Yolları nesnenin openMapper kopyasına yaz
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Nesnenin klasörü openMapper'ınkine kopyalanır, yollar oraya yazılır ve haritadaki nesne oraya yönlendirilir: özgün dosyaya dokunulmaz
+Write the paths into Open Agus's copy of the object	Yolları nesnenin Open Agus kopyasına yaz
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Nesnenin klasörü Open Agus'ınkine kopyalanır, yollar oraya yazılır ve haritadaki nesne oraya yönlendirilir: özgün dosyaya dokunulmaz
 Back to how the object was when it was opened (the file is not touched)	Nesnenin açıldığı hâline dön (dosyaya dokunulmaz)
 Zoom out	Uzaklaştır
 Zoom in	Yakınlaştır
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	İki uç zaten buluşuyor
 Select the splines whose free ends are to be joined	Serbest uçları birleştirilecek spline'ları seçin
 No piece of spline can join these two ends	Hiçbir spline parçası bu iki ucu birleştiremez
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Bu haritanın openMapper kopyası içerik klasöründe açıldı (OMSI 2 klasöründeki asla yazılmaz)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Bu haritanın Open Agus kopyası içerik klasöründe açıldı (OMSI 2 klasöründeki asla yazılmaz)
 Read in again, changed on disk by another program:	Yeniden okundu, diskte başka bir program tarafından değiştirildi:
 Could not bring the changes over	Değişiklikler aktarılamadı
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	Haritanın dosyaları bu otomatik kayıttan sonra değiştirildi (başka bir programla, örneğin OMSI 2 editörüyle). Geri yüklemek, kayıttaki eski karoları bu değişikliklerin üzerine koyar.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Diskteki diğer değişiklikler zaten okundu.
 Keep mine	Benimkileri tut
 The map changed in OMSI 2's folder	Harita OMSI 2 klasöründe değişti
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Bu haritanın kurulumdaki kopyası, openMapper'ın içerik klasöründeki kopyası kaydedildikten sonra değiştirildi, örneğin OMSI 2 editörüyle
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Değişiklikleri aktarmak openMapper kopyasındaki bu dosyaları değiştirir; değiştirilen dosyalar bir yedekte tutulur (Dosya > Önceki sürümler).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Bu haritanın kurulumdaki kopyası, Open Agus'ın içerik klasöründeki kopyası kaydedildikten sonra değiştirildi, örneğin OMSI 2 editörüyle
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Değişiklikleri aktarmak Open Agus kopyasındaki bu dosyaları değiştirir; değiştirilen dosyalar bir yedekte tutulur (Dosya > Önceki sürümler).
 Bring the changes over	Değişiklikleri aktar
-Keep openMapper's copy	openMapper kopyasını tut
+Keep Open Agus's copy	Open Agus kopyasını tut
 its way has a gap after path	güzergâhında şu yoldan sonra boşluk var:
 its way does not pass	güzergâhı şuradan geçmiyor:
 On demand	İsteğe bağlı
@@ -2891,7 +2891,7 @@ Paths of the way	Güzergâhın yolları
 Cut before the first stop	İlk duraktan öncesini kes
 Cut after the last stop	Son duraktan sonrasını kes
 path	yol
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	openMapper'ın kendi kontrolleri: kamera Kamera'da seçildiği gibi, tuşlar Görünüm > Kontroller'deki gibi
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Open Agus'ın kendi kontrolleri: kamera Kamera'da seçildiği gibi, tuşlar Görünüm > Kontroller'deki gibi
 The keys as in View > Controls	Tuşlar Görünüm > Kontroller'deki gibi
 A copy of its own was made for the script: the original type is unchanged	Betik için ayrı bir kopya yapıldı: asıl tür değişmedi
 Trolleybus wire the game cannot use	Oyunun kullanamayacağı troleybüs havai hattı
@@ -3061,7 +3061,7 @@ Starts with the map	Haritayla başlar
 Rename…	Yeniden adlandır…
 Earlier in the order	Sırada daha önce
 Later in the order	Sırada daha sonra
-Delete (into openMapper's bin)	Sil (openMapper çöp kutusuna)
+Delete (into Open Agus's bin)	Sil (Open Agus çöp kutusuna)
 New script	Yeni betik
 New module	Yeni modül
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Her biri harita oynandığında bu sırayla başlar (birini taşımak için sağ tıklayın); başarısız olan diğerlerini durdurmaz. map.on, map.every, map.after kullanın: yalnızca bu haritada etki ederler.
@@ -3069,9 +3069,9 @@ Modules	Modüller
 Code the scripts share: local util = require("modules.util")	Betiklerin paylaştığı kod: local util = require("modules.util")
 Data	Veri
 Files the scripts read (data/), pictures and sounds	Betiklerin okuduğu dosyalar (data/), resimler ve sesler
-Made by openMapper	openMapper tarafından yapıldı
+Made by Open Agus	Open Agus tarafından yapıldı
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Soldan bir betik açın ya da yenisini oluşturun.\n\nF5 betikleri burada, editörde çalıştırır, F9 kesme noktası koyar, F10 / F11 adım atar,\nCtrl+Space tamamlar, Ctrl+F bulur, Ctrl+G bir satıra gider, Ctrl+/ yorum satırı yapar.
-Read only: a file of the installation or made by openMapper	Salt okunur: kurulumun ya da openMapper'ın yaptığı bir dosya
+Read only: a file of the installation or made by Open Agus	Salt okunur: kurulumun ya da Open Agus'ın yaptığı bir dosya
 Problems	Sorunlar
 Console	Konsol
 Debugger	Hata ayıklayıcı
@@ -3289,7 +3289,7 @@ History and branches…	Geçmiş ve dallar…
 days ago	gün önce
 (no message)	(mesaj yok)
 someone	biri
-Changes made outside openMapper	openMapper dışında yapılan değişiklikler
+Changes made outside Open Agus	Open Agus dışında yapılan değişiklikler
 The map when its history began	Geçmiş başladığında harita
 Could not keep the version in the map's history	Sürüm haritanın geçmişine kaydedilemedi
 History and branches	Geçmiş ve dallar
@@ -3351,7 +3351,7 @@ theirs	onlarınki
 The map has unsaved changes: save it before merging.	Haritada kaydedilmemiş değişiklikler var: birleştirmeden önce kaydedin.
 Merged	Birleştirildi
 The branch has no changes to send	Dalda gönderilecek değişiklik yok
-openMapper proposal	openMapper önerisi
+Open Agus proposal	Open Agus önerisi
 Send a proposal	Öneri gönder
 Proposal saved:	Öneri kaydedildi:
 Could not save the proposal	Öneri kaydedilemedi
@@ -3387,7 +3387,7 @@ Save the map first	Önce haritayı kaydedin
 Type a name in the field first	Önce alana bir ad yazın
 Save the map first, and type the new branch's name in the field above	Önce haritayı kaydedin ve yukarıdaki alana yeni dalın adını yazın
 The keys as in Help > Controls	Tuşlar Yardım > Kontroller'deki gibi
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	openMapper'ın kendi kontrolleri: kamera Kamera'da seçildiği gibi, tuşlar Yardım > Kontroller'deki gibi
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Open Agus'ın kendi kontrolleri: kamera Kamera'da seçildiği gibi, tuşlar Yardım > Kontroller'deki gibi
 Saved, but the scripts' loader could not be written:	Kaydedildi, ancak betiklerin yükleyicisi yazılamadı:
 The scripts' loader could not be written:	Betiklerin yükleyicisi yazılamadı:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Sağda değiştirmek için bir şeye tıklayın; Shift+tık daha fazlasını ekler, zeminde Shift+sürükleme kutuyla seçer
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Ka
 Concrete masts	Beton direkler
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Konsollu gri kare beton direkler, tel biraz daha yüksekte; banliyöler ve garajlar
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Ayrımları ve izolatörleri olan teller, onları tutan bir şey olmadan: köprü altlarında ya da haritada zaten bulunan direklerin üzerinde
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Troleybüslerin altında çalıştığı havai hat. openMapper haritaya OMSI 2'nin gösterdiği tel spline'larını, direkleri ve ayrımları döşer, harita yanına da openOMSI troleybüslerinin çalıştığı trolley.txt dosyasını yazar.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Troleybüslerin altında çalıştığı havai hat. Open Agus haritaya OMSI 2'nin gösterdiği tel spline'larını, direkleri ve ayrımları döşer, harita yanına da openOMSI troleybüslerinin çalıştığı trolley.txt dosyasını yazar.
 Make the map's wire with its first section; then lay it over roads	Haritanın hattını ilk bölümüyle oluştur; sonra yolların üzerine döşe
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Teli zaten spline'larla çizilmiş (bir çift ince tel) bir OMSI 2 haritası: her biri boyunca, openOMSI'nin okuduğu gibi bir hat parçası
 The wire set and laying the wire	Set ve telin döşenmesi
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	Ad, setin dosyasıdır: ad�
 Kept in the map's folder: only this map lists it	Harita klasöründe saklanır: yalnızca bu harita listeler
 Kept in the content folder: every map can use it	İçerik klasöründe saklanır: her harita kullanabilir
 The set's .cfg file as text, to change it by hand	Setin .cfg dosyası metin olarak, elle değiştirmek için
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper tel spline'ını, direkleri, ayrımları, izolatörleri ve kesişme parçalarını aşağıdaki sayılardan yapar, OMSI 2 ve openOMSI için
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus tel spline'ını, direkleri, ayrımları, izolatörleri ve kesişme parçalarını aşağıdaki sayılardan yapar, OMSI 2 ve openOMSI için
 My own models	Kendi modellerim
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Blender'da ya da başka yerde yapılıp içerik klasörüne konmuş kendi tel spline'ınızı ve nesnelerinizi belirtin
 The wire	Tel
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Direklerin yol boyunca birbirinden ve tuttukları telden ne kadar uzakta durduğu
 Metres between masts on a straight road	Düz yolda direkler arası metre
 Where your mast model's arm points	Kendi direk modelinizin konsolunun nereye baktığı
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper bu tür dosyayı içe aktaramaz (klasör, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg veya bir resim kullanın)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus bu tür dosyayı içe aktaramaz (klasör, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg veya bir resim kullanın)
 A large mesh slows the game down	Büyük bir ağ oyunu yavaşlatır
 Importing	İçe aktarılıyor
 Import:	İçe aktarma:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	STL dosyasında üçgen yok
 Its text is left out: turn it into paths (outlines) in the drawing program	Metin atlanır: çizim programında onu yollara (dış hatlara) dönüştürün
 Pictures inside the drawing are left out	Çizimin içindeki resimler atlanır
 The drawing has no filled shapes or lines	Çizimde dolgulu şekil ya da çizgi yok
-openMapper cannot import this kind of file	openMapper bu tür dosyayı içe aktaramaz
+Open Agus cannot import this kind of file	Open Agus bu tür dosyayı içe aktaramaz
 Writing the textures	Dokular yazılıyor
 Writing the meshes	Ağlar yazılıyor
 Imported:	İçe aktarıldı:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Görünümde yere tıklayın… (Esc: durdur)
 Pick another place	Başka bir yer seç
 Click the place on the map	Haritada yere tıkla
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Yolların buluştuğu yere tıklayın. Yakındaki yol uçları kavşağın kolları olur, yanından geçen bir yol ikiye kesilir ve oradaki bir openMapper kavşağı devralınır (burada yapılmış olan değiştirilmek üzere açılır)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Yolların buluştuğu yere tıklayın. Yakındaki yol uçları kavşağın kolları olur, yanından geçen bir yol ikiye kesilir ve oradaki bir Open Agus kavşağı devralınır (burada yapılmış olan değiştirilmek üzere açılır)
 At the middle of the view	Görünümün ortasında
 Start at the point the view looks at, from the roads there	Görünümün baktığı noktada, oradaki yollardan başla
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Kavşağın yerini seçin. Yolları orada bulunur; sonra her kolu ayarlayıp kavşağı yapın.
@@ -4475,7 +4475,7 @@ Join with the piece before	Önceki parçayla birleştir
 Straighten	Düzleştir
 Make a junction here	Burada kavşak yap
 Make the junctions round here again	Buradaki kavşakları yeniden yap
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	openMapper'ın tıklamanın 60 m çevresindeki kavşakları hep birlikte yeniden yapılır; birbirine çok yakın olanlar tek kavşak olur. Eskilerin trafik ışıkları ve diğer ayarları kaybolur
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Open Agus'ın tıklamanın 60 m çevresindeki kavşakları hep birlikte yeniden yapılır; birbirine çok yakın olanlar tek kavşak olur. Eskilerin trafik ışıkları ve diğer ayarları kaybolur
 Junctions made again	Kavşaklar yeniden yapıldı
 Cutting with walls	Duvarlı alt geçit
 Tunnel	Tünel
@@ -4838,13 +4838,13 @@ Toolbox	Araç kutusu
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Görünümde seçili olanı hazır ayar olarak sakla: nesneler, bağlantılarıyla yollar, yaya geçitleri, sinyaller ve güzergâhlar
 Select what to keep in the view first	Önce görünümde saklanacakları seçin
 Take in presets shared as .ompreset files	.ompreset dosyası olarak paylaşılan hazır ayarları al
-openMapper preset	openMapper hazır ayarı
+Open Agus preset	Open Agus hazır ayarı
 Presets taken in:	Alınan hazır ayarlar:
 Read the presets folder again	Hazır ayarlar klasörünü yeniden oku
 Search by name, category or tag	Ad, kategori veya etikete göre ara
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Henüz hazır ayar yok: görünümde bir şeyler seçin (sundurmalı bir durak, ışıklı bir yaya geçidi) ve hazır ayar olarak kaydedin.
 Shapes	Şekiller
-Made by openMapper as objects of the map, to change after	openMapper tarafından haritanın nesneleri olarak yapılır, sonradan değiştirilebilir
+Made by Open Agus as objects of the map, to change after	Open Agus tarafından haritanın nesneleri olarak yapılır, sonradan değiştirilebilir
 Putting down	Yerleştiriliyor
 Stop putting it down (Esc)	Yerleştirmeyi bırak (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Koymak için görünüme tıklayın. R / Shift+R veya Ctrl+tekerlek döndürür; yaklaştığı serbest yol ucu onu yakalar (Shift: serbest koy)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Önce görünümde içermesi gerekenleri seçin
 Save it as one .ompreset file to share	Paylaşmak için tek bir .ompreset dosyası olarak kaydet
 Preset saved:	Hazır ayar kaydedildi:
-Move it to openMapper's bin	openMapper çöp kutusuna taşı
+Move it to Open Agus's bin	Open Agus çöp kutusuna taşı
 Update preset	Hazır ayarı güncelle
 Save as preset	Hazır ayar olarak kaydet
 drawing…	çiziliyor…
@@ -4891,7 +4891,7 @@ Preset	Hazır ayar
 Presets of one category are listed together	Aynı kategorideki hazır ayarlar birlikte listelenir
 Keep the changes	Değişiklikleri sakla
 Delete preset	Hazır ayarı sil
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	openMapper çöp kutusuna gider (content/openMapper/bin/presets), oradan geri alınabilir.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	Open Agus çöp kutusuna gider (content/openMapper/bin/presets), oradan geri alınabilir.
 Move the preset to the bin	Hazır ayarı çöp kutusuna taşı
 Keep the preset	Hazır ayarı sakla
 N	K
@@ -4949,7 +4949,7 @@ Area and page	Alan ve sayfa
 Background	Arka plan
 Line colours	Hat renkleri
 Style	Stil
-A style that comes with openMapper	openMapper ile gelen bir stil
+A style that comes with Open Agus	Open Agus ile gelen bir stil
 A style you saved	Kaydettiğiniz bir stil
 Start from a ready style: every setting below changes to it (the area stays)	Hazır bir stille başlayın: aşağıdaki tüm ayarlar ona göre değişir (alan aynı kalır)
 Name of your style	Stilinizin adı
@@ -5191,7 +5191,7 @@ Edit…	Düzenle…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Bu yol türünü spline düzenleyicide aç: yüzeyleri, dokuları, şeritleri ve yükseklikleri (OMSI 2 kurulumundaki bir spline içerik klasörüne kaydedilir)
 Draw roads of this type with the Roads tool	Bu türdeki yolları Yollar aracıyla çiz
 Pick a road type on the left, or start a new spline.	Soldan bir yol türü seç ya da yeni bir spline başlat.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bu yol türü için ilk önerilen kavşak parçası: kurulumdakilerden biri ya da openMapper'ın ölçüye göre yaptığı
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Bu yol türü için ilk önerilen kavşak parçası: kurulumdakilerden biri ya da Open Agus'ın ölçüye göre yaptığı
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Kapalı: bu türdeki yollar diğerlerinin üzerinden kavşaksız geçer (köprü, otoyol)
 How large the kerb's curve is at this road type's junction corners	Bu yol türünün kavşak köşelerinde bordür kavisinin ne kadar büyük olduğu
 Its junctions get traffic lights and their program when they are made	Kavşakları yapılırken trafik ışıkları ve programlarını alır
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Komut
 Right end	Sağ uç
 What comes after it stands at the bar's right end	Ondan sonra gelenler çubuğun sağ ucunda durur
 Reset to default	Varsayılana döndür
-The bar's buttons as openMapper first had them	Çubuğun düğmeleri, openMapper'da ilk baştaki gibi
+The bar's buttons as Open Agus first had them	Çubuğun düğmeleri, Open Agus'da ilk baştaki gibi
 Layout	Düzen
 A new layout, starting from this one: switch between them by right-clicking the bar	Bundan başlayan yeni bir düzen: çubuğa sağ tıklayarak aralarında geçiş yapın
 Delete this layout	Bu düzeni sil
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Bu yolda arabalar için şerit yok
 The road has that already	Yolda bu zaten var
 Road pieces changed:	Değişen yol parçaları:
 The arm has that sign already	Bu girişte bu levha zaten var
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Bir yola openMapper'ın yaptığı bir kavşağa girdiği yerden tıklayın ya da üzerine bir levha sürükleyin
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Bir yola Open Agus'ın yaptığı bir kavşağa girdiği yerden tıklayın ya da üzerine bir levha sürükleyin
 Traffic rules	Trafik kuralları
 No overtaking	Geçmek yasak
 Right of way	Geçiş üstünlüğü
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Otomatik: her şerit 
 Lanes coming in that lead nowhere:	Hiçbir yere gitmeyen gelen şeritler:
 Reset to automatic	Otomatiğe döndür
 Junction lanes leading nowhere	Hiçbir yere gitmeyen kavşak şeritleri
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Bir openMapper kavşağından geçen şeritler elle seçilmiş ve gelen bir şerit hiçbir giden şeride devam etmiyor: üzerindeki trafik kavşakta durup kalır. Kavşağı seçin ve şeridi «Kavşaktan geçen şeritler» bölümünde giden bir şeride bağlayın ya da otomatiğe döndürün.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Bir Open Agus kavşağından geçen şeritler elle seçilmiş ve gelen bir şerit hiçbir giden şeride devam etmiyor: üzerindeki trafik kavşakta durup kalır. Kavşağı seçin ve şeridi «Kavşaktan geçen şeritler» bölümünde giden bir şeride bağlayın ya da otomatiğe döndürün.
 lane from the right	sağdan şerit
 no lane beside it: the car stays put	yanında şerit yok: araç yerinde kalır
 in the lane	şeridin içinde
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Bu türün tüm yollarına döşe
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Bu sıraları haritadaki bu türün tüm yolları boyunca tek adımda döşe: oradaki bu türe ait sıraların yerine
 Rebuild junctions of this type	Bu türün kavşaklarını yeniden yap
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Yol türü değiştikten sonra (genişlikleri, şeritleri ya da bordürleri): yollarının girdiği openMapper kavşaklarını türün şimdiki haline göre tek adımda yeniden yap
-No junction of openMapper's has a road of this type	openMapper'ın hiçbir kavşağında bu türden bir yol yok
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Yol türü değiştikten sonra (genişlikleri, şeritleri ya da bordürleri): yollarının girdiği Open Agus kavşaklarını türün şimdiki haline göre tek adımda yeniden yap
+No junction of Open Agus's has a road of this type	Open Agus'ın hiçbir kavşağında bu türden bir yol yok
 Traffic light conflicts	Trafik ışığı çakışmaları
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Bir kavşağın ışık programı kesişen akışları aynı anda geçiriyor, bir akışın yeşili ile onu kesen akışın yeşili arasında çok az süre bırakıyor ya da bir akışı hiç geçirmiyor. Kavşağı seçip sinyal planına bakın ya da kavşak düzenleyicisinde açın: zaman çizelgesi yerini işaretler.
 The crossing's plate needs a content folder to be written into	Geçidin plakası için yazılacak bir içerik klasörü gerekir
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Yolların kurallarının levhaları, her parçada bir sıra
 Crossing editor: traffic lights…	Crossing editor: trafik ışıkları…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Bir kavşağın ışık fazları Crossing editor'da, Trafik ışıkları sayfasında düzenlenir: hangi yön ne zaman geçer, bir planın çakışmaları, yayalar için lambalar. Önce kavşağı seçin ya da oradaki listeden seçin
-no arm of a junction made by openMapper here	burada openMapper'ın yaptığı bir kavşağın girişi yok
+no arm of a junction made by Open Agus here	burada Open Agus'ın yaptığı bir kavşağın girişi yok
 The arm under the cursor:	İmlecin altındaki kol:
 automatic, from the main road	otomatik, ana yola göre
 Point at a junction's arm: the tile of what it has now gets a tick	Bir kavşak koluna gelin: şu an üzerinde olanın kutusu işaretlenir
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	Zemini yükseltin, alçaltın ve düzeltin
 Paint the ground with textures	Zemini dokularla boyayın
 Grow the map; water and imagery of a tile	Haritayı büyütün; bir karonun suyu ve görüntüleri
 Automation	Otomasyon
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Siz inşa ederken openMapper'ın kendiliğinden yaptıkları. Yalnızca bundan sonra yapılanlar için; var olanlar değişmez
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Otomasyon: siz inşa ederken openMapper'ın kendiliğinden yaptıkları (kavşaklar, geçişler, makaslar, zemini izleme, nesneleri hizalama)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Siz inşa ederken Open Agus'ın kendiliğinden yaptıkları. Yalnızca bundan sonra yapılanlar için; var olanlar değişmez
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Otomasyon: siz inşa ederken Open Agus'ın kendiliğinden yaptıkları (kavşaklar, geçişler, makaslar, zemini izleme, nesneleri hizalama)
 A global.cfg from anywhere on the disk	Diskin herhangi bir yerinden bir global.cfg
 First steps	İlk adımlar
 Make a new map or open one	Yeni bir harita yapın ya da birini açın
@@ -5773,7 +5773,7 @@ Look put on:	Görünüm giydirildi:
 Look deleted; back to the original:	Görünüm silindi; özgününe dönüldü:
 The look could not be deleted	Görünüm silinemedi
 Export tiles	Karoları dışa aktar
-This object has no openMapper source	Bu nesnenin openMapper kaynağı yok
+This object has no Open Agus source	Bu nesnenin Open Agus kaynağı yok
 painted	boyalı
 Hide the selection	Seçimi gizle
 Hide everything else (isolate the selection)	Geri kalan her şeyi gizle (yalnız seçim kalsın)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Hiçbir yere gitmeyen makas kolları
 Switches whose data cannot work	Verileri çalışamayacak makaslar
 Tracks parting without a switch	Makas olmadan ayrılan raylar
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Bir ray burada başka hiçbirine bağlanmadan biter (uçlar 1,5 m içinde birleşmeli ve 40° içinde devam etmelidir), haritanın kenarından ve her tampondan uzakta: bir tramvay veya tren ucundan çıkar. Devam etmesi gereken raya bağla ya da oraya bir tampon koy.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Bir makas nesnesinin kolu hiçbir raya çıkmıyor: o yöne gönderilen tren ucundan çıkar. Koldan bir ray döşe, ya da rayı bir başkasından çiz ki openMapper makası koysun.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Bir makas nesnesinin kolu hiçbir raya çıkmıyor: o yöne gönderilen tren ucundan çıkar. Koldan bir ray döşe, ya da rayı bir başkasından çiz ki Open Agus makası koysun.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Bir makas nesnesinin dosyası doğru değil: yolları makası ([path] sonrasındaki [switchdir]) oyun treni iki yöne de gönderemeyecek biçimde ayarlıyor. Ucunda ayrılan en az iki ray gerekir; her birinin [switch] konumları içinde kendi [switchdir] değeri olmalıdır. Başka bir makas kullan ya da dosyayı düzelt.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Bir rayın ucundan iki veya daha fazla ray devam ediyor ve hangisi olduğunu belirleyen bir makas nesnesi yok: tramvaylar ve trenler bir yöne ya da diğerine gönderilemez. Raylar aracıyla raydan kolu çiz (bir makas koyar) ya da oraya bir makas nesnesi koyup rayları ona bağla.
 Tile back as saved	Karo kaydedildiği hale geri
@@ -6116,13 +6116,13 @@ ground textures	zemin dokuları
 asphalt found	asfalt bulundu
 no asphalt texture	asfalt dokusu yok
 A street lamp model was found	Bir sokak lambası modeli bulundu
-No street lamp model: openMapper's own lamp is made	Sokak lambası modeli yok: openMapper'ın kendi lambası yapılır
+No street lamp model: Open Agus's own lamp is made	Sokak lambası modeli yok: Open Agus'ın kendi lambası yapılır
 What to make	Ne yapılacak
 Roads and junctions	Yollar ve kavşaklar
 Footpaths and cycleways	Yaya yolları ve bisiklet yolları
 Zebra crossings at junctions	Kavşaklarda yaya geçitleri
 Street lamps	Sokak lambaları
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Her sokağın kaldırım kenarı boyunca, geniş ve bölünmüş olanların iki yanında; bir sokakta OSM'nin kendi lambaları varsa onlar. Kurulumda lamba modeli yoksa gece yanan openMapper'ın kendi lambası
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Her sokağın kaldırım kenarı boyunca, geniş ve bölünmüş olanların iki yanında; bir sokakta OSM'nin kendi lambaları varsa onlar. Kurulumda lamba modeli yoksa gece yanan Open Agus'ın kendi lambası
 Benches, bins, hydrants, bollards, post boxes	Banklar, çöp kutuları, hidrantlar, babalar, posta kutuları
 Where OSM has them, turned to the street; each with a fitting model of the installation	OSM'de oldukları yerde sokağa dönük; her biri kurulumun uygun modeliyle
 Fences and walls	Çitler ve duvarlar
@@ -6272,7 +6272,7 @@ AI paths object	YZ yolları nesnesi
 AI paths object made, paths:	YZ yolları nesnesi oluşturuldu, yol:
 splines without lanes:	şeritsiz spline:
 . The splines are kept: delete them if the object takes their place	. Spline'lar duruyor: nesne onların yerini alıyorsa silin
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI bulunamadı: başlatıcısıyla kurun ya da openomsi.exe'yi openMapper'ın yanına koyun
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI bulunamadı: başlatıcısıyla kurun ya da openomsi.exe'yi Open Agus'ın yanına koyun
 The OMSI 2 folder is not set	OMSI 2 klasörü ayarlanmadı
 AI paths object from the splines	Spline'lardan YZ yolları nesnesi
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Seçili spline'ların (görünmez YZ spline'ları ya da tüm yollar) şeritleri ayrı bir nesnenin, bir YZ küpünün [path]'leri olur, bağımsız .sco olarak kaydedilir ve kavşak düzenleyicide açılır

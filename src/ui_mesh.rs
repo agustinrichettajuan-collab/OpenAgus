@@ -349,7 +349,7 @@ fn modifier_ui(ui: &mut egui::Ui, id: usize, m: &mut Modifier, parts: &[String])
 pub fn object_panel(ui: &mut egui::Ui, ed: &mut Editor, bake: &mut BakeChoice, actions: &mut Vec<Action>) {
     let users = ed.mesh.as_ref().map(|m| crate::meshops::users(ed, &m.rel)).unwrap_or(0);
     let Some(m) = ed.mesh.as_mut() else { return };
-    heading(ui, tr("Mesh (openMapper object)", "Меш (объект openMapper)"));
+    heading(ui, tr("Mesh (Open Agus object)", "Меш (объект Open Agus)"));
     if users > 1 {
         ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(format!("{} {users} {}", tr("Shared by", "Используется"), tr("objects on the map: changes apply to all", "объектами карты: изменения затронут все"))).small().color(pal().warn));
@@ -903,7 +903,7 @@ pub fn plain_object_panel(ui: &mut egui::Ui, parts: usize, actions: &mut Vec<Act
 pub fn spline_panel(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
     heading(ui, tr("As a mesh", "Как меш"));
     ui.horizontal_wrapped(|ui| {
-        if ui.button(icons::labelled(Icon::Copy, tr("Copy as an object", "Копия как объект"))).on_hover_text(tr("An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)", "Объект openMapper той же формы, чтобы править его как меш (вершины, рёбра, грани)")).clicked() {
+        if ui.button(icons::labelled(Icon::Copy, tr("Copy as an object", "Копия как объект"))).on_hover_text(tr("An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)", "Объект Open Agus той же формы, чтобы править его как меш (вершины, рёбра, грани)")).clicked() {
             actions.push(Action::Mesh(MeshAction::SplinesToObject(false)));
         }
         if ui.button(icons::labelled(Icon::Swap, tr("Replace by an object", "Заменить объектом"))).on_hover_text(tr("The same, the spline taken away (its lanes go with it)", "То же, а сплайн удаляется (вместе с полосами)")).clicked() {

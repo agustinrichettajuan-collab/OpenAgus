@@ -875,7 +875,7 @@ impl ScriptsUi {
                                         ui.close();
                                     }
                                 }
-                                if ui.button(icons::labelled(Icon::Delete, tr("Delete (into openMapper's bin)", "Удалить (в корзину openMapper)"))).clicked() {
+                                if ui.button(icons::labelled(Icon::Delete, tr("Delete (into Open Agus's bin)", "Удалить (в корзину Open Agus)"))).clicked() {
                                     match project.delete(project.dir.parent().and_then(Path::parent).unwrap_or(Path::new("")), &f.rel, friendly) {
                                         Ok(()) => {
                                             this.tabs.retain(|t| t.path != path);
@@ -903,7 +903,7 @@ impl ScriptsUi {
         section(ui, self, Icon::Code, tr("Scripts", "Скрипты"), Kind::Script, tr("Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.", "Каждый запускается, когда играют на карте, в этом порядке (правый клик, чтобы переместить); упавший не мешает остальным. Используйте map.on, map.every, map.after: они действуют только на этой карте."));
         section(ui, self, Icon::Extension, tr("Modules", "Модули"), Kind::Module, tr("Code the scripts share: local util = require(\"modules.util\")", "Код, общий для скриптов: local util = require(\"modules.util\")"));
         section(ui, self, Icon::DataObject, tr("Data", "Данные"), Kind::Data, tr("Files the scripts read (data/), pictures and sounds", "Файлы, которые читают скрипты (data/), картинки и звуки"));
-        egui::CollapsingHeader::new(icons::labelled(Icon::Lock, tr("Made by openMapper", "Сделано openMapper"))).id_salt("tree made").default_open(false).show(ui, |ui| {
+        egui::CollapsingHeader::new(icons::labelled(Icon::Lock, tr("Made by Open Agus", "Сделано Open Agus"))).id_salt("tree made").default_open(false).show(ui, |ui| {
             for f in files.iter().filter(|f| matches!(f.kind, Kind::Made | Kind::Manifest)) {
                 let path = project.path(&f.rel);
                 if ui.selectable_label(self.tabs.get(self.active).is_some_and(|t| t.path == path), mono(&f.rel)).clicked() {
@@ -957,7 +957,7 @@ impl ScriptsUi {
         {
             let t = &mut self.tabs[i];
             if !t.writable {
-                ui.label(RichText::new(tr("Read only: a file of the installation or made by openMapper", "Только чтение: файл установки или сделанный openMapper")).small().color(ui.visuals().weak_text_color()));
+                ui.label(RichText::new(tr("Read only: a file of the installation or made by Open Agus", "Только чтение: файл установки или сделанный Open Agus")).small().color(ui.visuals().weak_text_color()));
             }
             let problems: Vec<(usize, bool)> = t.problems.iter().map(|p| (p.line, p.error)).collect();
             let lang = t.lang();

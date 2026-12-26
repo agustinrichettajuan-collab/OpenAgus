@@ -272,7 +272,7 @@ pub fn panel(ui: &mut egui::Ui, ed: &mut Editor, lib: &crate::library::Library, 
     });
     ui.add_space(2.0);
     let hint = match t.tab {
-        Tab::RightOfWay => tr("Click a road where it comes into a junction made by openMapper, or drag a sign onto it", "Кликните дорогу там, где она входит в перекрёсток, построенный openMapper, или перетащите на неё знак"),
+        Tab::RightOfWay => tr("Click a road where it comes into a junction made by Open Agus, or drag a sign onto it", "Кликните дорогу там, где она входит в перекрёсток, построенный Open Agus, или перетащите на неё знак"),
         Tab::Speed => tr("Click a road to put the limit on its lanes for cars, or drag the sign onto it", "Кликните дорогу, чтобы поставить ограничение на её полосы для машин, или перетащите знак на неё"),
         Tab::Overtaking => tr("A click bans overtaking on the road's lanes for cars", "Клик запрещает обгон на полосах дороги для машин"),
         Tab::Density => tr("Click a road to set how much AI traffic its lanes get", "Кликните дорогу, чтобы задать, сколько трафика ИИ получают её полосы"),
@@ -637,7 +637,7 @@ pub fn paint(ctx: &egui::Context, ed: &mut Editor, assets: &mut Assets, cam: &cr
             if t.tab == Tab::RightOfWay {
                 what = match hover {
                     Some((_, _, sign, by_hand)) => format!("{what}   ({}: {}, {})", tr("now", "сейчас"), sign.label(), if by_hand { tr("set by hand", "задан вручную") } else { tr("from the main road", "по главной дороге") }),
-                    None => format!("{what}: {}", tr("no arm of a junction made by openMapper here", "здесь нет въезда перекрёстка, построенного openMapper")),
+                    None => format!("{what}: {}", tr("no arm of a junction made by Open Agus here", "здесь нет въезда перекрёстка, построенного Open Agus")),
                 };
             }
             if t.show_card && road.is_some() {

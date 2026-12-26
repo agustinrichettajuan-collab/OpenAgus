@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Draws openMapper's logos and application icons from Inter (assets/fonts/InterVariable.ttf).
+"""Draws Open Agus' logos and application icons from Inter (assets/fonts/InterVariable.ttf).
 
-Writes, in the style of openOMSI's but in blue where openOMSI's is orange:
+Writes, in the style of openMapper's and openOMSI's, in light blue and with a road's dashes (the files
+keep openMapper's names, which the program and the packages look for):
   assets/logos/*.svg                  the wordmark (dark and light backgrounds, one colour) and the mark
   assets/logos/social-preview.png     1280x640 for the repository's social preview
   assets/icons/app/openmapper*.svg    the icon (Windows / Linux, macOS)
@@ -26,7 +27,9 @@ from fontTools.varLib import instancer
 from PIL import Image, ImageChops, ImageDraw
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-BLUE = "#2E86FF"
+SKY = "#6CC0FF"
+SKY_INK = "#1F86D6"  # on a light page
+DASH = "#FFC94A"
 INK = "#14161A"
 WHITE = "#FFFFFF"
 TILE_TOP, TILE_BOTTOM = "#2D3138", "#14161A"
@@ -119,30 +122,30 @@ def fmt(v):
 # --- layouts: (text, size, x, y) lines in a box -----------------------------------------
 
 def wordmark_lines(h_pad=0):
-    """'open' + 'Mapper' side by side on one baseline; returns lines and the picture's width, height."""
+    """'Open' + 'Agus' side by side on one baseline; returns lines and the picture's width, height."""
     size = 200
-    l1, t1, r1, b1 = ink_box("open", size)
-    l2, t2, r2, b2 = ink_box("Mapper", size)
-    gap = size * 0.06
+    l1, t1, r1, b1 = ink_box("Open", size)
+    l2, t2, r2, b2 = ink_box("Agus", size)
+    gap = size * 0.24
     x1 = -l1
     x2 = x1 + r1 + gap - l2
     top = min(t1, t2)
     bottom = max(b1, b2)
     base = -top
-    return [("open", size, x1, base, "open"), ("Mapper", size, x2, base, "mapper")], x2 + r2, bottom - top
+    return [("Open", size, x1, base, "Open"), ("Agus", size, x2, base, "agus")], x2 + r2, bottom - top
 
 
 def icon_lines(width):
-    """'open' above 'Mapper', left aligned, 'Mapper' `width` wide; origin at the block's top left."""
+    """'Open' above 'Agus', left aligned, 'Agus' `width` wide; origin at the block's top left."""
     probe = 200
-    l2, t2, r2, b2 = ink_box("Mapper", probe)
+    l2, t2, r2, b2 = ink_box("Agus", probe)
     size = probe * width / (r2 - l2)
-    l1, t1, r1, b1 = ink_box("open", size)
-    l2, t2, r2, b2 = ink_box("Mapper", size)
+    l1, t1, r1, b1 = ink_box("Open", size)
+    l2, t2, r2, b2 = ink_box("Agus", size)
     pitch = size * 1.04
     base1 = -t1
     base2 = base1 + pitch
-    lines = [("open", size, -l1, base1, "open"), ("Mapper", size, -l2, base2, "mapper")]
+    lines = [("Open", size, -l1, base1, "Open"), ("Agus", size, -l2, base2, "agus")]
     return lines
 
 
@@ -174,22 +177,28 @@ def tile_geometry(kind):
 
 def icon_layout(kind):
     t, side, rx = tile_geometry(kind)
-    bw = side * 0.84
+    bw = side * 0.74
     lines = icon_lines(bw)
-    # centre the block (ink top of 'open' to the bottom of 'Mapper') in the tile
-    l1, t1, r1, b1 = ink_box("open", lines[0][1])
-    l2, t2, r2, b2 = ink_box("Mapper", lines[1][1])
+    # centre the block (ink top of 'Open' to the road's dashes under 'Agus') in the tile
+    l1, t1, r1, b1 = ink_box("Open", lines[0][1])
+    l2, t2, r2, b2 = ink_box("Agus", lines[1][1])
     top = lines[0][3] + t1
-    bottom = lines[1][3] + b2
+    # (the dashes stand clear of the g's tail)
+    dash = side * 0.036
+    bottom = lines[1][3] + b2 + dash * 2.4
     ox = t + (side - bw) / 2
     oy = t + (side - (bottom - top)) / 2 - top
-    return lines, ox, oy
+    n, share = 4, 0.69
+    pitch = bw / (n - 1 + share)
+    dashes = [(ox + i * pitch, oy + bottom - dash, ox + (i + share) * pitch, oy + bottom) for i in range(n)]
+    return lines, ox, oy, dashes
 
 
 def icon_svg(kind):
     t, side, rx = tile_geometry(kind)
-    lines, ox, oy = icon_layout(kind)
-    body = svg_text_group(lines, ox, oy, {"open": WHITE, "mapper": BLUE})
+    lines, ox, oy, dashes = icon_layout(kind)
+    body = svg_text_group(lines, ox, oy, {"Open": WHITE, "agus": SKY})
+    body += "".join(f'\n<rect x="{fmt(a)}" y="{fmt(b)}" width="{fmt(c - a)}" height="{fmt(d - b)}" fill="{DASH}"/>' for a, b, c, d in dashes)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">\n'
             f'<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TILE_TOP}"/>'
             f'<stop offset="1" stop-color="{TILE_BOTTOM}"/></linearGradient></defs>\n'
@@ -237,9 +246,11 @@ def icon_png(kind, px=1024):
     m = Image.new("L", grad.size, 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, grad.size[0] - 1, grad.size[1] - 1), radius=rx * k, fill=255)
     img.paste(grad, (round(t * k), round(t * k)), m)
-    lines, ox, oy = icon_layout(kind)
-    fill_text(img, [l for l in lines if l[4] == "open"], ox, oy, k, hexrgb(WHITE))
-    fill_text(img, [l for l in lines if l[4] == "mapper"], ox, oy, k, hexrgb(BLUE))
+    lines, ox, oy, dashes = icon_layout(kind)
+    for d in dashes:
+        ImageDraw.Draw(img).rectangle([v * k for v in d], fill=hexrgb(DASH))
+    fill_text(img, [l for l in lines if l[4] == "Open"], ox, oy, k, hexrgb(WHITE))
+    fill_text(img, [l for l in lines if l[4] == "agus"], ox, oy, k, hexrgb(SKY))
     return img.resize((px, px), Image.LANCZOS)
 
 
@@ -257,8 +268,8 @@ def social_png():
     # the wordmark scaled: lay it out at the scale by scaling every size and offset
     scaled = [(t, s * k, x * k, y * k, r) for t, s, x, y, r in lines]
     ox, oy = (W - w * k) / 2, (H - h * k) / 2 - 20
-    fill_text(img, [l for l in scaled if l[4] == "open"], ox, oy, ss, hexrgb(WHITE))
-    fill_text(img, [l for l in scaled if l[4] == "mapper"], ox, oy, ss, hexrgb(BLUE))
+    fill_text(img, [l for l in scaled if l[4] == "Open"], ox, oy, ss, hexrgb(WHITE))
+    fill_text(img, [l for l in scaled if l[4] == "agus"], ox, oy, ss, hexrgb(SKY))
     # a tagline in the same family, plain
     from PIL import ImageFont
     f = ImageFont.truetype(os.path.join(ROOT, "assets/fonts/InterVariable.ttf"), 38 * ss)
@@ -266,7 +277,7 @@ def social_png():
         f.set_variation_by_axes([32, 500])
     except Exception:
         pass
-    text = "A simple map editor for openOMSI"
+    text = "Editor de mapas para openOMSI y OMSI 2"
     d = ImageDraw.Draw(img)
     tw = d.textlength(text, font=f)
     d.text(((W * ss - tw) / 2, ((H + h * k) / 2 + 24) * ss), text, font=f, fill=(190, 196, 206, 255))
@@ -275,10 +286,10 @@ def social_png():
 
 def main():
     logos = os.path.join(ROOT, "assets/logos")
-    write(os.path.join(logos, "openmapper-wordmark-dark.svg"), wordmark_svg({"open": INK, "mapper": BLUE}))
-    write(os.path.join(logos, "openmapper-wordmark-light.svg"), wordmark_svg({"open": WHITE, "mapper": BLUE}))
-    write(os.path.join(logos, "openmapper-wordmark-mono-dark.svg"), wordmark_svg({"open": INK, "mapper": INK}))
-    write(os.path.join(logos, "openmapper-wordmark-mono-light.svg"), wordmark_svg({"open": WHITE, "mapper": WHITE}))
+    write(os.path.join(logos, "openmapper-wordmark-dark.svg"), wordmark_svg({"Open": INK, "agus": SKY_INK}))
+    write(os.path.join(logos, "openmapper-wordmark-light.svg"), wordmark_svg({"Open": WHITE, "agus": SKY}))
+    write(os.path.join(logos, "openmapper-wordmark-mono-dark.svg"), wordmark_svg({"Open": INK, "agus": INK}))
+    write(os.path.join(logos, "openmapper-wordmark-mono-light.svg"), wordmark_svg({"Open": WHITE, "agus": WHITE}))
     social_png().save(os.path.join(logos, "social-preview.png"), optimize=True)
 
     app = os.path.join(ROOT, "assets/icons/app")

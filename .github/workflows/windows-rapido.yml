@@ -1,4 +1,4 @@
-# Arma openMapper para Windows con cada cambio subido a main. Si Cargo.toml trae una version que
+# Arma Open Agus para Windows con cada cambio subido a main. Si Cargo.toml trae una version que
 # todavia no tiene release, ademas pasa las pruebas y publica el release, con las notas de esa
 # version de NOVEDADES.md.
 name: Windows rapido
@@ -100,7 +100,7 @@ jobs:
           ---
           **Descarga:** \`openMapper-$VERSION-windows-x64.zip\` (Windows de 64 bits). Descomprimilo y abrí \`openmapper.exe\`.
 
-          Versión modificada de [openMapper](https://github.com/turbo-devv/openMapper), licencia AGPL-3.0.
+          Open Agus es una versión modificada de [openMapper](https://github.com/turbo-devv/openMapper), licencia AGPL-3.0.
           FIN
           (cd packages && sha256sum * > SHA256SUMS && cat SHA256SUMS)
-          gh release create "v$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "OpenAgus $VERSION" --notes-file notas.md --latest
+          gh release create "v$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Open Agus $VERSION" --notes-file notas.md --latest

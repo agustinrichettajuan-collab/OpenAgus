@@ -151,7 +151,7 @@ Tiles with very many objects	Tile dengan objek sangat banyak
 Objects linked to one that is gone	Objek tertaut ke yang sudah hilang
 Signal heads linked to no crossing	Lampu sinyal tanpa persimpangan
 Depot files (destinations)	File depo (tujuan)
-The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of openMapper's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Peta memakai objek (.sco) yang tidak terpasang. Game melewatkannya. Pasang mod asalnya, atau hapus objeknya. Persimpangan openMapper yang filenya hilang (peta dipindah tanpanya) dibuat ulang untuk jalannya dengan "Perbaiki".
+The map uses an object (.sco) that is not installed. The game leaves it out. Install the mod it comes from, or delete the object. A junction of Open Agus's whose file is gone (the map was moved without it) is made again for its roads with "Fix".	Peta memakai objek (.sco) yang tidak terpasang. Game melewatkannya. Pasang mod asalnya, atau hapus objeknya. Persimpangan Open Agus yang filenya hilang (peta dipindah tanpanya) dibuat ulang untuk jalannya dengan "Perbaiki".
 The map uses a road or spline type (.sli) that is not installed: that road is missing in the game, and buses cannot drive there.	Peta memakai jenis jalan atau spline (.sli) yang tidak terpasang: jalan itu tidak ada di game, dan bus tidak bisa lewat.
 An object or road names a picture that cannot be found. It will look white or black in the game.	Objek atau jalan menyebut gambar yang tidak ditemukan. Di game akan tampak putih atau hitam.
 Two road ends lie on one another but are not joined. Traffic still finds its way (the game joins lanes by their ends), but rows of lamps and posts and the road's texture do not run on across, and the editor does not treat them as one road. "Join" links them.	Dua ujung jalan saling menempel tetapi belum tersambung. Lalu lintas tetap bisa lewat (game menyambung lajur lewat ujungnya), tetapi deretan lampu dan tiang serta tekstur jalan tidak berlanjut, dan editor tidak menganggapnya satu jalan. "Sambungkan" menautkannya.
@@ -235,7 +235,7 @@ Join	Hubungkan
 Fix	Perbaiki
 Click to fly there	Klik untuk terbang ke sana
 Fixed:	Diperbaiki:
-it has parts openMapper does not write	ada bagian yang tidak ditulis openMapper
+it has parts Open Agus does not write	ada bagian yang tidak ditulis Open Agus
 A host on the internet needs a password of at least	Host di internet membutuhkan kata sandi minimal
 Type a password, or choose explicitly to host without one	Ketik kata sandi, atau pilih secara eksplisit untuk menghosting tanpa kata sandi
 Could not listen on port	Tidak dapat mendengarkan di port
@@ -256,11 +256,11 @@ No OMSI 2 installation: the map has nowhere to go	Tidak ada instalasi OMSI 2: pe
 The host sent no map	Host tidak mengirim peta
 The host's map could not be read	Peta host tidak dapat dibaca
 No connection	Tidak ada koneksi
-That address is not an openMapper host	Alamat itu bukan host openMapper
+That address is not an Open Agus host	Alamat itu bukan host Open Agus
 Wrong password	Kata sandi salah
 The session is full	Sesi sudah penuh
 Type a name (up to 32 letters)	Ketik nama (hingga 32 huruf)
-The host has another version of openMapper	Host memakai versi openMapper lain
+The host has another version of Open Agus	Host memakai versi Open Agus lain
 Move forward	Maju
 Move back	Mundur
 Move left	Ke kiri
@@ -320,7 +320,7 @@ just now	baru saja
 min ago	mnt lalu
 h ago	j lalu
 Unsaved changes found	Perubahan belum disimpan ditemukan
-openMapper was closed without saving the map	openMapper ditutup tanpa menyimpan peta
+Open Agus was closed without saving the map	Open Agus ditutup tanpa menyimpan peta
 The changes kept by the autosave can be brought back. The map itself was not changed.	Perubahan yang disimpan autosave dapat dipulihkan. Peta itu sendiri tidak berubah.
 Restore the changes	Pulihkan perubahan
 Drop them	Buang
@@ -564,7 +564,7 @@ Full name (20 letters)	Nama lengkap (20 huruf)
 Service trip	Perjalanan dinas
 Special trip	Perjalanan khusus
 Blank	Kosong
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	openMapper tidak dapat mengimpor jenis file ini (pakai folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d, atau gambar)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d or a picture)	Open Agus tidak dapat mengimpor jenis file ini (pakai folder, .zip, .obj, .gltf, .glb, .fbx, .x, .o3d, atau gambar)
 Mod installed, files:	Mod terpasang, file:
 Objects added to	Objek ditambahkan ke
 Road types added to	Jenis jalan ditambahkan ke
@@ -620,7 +620,7 @@ Water from OpenStreetMap	Air dari OpenStreetMap
 Give a distance	Tentukan jarak
 The bend is too tight for that distance on its inner side	Tikungan terlalu tajam untuk jarak itu di sisi dalamnya
 The copy leaves the map: add tiles there first	Salinan keluar dari peta: tambahkan tile di sana dulu
-Made with openMapper	Dibuat dengan openMapper
+Made with Open Agus	Dibuat dengan Open Agus
 Low (no shadows, rough edges, 3 km view)	Rendah (tanpa bayangan, tepi kasar, jarak pandang 3 km)
 Medium (softer shadows, 8 km view)	Sedang (bayangan lebih lembut, jarak pandang 8 km)
 High	Tinggi
@@ -645,10 +645,10 @@ Quit	Keluar
 View	Tampilan
 Help	Bantuan
 Updates…	Pembaruan…
-About openMapper	Tentang openMapper
+About Open Agus	Tentang Open Agus
 OMSI 2 not found	OMSI 2 tidak ditemukan
 Map editor for openOMSI	Editor peta untuk openOMSI
-openMapper builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	openMapper membangun peta dari konten OMSI 2 yang terpasang. Pilih foldernya (yang berisi Omsi.exe, maps, dan Vehicles).
+Open Agus builds maps from the content of an installed OMSI 2. Choose its folder (the one with Omsi.exe, maps and Vehicles).	Open Agus membangun peta dari konten OMSI 2 yang terpasang. Pilih foldernya (yang berisi Omsi.exe, maps, dan Vehicles).
 Choose OMSI 2 folder…	Pilih folder OMSI 2…
 Maps	Peta
 recent · OMSI 2	terbaru · OMSI 2
@@ -659,7 +659,7 @@ Open	Buka
 Make a copy	Buat salinan
 A copy of the map in the content folder under a new name, to try something out	Salinan peta di folder konten dengan nama baru, untuk mencoba sesuatu
 Show in the file manager	Tampilkan di manajer file
-Move to openMapper's bin	Pindahkan ke bin openMapper
+Move to Open Agus's bin	Pindahkan ke bin Open Agus
 Its folder goes into openMapper\\bin in the content folder, from where it can be put back by hand	Foldernya dipindah ke openMapper\\bin di folder konten, dari sana dapat dikembalikan secara manual
 Browse…	Telusuri…
 Double-click a map to open it. Maps of OMSI 2 are saved as a copy into openOMSI's content folder; the original stays untouched.	Klik dua kali peta untuk membukanya. Peta OMSI 2 disimpan sebagai salinan ke folder konten openOMSI; aslinya tidak diubah.
@@ -991,7 +991,7 @@ PBR material…	Material PBR…
 Delete…	Hapus…
 Not seen in the game (a helper).	Tidak terlihat di game (pembantu).
 Delete the asset?	Hapus aset?
-Its folder goes into openMapper's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Foldernya dipindah ke bin openMapper di folder konten (openMapper\\bin), dari sana dapat dikembalikan secara manual. Peta yang memakainya akan menampilkannya hilang.
+Its folder goes into Open Agus's bin in the content folder (openMapper\\bin), from where it can be put back by hand. Maps that use it show it missing.	Foldernya dipindah ke bin Open Agus di folder konten (openMapper\\bin), dari sana dapat dikembalikan secara manual. Peta yang memakainya akan menampilkannya hilang.
 Calendar and place	Kalender dan lokasi
 Place and time	Lokasi dan waktu
 Holidays	Hari libur
@@ -1377,7 +1377,7 @@ Select what to keep in the view first.	Pilih dulu yang akan disimpan di tampilan
 No groups yet.	Belum ada grup.
 thing	item
 things	item
-Delete the group (to openMapper's bin)	Hapus grup (ke bin openMapper)
+Delete the group (to Open Agus's bin)	Hapus grup (ke bin Open Agus)
 Use	Pakai
 Into the clipboard: Ctrl+V puts it down at the cursor, as often as wanted	Ke clipboard: Ctrl+V meletakkannya di kursor, sebanyak yang diinginkan
 is in the clipboard: Ctrl+V puts it at the cursor	ada di clipboard: Ctrl+V meletakkannya di kursor
@@ -1564,7 +1564,7 @@ With the part	Dengan bagian
 Tip: hide the cutting part (its eye in the list) so only the cut shows	Tips: sembunyikan bagian pemotong (matanya di daftar) agar hanya potongannya yang terlihat
 Above the ground	Di atas tanah
 Every vertex follows the terrain under it (in the editor's view and the written files at the place it stands)	Setiap titik mengikuti medan di bawahnya
-Mesh (openMapper object)	Mesh (objek openMapper)
+Mesh (Open Agus object)	Mesh (objek Open Agus)
 Shared by	Dipakai oleh
 objects on the map: changes apply to all	objek di peta: perubahan berlaku untuk semuanya
 Make this one single	Jadikan yang ini tunggal
@@ -1648,7 +1648,7 @@ Mesh	Mesh
 A copy of this object's type of its own is made for it, with its meshes, materials and lamps to edit; the original stays as it is	Salinan jenis objek ini dibuat khusus untuknya, dengan mesh, material, dan lampu untuk diedit; aslinya tidak berubah
 As a mesh	Sebagai mesh
 Copy as an object	Salin sebagai objek
-An openMapper object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Objek openMapper berbentuk sama di sampingnya, untuk diedit sebagai mesh (titik, tepi, permukaan)
+An Open Agus object of its shape beside it, to edit as a mesh (vertices, edges, faces)	Objek Open Agus berbentuk sama di sampingnya, untuk diedit sebagai mesh (titik, tepi, permukaan)
 The same, the spline taken away (its lanes go with it)	Sama, spline dihapus (lajurnya ikut hilang)
 Splines as a mesh	Spline sebagai mesh
 Copy as one object	Salin sebagai satu objek
@@ -1833,7 +1833,7 @@ Pick a tree in the catalogue, then paint	Pilih pohon di katalog, lalu lukis
 Pick a tree in the catalogue, then click round the area	Pilih pohon di katalog, lalu klik mengelilingi area
 Pick a road type, click the centre, then the ring	Pilih jenis jalan, klik pusat, lalu cincin
 Select a road (double-click: all of it): its properties show its height profile	Pilih jalan (klik dua kali: seluruhnya): propertinya menampilkan profil ketinggian
-Select one of openMapper's junctions: its properties have Traffic lights and crossings	Pilih persimpangan openMapper: propertinya punya Lampu lalu lintas dan penyeberangan
+Select one of Open Agus's junctions: its properties have Traffic lights and crossings	Pilih persimpangan Open Agus: propertinya punya Lampu lalu lintas dan penyeberangan
 Select the signal head (or a display): Linked objects in its properties, then click its crossing	Pilih kepala lampu sinyal (atau layar): Objek tertaut di propertinya, lalu klik persimpangannya
 Select a road, pick an object in the Objects catalogue: Objects along the road in its properties	Pilih jalan, pilih objek di katalog Objek: Objek di sepanjang jalan di propertinya
 Select a track (double-click: all of it): Overhead wire under Parallel copy in its properties	Pilih rel (klik dua kali: seluruhnya): Kabel listrik atas di bawah Salinan paralel di propertinya
@@ -2118,7 +2118,7 @@ Not now	Nanti saja
 What changed	Yang berubah
 Downloading and installing	Mengunduh dan memasang
 Installed version	Versi terpasang
-openMapper restarts when you save the map.	openMapper dimulai ulang saat Anda menyimpan peta.
+Open Agus restarts when you save the map.	Open Agus dimulai ulang saat Anda menyimpan peta.
 Looking for a new version…	Mencari versi baru…
 This is the newest version.	Ini versi terbaru.
 Download it from GitHub by hand	Unduh dari GitHub secara manual
@@ -2136,7 +2136,7 @@ The package is not in SHA256SUMS: not installed.	Paket tidak ada di SHA256SUMS: 
 The download does not match its checksum: not installed.	Unduhan tidak cocok dengan checksum-nya: tidak dipasang.
 Could not replace the program	Tidak dapat mengganti program
 The package has no program in it.	Paket tidak berisi program.
-openMapper has stopped:	openMapper berhenti:
+Open Agus has stopped:	Open Agus berhenti:
 The log with the details:	Log dengan rinciannya:
 Light made: click where it goes; its script is in Map > Scripts	Lampu dibuat: klik tempat meletakkannya; skripnya ada di Peta > Skrip
 Stops sharing a name	Halte dengan nama sama
@@ -2183,7 +2183,7 @@ None of the pieces is made for this road type: its first place is used.	Tidak ad
 At the start	Di awal
 At the end	Di akhir
 Junction pieces for it	Bagian persimpangan untuknya
-made by openMapper	dibuat oleh openMapper
+made by Open Agus	dibuat oleh Open Agus
 Choose it in the catalogue to place on the map	Pilih di katalog untuk dipasang di peta
 Pieces with a place made for this road type. The one picked is offered first when a junction is put on this road's end (select the road: Junction on an end).	Bagian dengan tempat yang dibuat untuk tipe jalan ini. Yang dipilih ditawarkan lebih dulu saat persimpangan dipasang di ujung jalan ini (pilih jalan: Persimpangan di ujung).
 No piece is made for this road type; the list holds every piece with places for roads.	Tidak ada bagian yang dibuat untuk tipe jalan ini; daftar berisi semua bagian dengan tempat untuk jalan.
@@ -2517,7 +2517,7 @@ It becomes a free object where it stands. A row of several copies becomes one ob
 Attach to the spline	Pasang ke jalan
 It stands on the nearest road and follows it (as OMSI's [splineAttachement]); its IDCode stays	Berdiri di jalan terdekat dan mengikutinya (seperti [splineAttachement] OMSI); IDCode-nya tetap
 OMSI 2's editor: the middle button turns, the right button held and moved zooms, a right click goes there (Shift: menu); G moves the selection, N makes a new object, Enter confirms, the tile grid is on Shift+G	Editor OMSI 2: tombol tengah memutar, tombol kanan ditekan dan digeser memperbesar, klik kanan pergi ke sana (Shift: menu); G menggeser pilihan, N membuat objek, Enter mengonfirmasi, kisi petak ada di Shift+G
-openMapper's own controls: the camera as chosen under Camera, the keys as in View → Controls	Kontrol openMapper sendiri: kamera sesuai pilihan di «Kamera», tombol sesuai «Tampilan → Kontrol»
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View → Controls	Kontrol Open Agus sendiri: kamera sesuai pilihan di «Kamera», tombol sesuai «Tampilan → Kontrol»
 OMSI 2's editor	Editor OMSI 2
 Place a new object at the cursor	Letakkan objek baru di kursor
 Confirm (finish what is being drawn)	Konfirmasi (selesaikan yang sedang digambar)
@@ -2525,17 +2525,17 @@ Point at the ground where the object is to stand	Tunjuk tanah tempat objek akan 
 OMSI 2's editor: mouse and keys	Editor OMSI 2: tetikus dan tombol
 Its keys too: G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G	Tombolnya juga: G menggeser pilihan, R memutarnya, N membuat objek, Enter mengonfirmasi, Del menghapus, kisi petak ada di Shift+G
 Keys	Tombol
-openMapper's own keys	Tombol milik openMapper
+Open Agus's own keys	Tombol milik Open Agus
 G moves the selection, R turns it, N makes a new object, Enter confirms, Del deletes, the tile grid is on Shift+G; the mouse as in OMSI 2's editor too	G menggeser pilihan, R memutarnya, N membuat objek, Enter mengonfirmasi, Del menghapus, kisi petak ada di Shift+G; tetikus juga seperti di editor OMSI 2
 Blender's keys: G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D are free for them: the arrows move the camera	Tombol Blender: G menggeser pilihan, S mengubah ukurannya, X menghapus, A memilih semua, Tab menyunting mesh, Shift+A menambah objek, Shift+D menduplikasi, F3 mencari. W A S D bebas untuknya: kamera digerakkan panah
 The keys as in View → Controls	Tombol sesuai «Tampilan → Kontrol»
 Blender's keys	Tombol Blender
-G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as openMapper's own	G menggeser pilihan, S mengubah ukurannya, X menghapus, A memilih semua, Tab menyunting mesh, Shift+A menambah objek, Shift+D menduplikasi, F3 mencari, Num 7 melihat dari atas. W A S D bebas untuknya, jadi kamera digerakkan panah; tetikus seperti milik openMapper
+G moves the selection, S scales it, X deletes, A selects all, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D are free for them, so the arrows move the camera; the mouse as Open Agus's own	G menggeser pilihan, S mengubah ukurannya, X menghapus, A memilih semua, Tab menyunting mesh, Shift+A menambah objek, Shift+D menduplikasi, F3 mencari, Num 7 melihat dari atas. W A S D bebas untuknya, jadi kamera digerakkan panah; tetikus seperti milik Open Agus
 Grab	Ambil
 X / Y / Z: lock the axis, numbers: how far, Enter or a click: done, Esc: cancel	X / Y / Z: kunci sumbu, angka: seberapa jauh, Enter atau klik: selesai, Esc: batal
 Preset Key Shortcut (from other applications)	Pintasan tombol dari program lain
 Blender's keys: G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches. W A S D and Q E move the camera as they always do	Tombol Blender: G menggeser pilihan, Shift+S mengubah ukurannya, X menghapus, Tab menyunting mesh, Shift+A menambah objek, Shift+D menggandakan, F3 mencari. W A S D dan Q E menggerakkan kamera seperti biasa
-G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as openMapper's own	G menggeser pilihan, Shift+S mengubah ukurannya, X menghapus, Tab menyunting mesh, Shift+A menambah objek, Shift+D menggandakan, F3 mencari, Num 7 melihat ke bawah. W A S D dan Q E menggerakkan kamera seperti biasa; tetikus seperti openMapper
+G moves the selection, Shift+S scales it, X deletes, Tab edits the mesh, Shift+A adds an object, Shift+D duplicates, F3 searches, Numpad 7 looks straight down. W A S D and Q E move the camera as they always do; the mouse as Open Agus's own	G menggeser pilihan, Shift+S mengubah ukurannya, X menghapus, Tab menyunting mesh, Shift+A menambah objek, Shift+D menggandakan, F3 mencari, Num 7 melihat ke bawah. W A S D dan Q E menggerakkan kamera seperti biasa; tetikus seperti Open Agus
 Connect to	Hubungkan ke
 Click the other point (Esc cancels)	Klik titik yang lain (Esc membatalkan)
 Pick an end point of a path first	Pilih dulu titik ujung suatu jalur
@@ -2544,11 +2544,11 @@ Click an end point of a path	Klik titik ujung suatu jalur
 Path connected	Jalur tersambung
 Connect the path	Hubungkan jalur
 Click the other point	Klik titik yang lain
-The graphics API changes the next time openMapper starts	API grafis berubah saat openMapper dimulai berikutnya
+The graphics API changes the next time Open Agus starts	API grafis berubah saat Open Agus dimulai berikutnya
 Settings…	Pengaturan…
 Graphics API	API grafis
 Automatic	Otomatis
-DirectX 12 is the usual choice on Windows; if the chosen API cannot start, openMapper falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 adalah pilihan yang umum di Windows; jika API yang dipilih tidak bisa dimulai, openMapper beralih ke API otomatis. Berlaku setelah dimulai ulang (OPENMAPPER_BACKEND=dx12 untuk satu kali jalan).
+DirectX 12 is the usual choice on Windows; if the chosen API cannot start, Open Agus falls back to the automatic one. Takes effect after a restart (OPENMAPPER_BACKEND=dx12 for one run).	DirectX 12 adalah pilihan yang umum di Windows; jika API yang dipilih tidak bisa dimulai, Open Agus beralih ke API otomatis. Berlaku setelah dimulai ulang (OPENMAPPER_BACKEND=dx12 untuk satu kali jalan).
 Settings	Pengaturan
 General	Umum
 Graphics	Grafis
@@ -2560,7 +2560,7 @@ Map editor: right button looks round, the wheel zooms to the cursor, drag moves 
 Big maps	Peta besar
 Load a part of the tiles at a time (like OMSI 2's editor)	Muat sebagian tile sekaligus (seperti editor OMSI 2)
 Auto (the best the system has)	Auto (yang terbaik dari sistem)
-Takes effect after a restart. If the chosen API cannot start, openMapper falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Berlaku setelah dimulai ulang. Jika API yang dipilih tidak bisa dimulai, openMapper beralih ke Auto. OPENMAPPER_BACKEND=dx12 mengaturnya untuk satu kali jalan.
+Takes effect after a restart. If the chosen API cannot start, Open Agus falls back to Auto. OPENMAPPER_BACKEND=dx12 sets it for one run.	Berlaku setelah dimulai ulang. Jika API yang dipilih tidak bisa dimulai, Open Agus beralih ke Auto. OPENMAPPER_BACKEND=dx12 mengaturnya untuk satu kali jalan.
 Quality	Kualitas
 Camera speed	Kecepatan kamera
 Right button held and W A S D (m/s); the wheel changes it meanwhile	Tahan tombol kanan dan W A S D (m/s); roda mengubahnya selama itu
@@ -2651,8 +2651,8 @@ Green and yellow	Hijau dan kuning
 Off	Mati
 Select a crossing object, or pick one of these	Pilih objek persimpangan, atau ambil salah satu ini
 Pick a crossing object of the map	Ambil objek persimpangan dari peta
-The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into openMapper's own folder; the original file is left as it is.	Lajur, pemblokiran, dan program lampu lalulintas persimpangan yang sudah ada disunting di sini. Objeknya disalin ke folder openMapper sendiri; berkas aslinya dibiarkan apa adanya.
-openMapper's copy	salinan openMapper
+The paths, the blocking and the traffic light program of an existing crossing are edited here. The object is copied into Open Agus's own folder; the original file is left as it is.	Lajur, pemblokiran, dan program lampu lalulintas persimpangan yang sudah ada disunting di sini. Objeknya disalin ke folder Open Agus sendiri; berkas aslinya dibiarkan apa adanya.
+Open Agus's copy	salinan Open Agus
 in its own file (a copy is made on saving)	di berkasnya sendiri (salinan dibuat saat menyimpan)
 Paths	Lajur
 Add a path	Tambah lajur
@@ -2681,8 +2681,8 @@ A helper	Titik sambung
 At the picked end	Di ujung yang dipilih
 A helper where the picked path ends, facing out of the crossing	Titik sambung di ujung lajur yang dipilih, menghadap keluar persimpangan
 Save as a copy	Simpan sebagai salinan
-Write the paths into openMapper's copy of the object	Tulis lajur ke salinan objek milik openMapper
-The object's folder is copied into openMapper's, the paths written there, and the map's object pointed at it: the original file is not touched	Folder objek disalin ke folder openMapper, lajur ditulis di sana, dan objek peta diarahkan ke sana: berkas asli tidak disentuh
+Write the paths into Open Agus's copy of the object	Tulis lajur ke salinan objek milik Open Agus
+The object's folder is copied into Open Agus's, the paths written there, and the map's object pointed at it: the original file is not touched	Folder objek disalin ke folder Open Agus, lajur ditulis di sana, dan objek peta diarahkan ke sana: berkas asli tidak disentuh
 Back to how the object was when it was opened (the file is not touched)	Kembali ke keadaan objek saat dibuka (berkas tidak disentuh)
 Zoom out	Perkecil
 Zoom in	Perbesar
@@ -2719,7 +2719,7 @@ Write the paths into the object's own file; the file as it stood is kept as a .b
 In the object's own file (a .bak keeps the old one)	In the object's own file (a .bak keeps the old one)
 The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak	The map's object already names this file: the paths are written into it, and the file as it stood is kept beside it as its .bak
 As a new file	As a new file
-The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into openMapper's content folder under a name of its own, and the map's object points at the copy
+The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy	The whole object is copied into Open Agus's content folder under a name of its own, and the map's object points at the copy
 Remove this file's .bak	Remove this file's .bak
 Its .bak is gone	Its .bak is gone
 Remove the .bak files this editor made	Remove the .bak files this editor made
@@ -2824,7 +2824,7 @@ A new piece of the first selected spline's type between two free ends of the sel
 The two ends already meet	Kedua ujung sudah bertemu
 Select the splines whose free ends are to be joined	Pilih spline yang ujung bebasnya akan disambung
 No piece of spline can join these two ends	Tidak ada bagian spline yang dapat menyambung kedua ujung ini
-Opened openMapper's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Salinan openMapper dari peta ini di folder konten dibuka (yang ada di folder OMSI 2 tidak pernah ditulis)
+Opened Open Agus's copy of this map in the content folder (the OMSI 2 folder's own is never written)	Salinan Open Agus dari peta ini di folder konten dibuka (yang ada di folder OMSI 2 tidak pernah ditulis)
 Read in again, changed on disk by another program:	Dibaca ulang, diubah di disk oleh program lain:
 Could not bring the changes over	Tidak dapat membawa perubahan
 The map's files were changed after this autosave (by another program, OMSI 2's editor say). Restoring puts the autosaved, older tiles over those changes.	File peta diubah setelah simpan otomatis ini (oleh program lain, misalnya editor OMSI 2). Memulihkan menaruh tile lama dari simpanan di atas perubahan itu.
@@ -2839,10 +2839,10 @@ Another program changed the map's files where it has changes here not saved yet:
 The other changes made on disk were read in already.	Perubahan lain di disk sudah dibaca.
 Keep mine	Simpan milik saya
 The map changed in OMSI 2's folder	Peta berubah di folder OMSI 2
-The installation's own copy of this map was changed after openMapper's copy in the content folder was saved, by OMSI 2's editor say	Salinan peta ini di instalasi diubah setelah salinan openMapper di folder konten disimpan, misalnya oleh editor OMSI 2
-Bringing the changes over replaces those files of openMapper's copy; the files replaced are kept in a backup (File > Earlier versions).	Membawa perubahan mengganti file itu di salinan openMapper; file yang diganti disimpan dalam cadangan (File > Versi sebelumnya).
+The installation's own copy of this map was changed after Open Agus's copy in the content folder was saved, by OMSI 2's editor say	Salinan peta ini di instalasi diubah setelah salinan Open Agus di folder konten disimpan, misalnya oleh editor OMSI 2
+Bringing the changes over replaces those files of Open Agus's copy; the files replaced are kept in a backup (File > Earlier versions).	Membawa perubahan mengganti file itu di salinan Open Agus; file yang diganti disimpan dalam cadangan (File > Versi sebelumnya).
 Bring the changes over	Bawa perubahan
-Keep openMapper's copy	Simpan salinan openMapper
+Keep Open Agus's copy	Simpan salinan Open Agus
 its way has a gap after path	rutenya terputus setelah jalur
 its way does not pass	rutenya tidak melewati
 On demand	Sesuai permintaan
@@ -2891,7 +2891,7 @@ Paths of the way	Jalur dari rute
 Cut before the first stop	Potong sebelum halte pertama
 Cut after the last stop	Potong setelah halte terakhir
 path	jalur
-openMapper's own controls: the camera as chosen under Camera, the keys as in View > Controls	Kontrol bawaan openMapper: kamera sesuai pilihan di Kamera, tombol sesuai Tampilan > Kontrol
+Open Agus's own controls: the camera as chosen under Camera, the keys as in View > Controls	Kontrol bawaan Open Agus: kamera sesuai pilihan di Kamera, tombol sesuai Tampilan > Kontrol
 The keys as in View > Controls	Tombol sesuai Tampilan > Kontrol
 A copy of its own was made for the script: the original type is unchanged	Salinan tersendiri dibuat untuk skrip: tipe aslinya tidak berubah
 Trolleybus wire the game cannot use	Kabel bus troli yang tidak bisa dipakai game
@@ -3061,7 +3061,7 @@ Starts with the map	Mulai bersama peta
 Rename…	Ganti nama…
 Earlier in the order	Lebih awal dalam urutan
 Later in the order	Lebih akhir dalam urutan
-Delete (into openMapper's bin)	Hapus (ke bin openMapper)
+Delete (into Open Agus's bin)	Hapus (ke bin Open Agus)
 New script	Skrip baru
 New module	Modul baru
 Each starts when the map is played, in this order (right-click to move one); one that fails leaves the others running. Use map.on, map.every, map.after: they act on this map only.	Masing-masing dimulai saat peta dimainkan, dalam urutan ini (klik kanan untuk memindahkan); yang gagal tidak menghentikan yang lain. Gunakan map.on, map.every, map.after: semuanya hanya bekerja di peta ini.
@@ -3069,9 +3069,9 @@ Modules	Modul
 Code the scripts share: local util = require("modules.util")	Kode yang dipakai bersama skrip: local util = require("modules.util")
 Data	Data
 Files the scripts read (data/), pictures and sounds	File yang dibaca skrip (data/), gambar dan suara
-Made by openMapper	Dibuat oleh openMapper
+Made by Open Agus	Dibuat oleh Open Agus
 Open a script on the left, or make a new one.\n\nF5 runs the scripts here in the editor, F9 sets a breakpoint, F10 / F11 step,\nCtrl+Space completes, Ctrl+F finds, Ctrl+G goes to a line, Ctrl+/ comments out.	Buka skrip di kiri, atau buat yang baru.\n\nF5 menjalankan skrip di sini di editor, F9 memasang breakpoint, F10 / F11 melangkah,\nCtrl+Space melengkapi, Ctrl+F mencari, Ctrl+G ke baris, Ctrl+/ menjadikan komentar.
-Read only: a file of the installation or made by openMapper	Hanya baca: file instalasi atau buatan openMapper
+Read only: a file of the installation or made by Open Agus	Hanya baca: file instalasi atau buatan Open Agus
 Problems	Masalah
 Console	Konsol
 Debugger	Debugger
@@ -3289,7 +3289,7 @@ History and branches…	Riwayat dan cabang…
 days ago	hari lalu
 (no message)	(tanpa keterangan)
 someone	seseorang
-Changes made outside openMapper	Perubahan yang dibuat di luar openMapper
+Changes made outside Open Agus	Perubahan yang dibuat di luar Open Agus
 The map when its history began	Peta saat riwayatnya dimulai
 Could not keep the version in the map's history	Versi tidak bisa disimpan di riwayat peta
 History and branches	Riwayat dan cabang
@@ -3351,7 +3351,7 @@ theirs	milik mereka
 The map has unsaved changes: save it before merging.	Peta punya perubahan yang belum disimpan: simpan dulu sebelum menggabungkan.
 Merged	Digabungkan
 The branch has no changes to send	Cabang tidak punya perubahan untuk dikirim
-openMapper proposal	Usulan openMapper
+Open Agus proposal	Usulan Open Agus
 Send a proposal	Kirim usulan
 Proposal saved:	Usulan tersimpan:
 Could not save the proposal	Tidak bisa menyimpan usulan
@@ -3387,7 +3387,7 @@ Save the map first	Simpan peta dulu
 Type a name in the field first	Ketik nama di kolom dulu
 Save the map first, and type the new branch's name in the field above	Simpan peta dulu, lalu ketik nama cabang baru di kolom di atas
 The keys as in Help > Controls	Tombol sesuai Bantuan > Kontrol
-openMapper's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Kontrol bawaan openMapper: kamera sesuai pilihan di Kamera, tombol sesuai Bantuan > Kontrol
+Open Agus's own controls: the camera as chosen under Camera, the keys as in Help > Controls	Kontrol bawaan Open Agus: kamera sesuai pilihan di Kamera, tombol sesuai Bantuan > Kontrol
 Saved, but the scripts' loader could not be written:	Tersimpan, tetapi pemuat skrip tidak dapat ditulis:
 The scripts' loader could not be written:	Pemuat skrip tidak dapat ditulis:
 Click a thing to change it on the right; Shift+click adds more, Shift+drag on the ground a box	Klik sesuatu untuk mengubahnya di kanan; Shift+klik menambah, Shift+seret di tanah memilih dengan kotak
@@ -3594,7 +3594,7 @@ A green steel mast at the kerb, its arm over the wires; wide or quiet streets	Ti
 Concrete masts	Tiang beton
 Grey square concrete posts with arms, a little higher wire; suburbs and depots	Tiang beton persegi abu-abu dengan lengan, kabel sedikit lebih tinggi; pinggiran kota dan depo
 The wires with their frogs and insulators and nothing holding them: under bridges, or over masts the map has	Kabel dengan percabangan dan isolatornya tanpa penyangga: di bawah jembatan, atau di atas tiang yang sudah ada di peta
-The overhead wire trolleybuses run under. openMapper lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Kabel atas tempat bus troli berjalan. openMapper memasang spline kabel, tiang, dan percabangan di peta, yang ditampilkan OMSI 2, dan menulis trolley.txt di samping peta, yang dipakai bus troli openOMSI.
+The overhead wire trolleybuses run under. Open Agus lays its wire splines, masts and frogs on the map, which OMSI 2 shows, and writes trolley.txt beside the map, which openOMSI's trolleybuses run on.	Kabel atas tempat bus troli berjalan. Open Agus memasang spline kabel, tiang, dan percabangan di peta, yang ditampilkan OMSI 2, dan menulis trolley.txt di samping peta, yang dipakai bus troli openOMSI.
 Make the map's wire with its first section; then lay it over roads	Buat kabel peta dengan seksi pertamanya; lalu pasang di atas jalan
 A map made for OMSI 2 already drawing its wire with splines (a pair of thin wires): a span along each, as openOMSI reads them	Peta yang dibuat untuk OMSI 2 dan sudah menggambar kabelnya dengan spline (sepasang kabel tipis): satu bentang di sepanjang tiap kabel, seperti yang dibaca openOMSI
 The wire set and laying the wire	Kit dan pemasangan kabel
@@ -3672,7 +3672,7 @@ The name is the set's file: make a copy to rename it	Nama adalah file kit: buat 
 Kept in the map's folder: only this map lists it	Disimpan di folder peta: hanya peta ini yang mendaftarkannya
 Kept in the content folder: every map can use it	Disimpan di folder konten: semua peta bisa memakainya
 The set's .cfg file as text, to change it by hand	File .cfg kit sebagai teks, untuk diubah manual
-openMapper makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	openMapper membuat spline kabel, tiang, percabangan, isolator, dan persilangan kabel dari angka di bawah, untuk OMSI 2 dan openOMSI
+Open Agus makes the wire spline and the masts, frogs, insulators and crossing pieces from the numbers below, for OMSI 2 and openOMSI	Open Agus membuat spline kabel, tiang, percabangan, isolator, dan persilangan kabel dari angka di bawah, untuk OMSI 2 dan openOMSI
 My own models	Model saya sendiri
 Name your own wire spline and objects, made in Blender or anywhere and put into the content folder	Sebutkan spline kabel dan objek Anda sendiri, dibuat di Blender atau di mana saja dan diletakkan di folder konten
 The wire	Kabel
@@ -3726,7 +3726,7 @@ A .sco hung where two wires cross: its origin where they cross, y along one of t
 How far apart masts stand along a road, and from the wire they hold	Seberapa berjauhan tiang berdiri di sepanjang jalan, dan dari kabel yang ditopangnya
 Metres between masts on a straight road	Meter antartiang di jalan lurus
 Where your mast model's arm points	Ke mana lengan model tiang Anda menunjuk
-openMapper cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	openMapper tidak dapat mengimpor jenis file ini (gunakan folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg, atau gambar)
+Open Agus cannot import this kind of file (use a folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg or a picture)	Open Agus tidak dapat mengimpor jenis file ini (gunakan folder, .zip, .obj, .gltf, .glb, .fbx, .stl, .ply, .x, .o3d, .svg, atau gambar)
 A large mesh slows the game down	Mesh besar memperlambat game
 Importing	Mengimpor
 Import:	Impor:
@@ -3865,7 +3865,7 @@ The STL file has no triangles	File STL tidak memiliki segitiga
 Its text is left out: turn it into paths (outlines) in the drawing program	Teksnya dilewati: ubah menjadi path (garis luar) di program gambar
 Pictures inside the drawing are left out	Gambar di dalam gambar vektor dilewati
 The drawing has no filled shapes or lines	Gambar vektor tidak memiliki bentuk terisi atau garis
-openMapper cannot import this kind of file	openMapper tidak dapat mengimpor jenis file ini
+Open Agus cannot import this kind of file	Open Agus tidak dapat mengimpor jenis file ini
 Writing the textures	Menulis tekstur
 Writing the meshes	Menulis mesh
 Imported:	Diimpor:
@@ -4163,7 +4163,7 @@ A junction made to measure where roads meet: its arms, rounded corners, zebra cr
 Click the place in the view… (Esc: stop)	Klik tempatnya di tampilan… (Esc: berhenti)
 Pick another place	Pilih tempat lain
 Click the place on the map	Klik tempatnya di peta
-Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an openMapper junction there is taken over (one made here opens to be changed)	Klik tempat jalan bertemu. Ujung jalan di dekatnya menjadi lengan persimpangan, jalan yang lewat di situ dipotong dua, dan persimpangan openMapper di sana diganti (yang dibuat di sini dibuka untuk diubah)
+Click where the roads meet. Road ends near it become the junction's arms, a road running past it is cut in two, and an Open Agus junction there is taken over (one made here opens to be changed)	Klik tempat jalan bertemu. Ujung jalan di dekatnya menjadi lengan persimpangan, jalan yang lewat di situ dipotong dua, dan persimpangan Open Agus di sana diganti (yang dibuat di sini dibuka untuk diubah)
 At the middle of the view	Di tengah tampilan
 Start at the point the view looks at, from the roads there	Mulai di titik yang dilihat tampilan, dari jalan di sana
 Pick the place where the junction goes. Its roads are found there; then set each arm and build it.	Pilih tempat persimpangan. Jalannya ditemukan di sana; lalu atur tiap lengan dan bangun.
@@ -4475,7 +4475,7 @@ Join with the piece before	Gabung dengan bagian sebelumnya
 Straighten	Luruskan
 Make a junction here	Buat persimpangan di sini
 Make the junctions round here again	Buat ulang persimpangan di sekitar sini
-openMapper's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan openMapper dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
+Open Agus's junctions within 60 m of the click are made again, all together; those too close to each other become one. Traffic lights and other settings of the old ones are lost	Persimpangan Open Agus dalam 60 m dari klik dibuat ulang semuanya sekaligus; yang terlalu berdekatan menjadi satu. Lampu lalu lintas dan pengaturan lain dari yang lama hilang
 Junctions made again	Persimpangan dibuat ulang
 Cutting with walls	Galian berdinding
 Tunnel	Terowongan
@@ -4838,13 +4838,13 @@ Toolbox	Kotak alat
 Keep what is selected in the view as a preset: objects, roads with their links, crossings, signals and paths	Simpan yang dipilih di tampilan sebagai preset: objek, jalan dengan sambungannya, penyeberangan, sinyal, dan jalur
 Select what to keep in the view first	Pilih dulu di tampilan yang akan disimpan
 Take in presets shared as .ompreset files	Ambil preset yang dibagikan sebagai file .ompreset
-openMapper preset	Preset openMapper
+Open Agus preset	Preset Open Agus
 Presets taken in:	Preset diambil:
 Read the presets folder again	Baca ulang folder preset
 Search by name, category or tag	Cari menurut nama, kategori, atau tag
 No presets yet: select things in the view (a stop with its shelter, a crossing with its lights) and save them as a preset.	Belum ada preset: pilih sesuatu di tampilan (halte dengan naungannya, penyeberangan dengan lampunya) lalu simpan sebagai preset.
 Shapes	Bentuk
-Made by openMapper as objects of the map, to change after	Dibuat oleh openMapper sebagai objek peta, bisa diubah nanti
+Made by Open Agus as objects of the map, to change after	Dibuat oleh Open Agus sebagai objek peta, bisa diubah nanti
 Putting down	Menaruh
 Stop putting it down (Esc)	Berhenti menaruh (Esc)
 Click in the view to put it down. R / Shift+R or Ctrl+wheel turn it; a free road end it comes near catches it (Shift: put it freely)	Klik di tampilan untuk menaruh. R / Shift+R atau Ctrl+roda memutar; ujung bebas jalan yang didekati akan menangkapnya (Shift: letakkan bebas)
@@ -4868,7 +4868,7 @@ What is selected in the view becomes this preset's content (its name and categor
 Select what it should hold in the view first	Pilih dulu di tampilan apa yang harus dimuatnya
 Save it as one .ompreset file to share	Simpan sebagai satu file .ompreset untuk dibagikan
 Preset saved:	Preset disimpan:
-Move it to openMapper's bin	Pindahkan ke bin openMapper
+Move it to Open Agus's bin	Pindahkan ke bin Open Agus
 Update preset	Perbarui preset
 Save as preset	Simpan sebagai preset
 drawing…	menggambar…
@@ -4891,7 +4891,7 @@ Preset	Preset
 Presets of one category are listed together	Preset dengan kategori yang sama ditampilkan bersama
 Keep the changes	Simpan perubahan
 Delete preset	Hapus preset
-goes to openMapper's bin (content/openMapper/bin/presets), where it can be taken back from.	masuk ke bin openMapper (content/openMapper/bin/presets), dan bisa diambil kembali dari sana.
+goes to Open Agus's bin (content/openMapper/bin/presets), where it can be taken back from.	masuk ke bin Open Agus (content/openMapper/bin/presets), dan bisa diambil kembali dari sana.
 Move the preset to the bin	Pindahkan preset ke bin
 Keep the preset	Pertahankan preset
 N	U
@@ -4949,7 +4949,7 @@ Area and page	Area dan halaman
 Background	Latar belakang
 Line colours	Warna jalur
 Style	Gaya
-A style that comes with openMapper	Gaya bawaan openMapper
+A style that comes with Open Agus	Gaya bawaan Open Agus
 A style you saved	Gaya yang Anda simpan
 Start from a ready style: every setting below changes to it (the area stays)	Mulai dari gaya siap pakai: semua pengaturan di bawah berubah mengikutinya (area tetap)
 Name of your style	Nama gaya Anda
@@ -5191,7 +5191,7 @@ Edit…	Sunting…
 Open this road type in the spline editor: its faces, textures, lanes and heights (a spline of the OMSI 2 installation is saved into the content folder)	Buka jenis jalan ini di editor spline: muka, tekstur, lajur, dan ketinggiannya (spline dari instalasi OMSI 2 disimpan ke folder konten)
 Draw roads of this type with the Roads tool	Gambar jalan jenis ini dengan alat Jalan
 Pick a road type on the left, or start a new spline.	Pilih jenis jalan di kiri, atau mulai spline baru.
-The junction piece offered first for this road type: one of the installation's, or one openMapper makes to measure	Bagian persimpangan yang ditawarkan pertama untuk jenis jalan ini: salah satu dari instalasi, atau yang dibuat openMapper sesuai ukuran
+The junction piece offered first for this road type: one of the installation's, or one Open Agus makes to measure	Bagian persimpangan yang ditawarkan pertama untuk jenis jalan ini: salah satu dari instalasi, atau yang dibuat Open Agus sesuai ukuran
 Off: roads of this type pass over others with no junction (a bridge, a motorway)	Mati: jalan jenis ini melintas di atas jalan lain tanpa persimpangan (jembatan, jalan tol)
 How large the kerb's curve is at this road type's junction corners	Seberapa besar lengkung trotoar di sudut persimpangan jenis jalan ini
 Its junctions get traffic lights and their program when they are made	Persimpangannya mendapat lampu lalu lintas dan programnya saat dibuat
@@ -5247,7 +5247,7 @@ A button that opens a menu of commands: choose it, then add commands to it	Tombo
 Right end	Ujung kanan
 What comes after it stands at the bar's right end	Yang datang sesudahnya berada di ujung kanan bilah
 Reset to default	Kembalikan bawaan
-The bar's buttons as openMapper first had them	Tombol bilah seperti yang dimiliki openMapper semula
+The bar's buttons as Open Agus first had them	Tombol bilah seperti yang dimiliki Open Agus semula
 Layout	Tata letak
 A new layout, starting from this one: switch between them by right-clicking the bar	Tata letak baru berdasarkan yang ini: beralih dengan klik kanan bilah
 Delete this layout	Hapus tata letak ini
@@ -5479,7 +5479,7 @@ This road has no lanes for cars	Jalan ini tidak punya lajur untuk mobil
 The road has that already	Jalan sudah memilikinya
 Road pieces changed:	Potongan jalan diubah:
 The arm has that sign already	Masukan ini sudah memiliki rambu itu
-Click a road where it comes into a junction made by openMapper, or drag a sign onto it	Klik jalan di tempat jalan itu masuk ke persimpangan buatan openMapper, atau seret rambu ke atasnya
+Click a road where it comes into a junction made by Open Agus, or drag a sign onto it	Klik jalan di tempat jalan itu masuk ke persimpangan buatan Open Agus, atau seret rambu ke atasnya
 Traffic rules	Aturan lalu lintas
 No overtaking	Dilarang menyalip
 Right of way	Hak jalan
@@ -5512,7 +5512,7 @@ Automatic: each lane leads on as the junction matches them	Otomatis: setiap laju
 Lanes coming in that lead nowhere:	Lajur masuk yang tidak menuju ke mana pun:
 Reset to automatic	Kembalikan ke otomatis
 Junction lanes leading nowhere	Lajur persimpangan yang tidak menuju ke mana pun
-The lanes through one of openMapper's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Lajur melalui persimpangan openMapper dipilih secara manual, dan sebuah lajur masuk tidak berlanjut ke lajur keluar mana pun: lalu lintas di atasnya berhenti di persimpangan. Pilih persimpangan dan hubungkan lajur ke lajur keluar di «Lajur melalui persimpangan», atau kembalikan ke otomatis.
+The lanes through one of Open Agus's junctions are chosen by hand, and a lane coming in leads on to no lane going out: the traffic on it stops dead at the junction. Select the junction and join the lane to a lane going out under "Lanes through the junction", or reset them to automatic.	Lajur melalui persimpangan Open Agus dipilih secara manual, dan sebuah lajur masuk tidak berlanjut ke lajur keluar mana pun: lalu lintas di atasnya berhenti di persimpangan. Pilih persimpangan dan hubungkan lajur ke lajur keluar di «Lajur melalui persimpangan», atau kembalikan ke otomatis.
 lane from the right	lajur dari kanan
 no lane beside it: the car stays put	tidak ada lajur di sebelahnya: mobil tetap diam
 in the lane	di lajur
@@ -5614,8 +5614,8 @@ Laid along the roads of this type built from now on, on each side as the type ha
 Lay on all roads of this type	Pasang di semua jalan jenis ini
 Lay these rows along every road of this type on the map, in one step: in place of the rows of this type there	Pasang deretan ini di sepanjang semua jalan jenis ini di peta dalam satu langkah: menggantikan deretan jenis ini di sana
 Rebuild junctions of this type	Buat ulang persimpangan jenis ini
-After the road type was changed (its widths, lanes or kerbs): make openMapper's junctions its roads come into again for it as it is now, in one step	Setelah jenis jalan diubah (lebar, lajur, atau trotoarnya): buat ulang persimpangan openMapper yang dimasuki jalannya untuk jenis itu seperti sekarang, dalam satu langkah
-No junction of openMapper's has a road of this type	Tidak ada persimpangan openMapper yang memiliki jalan jenis ini
+After the road type was changed (its widths, lanes or kerbs): make Open Agus's junctions its roads come into again for it as it is now, in one step	Setelah jenis jalan diubah (lebar, lajur, atau trotoarnya): buat ulang persimpangan Open Agus yang dimasuki jalannya untuk jenis itu seperti sekarang, dalam satu langkah
+No junction of Open Agus's has a road of this type	Tidak ada persimpangan Open Agus yang memiliki jalan jenis ini
 Traffic light conflicts	Konflik lampu lalu lintas
 A crossing's light program lets streams that cross go at the same time, leaves too little time between one stream's green and a crossing one's, or never lets a stream go. Select the junction and look at its signal plan, or open the crossing in the crossing editor: its timeline marks where.	Program lampu sebuah persimpangan membiarkan arus yang bersilangan jalan bersamaan, menyisakan waktu terlalu sedikit antara hijau satu arus dan hijau arus yang memotongnya, atau tak pernah membiarkan suatu arus jalan. Pilih persimpangan dan lihat rencana sinyalnya, atau buka objek itu di editor crossing: garis waktunya menandai tempatnya.
 The crossing's plate needs a content folder to be written into	Pelat penyeberangan memerlukan folder konten untuk ditulis
@@ -5727,7 +5727,7 @@ A copy of it goes into the map's folder (and the content's HOFs) when the map is
 Signs of the roads' rules, a row on each piece	Rambu aturan jalan, satu baris di tiap ruas
 Crossing editor: traffic lights…	Crossing editor: lampu lalu lintas…
 The phases of a crossing's lights are edited in the crossing editor, on its Traffic lights page: which way goes when, the conflicts of a plan, the lamps for pedestrians. Select the crossing first, or pick it from the list there	Fase lampu sebuah persimpangan disunting di Crossing editor, di halaman Lampu lalu lintas: arah mana jalan kapan, konflik sebuah rencana, lampu untuk pejalan kaki. Pilih persimpangannya dulu, atau ambil dari daftar di sana
-no arm of a junction made by openMapper here	di sini tidak ada lengan persimpangan buatan openMapper
+no arm of a junction made by Open Agus here	di sini tidak ada lengan persimpangan buatan Open Agus
 The arm under the cursor:	Lengan di bawah kursor:
 automatic, from the main road	otomatis, dari jalan utama
 Point at a junction's arm: the tile of what it has now gets a tick	Arahkan ke lengan persimpangan: petak yang sedang dipakainya diberi centang
@@ -5743,8 +5743,8 @@ Raise, lower and smooth the ground	Menaikkan, menurunkan, dan menghaluskan tanah
 Paint the ground with textures	Mewarnai tanah dengan tekstur
 Grow the map; water and imagery of a tile	Memperluas peta; air dan citra tile
 Automation	Otomatisasi
-What openMapper does by itself as you build. Only what is built from now on; nothing already there changes	Yang dilakukan openMapper sendiri saat Anda membangun. Hanya untuk yang dibangun mulai sekarang; yang sudah ada tidak berubah
-Automation: what openMapper does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Otomatisasi: yang dilakukan openMapper sendiri saat Anda membangun (persimpangan, transisi, wesel, mengikuti tanah, meluruskan objek)
+What Open Agus does by itself as you build. Only what is built from now on; nothing already there changes	Yang dilakukan Open Agus sendiri saat Anda membangun. Hanya untuk yang dibangun mulai sekarang; yang sudah ada tidak berubah
+Automation: what Open Agus does by itself as you build (junctions, tapers, switches, following the ground, lining objects up)	Otomatisasi: yang dilakukan Open Agus sendiri saat Anda membangun (persimpangan, transisi, wesel, mengikuti tanah, meluruskan objek)
 A global.cfg from anywhere on the disk	global.cfg dari mana saja di disk
 First steps	Langkah pertama
 Make a new map or open one	Buat peta baru atau buka peta
@@ -5773,7 +5773,7 @@ Look put on:	Tampilan dipasang pada:
 Look deleted; back to the original:	Tampilan dihapus; kembali ke asli:
 The look could not be deleted	Tampilan tidak dapat dihapus
 Export tiles	Ekspor tile
-This object has no openMapper source	Objek ini tidak punya sumber openMapper
+This object has no Open Agus source	Objek ini tidak punya sumber Open Agus
 painted	dicat
 Hide the selection	Sembunyikan pilihan
 Hide everything else (isolate the selection)	Sembunyikan yang lain (pisahkan pilihan)
@@ -5896,7 +5896,7 @@ Switch branches leading nowhere	Cabang wesel yang tidak menuju ke mana pun
 Switches whose data cannot work	Wesel yang datanya tidak dapat bekerja
 Tracks parting without a switch	Rel yang bercabang tanpa wesel
 A track ends here joined to no other (the ends must meet within 1.5 m, running on within 40°), away from the edge of the map and from any buffer stop: a tram or train runs off its end. Join it to the track it should run on into, or put a buffer stop there.	Sebuah rel berakhir di sini tanpa tersambung ke rel lain (ujung harus bertemu dalam 1,5 m, dan berlanjut dalam 40°), jauh dari tepi peta dan dari penahan ujung mana pun: trem atau kereta keluar dari ujungnya. Sambungkan ke rel yang harus dilanjutinya, atau taruh penahan ujung di sana.
-A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that openMapper lays the switch.	Cabang objek wesel tidak menuju rel mana pun: kereta yang dikirim ke sana keluar dari ujungnya. Bentangkan rel dari cabang, atau gambar rel dari rel lain agar openMapper meletakkan wesel.
+A branch of a switch object leads on to no track: a train sent that way runs off its end. Lay a track from the branch, or draw the track off another one so that Open Agus lays the switch.	Cabang objek wesel tidak menuju rel mana pun: kereta yang dikirim ke sana keluar dari ujungnya. Bentangkan rel dari cabang, atau gambar rel dari rel lain agar Open Agus meletakkan wesel.
 A switch object's file is not right: its paths set the points ([switchdir] after a [path]) so that the game cannot send a train both ways. It needs at least two tracks parting at its toe, each with its own [switchdir] within the [switch]'s positions. Use another switch, or put the file right.	Berkas objek wesel tidak benar: jalurnya mengatur wesel ([switchdir] setelah [path]) sehingga permainan tidak dapat mengirim kereta ke dua arah. Perlu sedikitnya dua rel yang bercabang di ujung runcingnya, masing-masing dengan [switchdir] sendiri di dalam posisi [switch]. Gunakan wesel lain, atau perbaiki berkasnya.
 Two or more tracks go on from the end of one, and no switch object stands there to set which: trams and trains cannot be sent one way or the other. Draw the branch off the track with the Tracks tool (it lays a switch), or put a switch object there and join the tracks to it.	Dari ujung satu rel berlanjut dua rel atau lebih, dan tidak ada objek wesel yang menentukan yang mana: trem dan kereta tidak dapat dikirim ke satu arah atau arah lain. Gambar cabang dari rel dengan alat Rel (alat itu meletakkan wesel), atau taruh objek wesel di sana dan sambungkan rel kepadanya.
 Tile back as saved	Tile kembali seperti tersimpan
@@ -6116,13 +6116,13 @@ ground textures	tekstur tanah
 asphalt found	aspal ditemukan
 no asphalt texture	tidak ada tekstur aspal
 A street lamp model was found	Model lampu jalan ditemukan
-No street lamp model: openMapper's own lamp is made	Tidak ada model lampu jalan: lampu milik openMapper dibuat
+No street lamp model: Open Agus's own lamp is made	Tidak ada model lampu jalan: lampu milik Open Agus dibuat
 What to make	Apa yang dibuat
 Roads and junctions	Jalan dan persimpangan
 Footpaths and cycleways	Jalur pejalan kaki dan jalur sepeda
 Zebra crossings at junctions	Zebra cross di persimpangan
 Street lamps	Lampu jalan
-Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, openMapper's own lamp that lights up at night	Sepanjang setiap jalan di tepi trotoar, kedua sisi pada jalan lebar dan terpisah; lampu milik OSM jika jalan memilikinya. Tanpa model lampu di instalasi, lampu milik openMapper yang menyala pada malam hari
+Along every street at its kerb, both sides of wide and divided ones; OSM's own lamps where a street has them. Without a lamp model in the installation, Open Agus's own lamp that lights up at night	Sepanjang setiap jalan di tepi trotoar, kedua sisi pada jalan lebar dan terpisah; lampu milik OSM jika jalan memilikinya. Tanpa model lampu di instalasi, lampu milik Open Agus yang menyala pada malam hari
 Benches, bins, hydrants, bollards, post boxes	Bangku, tong sampah, hidran, bollard, kotak pos
 Where OSM has them, turned to the street; each with a fitting model of the installation	Di mana OSM memilikinya, menghadap ke jalan; masing-masing dengan model instalasi yang sesuai
 Fences and walls	Pagar dan dinding
@@ -6272,7 +6272,7 @@ AI paths object	Objek jalur AI
 AI paths object made, paths:	Objek jalur AI dibuat, jalur:
 splines without lanes:	spline tanpa lajur:
 . The splines are kept: delete them if the object takes their place	. Spline tetap ada: hapus jika objek menggantikannya
-openOMSI was not found: install it with its launcher, or put openomsi.exe beside openMapper	openOMSI tidak ditemukan: pasang dengan peluncurnya, atau taruh openomsi.exe di samping openMapper
+openOMSI was not found: install it with its launcher, or put openomsi.exe beside Open Agus	openOMSI tidak ditemukan: pasang dengan peluncurnya, atau taruh openomsi.exe di samping Open Agus
 The OMSI 2 folder is not set	Folder OMSI 2 belum diatur
 AI paths object from the splines	Objek jalur AI dari spline
 The lanes of the selected splines (invisible AI splines or whole roads) become the [path]s of one object of their own, an AI cube, saved as a standalone .sco and opened in the crossing editor	Lajur spline yang dipilih (spline AI tak terlihat atau jalan utuh) menjadi [path] dari satu objek tersendiri, kubus AI, disimpan sebagai .sco mandiri dan dibuka di editor persimpangan

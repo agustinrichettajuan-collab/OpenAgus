@@ -204,6 +204,68 @@ impl Collector<'_> {
     }
 }
 
+/// The files of the content folder one object or road needs to look and work as it does here,
+/// itself included: its own folder when it has one to itself, else what it names (the folders
+/// of roads and junctions hold those of every map). Their paths in the game's folder.
+pub fn bundle(roots: &Roots, rel: &str) -> Vec<String> {
+    let Some(path) = in_content(roots, rel) else { return Vec::new() };
+    let Some(own) = rel_of(&path, &roots.content) else { return Vec::new() };
+    let mut c = Collector { roots, plan: Plan::default(), seen: BTreeSet::new() };
+    let dir = path.parent().unwrap_or(Path::new("")).to_path_buf();
+    let stem = path.file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
+    let alone = dir.file_name().is_some_and(|d| d.to_string_lossy().to_lowercase() == stem);
+    if alone {
+        c.pack_dir(&dir);
+    } else {
+        c.pack(&path, &own);
+        // (what is named after it: what it was made from, its look and rules)
+        for e in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
+            let n = e.file_name().to_string_lossy().to_lowercase();
+            if n.strip_prefix(stem.as_str()).is_some_and(|r| r.starts_with('.') || r.starts_with("_fachada")) {
+                c.absolute(&e.path());
+            }
+        }
+        if own.to_lowercase().ends_with(".sco") {
+            named_in(&mut c, &path, &dir);
+        }
+    }
+    c.dependencies(&path, &own);
+    c.plan.files.into_keys().map(|k| k.replace('/', "\\")).collect()
+}
+
+/// A file of the content folder itself (never the installation's).
+pub fn in_content(roots: &Roots, rel: &str) -> Option<PathBuf> {
+    let straight = rel.split(['\\', '/']).fold(roots.content.clone(), |p, part| p.join(part));
+    if straight.is_file() { Some(straight) } else { find_in(&roots.content, rel).filter(|p| p.is_file()) }
+}
+
+/// Every file an object's text names, and the pictures its meshes name.
+fn named_in(c: &mut Collector, sco: &Path, dir: &Path) {
+    let Ok(bytes) = std::fs::read(sco) else { return };
+    let places = [dir.to_path_buf(), dir.join("texture"), dir.join("model"), dir.join("script")];
+    let find = |name: &str| -> Option<PathBuf> {
+        let name = name.trim().replace('\\', "/");
+        if name.is_empty() || !name.contains('.') || name.contains("..") || name.starts_with('/') || name.contains(':') {
+            return None;
+        }
+        places.iter().map(|p| p.join(&name)).find(|p| p.is_file())
+    };
+    for line in omsi_cfg::decode_text(&bytes).lines() {
+        let Some(p) = find(line) else { continue };
+        let low = p.to_string_lossy().to_lowercase();
+        c.texture(&p);
+        if low.ends_with(".x") {
+            let Ok(x) = std::fs::read(&p) else { continue };
+            let x = String::from_utf8_lossy(&x);
+            for part in x.split("TextureFilename").skip(1) {
+                if let Some(t) = part.split('"').nth(1).and_then(|n| find(n.rsplit(['\\', '/']).next().unwrap_or(n))) {
+                    c.texture(&t);
+                }
+            }
+        }
+    }
+}
+
 /// What exporting the (saved) map packs.
 pub fn plan(doc: &Document, roots: &Roots) -> Plan {
     let mut c = Collector { roots, plan: Plan::default(), seen: BTreeSet::new() };

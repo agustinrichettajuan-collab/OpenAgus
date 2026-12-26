@@ -4,6 +4,29 @@ Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva,
 programa y publica el release con el texto de su sección y las imágenes de
 `docs/capturas/<versión>/`, en el orden y con los textos de su `pies.txt`.
 
+## 0.8.6 - 2026-12-26
+
+### Armar el mapa con un amigo (Archivo > Multijugador)
+- **Tu amigo ve las mismas calles que vos.** Antes viajaba solo el mapa: las calles, cruces, edificios y paradas que crea Open Agus quedaban en la computadora del que los hizo, y al otro le faltaban. Ahora los archivos pasan solos de una computadora a la otra, con sus texturas y fotos.
+- **Pueden trabajar los dos en la misma cuadra a la vez.** Antes, si los dos tocaban el mismo tile al mismo tiempo, a uno se le deshacía lo que había hecho. Ahora se junta el trabajo de los dos.
+- **Si los dos cambian la misma calle o el mismo objeto**, queda lo del primero. Al otro le avisa y le guarda una copia de lo suyo.
+- **Deshacer saca solo lo tuyo**, aunque tu amigo haya seguido trabajando en el mismo lugar.
+- **La ubicación real del mapa también se comparte**, así los dos usan la misma foto satelital y pueden generar calles y edificios del mismo lugar.
+- La ventana muestra cuántos archivos faltan llegar y **la lista de objetos de mods que le faltan a cada uno**.
+
+### Arreglado
+- Los dos programas podían darles el mismo número a dos objetos distintos, y uno de los dos se perdía.
+
+### Cómo se usa
+- Uno abre el mapa, va a Archivo > Multijugador, pone una contraseña y elige si es por la misma red o por internet. Le pasa al otro la dirección que aparece.
+- El otro entra a la misma ventana, pega la dirección y la contraseña, y se conecta.
+
+### A tener en cuenta
+- **Los dos tienen que tener la 0.8.6.** Con versiones distintas no conecta, y avisa.
+- Los objetos de mods no se envían: cada uno tiene que tenerlos instalados.
+- El mapa lo guarda el que lo abrió. Los horarios y el tráfico también los edita solo él.
+- Se probó con dos editores conectados en una misma máquina, con carpetas separadas. Falta probarlo entre dos casas por internet.
+
 ## 0.8.5 - 2026-12-26
 
 ### Nuevo: calles de una zona

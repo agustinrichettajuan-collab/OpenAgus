@@ -12,13 +12,15 @@
 
 pub mod auth;
 pub mod client;
+pub mod files;
 pub mod gateway;
 pub mod host;
 pub mod wire;
 
 pub use client::{Client, Event, JoinError, Welcome};
 pub use host::{Host, HostConfig};
-pub use wire::{MapInfo, Msg, Part, Peer, Presence, Refusal, State, Why, PROTOCOL};
+pub use files::FileStore;
+pub use wire::{File, MapInfo, Msg, Part, Peer, Presence, Refusal, State, Why, PROTOCOL};
 
 /// The port a host listens on when none is given.
 pub const DEFAULT_PORT: u16 = 27_560;

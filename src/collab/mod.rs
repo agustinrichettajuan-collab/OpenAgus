@@ -8,11 +8,15 @@
 //! and the host is the one who saves the map.
 
 pub mod codec;
+pub(crate) mod merge;
 pub mod presence;
+pub mod share;
 pub(crate) mod recovery;
 pub mod sync;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+pub(crate) mod together;
 
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -94,6 +98,8 @@ pub struct Live {
     held: std::collections::VecDeque<Msg>,
     held_bytes: u64,
     pub hosting: Option<Hosting>,
+    /// The files the map names, passed round (None: no content folder to keep them in).
+    pub share: Option<share::Share>,
     /// The folder of the map the session is about (another map opened ends it).
     dir: PathBuf,
 }
@@ -131,6 +137,14 @@ impl Collab {
         }
     }
 
+    #[cfg(test)]
+    pub fn live_mut(&mut self) -> Option<&mut Live> {
+        match &mut self.phase {
+            Phase::Live(l) => Some(l),
+            _ => None,
+        }
+    }
+
     pub fn joining(&self) -> bool {
         matches!(self.phase, Phase::Joining(_))
     }
@@ -145,7 +159,7 @@ impl Collab {
     }
 
     /// Host the map open in the editor.
-    pub fn host(&mut self, ed: &mut Editor) {
+    pub fn host(&mut self, ed: &mut Editor, roots: Option<&Roots>) {
         self.error = None;
         let Some(doc) = ed.doc.as_mut() else { return };
         if self.internet && self.password.chars().count() < MIN_PASSWORD {
@@ -160,10 +174,11 @@ impl Collab {
         }
         ed.history.commit();
         let _ = ed.history.take_changed(doc);
+        ed.history.keep_before = true;
         let ip: std::net::IpAddr = if self.lan { std::net::Ipv4Addr::UNSPECIFIED.into() } else { std::net::Ipv4Addr::LOCALHOST.into() };
         let folder = doc.dir.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default();
-        let map = MapInfo { folder, name: doc.global.friendly_name.clone() };
-        let cfg = HostConfig { bind: (ip, self.port).into(), password: self.password.clone(), open, map, next_id: doc.global.next_id_code.max(doc.highest_id() + 1), max_peers: MAX_PEERS, ..Default::default() };
+        let map = MapInfo { folder, name: doc.global.friendly_name.clone(), geo: geo_text(&doc.dir) };
+        let cfg = HostConfig { bind: (ip, self.port).into(), password: self.password.clone(), open, map, next_id: doc.global.next_id_code.max(doc.highest_id() + 1), max_peers: MAX_PEERS, files: roots.map(share::store), ..Default::default() };
         let host = match Host::start(cfg, sync::all_states(doc)) {
             Ok(h) => h,
             Err(e) => {
@@ -202,7 +217,7 @@ impl Collab {
         let sync = Sync::new(&w.states, w.ids, true, doc);
         let addrs = if self.lan { omsi_net::addrs::joinable_addresses().iter().map(|a| (format!("{}:{port}", a.ip), a.label())).collect() } else { Vec::new() };
         let hosting = Hosting { _host: host, _gateway: gw, addrs, tunnel };
-        self.phase = Phase::Live(Box::new(Live { client, sync, you: w.you, peers: w.peers, map: w.map, seen: HashMap::new(), chat: Vec::new(), presence: Default::default(), held: Default::default(), held_bytes: 0, hosting: Some(hosting), dir: doc.dir.clone() }));
+        self.phase = Phase::Live(Box::new(Live { client, sync, you: w.you, peers: w.peers, map: w.map, seen: HashMap::new(), chat: Vec::new(), presence: Default::default(), held: Default::default(), held_bytes: 0, hosting: Some(hosting), share: roots.map(|r| share::Share::start(r.clone(), true)), dir: doc.dir.clone() }));
         ed.toast(tr("Hosting this map: others can join it now", "Карта открыта для совместной правки"));
     }
 
@@ -240,6 +255,8 @@ impl Collab {
             doc.global.next_id_code = doc.global.next_id_code.max(top + 1);
             doc.global_dirty = true;
         }
+        ed.history.keep_before = false;
+        Document::no_own_ids();
         self.phase = Phase::Off;
         self.joined = None;
         self.joined_groups = None;
@@ -257,6 +274,14 @@ impl Collab {
             if let Phase::Live(l) = &mut self.phase {
                 l.dir = doc.dir.clone();
             }
+        }
+    }
+
+    /// Files that came from the others, for the app to read.
+    pub fn take_files(&mut self) -> Vec<(PathBuf, bool)> {
+        match &mut self.phase {
+            Phase::Live(l) => l.share.as_mut().map(|s| s.take_came()).unwrap_or_default(),
+            _ => Vec::new(),
         }
     }
 
@@ -286,12 +311,16 @@ impl Collab {
         if self.joined_groups.is_some() {
             return;
         }
+        ed.history.keep_before = true;
         let Some(doc) = ed.doc.as_mut() else {
             self.phase = Phase::Off;
+            Document::no_own_ids();
             return;
         };
         if doc.dir != l.dir {
             // another map was opened
+            Document::no_own_ids();
+            ed.history.keep_before = false;
             self.phase = Phase::Off;
             ed.toast(tr("Multiplayer ended: another map was opened", "Совместная правка завершена: открыта другая карта"));
             return;
@@ -313,6 +342,11 @@ impl Collab {
                     l.chat.push((peer, text));
                     if l.chat.len() > CHAT {
                         l.chat.remove(0);
+                    }
+                }
+                Event::Msg(m) if share::Share::takes(&m) => {
+                    if let Some(s) = &l.share {
+                        s.received(m);
                     }
                 }
                 Event::Msg(m) => {
@@ -357,6 +391,9 @@ impl Collab {
         }
         if let Some(m) = l.sync.keep_ids(doc) {
             l.client.send(m);
+        }
+        if let Some(s) = &mut l.share {
+            s.tick(doc, &ed.road_styles, &l.client);
         }
         if let Some(p) = l.presence.next(Instant::now(), presence::mine(ed)) {
             l.client.send_presence(p);
@@ -413,10 +450,28 @@ impl Collab {
         };
         let groups = w.states.iter().find(|s| s.part == Part::Groups).and_then(|s| s.data.as_deref()).and_then(|b| serde_json::from_slice(b).ok()).unwrap_or_default();
         let sync = Sync::new(&w.states, w.ids, false, &mut doc);
+        geo_put(&w.map.geo, &doc.dir);
         let dir = doc.dir.clone();
         self.joined = Some(doc);
         self.joined_groups = Some(groups);
-        self.phase = Phase::Live(Box::new(Live { client, sync, you: w.you, peers: w.peers, map: w.map, seen: HashMap::new(), chat: Vec::new(), presence: Default::default(), held: Default::default(), held_bytes: 0, hosting: None, dir }));
+        self.phase = Phase::Live(Box::new(Live { client, sync, you: w.you, peers: w.peers, map: w.map, seen: HashMap::new(), chat: Vec::new(), presence: Default::default(), held: Default::default(), held_bytes: 0, hosting: None, share: Some(share::Share::start(roots.clone(), false)), dir }));
+    }
+}
+
+/// Where the map lies on the Earth, for the others to make streets, buildings and heights of the
+/// same place, and see the same satellite picture under it (the pictures themselves stay here).
+fn geo_text(dir: &std::path::Path) -> String {
+    let g = crate::geo::GeoFile::load(dir);
+    if g.anchor.is_none() {
+        return String::new();
+    }
+    serde_json::to_string(&crate::geo::GeoFile { tiles: Default::default(), pictures: Default::default(), ..g }).unwrap_or_default()
+}
+
+fn geo_put(text: &str, dir: &std::path::Path) {
+    let Ok(g) = serde_json::from_str::<crate::geo::GeoFile>(text) else { return };
+    if let Err(e) = (crate::geo::GeoFile { tiles: Default::default(), pictures: Default::default(), export_imagery: false, ..g }).save(dir) {
+        log::warn!("multiplayer: where the map lies could not be kept: {e}");
     }
 }
 

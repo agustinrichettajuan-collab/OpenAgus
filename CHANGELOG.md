@@ -4,6 +4,13 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.6 - 2026-12-26
+
+- Multiplayer: the files the editors make (road types, junctions, buildings, stops, pictures, road type styles) go round with the map; each editor lists the mods' objects it has not. Protocol 2: both sides need this version.
+- Multiplayer: two edits of one tile at once are put together (roads, objects, ground, paint, tiles added) instead of the second being put back; only the same thing changed by both is a conflict. Undo takes back only one's own work on tiles others changed since.
+- Multiplayer: where the map lies on the Earth goes to those who join.
+- Fixed: the two editors could hand out the same IDCode when a tool took the map out of the editor for a moment.
+
 ## 0.8.5 - 2026-12-26
 
 - Streets of a zone: a rectangle marked on the map, the streets OpenStreetMap has there, each measured on the satellite picture (width, boulevard, paving), a list to put them right, laid as one undo step and joined to the streets the map has; optionally with the person's own road types.

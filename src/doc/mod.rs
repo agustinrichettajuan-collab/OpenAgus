@@ -20,7 +20,7 @@ use omsi_map::{GlobalCfg, GroundTex, MapObject, MapSpline, SplineAttachment, Ter
 use crate::i18n::tr;
 
 pub use save::save;
-pub(crate) use save::{global_text, tile_text};
+pub(crate) use save::{global_text, global_text_known, tile_text};
 
 pub type TileKey = (i32, i32);
 
@@ -44,6 +44,8 @@ static REVISION: AtomicU64 = AtomicU64::new(1);
 thread_local! {
     /// The map and the next IDCode `Document::new_id` last left it at (counted on from there).
     static ISSUED: std::cell::Cell<(usize, i64)> = const { std::cell::Cell::new((0, 0)) };
+    /// The IDCodes a shared session handed to this editor (from, to: not included).
+    static OWN: std::cell::RefCell<Vec<(i64, i64)>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// A fresh revision number: whatever shows a tile rebuilds it when its number changes.
@@ -457,7 +459,8 @@ impl Document {
         // one this map was last left at here: one after another, as a build lays a city's
         // roads, they are counted on without reading every object again each time)
         let me = self as *const Document as usize;
-        if ISSUED.with(|c| c.get()) != (me, self.global.next_id_code) {
+        let own = OWN.with(|o| o.borrow().iter().any(|b| (b.0..b.1).contains(&self.global.next_id_code)));
+        if !own && ISSUED.with(|c| c.get()) != (me, self.global.next_id_code) {
             let highest = self.highest_id();
             if self.global.next_id_code <= highest {
                 self.global.next_id_code = highest + 1;
@@ -470,11 +473,23 @@ impl Document {
         id
     }
 
-    /// The next IDCode is this editor's own to count on, as handed out by a shared session (a
-    /// block of its own): `new_id` does not raise it past the map's highest, which may lie in
-    /// another editor's block - it jumped there, and the two gave out the same IDCodes.
-    pub fn own_next_id(&self) {
-        ISSUED.with(|c| c.set((self as *const Document as usize, self.global.next_id_code)));
+    /// IDCodes that are this editor's own to count on, as handed out by a shared session (a
+    /// block of its own): `new_id` does not raise one of them past the map's highest, which may
+    /// lie in another editor's block - it jumped there, and the two gave out the same IDCodes.
+    /// (Whatever document it is asked of, and wherever that lies: a tool may take the map out
+    /// of the editor for a moment.)
+    pub fn own_ids(block: (i64, i64)) {
+        OWN.with(|o| {
+            let mut o = o.borrow_mut();
+            if !o.contains(&block) {
+                o.push(block);
+            }
+        });
+    }
+
+    /// The session is over: the IDCodes are counted on from the map's highest again.
+    pub fn no_own_ids() {
+        OWN.with(|o| o.borrow_mut().clear());
     }
 
     /// Where the map lies (world): its tiles' lowest corner and highest one.

@@ -3,6 +3,7 @@
 
 use std::io::{self, BufReader, BufWriter, Write};
 use std::net::{Shutdown, TcpStream, ToSocketAddrs};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, SyncSender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -70,6 +71,8 @@ pub struct Client {
     out: SyncSender<Msg>,
     /// The latest presence not sent yet (a newer one replaces it).
     presence: Arc<Mutex<Option<Presence>>>,
+    /// Messages of files not written out yet.
+    files: Arc<AtomicUsize>,
     events: Receiver<Event>,
     stream: TcpStream,
 }
@@ -114,7 +117,9 @@ impl Client {
         let presence = Arc::new(Mutex::new(None));
         let w = stream.try_clone().map_err(JoinError::Io)?;
         let p = presence.clone();
-        std::thread::Builder::new().name("collab write".into()).spawn(move || write_loop(w, queue, p)).map_err(JoinError::Io)?;
+        let files = Arc::new(AtomicUsize::new(0));
+        let f = files.clone();
+        std::thread::Builder::new().name("collab write".into()).spawn(move || write_loop(w, queue, p, f)).map_err(JoinError::Io)?;
         std::thread::Builder::new()
             .name("collab read".into())
             .spawn(move || loop {
@@ -132,7 +137,7 @@ impl Client {
                 }
             })
             .map_err(JoinError::Io)?;
-        Ok((Client { out, presence, events, stream }, welcome))
+        Ok((Client { out, presence, files, events, stream }, welcome))
     }
 
     /// Send a message (queued: never waits). A full queue (the connection stalled) closes
@@ -141,6 +146,27 @@ impl Client {
     pub fn send(&self, m: Msg) {
         if self.out.try_send(m).is_err() {
             let _ = self.stream.shutdown(Shutdown::Both);
+        }
+    }
+
+    /// Send a message if there is room for it now; it is given back if not (files: many, large
+    /// and in no hurry; a slow line is not a reason to end the session).
+    pub fn offer(&self, m: Msg) -> Result<(), Box<Msg>> {
+        let files = matches!(m, Msg::Files(_));
+        // (what is edited goes behind what waits: never much of it)
+        if files && self.files.load(Ordering::Relaxed) > 0 {
+            return Err(Box::new(m));
+        }
+        match self.out.try_send(m) {
+            Ok(()) => {
+                self.files.fetch_add(files as usize, Ordering::Relaxed);
+                Ok(())
+            }
+            Err(mpsc::TrySendError::Full(m)) => Err(Box::new(m)),
+            Err(mpsc::TrySendError::Disconnected(_)) => {
+                let _ = self.stream.shutdown(Shutdown::Both);
+                Ok(())
+            }
         }
     }
 
@@ -162,7 +188,7 @@ impl Drop for Client {
     }
 }
 
-fn write_loop(w: TcpStream, queue: Receiver<Msg>, presence: Arc<Mutex<Option<Presence>>>) {
+fn write_loop(w: TcpStream, queue: Receiver<Msg>, presence: Arc<Mutex<Option<Presence>>>, files: Arc<AtomicUsize>) {
     let mut w = BufWriter::new(w);
     let mut wrote = Instant::now();
     loop {
@@ -183,6 +209,8 @@ fn write_loop(w: TcpStream, queue: Receiver<Msg>, presence: Arc<Mutex<Option<Pre
         if out.iter().try_for_each(|m| w.write_all(&wire::encode(m))).and_then(|_| w.flush()).is_err() {
             break;
         }
+        let sent = out.iter().filter(|m| matches!(m, Msg::Files(_))).count();
+        files.fetch_sub(sent.min(files.load(Ordering::Relaxed)), Ordering::Relaxed);
         wrote = Instant::now();
     }
     let _ = w.get_ref().shutdown(Shutdown::Both);
@@ -200,7 +228,7 @@ mod tests {
         remote.set_read_timeout(Some(Duration::from_secs(1))).unwrap();
         let (out, queue) = mpsc::sync_channel(QUEUE);
         let (_tx, events) = mpsc::sync_channel(QUEUE);
-        let client = Client { out, presence: Default::default(), events, stream };
+        let client = Client { out, presence: Default::default(), files: Default::default(), events, stream };
         for _ in 0..QUEUE {
             client.send(Msg::NeedIds);
         }

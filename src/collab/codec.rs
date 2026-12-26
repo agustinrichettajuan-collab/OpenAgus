@@ -76,7 +76,12 @@ pub fn global_bytes(doc: &Document) -> Vec<u8> {
 /// next stays the editor's own (each has a block of its own).
 pub fn apply_global(doc: &mut Document, bytes: &[u8]) -> bool {
     let Ok(text) = std::str::from_utf8(bytes) else { return false };
-    let mut g = GlobalCfg::parse(&omsi_cfg::CfgFile::from_str("global.cfg", text));
+    put_global(doc, GlobalCfg::parse(&omsi_cfg::CfgFile::from_str("global.cfg", text)));
+    true
+}
+
+/// These settings into the document, what is the editor's own of them kept.
+pub fn put_global(doc: &mut Document, mut g: GlobalCfg) {
     g.path = doc.global.path.clone();
     g.next_id_code = doc.global.next_id_code;
     // (the tiles' files are written under these names: one that would leave the map's folder
@@ -95,13 +100,12 @@ pub fn apply_global(doc: &mut Document, bytes: &[u8]) -> bool {
     for k in keys {
         fit_masks(doc, k);
     }
-    true
 }
 
 /// A tile's painting masks made to fit the map's ground layers: one slot per layer, each of
 /// its layer's size (resampled when it is square, else dropped). Whatever draws or saves the
 /// masks reads them at that size.
-fn fit_masks(doc: &mut Document, k: TileKey) {
+pub fn fit_masks(doc: &mut Document, k: TileKey) {
     let sizes: Vec<usize> = doc.global.ground_textures.iter().map(crate::doc::mask_size).collect();
     let Some(t) = doc.tiles.get_mut(&k) else { return };
     let mut changed = t.masks.len() != sizes.len();

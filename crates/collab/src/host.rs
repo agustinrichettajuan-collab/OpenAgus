@@ -21,7 +21,8 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use crate::wire::{self, MapInfo, Msg, Part, Peer, Refusal, State, Why, PROTOCOL};
+use crate::files;
+use crate::wire::{self, File, MapInfo, Msg, Part, Peer, Refusal, State, Why, PROTOCOL};
 use crate::{auth, ID_BLOCK};
 
 /// The most a peer's message may carry (its parts unpacked).
@@ -69,6 +70,10 @@ pub struct HostConfig {
     pub room_parts: usize,
     /// How many tiles beyond the map's tiles at the start new ones may lie.
     pub margin: i32,
+    /// Where the files the editors make are kept (none: they are not passed on), and the most
+    /// bytes of them taken from the others in a session.
+    pub files: Option<Arc<dyn crate::FileStore>>,
+    pub files_bytes: u64,
 }
 
 impl Default for HostConfig {
@@ -78,13 +83,15 @@ impl Default for HostConfig {
             password: String::new(),
             open: false,
             work: auth::WORK,
-            map: MapInfo { folder: String::new(), name: String::new() },
+            map: MapInfo { folder: String::new(), name: String::new(), geo: String::new() },
             next_id: 1,
             max_peers: 16,
             handshake: Duration::from_secs(10),
             room_bytes: 512 << 20,
             room_parts: 4096,
             margin: 32,
+            files: None,
+            files_bytes: 2 << 30,
         }
     }
 }
@@ -313,6 +320,8 @@ struct Hub {
     held: u64,
     max_bytes: u64,
     max_parts: usize,
+    /// The bytes of files taken from the others.
+    files_in: u64,
     /// Where tiles may lie (x from, x to, y from, y to: both ends included).
     tiles: (i32, i32, i32, i32),
 }
@@ -335,7 +344,7 @@ impl Hub {
         let m = cfg.margin.max(0);
         let tiles = (x0.saturating_sub(m), x1.saturating_add(m), y0.saturating_sub(m), y1.saturating_add(m));
         let (max_bytes, max_parts) = (held + cfg.room_bytes, parts.len() + cfg.room_parts);
-        Hub { cfg, parts, clock: 1, members: HashMap::new(), next_peer: 1, held, max_bytes, max_parts, tiles }
+        Hub { cfg, parts, clock: 1, members: HashMap::new(), next_peer: 1, held, max_bytes, max_parts, files_in: 0, tiles }
     }
 
     fn run(mut self, rx: Receiver<Event>, stop: Arc<AtomicBool>) {
@@ -422,9 +431,77 @@ impl Hub {
                 let (a, b) = self.grant_ids();
                 self.send(conn, &Msg::Ids(a, b));
             }
+            Msg::WantBundles(of) => self.bundles(conn, of),
+            Msg::WantFiles(paths) => self.want_files(conn, paths),
+            Msg::Files(f) => self.files(conn, f),
             Msg::Ping => {}
             // (what only a host sends, or a second hello)
             _ => self.drop_member(conn),
+        }
+    }
+
+    /// What these objects and roads need.
+    fn bundles(&mut self, conn: u64, of: Vec<String>) {
+        let Some(store) = self.cfg.files.clone() else {
+            self.send(conn, &Msg::FileList { of, files: Vec::new() });
+            return;
+        };
+        let of: Vec<String> = of.into_iter().take(files::ASK).collect();
+        let all = files::clean(of.iter().filter(|p| files::allowed(p)).flat_map(|p| store.bundle(p)));
+        let list = all.into_iter().filter_map(|p| store.hash(&p).map(|h| (p, h))).collect();
+        self.send(conn, &Msg::FileList { of, files: list });
+    }
+
+    /// As many of the files asked for as fit in a message.
+    fn want_files(&mut self, conn: u64, paths: Vec<String>) {
+        let mut out = Vec::new();
+        let mut bytes = 0;
+        for path in paths.into_iter().take(files::ASK).filter(|p| files::allowed(p)) {
+            let data = self.cfg.files.as_ref().and_then(|s| s.read(&path)).filter(|d| d.len() <= files::LARGEST);
+            let size = data.as_ref().map(|d| d.len()).unwrap_or(0);
+            if bytes > 0 && bytes + size > files::CHUNK {
+                break;
+            }
+            bytes += size;
+            out.push(File { hash: data.as_deref().map(files::hash).unwrap_or(0), path, base: None, data });
+        }
+        self.send(conn, &Msg::Files(out));
+    }
+
+    /// Files from an editor, before the edit that uses them. One the host has already in
+    /// another form is taken only from who knew that form; else the sender gets the host's.
+    fn files(&mut self, conn: u64, list: Vec<File>) {
+        let Some(store) = self.cfg.files.clone() else { return };
+        let (mut changed, mut back) = (Vec::new(), Vec::new());
+        for f in list.into_iter().filter(|f| files::allowed(&f.path)) {
+            let Some(data) = f.data else {
+                // (the host's own editor: it wrote where the host reads)
+                if let Some(h) = store.hash(&f.path) {
+                    changed.push((f.path, h));
+                }
+                continue;
+            };
+            let now = store.hash(&f.path);
+            let new = files::hash(&data);
+            if now == Some(new) {
+                continue;
+            }
+            if now.is_some() && now != f.base {
+                back.push(f.path);
+                continue;
+            }
+            self.files_in += data.len() as u64;
+            if data.len() > files::LARGEST || self.files_in > self.cfg.files_bytes || !store.write(&f.path, &data) {
+                log::warn!("multiplayer: a file was not taken: {}", f.path);
+                continue;
+            }
+            changed.push((f.path, new));
+        }
+        if !changed.is_empty() {
+            self.broadcast(&Msg::FilesChanged(changed), Some(conn));
+        }
+        if !back.is_empty() {
+            self.want_files(conn, back);
         }
     }
 

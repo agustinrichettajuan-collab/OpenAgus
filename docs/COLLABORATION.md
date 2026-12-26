@@ -20,17 +20,27 @@ in their openMapper; the others join with an address.
 * **Joining:** type or paste the address and the password. The host's map is copied into
   `maps/<folder>_multiplayer` and opened; a map of the same name you have is left alone.
 
-Everybody needs the same objects and splines installed: only the map is sent, not the content
-it uses.
+The streets, junctions, buildings, stops and pictures the editors make go with the map (see
+below). Objects and splines of mods and of the installation do not: everybody needs the same
+ones installed, and the window lists those of the map a computer has not.
 
 ## What is shared
 
 As they are made: every tile (objects, roads and splines, ground, paint, water), the global
 settings with the tile list, and the groups. Each edit goes to the host with the versions of
-the tiles it changed; when somebody else changed one of them first, the edit is put back and
-its author told. Undo stays each person's own and never puts back what somebody else's edit
-replaced. Every editor hands out IDCodes from a block of its own. The others' cursors, names,
+the tiles it changed; when somebody else changed one of them first, the two edits are put
+together and sent again. Undo stays each person's own: it takes back what that person did and
+leaves the others' work, on the same tile too. Every editor hands out IDCodes from a block of its own. The others' cursors, names,
 tools and selections are drawn in the view.
+
+**The files behind the map.** What an editor makes is a file in its own content folder
+(`Splines\openMapper`, `Sceneryobjects\openMapper`, the program's fonts), which the map only
+names. Each guest asks the host what the objects and roads of the map need, gets the files it
+has not or has in another form, and passes on its own; a file saved again (another photograph
+on a wall) goes round without the map changing. A road type's corners, lights, rules and rows
+go in a `.style.json` beside it. When two different files have one name the host's stays, and
+the guest's is kept in `openMapper/replaced`. Where the map lies on the Earth is sent on
+joining; the satellite pictures are not.
 
 **Not shared yet:** the timetable, the traffic and AI and the descriptions. They stay the
 host's: a guest's change of them is put back, with a message. **The host saves the map**; a
@@ -38,8 +48,13 @@ guest cannot save during the session, and can save their copy once they leave.
 
 ## Conflicts, held edits and recovery
 
-Conflicts are found per tile (and per global settings and groups). The host takes an edit only
-when every part of it is still at the version it was made from.
+The host takes an edit only when every part of it (tile, global settings, groups) is still at
+the version it was made from. The editor turned down then puts together what each did since
+both had the part the same: different objects, roads, spots of ground and of paint, tiles added
+are all kept, and the result is sent. **A conflict is the same road or object changed by both**
+(or one road split, or one junction made again, by both): the first there keeps it, and the
+other edit is put back whole and its author told. Of an edit on more than four parts, only the
+tiles in conflict are put back.
 
 * **An edit is sent once its gesture ends.** A drag, a brush stroke or a road being drawn is
   one history step, open until it ends; while it is open, what the others did is read and
@@ -77,6 +92,10 @@ when every part of it is still at the version it was made from.
   host's `cloudflared`). Cloudflare carries the traffic. The address is public: anybody who
   has it can try to join, so the password matters most here.
 
+* **Files are taken only into the editors' own folders**, by name and kind (no path out of
+  them, no programs or libraries, at most 32 MiB each and 2 GiB from guests in a session),
+  whatever a message says. This holds for a guest as for the host.
+
 ## Limits of a host
 
 A host takes nothing unbounded from whoever reaches its port:
@@ -99,11 +118,9 @@ painting on tiles with many layers through the tunnel can be slow.
 
 ## Not done yet
 
-* Conflicts cover whole tiles: two people editing different objects on one tile can conflict.
-  Object and property changes, and terrain by region, need a change of the protocol.
 * The timetable, the traffic, the descriptions and chrono patches are not edited together yet.
 * A connection does not resume by itself and edits made offline are not replayed: joining
   again starts from the host's map as it is. Keep a separate copy first if local work matters.
-* Sending the content (objects, splines, textures), read-only guests, roles, removing somebody
+* Sending mods' objects and splines, read-only guests, roles, removing somebody
   from a session and projects that stay hosted are not there.
 * How it behaves on Windows and macOS, and through a real tunnel, still needs testing by hand.

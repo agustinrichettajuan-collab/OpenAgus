@@ -6,7 +6,8 @@ use std::io::{self, Read, Write};
 use serde::{Deserialize, Serialize};
 
 /// The protocol's version: host and peer must have the same.
-pub const PROTOCOL: u32 = 1;
+/// (2: the files the editors make go with the map)
+pub const PROTOCOL: u32 = 2;
 
 const MAGIC: &[u8; 4] = b"OMMP";
 /// The largest header read (the parts' bytes come after it).
@@ -45,6 +46,20 @@ mod present {
     }
 }
 
+/// A file the map uses that an editor made (a road type, a junction, a building, their
+/// pictures), by its path in the game's folder.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct File {
+    pub path: String,
+    /// What its bytes come to (`files::hash`).
+    pub hash: u64,
+    /// From an editor: what the host's file was when it changed it (None: it made it).
+    pub base: Option<u64>,
+    /// None from a host: it has no such file; from an editor: changed where the host reads it.
+    #[serde(with = "present")]
+    pub data: Option<Vec<u8>>,
+}
+
 /// Somebody editing the map.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Peer {
@@ -61,6 +76,9 @@ pub struct MapInfo {
     pub folder: String,
     /// Its friendly name.
     pub name: String,
+    /// Where it lies on the Earth, for the editors to read (empty: nowhere yet).
+    #[serde(default)]
+    pub geo: String,
 }
 
 /// Where somebody is working, passed on to the others (not kept).
@@ -114,6 +132,10 @@ pub enum Msg {
     Said { peer: u32, text: String },
     /// A new block of IDCodes (from, to: `to` not included).
     Ids(i64, i64),
+    /// What the files asked for with `WantBundles` need: every file, and what it comes to.
+    FileList { of: Vec<String>, files: Vec<(String, u64)> },
+    /// Files that changed at the host.
+    FilesChanged(Vec<(String, u64)>),
 
     // peer → host
     /// `fresh`: send the map's parts (the host's own editor has them already).
@@ -123,6 +145,13 @@ pub enum Msg {
     Presence(Presence),
     Say(String),
     NeedIds,
+    /// Objects and roads of the map this editor has not: what do they need?
+    WantBundles(Vec<String>),
+    /// These files, please (as many as fit in an answer come; the others are asked for again).
+    WantFiles(Vec<String>),
+
+    /// Both ways: files, from an editor before the edit that uses them, from the host when asked.
+    Files(Vec<File>),
 
     /// Both ways, to know the other is still there.
     Ping,
@@ -133,6 +162,21 @@ impl Msg {
         match self {
             Msg::Welcome { states, .. } | Msg::Applied { states, .. } | Msg::Rejected { states, .. } | Msg::Edit { states, .. } => Some(states),
             _ => None,
+        }
+    }
+
+    /// The bytes that follow the header, in order.
+    fn blobs(&self) -> Vec<&Vec<u8>> {
+        match self {
+            Msg::Files(f) => f.iter().filter_map(|f| f.data.as_ref()).collect(),
+            _ => self.states().into_iter().flatten().filter_map(|s| s.data.as_ref()).collect(),
+        }
+    }
+
+    fn blobs_mut(&mut self) -> Vec<&mut Vec<u8>> {
+        match self {
+            Msg::Files(f) => f.iter_mut().filter_map(|f| f.data.as_mut()).collect(),
+            _ => self.states_mut().into_iter().flatten().filter_map(|s| s.data.as_mut()).collect(),
         }
     }
 
@@ -151,7 +195,7 @@ pub fn encode(m: &Msg) -> Vec<u8> {
     out.extend_from_slice(MAGIC);
     out.extend_from_slice(&(head.len() as u32).to_le_bytes());
     out.extend_from_slice(&head);
-    for d in m.states().into_iter().flatten().filter_map(|s| s.data.as_ref()) {
+    for d in m.blobs() {
         let mut z = flate2::write::DeflateEncoder::new(Vec::new(), flate2::Compression::fast());
         z.write_all(d).expect("writing to memory");
         let z = z.finish().expect("writing to memory");
@@ -177,8 +221,7 @@ pub fn read(r: &mut impl Read, limit: u64) -> io::Result<Msg> {
     r.read_exact(&mut head)?;
     let mut m: Msg = serde_json::from_slice(&head).map_err(|e| bad(&format!("unreadable message: {e}")))?;
     let mut left = limit;
-    for s in m.states_mut().into_iter().flatten() {
-        let Some(d) = &mut s.data else { continue };
+    for d in m.blobs_mut() {
         let z = read_u32(r)? as u64;
         // (unpacked no further than what is left: a small packed part cannot blow up)
         let mut inflate = flate2::read::DeflateDecoder::new(r.by_ref().take(z)).take(left + 1);

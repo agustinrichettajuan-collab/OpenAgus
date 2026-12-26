@@ -85,6 +85,33 @@ pub struct History {
     /// For each edit kept since `take_built`: the tiles it changed and the splines on them
     /// before it (what it built is what is there now and was not).
     built: Vec<(Vec<TileKey>, HashSet<i64>)>,
+    /// Whether `before` is kept (while the map is edited with others).
+    pub keep_before: bool,
+    before: Before,
+}
+
+/// What changed since `take_changed`, as it was then.
+#[derive(Default)]
+pub struct Before {
+    pub tiles: BTreeMap<TileKey, Option<TileDoc>>,
+    pub global: Option<(GlobalCfg, Vec<TileKey>)>,
+    pub groups: Option<Vec<crate::mapgroups::MapGroup>>,
+}
+
+impl Before {
+    fn add(&mut self, s: &Step) {
+        if s.settled {
+            for (k, t) in &s.tiles {
+                self.tiles.entry(*k).or_insert_with(|| t.clone());
+            }
+        }
+        if self.global.is_none() {
+            self.global = s.global.clone();
+        }
+        if self.groups.is_none() {
+            self.groups = s.groups.clone();
+        }
+    }
 }
 
 const LIMIT: usize = 100;
@@ -136,6 +163,9 @@ impl History {
             s.tiles.retain(|k, old| !unchanged(old.as_ref(), doc.tiles.get(k)));
             s.settled = true;
             self.changed.tiles.extend(s.tiles.keys().copied());
+            if self.keep_before {
+                self.before.add(s);
+            }
         }
     }
 
@@ -150,6 +180,9 @@ impl History {
         if let Some(s) = self.open.take() {
             let back = apply(doc, s);
             self.changed.add(&back);
+            if self.keep_before {
+                self.before.add(&back);
+            }
         }
     }
 
@@ -160,6 +193,9 @@ impl History {
                 return;
             }
             self.changed.add(&s);
+            if self.keep_before {
+                self.before.add(&s);
+            }
             if self.watch_built && !s.tiles.is_empty() {
                 let ids = s.tiles.values().flatten().flat_map(|t| t.tile.splines.iter().map(|p| p.id)).collect();
                 self.built.push((s.tiles.keys().copied().collect(), ids));
@@ -220,6 +256,10 @@ impl History {
     /// the last one when that was of the same kind a moment ago.
     pub fn push_snapshot(&mut self, label: &str, before: Snapshot) {
         self.commit();
+        if self.keep_before {
+            self.before.global = self.before.global.take().or_else(|| before.global.clone());
+            self.before.groups = self.before.groups.take().or_else(|| before.groups.clone());
+        }
         self.changed.global |= before.global.is_some();
         self.changed.timetable |= before.timetable.is_some();
         self.changed.traffic |= before.traffic.is_some();
@@ -271,6 +311,9 @@ impl History {
         if let Some(s) = self.undo.pop() {
             let back = apply(doc, s);
             self.changed.add(&back);
+            if self.keep_before {
+                self.before.add(&back);
+            }
             self.redo.push(back);
         }
     }
@@ -280,6 +323,9 @@ impl History {
         if let Some(s) = self.redo.pop() {
             let back = apply(doc, s);
             self.changed.add(&back);
+            if self.keep_before {
+                self.before.add(&back);
+            }
             self.undo.push(back);
         }
     }
@@ -294,6 +340,7 @@ impl History {
         self.redo.clear();
         self.open = None;
         self.changed = Changed::default();
+        self.before = Before::default();
         self.built.clear();
     }
 
@@ -307,6 +354,45 @@ impl History {
     /// it as it was before, so an undo takes this back too): passed on as changed.
     pub fn changed_after(&mut self, k: TileKey) {
         self.changed.tiles.insert(k);
+    }
+
+    /// What was changed (`take_changed`), as it was before (when `keep_before`).
+    pub fn take_before(&mut self) -> Before {
+        std::mem::take(&mut self.before)
+    }
+
+    /// Somebody else changed a tile, from `was` to `now`: the steps that hold it take the
+    /// change in too, so undoing one takes back what it did and nothing of theirs. One that
+    /// changed the same thing is forgotten, with those behind it.
+    pub fn rebase(&mut self, k: TileKey, was: Option<&TileDoc>, now: Option<&TileDoc>, put: impl Fn(&TileDoc, &TileDoc, &TileDoc) -> Option<TileDoc>) {
+        for steps in [&mut self.undo, &mut self.redo] {
+            let mut from = 0;
+            for i in (0..steps.len()).rev() {
+                let Some(t) = steps[i].tiles.get_mut(&k) else { continue };
+                let new = match (&*t, was, now) {
+                    (Some(t), Some(was), Some(now)) => put(was, t, now),
+                    _ => None,
+                };
+                match new {
+                    Some(n) => *t = Some(n),
+                    None => {
+                        from = i + 1;
+                        break;
+                    }
+                }
+            }
+            // (those before it that never touched the tile stay)
+            let mut i = 0;
+            steps.retain(|s| {
+                i += 1;
+                i > from || !s.tiles.contains_key(&k)
+            });
+        }
+    }
+
+    /// Whether some step holds this tile.
+    pub fn holds(&self, k: TileKey) -> bool {
+        self.undo.iter().chain(&self.redo).any(|s| s.tiles.contains_key(&k))
     }
 
     /// What the kept edits, undos and redos changed since the last call.

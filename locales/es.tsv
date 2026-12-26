@@ -6719,3 +6719,9 @@ with your own road types:	con tus propias calles:
 No asphalt texture was found in the installation's Texture folder	No se encontró ninguna textura de asfalto en la carpeta Texture de la instalación
 Neighbourhood street	Calle de barrio
 Footway and tiles	Vereda y baldosa
+Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. Objects from mods must be installed by everybody.	Editen un mapa entre varios: uno lo abre para los demás y el resto se conecta. Calles, objetos, terreno y pintura se comparten a medida que se hacen, y también las calles, cruces, edificios y paradas que crea Open Agus. Los horarios, el tráfico y las descripciones quedan del que abre el mapa, y él lo guarda. Los objetos de mods los tiene que tener instalados cada uno.
+Bringing the streets, buildings and pictures of the map: {n} files to go	Trayendo las calles, los edificios y las imágenes del mapa: faltan {n} archivos
+The streets, buildings and stops made here are the same for everybody ({in} files came, {out} went)	Las calles, los edificios y las paradas creados acá son iguales para todos (llegaron {in} archivos, salieron {out})
+{n} of your files had the name of one of the host's and were different: yours are kept in	{n} archivos tuyos se llamaban igual que otros del mapa y eran distintos: los tuyos quedaron guardados en
+{n} objects of the map are not on this computer: install the mods they come in, the same your friend has	Hay {n} objetos del mapa que no están en esta computadora: instalá los mods de donde salen, los mismos que tiene tu amigo
+Which ones	Cuáles son

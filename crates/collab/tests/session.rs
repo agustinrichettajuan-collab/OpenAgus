@@ -7,7 +7,7 @@ use openmapper_collab::{Client, Host, HostConfig, JoinError, MapInfo, Msg, Part,
 
 fn host(password: &str, max_peers: usize) -> Host {
     // (an empty password: opened on purpose; little work, for the tests' speed)
-    let cfg = HostConfig { bind: "127.0.0.1:0".parse().unwrap(), password: password.into(), open: password.is_empty(), work: 10, map: MapInfo { folder: "Testmap".into(), name: "Test map".into() }, next_id: 500, max_peers, ..Default::default() };
+    let cfg = HostConfig { bind: "127.0.0.1:0".parse().unwrap(), password: password.into(), open: password.is_empty(), work: 10, map: MapInfo { folder: "Testmap".into(), name: "Test map".into(), geo: String::new() }, next_id: 500, max_peers, ..Default::default() };
     let states = vec![State { part: Part::Tile(0, 0), version: 0, data: Some(b"tile 0 0".to_vec()) }, State { part: Part::Global, version: 0, data: Some(b"global".to_vec()) }];
     Host::start(cfg, states).unwrap()
 }

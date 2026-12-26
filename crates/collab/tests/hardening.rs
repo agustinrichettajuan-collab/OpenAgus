@@ -11,7 +11,7 @@ use openmapper_collab::{auth, wire, Client, Event, Host, HostConfig, JoinError, 
 const PASSWORD: &str = "a long password";
 
 fn cfg() -> HostConfig {
-    HostConfig { bind: "127.0.0.1:0".parse().unwrap(), password: PASSWORD.into(), work: 10, map: MapInfo { folder: "T".into(), name: "T".into() }, max_peers: 4, ..Default::default() }
+    HostConfig { bind: "127.0.0.1:0".parse().unwrap(), password: PASSWORD.into(), work: 10, map: MapInfo { folder: "T".into(), name: "T".into(), geo: String::new() }, max_peers: 4, ..Default::default() }
 }
 
 /// A map of tiles 0..3, 0, each of `bytes` bytes.

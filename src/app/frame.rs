@@ -39,6 +39,18 @@ impl App {
             self.after_open(doc);
             self.collab.joined_open(&mut self.ed);
         }
+        let came = self.collab.take_files();
+        if !came.is_empty() {
+            if let Some(content) = self.roots.as_ref().map(|r| r.content.clone()) {
+                if crate::collab::share::take_styles(&came, &content, &mut self.ed.road_styles) {
+                    self.ed.history.watch_built = self.ed.road_styles.wants_built();
+                    if let Err(e) = self.ed.road_styles.save(&content) {
+                        log::warn!("road styles: {e}");
+                    }
+                }
+            }
+            self.reload_changed(Some(&came));
+        }
         // (what a running openOMSI writes into the content folder is not the catalogue's news)
         let game_runs = self.drive.is_running();
         if let Some(why) = self.drive.take_failure() {
@@ -466,7 +478,7 @@ impl App {
             let mut shelf = crate::ui_spline::pick::Shelf { lib: &self.lib, thumbs: &g.renderer.thumbs, wanted: &mut wanted_thumbs, favourites: &self.ui.favourites, recent: &self.ui.recent_assets, roots: self.roots.as_ref() };
             self.spline_ed.picker_window(&ctx, &mut shelf, &mut actions);
             crate::ui_uv::window(&ctx, &mut self.ui.uv, &mut self.ui.uv_open, &mut self.ed, self.roots.as_ref());
-            crate::ui_collab::window(&ctx, &mut self.collab, &mut self.ed);
+            crate::ui_collab::window(&ctx, &mut self.collab, &mut self.ed, self.roots.as_ref());
             self.importer.window(&ctx, self.roots.as_ref());
             crate::ui_newmap::dialog(&ctx, &mut self.ui.new_map, self.roots.as_ref(), &self.texture_files, &self.swatches, &mut wanted_swatches, &mut actions);
             ui::confirm_unsaved(&ctx, &mut self.ui, &mut actions);

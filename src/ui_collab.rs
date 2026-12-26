@@ -10,7 +10,7 @@ use crate::icons::{self, Icon};
 use crate::theme::pal;
 
 
-pub fn window(ctx: &egui::Context, c: &mut Collab, ed: &mut Editor) {
+pub fn window(ctx: &egui::Context, c: &mut Collab, ed: &mut Editor, roots: Option<&crate::install::Roots>) {
     if !c.open {
         return;
     }
@@ -27,7 +27,7 @@ pub fn window(ctx: &egui::Context, c: &mut Collab, ed: &mut Editor) {
                 c.cancel_join();
             }
         } else {
-            start(ui, c, ed);
+            start(ui, c, ed, roots);
         }
         if let Some(e) = &c.error {
             ui.colored_label(pal().warn, e);
@@ -36,7 +36,7 @@ pub fn window(ctx: &egui::Context, c: &mut Collab, ed: &mut Editor) {
     c.open = open;
 }
 
-fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor) {
+fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor, roots: Option<&crate::install::Roots>) {
     if let Some(doc) = ed.doc.as_mut() {
         if ui.button(icons::labelled(Icon::Backup, tr("Recover a conflicting edit…", "Восстановить конфликтующую правку…"))).clicked() {
             if let Some(path) = rfd::FileDialog::new().set_directory(doc.dir.join("openMapper").join("conflicts")).add_filter("openMapper recovery", &["json"]).pick_file() {
@@ -52,7 +52,7 @@ fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor) {
             }
         }
     }
-    ui.label(RichText::new(tr("Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made; the timetable, the traffic and the descriptions stay the host's, and the host saves the map. Everybody needs the same objects and splines installed.", "Правка одной карты вместе: один открывает её, остальные подключаются. Дороги, объекты, рельеф и покраска передаются сразу; расписание, трафик и описания остаются у хоста, и сохраняет карту хост. У всех должны быть установлены те же объекты и сплайны.")).small().color(pal().text_dim));
+    ui.label(RichText::new(tr("Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. Objects from mods must be installed by everybody.", "Edit one map together: one of you hosts it, the others join. Roads, objects, ground and paint are shared as they are made, and so are the streets, junctions, buildings and stops Open Agus makes. The timetable, the traffic and the descriptions stay the host's, and the host saves the map. Objects from mods must be installed by everybody.")).small().color(pal().text_dim));
     ui.add_space(4.0);
     egui::Grid::new("collab who").num_columns(2).show(ui, |ui| {
         ui.label(tr("Your name", "Ваше имя"));
@@ -105,7 +105,7 @@ fn start(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor) {
     let password_ok = if c.internet { c.password.chars().count() >= MIN_PASSWORD } else { !c.password.is_empty() || c.no_password };
     let can_host = ed.doc.is_some() && !c.name.trim().is_empty() && (c.lan || c.internet) && password_ok;
     if ui.add_enabled(can_host, egui::Button::new(icons::labelled(Icon::Public, tr("Host", "Стать хостом")))).on_disabled_hover_text(tr("Open a map, type a name and a password first", "Сначала откройте карту, введите имя и пароль")).clicked() {
-        c.host(ed);
+        c.host(ed, roots);
     }
     ui.separator();
     ui.heading(tr("Join a map", "Подключиться к карте"));
@@ -163,6 +163,9 @@ fn live(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor) {
             }
         }
         ui.label(RichText::new(if settled { tr("Everything of yours is with the others", "Все ваши правки у остальных") } else { tr("Sending your edits…", "Отправка ваших правок…") }).small().color(pal().text_dim));
+        if let Some(s) = &l.share {
+            files(ui, &s.status);
+        }
         ui.separator();
         ui.label(format!("{} ({})", tr("In the session", "В сессии"), l.peers.len()));
         for p in &l.peers {
@@ -200,6 +203,35 @@ fn live(ui: &mut egui::Ui, c: &mut Collab, ed: &mut Editor) {
     }
     if leave {
         c.leave(ed);
+    }
+}
+
+/// How the streets, buildings and pictures the map uses stand.
+fn files(ui: &mut egui::Ui, s: &crate::collab::share::Status) {
+    if s.left > 0 || s.asking > 0 {
+        ui.horizontal(|ui| {
+            ui.spinner();
+            ui.label(tr("Bringing the streets, buildings and pictures of the map: {n} files to go", "Bringing the streets, buildings and pictures of the map: {n} files to go").replace("{n}", &s.left.to_string()));
+        });
+    } else {
+        ui.label(RichText::new(tr("The streets, buildings and stops made here are the same for everybody ({in} files came, {out} went)", "The streets, buildings and stops made here are the same for everybody ({in} files came, {out} went)").replace("{in}", &s.came.to_string()).replace("{out}", &s.went.to_string())).small().color(pal().text_dim));
+    }
+    if let Some((n, dir)) = &s.aside {
+        ui.label(RichText::new(tr("{n} of your files had the name of one of the host's and were different: yours are kept in", "{n} of your files had the name of one of the host's and were different: yours are kept in").replace("{n}", &n.to_string())).small().color(pal().text_dim));
+        ui.label(RichText::new(dir.display().to_string()).small().color(pal().text_dim));
+    }
+    if !s.missing.is_empty() {
+        ui.colored_label(pal().warn, tr("{n} objects of the map are not on this computer: install the mods they come in, the same your friend has", "{n} objects of the map are not on this computer: install the mods they come in, the same your friend has").replace("{n}", &s.missing.len().to_string()));
+        egui::CollapsingHeader::new(tr("Which ones", "Which ones")).id_salt("collab missing").show(ui, |ui| {
+            egui::ScrollArea::vertical().id_salt("collab missing list").max_height(140.0).show(ui, |ui| {
+                for m in &s.missing {
+                    ui.label(RichText::new(m).small());
+                }
+            });
+            if icons::small(ui, Icon::Copy, tr("Copy", "Копировать")).clicked() {
+                ui.ctx().copy_text(s.missing.join("\n"));
+            }
+        });
     }
 }
 

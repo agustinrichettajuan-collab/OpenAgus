@@ -162,7 +162,7 @@ fn tools_to_look_at() {
             let from = DVec2::new(x + by / dir.y, 150.) - dir * 125.0;
             super::level_crossing_tests::track(&mut ed, &mut a, &d, (from.x, from.y), slant, 250.0, 0.0);
         }
-        ed.level.settings.kind = kind;
+        (ed.level.settings.kind, ed.level.settings.hut) = (kind, true);
         super::level_crossing_tests::press(&mut ed, &mut a, (x, 150.));
         println!("SHOW {name}: {:?}", ed.toasts.iter().map(|t| t.text.clone()).collect::<Vec<_>>());
         for _ in 0..4 { settle(&mut ed, &mut a) }
@@ -170,6 +170,10 @@ fn tools_to_look_at() {
         ed.set_tool(crate::editor::Tool::Select);
         look(&mut ed, &mut a, &d, &to(name), DVec3::new(x + 1.0, 150., 0.5), 34.0, 60.0, 26.0, 13.0);
         look(&mut ed, &mut a, &d, &to(&format!("{name}_top")), DVec3::new(x - 3.0, 150., 0.0), 48.0, 0.0, 88.0, 13.0);
+        if name == "lc_long" {
+            look(&mut ed, &mut a, &d, &to("lc_barandas"), DVec3::new(x - 4.0, 145., 0.8), 11.0, 60.0, 14.0, 13.0);
+            look(&mut ed, &mut a, &d, &to("lc_barandas2"), DVec3::new(x - 3.0, 146., 0.8), 17.0, -50.0, 16.0, 13.0);
+        }
         let _ = std::fs::remove_dir_all(d);
     }
     for (name, kind, side, hour) in [("poles_wood", crate::pole_model::Kind::Wood, super::pole_tool::Side::Clicked, 13.0), ("poles_arm", crate::pole_model::Kind::Arm, super::pole_tool::Side::Both, 17.0), ("poles_night", crate::pole_model::Kind::Concrete, super::pole_tool::Side::Clicked, 23.0), ("poles_lantern", crate::pole_model::Kind::Lantern, super::pole_tool::Side::Both, 13.0)] {
@@ -203,7 +207,7 @@ fn tools_to_look_at() {
         look(&mut ed, &mut a, &d, &to("poles_low"), DVec3::new(83., 160., 2.8), 14.0, 0.0, 3.0, 13.0);
         let _ = std::fs::remove_dir_all(d);
     }
-    for (name, kind, yaw) in [("prov_safe", crate::stop_model::Kind::Safe, 40.0), ("prov_sheet", crate::stop_model::Kind::Sheet, 10.0)] {
+    for (name, kind, yaw) in [("prov_safe", crate::stop_model::Kind::Safe, 40.0), ("prov_sheet", crate::stop_model::Kind::Sheet, 10.0), ("prov_cement", crate::stop_model::Kind::Cement, 35.0)] {
         if !on(name) { continue }
         let (mut ed, mut a, d, _, _) = streets(name);
         ed.stops.settings = super::stop_tool::Settings { kind, tint: kind.usual().unwrap(), name: "Derqui".into(), ..Default::default() };

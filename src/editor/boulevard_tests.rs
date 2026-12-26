@@ -89,7 +89,7 @@ fn a_stop_stands_on_a_wide_one_where_its_buses_have_their_doors() {
     click(&mut ed, &mut a, 300., 150.);
     ed.boulevard.on = false;
     ed.stops.on = true;
-    for (kind, wants) in [(crate::stop_model::Kind::Sheet, true), (crate::stop_model::Kind::Safe, true)] {
+    for (kind, wants) in [(crate::stop_model::Kind::Sheet, true), (crate::stop_model::Kind::Cement, true), (crate::stop_model::Kind::Safe, true)] {
         ed.stops.settings = super::stop_tool::Settings { kind, name: "9 de Julio".into(), ..Default::default() };
         // (the street runs east: the strip's own kerbs lie 2.25 m north and south of its line)
         for y in [151.0, 149.0] {

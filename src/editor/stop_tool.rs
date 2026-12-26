@@ -91,7 +91,7 @@ impl Settings {
         match self.kind {
             Kind::Pole => 6.0,
             Kind::Shelter | Kind::Safe => 7.0,
-            Kind::Sheet => 6.0,
+            Kind::Sheet | Kind::Cement => 6.0,
             Kind::Platform => self.buses.clamp(1, 4) as f64 * BERTH + SLOPES,
         }
     }

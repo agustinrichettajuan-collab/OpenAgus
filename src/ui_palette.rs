@@ -268,6 +268,7 @@ fn menus() -> Vec<Command> {
         cmd!(Icon::Bus, "Lines and timetable…", "Линии и расписание…", "route trips tours schedule bus line маршрут рейсы туры автобус", "L", |_, _, a| a.push(Action::Timetable)),
         cmd!(Icon::Car, "Traffic and AI…", "Трафик и ИИ…", "cars density ailists depot машины плотность", "T", |_, _, a| a.push(Action::Traffic)),
         cmd!(Icon::Signpost, "Depot files (destinations)…", "Файлы депо (конечные)…", "hof destinations ibis routes terminus signs конечные указатели маршруты", "", |_, _, a| a.push(Action::Depots)),
+        cmd!(Icon::Road, "Streets of a zone…", "Streets of a zone…", "osm openstreetmap satellite measure width roads calles zona satelital medir", "", |_, _, a| a.push(Action::ZoneStreets)),
         cmd!(Icon::Building, "Buildings of a zone…", "Здания участка…", "houses overture open buildings rectangle selection footprints дома контуры прямоугольник", "", |_, _, a| a.push(Action::ZoneBuildings)),
         cmd!(Icon::Satellite, "Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…", "imagery aerial photo heights place world спутник снимок высоты место", "I", |_, _, a| a.push(Action::Geo)),
         cmd!(Icon::Public, "Generate the map from OpenStreetMap…", "Сгенерировать карту по OpenStreetMap…", "osm generator real place streets buildings lidar генератор реальное место улицы здания", "", |_, _, a| a.push(Action::MapGen)),

@@ -634,7 +634,7 @@ fn the_generator_builds_its_bridges_and_tunnels() {
         let design = rn::design(&input, &rn::Options { paths: false, props: false });
         let pic = d.join("asph.png");
         let roots = a.roots();
-        let looks = DesignLooks { asphalt: pic.clone(), paving: pic.clone(), grass: None, sett: None, gravel: None, concrete: None, path: String::new() };
+        let looks = DesignLooks { asphalt: pic.clone(), paving: pic.clone(), grass: None, sett: None, gravel: None, concrete: None, path: String::new(), photos: up, own: Vec::new() };
         let rep = ed.build_design(&mut a, &roots, &design, &looks);
         settle(&mut ed, &mut a);
         settle(&mut ed, &mut a);

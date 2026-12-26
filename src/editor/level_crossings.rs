@@ -74,6 +74,9 @@ struct Plan {
     lo: f64,
     hi: f64,
     posts: Vec<(Post, DVec3, f64)>,
+    /// The railings on its footways, and the guard's hut.
+    mazes: Vec<(lc::Maze, DVec3, f64)>,
+    hut: Option<(DVec3, f64)>,
     /// Barriers there was no place for between the track and a junction.
     left: usize,
     panels: Panels,
@@ -310,11 +313,13 @@ impl Editor {
         if lift == 0.0 { inner = [0.0; 2] }
         let mid = (from + to) / 2.0;
         let c = line.point(mid);
-        let mut plan = Plan { road, from, to, before: room[0], after: room[1], inner, lift, tracks, centre: DVec3::new(c.x, c.y, c.z + lift), heading: line.heading(mid), lo, hi, posts: Vec::new(), left: 0, panels: Panels::default(), ways: Vec::new(), line };
+        let mut plan = Plan { road, from, to, before: room[0], after: room[1], inner, lift, tracks, centre: DVec3::new(c.x, c.y, c.z + lift), heading: line.heading(mid), lo, hi, posts: Vec::new(), mazes: Vec::new(), hut: None, left: 0, panels: Panels::default(), ways: Vec::new(), line };
 
         // the lanes through it
         let lit = set.kind != Kind::Cross;
-        for &(x, h, width, kind, dir) in &lanes {
+        // (which of the ways are each footway's: they turn to and fro through its railings)
+        let mut foot_ways: Vec<(usize, std::ops::Range<usize>)> = Vec::new();
+        for (lane, &(x, h, width, kind, dir)) in lanes.iter().enumerate() {
             let segs = plan.line.parallel(from, to, x).ok_or_else(|| tr("The road or the track bends too tightly there", "Дорога или путь там изгибается слишком круто").to_string())?;
             // (a footway goes down with its kerb: cut where the slopes end)
             let segs = if kind == 1 && h > bed(x) + 0.03 {
@@ -344,6 +349,9 @@ impl Editor {
                 let l = plan.local(p.extend(z(p)));
                 Way { start: [l.x as f64, l.y as f64, l.z as f64], heading: roads::norm_deg(g.heading - plan.heading), radius: g.radius, length: g.length, end: plan.local(q.extend(z(q))).z as f64, kind, width, direction: if dir == 2 { 2 } else { 0 }, light: (lit && (i == 0 || dir == 2)).then_some(ROAD) }
             }).collect();
+            if kind == 1 {
+                foot_ways.push((lane, plan.ways.len()..plan.ways.len() + ways.len()));
+            }
             plan.ways.extend(ways);
         }
         // the rails', a path for each of the track's own
@@ -464,6 +472,72 @@ impl Editor {
                 plan.posts.push((post, foot.extend(z), roads::norm_deg(heading)));
             }
         }
+        // the railings on each footway, either side of the tracks, and who walks through them
+        if set.walkers {
+            let feet: Vec<f64> = lanes.iter().filter(|l| l.3 == 1).map(|l| l.0).collect();
+            for lat in feet {
+                let side = lat.signum();
+                let outer = if side > 0.0 { hi } else { lo };
+                // (its two edges: the path runs along its middle; the barrier's post stands by the kerb)
+                let half = (outer - lat).abs().min(2.0);
+                let mut near = lat - side * half;
+                let post = plan.posts.iter().map(|(_, p, _)| plan.line.project(p.truncate()).1).filter(|l| l * side > 0.0).map(|l| l + side * 0.42).fold(near, |b, l| if side > 0.0 { b.max(l) } else { b.min(l) });
+                near = if side > 0.0 { near.max(post) } else { near.min(post) };
+                let wide = (outer - near).abs() - 0.12;
+                if wide < lc::MAZE_LEAST {
+                    continue;
+                }
+                let wide = ((wide * 4.0).floor() as u8).min(14);
+                let mid = outer - side * (0.06 + wide as f64 * 0.125);
+                let w = wide as f64 * 0.125;
+                for (edge, way) in [(from, 1.0f64), (to, -1.0)] {
+                    // (its strip ends where a train is clear of who stands there)
+                    let clear = met.iter().flat_map(|m| [mid - w, mid + w].map(|x| m.0 - way * (CLEAR + 0.25) / m.2 - x * m.1 / m.2)).fold(f64::MAX * way, |b, v| if way > 0.0 { b.min(v) } else { b.max(v) });
+                    let s = clear - way * lc::MAZE_STRIP;
+                    if (s - edge) * way < -3.0 || s < 0.6 || s > plan.line.total() - 0.6 {
+                        continue;
+                    }
+                    let maze = lc::Maze { wide, left: side * way > 0.0 };
+                    let foot = plan.line.offset(s, mid);
+                    let z = plan.height(s.clamp(from, to)) + { let f = if s >= from && s <= to { plan.flat(s) } else { 0.0 }; down(mid.clamp(lo + 0.02, hi - 0.02), top(mid), f) };
+                    let heading = roads::norm_deg(plan.line.heading(s) + if way > 0.0 { 0.0 } else { 180.0 });
+                    plan.mazes.push((maze, foot.extend(z), heading));
+                    if set.hut && plan.hut.is_none() && side * way > 0.0 {
+                        let out = plan.line.offset(s, outer + side * 2.6);
+                        plan.hut = Some((out.extend(doc.ground(out)), roads::norm_deg(plan.line.heading(s) - side * 90.0)));
+                    }
+                }
+            }
+        }
+        for (lane, range) in foot_ways.into_iter().rev() {
+            let (x, h, width, kind, dir) = lanes[lane];
+            // (each place on the way, along the road and across it)
+            let mut via: Vec<(f64, f64)> = Vec::new();
+            for (m, foot, heading) in &plan.mazes {
+                let (s, mid) = plan.line.project(foot.truncate());
+                if mid * x <= 0.0 {
+                    continue;
+                }
+                let way = if roads::signed_deg(heading - plan.line.heading(s)).abs() < 90.0 { 1.0 } else { -1.0 };
+                via.extend(m.walk().iter().map(|(across, along)| (s + way * along, mid + way * across)));
+            }
+            via.retain(|v| v.0 > from + 0.25 && v.0 < to - 0.25);
+            if via.is_empty() {
+                continue;
+            }
+            via.sort_by(|a, b| a.0.total_cmp(&b.0));
+            via.insert(0, (from, x));
+            via.push((to, x));
+            if dir == 1 { via.reverse() }
+            let place = |&(s, lat): &(f64, f64)| plan.line.offset(s, lat).extend(plan.height(s) + down(x, h, plan.flat(s)));
+            let new: Vec<Way> = via.windows(2).filter_map(|w| {
+                let (p, q) = (place(&w[0]), place(&w[1]));
+                let g = roads::straight(p.truncate(), q.truncate())?;
+                let l = plan.local(p);
+                Some(Way { start: [l.x as f64, l.y as f64, l.z as f64], heading: roads::norm_deg(g.heading - plan.heading), radius: 0.0, length: g.length, end: plan.local(q).z as f64, kind, width: width.min(0.6), direction: dir, light: plan.ways[range.start].light })
+            }).collect();
+            plan.ways.splice(range, new);
+        }
         // the stop lines, across the lanes that come in (none where the arm stands at the
         // junction's edge: the junction's own is there)
         for (n, (edge, way, dir)) in [(from, 1.0, 0), (to, -1.0, 1)].into_iter().enumerate() {
@@ -477,7 +551,7 @@ impl Editor {
         }
         plan.panels = panels;
 
-        let tiles = plan.tracks.iter().flat_map(|t| [t.line.point(t.from), t.line.point(t.to)]).chain([plan.line.point(from), plan.line.point(to)]).chain(plan.posts.iter().map(|p| p.1));
+        let tiles = plan.tracks.iter().flat_map(|t| [t.line.point(t.from), t.line.point(t.to)]).chain([plan.line.point(from), plan.line.point(to)]).chain(plan.posts.iter().map(|p| p.1)).chain(plan.mazes.iter().map(|p| p.1)).chain(plan.hut.iter().map(|p| p.0));
         if tiles.map(|p| tile_of(p.truncate())).any(|k| !doc.tiles.contains_key(&k)) {
             return Err(tr("The crossing would reach off the map's tiles", "Переезд вышел бы за плитки карты").into());
         }
@@ -693,6 +767,13 @@ impl Editor {
         for (p, at, h) in &plan.posts {
             posts.push((p.file(&content).map_err(fail)?, *p, *at, *h));
         }
+        let mut mazes = Vec::new();
+        for (m, at, h) in &plan.mazes {
+            mazes.push((m.file(&content).map_err(fail)?, *at, *h));
+        }
+        if let Some((at, h)) = plan.hut {
+            mazes.push((lc::hut(&content).map_err(fail)?, at, h));
+        }
         let mut plan = plan;
         let rel = lc::write(&content, &set, std::mem::take(&mut plan.panels), &plan.ways).map_err(fail)?;
         // (whatever is cut, linked or stands there)
@@ -757,6 +838,9 @@ impl Editor {
         for (file, post, at, heading) in posts {
             put(doc, file, at, heading, post.lit.then_some(BARRIER), Some(made.1))?;
         }
+        for (file, at, heading) in mazes {
+            put(doc, file, at, heading, None, Some(made.1))?;
+        }
         if plan.lift != 0.0 && self.auto_terrain && self.follow_ground {
             let (a, b) = (plan.from - plan.before, plan.to + plan.after);
             let doc = self.doc.as_mut().ok_or_else(String::new)?;
@@ -819,6 +903,11 @@ impl Editor {
                     for lat in [p.lo, p.hi] { line(&mut x.overlay, cam, at(i, lat), at(i + 1, lat), w, green) }
                 }
                 for i in [0, n] { line(&mut x.overlay, cam, at(i, p.lo), at(i, p.hi), w, green) }
+                for (m, foot, h) in &p.mazes {
+                    let (r, f) = (roads::right(*h) * m.wide as f64 * 0.125, roads::dir(*h) * lc::MAZE);
+                    let q = [foot.truncate() - r, foot.truncate() + r, foot.truncate() + r + f, foot.truncate() - r + f].map(|p| p.extend(foot.z + 0.7));
+                    for i in 0..4 { line(&mut x.overlay, cam, q[i], q[(i + 1) % 4], w, [0.95, 0.2, 0.15, 0.95]) }
+                }
                 for (post, foot, h) in &p.posts {
                     let up = *foot + DVec3::Z * 1.05;
                     line(&mut x.overlay, cam, *foot, *foot + DVec3::Z * 3.0, w, [0.95, 0.95, 0.95, 0.95]);

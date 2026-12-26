@@ -293,7 +293,7 @@ impl Style {
             centre_wide: if matches!(class, StyleClass::Service | StyleClass::Track | StyleClass::Ring) { Line::None } else { Line::Double },
             edges,
             lane_lines: Line::Dashed,
-            yellow_centre: region == Region::NorthAmerica,
+            yellow_centre: matches!(region, Region::NorthAmerica | Region::Argentina),
             trees: false,
         }
     }
@@ -521,6 +521,31 @@ fn build_catalogue() -> Vec<Style> {
     v.push(s(Rural, "us-county-road", "County road: yellow centre line, white edge lines, gravel shoulders.").gutter(1.0).verge(1.5, 3.0, Grass).centre(SolidDashed, Double));
     v.push(s(Track, "us-dirt-road", "Dirt road.").surf(Dirt).verge(0.5, 1.0, Grass));
     v.push(s(Ring, "us-roundabout", "Roundabout: kerbs, a concrete sidewalk round the outside.").walk(1.5, 2.0, Concrete, 2).verge(1.0, 2.0, Grass));
+
+    // ── Argentina and Uruguay (Greater Buenos Aires above all) ──
+    let r = Region::Argentina;
+    let s = |c, n, a| Style::new(r, c, n, a);
+    v.push(s(Highway, "ar-autopista", "Autopista: 3.75 m lanes, hard shoulders, a concrete barrier on a paved central reservation.").median(M::Kerbed, 1.0, 5.0).verge(2.0, 4.0, Grass));
+    v.push(s(Main, "ar-avenida", "Avenue of asphalt, patched and dug up: a double yellow line, parked cars both sides, footways each shop paved its own way, right at the kerb.")
+        .w(1.4).lane(0.0).surf(AsphaltWorn).parking(2.0, 2).walk(3.0, 4.0, PavingStones, 2).edges(None).median(M::Kerbed, 1.0, 4.0));
+    v.push(s(Main, "ar-avenida-hormigon", "Avenue of concrete slabs with tarred joints, a double yellow line, wide footways at the kerb.")
+        .w(1.2).lane(0.2).surf(Concrete).parking(2.0, 2).walk(3.0, 4.0, PavingStones, 2).edges(None).median(M::Kerbed, 1.0, 4.0));
+    v.push(s(Main, "ar-avenida-boulevard", "Avenue with a grass boulevard in the middle, trees on it.")
+        .w(0.8).lane(0.2).surf(AsphaltWorn).walk(2.5, 3.5, PavingStones, 2).edges(None).median(M::Grass, 2.0, 30.0).trees());
+    v.push(s(Street, "ar-calle", "Neighbourhood street: old asphalt between concrete gutters, a strip of grass with trees and a footway each house paved its own way; nothing painted.")
+        .w(1.5).lane(0.2).surf(AsphaltWorn).gutter(0.5).verge(1.0, 1.5, Grass).walk(1.5, 2.0, PavingStones, 2).centre(None, Double).trees());
+    v.push(s(Street, "ar-calle-hormigon", "Neighbourhood street of concrete slabs, tarred joints, grass and trees at the kerb.")
+        .w(1.1).lane(0.3).surf(Concrete).gutter(0.5).verge(1.0, 1.5, Grass).walk(1.5, 2.0, PavingStones, 2).centre(None, Double).trees());
+    v.push(s(Street, "ar-calle-centro", "Street of a town's centre: asphalt, footways from the houses to the kerb.")
+        .w(0.9).lane(0.2).surf(AsphaltWorn).gutter(0.5).walk(2.5, 3.5, PavingStones, 2).centre(None, Double));
+    v.push(s(Service, "ar-pasaje", "Lane or access: old asphalt, kerbs, a narrow cement footway on one side.").lane(0.0).surf(AsphaltWorn).walk(1.0, 1.5, Concrete, 1));
+    v.push(s(Service, "ar-pasaje-hormigon", "Lane of concrete slabs, kerbs, a cement footway on both sides.").w(0.8).lane(0.0).surf(Concrete).walk(1.0, 1.5, Concrete, 2));
+    v.push(s(Service, "ar-acceso", "Way in to a yard or a car park: old asphalt, kerbs onto grass.").w(0.6).lane(0.3).surf(AsphaltWorn).walk(0.0, 0.0, Concrete, 0).verge(1.0, 2.0, Grass));
+    v.push(s(Rural, "ar-ruta", "Road out of town: a yellow line in the middle, white ones at the edges, grass beside it.").gutter(0.5).verge(2.0, 3.0, Grass).centre(SolidDashed, Double));
+    v.push(s(Rural, "ar-calle-tierra", "Earth street: no kerbs, grass at its sides and a trodden path before the houses.")
+        .surf(Dirt).gutter(0.4).walk(1.5, 2.0, Dirt, 2).verge(1.0, 1.5, Grass).edges(None).centre(None, None).trees());
+    v.push(s(Track, "ar-huella", "Track: earth, grass at its sides.").surf(Dirt).verge(0.5, 1.0, Grass));
+    v.push(s(Ring, "ar-rotonda", "Roundabout: kerbs, a footway round the outside, a grass island.").surf(AsphaltWorn).walk(2.0, 2.5, Concrete, 2).verge(1.0, 2.0, Grass));
 
     // ── Generic (anywhere else) ──
     let r = Region::Generic;
@@ -1148,7 +1173,24 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
     let key = name_hash(&look_key(st, index));
     let tag_surface = surface_of(&st.surface);
     let class = class_of(st);
-    let style = choose(region, class, key, seed);
+    let mut style = choose(region, class, key, seed);
+    if region == Region::Argentina {
+        // (earth streets and roads out of town look nothing alike; what a street is known to be
+        // paved with, or the look it was given, wins over the dice)
+        let named = |n: &str| style_named(n).filter(|s| s.region == region && s.class == class);
+        let given = st.tags.get("oa:style").and_then(|n| style_named(n)).filter(|s| s.region == region);
+        let by_surface = match (class, tag_surface) {
+            (StyleClass::Rural, Some(s)) if unpaved(s) => named("ar-calle-tierra"),
+            (StyleClass::Rural, _) => named("ar-ruta"),
+            (StyleClass::Street, Some(Surface::Concrete | Surface::ConcreteSlabs)) => named("ar-calle-hormigon"),
+            (StyleClass::Main, Some(Surface::Concrete | Surface::ConcreteSlabs)) => named("ar-avenida-hormigon"),
+            (StyleClass::Main, _) if st.divided.is_some() => named("ar-avenida-boulevard"),
+            _ => None,
+        };
+        if let Some(s) = given.or(by_surface) {
+            style = s;
+        }
+    }
     let u = |salt: i64| geom::hash01(key, salt, seed);
     let main = matches!(class, StyleClass::Main | StyleClass::Highway) || (class == StyleClass::Rural && kind.class() == 0);
     let fast_link = st.link && matches!(kind, Kind::Motorway | Kind::Trunk);
@@ -1203,6 +1245,12 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
     // A painted median (a turning lane) on a wide undivided road, when the style has one.
     let mut painted = if !divided && b > 0 && f >= 2 && b >= 2 { style.undivided_median } else { 0.0 };
 
+    // A boulevard seen on the ground where OSM draws the street as one line.
+    let boulevard = st.tags.get("oa:median").and_then(|v| v.parse::<f64>().ok()).filter(|w| !divided && b > 0 && *w > 0.4 && *w < 30.0);
+    if boulevard.is_some() {
+        painted = 0.0;
+    }
+
     // Shoulders: gutter, parking, or what a `width` tag leaves over.
     let mut sh = [gutter, gutter];
     // Parking strips: not on links, divided or fast roads, busways or motorway-like roads; a
@@ -1215,6 +1263,7 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
         if painted > 0.0 && room - painted < lanes_here * lo {
             painted = 0.0;
         }
+        // (the width given is of the lanes, a boulevard between them not counted)
         room -= painted;
         lw = q((room / lanes_here).clamp(lo, hi + 0.25), 0.05);
         let rest = (room - lanes_here * lw).max(0.0);
@@ -1227,7 +1276,8 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
                 let i = if u(31) < 0.5 { 0 } else { 1 };
                 sh[i] += style.parking;
             }
-            _ if oneway => {
+            // (streets in Argentina are parked along both kerbs, one way or two)
+            _ if oneway && region != Region::Argentina => {
                 let i = if u(31) < 0.5 { 0 } else { 1 };
                 sh[i] += style.parking;
             }
@@ -1255,6 +1305,8 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
             sh[1] += need;
         }
     } else {
+        // (in Argentina a one-way street is as wide as the others: cars stand along its kerbs)
+        let min1 = if region == Region::Argentina && class == StyleClass::Street && matches!(kind, Kind::Tertiary | Kind::Unclassified | Kind::Residential) && !st.link && width.is_none() { 7.0 } else { min1 };
         let min = if b == 0 { min1 } else { min2 };
         let road = (f + b) as f64 * lw + sh[0] + sh[1];
         if road < min {
@@ -1269,6 +1321,8 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
     let (median, median_width) = if divided {
         let d = g.divided.or(st.divided).unwrap_or(0.0);
         median_for(style, d - (f + b) as f64 * lw * 0.5)
+    } else if let Some(w) = boulevard {
+        median_for(style, w)
     } else if painted > 0.0 {
         (Median::Painted, painted)
     } else {
@@ -1277,6 +1331,9 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
 
     // Surface.
     let mut surface = tag_surface.unwrap_or(style.surface);
+    if region == Region::Argentina && surface == Surface::Asphalt && !matches!(class, StyleClass::Highway | StyleClass::Rural) && !st.tags.contains_key("oa:new") {
+        surface = Surface::AsphaltWorn;
+    }
     if tag_surface.is_none() && kind == Kind::LivingStreet && region == Region::CentralEurope {
         surface = Surface::PavingStones;
     }
@@ -1346,7 +1403,7 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
             verge,
             verge_surface: style.verge_surface,
             sidewalk,
-            sidewalk_surface: style.sidewalk_surface,
+            sidewalk_surface: st.tags.get("oa:walk").and_then(|v| surface_of(v)).unwrap_or(style.sidewalk_surface),
         };
     }
 
@@ -1360,7 +1417,7 @@ fn make(net: &StreetNet, index: usize, st: &Street, g: &Group, region: Region, s
         Markings::default()
     } else {
         let wide = f >= 2 || b >= 2;
-        let mut centre = if b == 0 || divided || median == Median::Painted { Line::None } else if wide { style.centre_wide } else { style.centre };
+        let mut centre = if b == 0 || divided || boulevard.is_some() || median == Median::Painted { Line::None } else if wide { style.centre_wide } else { style.centre };
         if centre == Line::None && b > 0 && !divided && median == Median::None && (main || matches!(kind, Kind::Tertiary | Kind::Busway)) {
             centre = if wide { Line::Double } else { Line::Dashed };
         }

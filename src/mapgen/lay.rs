@@ -52,6 +52,8 @@ pub fn lay(ed: &mut Editor, assets: &mut Assets, roots: &crate::install::Roots, 
                     gravel: None,
                     concrete: None,
                     path: if opt.paths { path } else { String::new() },
+                    photos: opt.photos,
+                    own: Vec::new(),
                 };
                 let dr = ed.build_design(assets, roots, &r.design, &looks);
                 cover = dr.cover;

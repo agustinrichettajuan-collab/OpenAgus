@@ -458,6 +458,9 @@ fn heads(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, ta
                 });
             }
         }
+        if matches!(tab, Tab::Favourites | Tab::Streets | Tab::Avenues) && pill(ui, Icon::Satellite, if narrow { "" } else { tr("Streets of a zone", "Streets of a zone") }, false).on_hover_text(tr("Mark a rectangle and make its real streets, measured on the satellite picture", "Mark a rectangle and make its real streets, measured on the satellite picture")).clicked() {
+            actions.push(Action::ZoneStreets);
+        }
         if tab == Tab::Barriers && pill(ui, Icon::Barrier, tr("Lay them all over the map", "Сделать по всей карте"), false).on_hover_text(tr("A level crossing like this wherever a road and a track cross on the ground. One undo takes them all away", "Такой переезд везде, где дорога и путь пересекаются на одном уровне. Одна отмена убирает все")).clicked() {
             actions.push(Action::LevelCrossings);
         }
@@ -1021,6 +1024,15 @@ impl Picture {
                         line((0.32, 0.64), (0.68, 0.64), 3.4, Color32::from_rgb(140, 101, 66));
                         poly(&[(0.16, 0.26), (0.84, 0.26), (0.88, 0.32), (0.12, 0.32)], Color32::from_rgb(150, 154, 156));
                         for i in 0..15 { let x = 0.17 + i as f32 * 0.047; line((x, 0.265), (x - 0.004, 0.315), 1.0, Color32::from_rgb(110, 112, 112)) }
+                    }
+                    Stop::Cement => {
+                        let (blue, dark) = (Color32::from_rgb(92, 98, 138), Color32::from_rgb(66, 70, 100));
+                        for (x, s) in [(0.30, 1.0), (0.70, -1.0)] {
+                            poly(&[(x - 0.03, 0.42), (x + 0.03, 0.42), (x + 0.03, 0.81), (x - 0.03, 0.81)], blue);
+                            poly(&[(x - 0.09, 0.33), (x + 0.09, 0.33), (x + 0.03, 0.42), (x - 0.03, 0.42)], dark);
+                            line((x + 0.03 * s, 0.655), (x + 0.12 * s, 0.655), 4.0, dark);
+                        }
+                        poly(&[(0.14, 0.22), (0.86, 0.22), (0.86, 0.33), (0.14, 0.33)], blue);
                     }
                     Stop::Shelter => {
                         poly(&[(0.24, 0.36), (0.66, 0.36), (0.66, 0.80), (0.24, 0.80)], glass);

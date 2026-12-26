@@ -2103,6 +2103,8 @@ mod boulevard_tests;
 #[cfg(test)]
 pub(crate) mod look_tests;
 #[cfg(test)]
+pub(crate) mod photo_street_tests;
+#[cfg(test)]
 mod pole_tests;
 #[cfg(test)]
 mod stop_tests;
@@ -2140,7 +2142,7 @@ pub mod hammer;
 mod streets;
 mod design_build;
 mod design_paths;
-pub use design_build::DesignLooks;
+pub use design_build::{DesignLooks, DesignReport, OwnType};
 mod street_rings;
 pub use streets::*;
 

@@ -122,11 +122,28 @@ pub struct RoadSpec {
     pub roadway_shade: f32,
     /// Old asphalt: the roadway's picture greyed, with darker patched strips and repairs.
     pub roadway_worn: bool,
+    /// The roadway's picture made from photographs of this surface (a
+    /// [`openmapper_streetphoto::Road::code`]), at its real size, worn, its lines too (empty:
+    /// from `roadway_tex`, whose settings and sound it still takes).
+    #[serde(default)]
+    pub photo: String,
+    /// A concrete gutter along each kerb (m), drawn from the footway's picture (one made from
+    /// photographs, which holds it); within the shoulders.
+    #[serde(default)]
+    pub gutter: f32,
+    /// How often the footways' picture comes again along the road, per metre.
+    #[serde(default = "footway_v")]
+    pub footway_v: f32,
+}
+
+/// The stock footways' pictures cover five metres of road.
+pub fn footway_v() -> f32 {
+    0.2
 }
 
 impl Default for RoadSpec {
     fn default() -> Self {
-        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false, shoulder: [0.0; 2], verge: [0.0; 2], verge_tex: PathBuf::new(), roadway_tile: 0.0, roadway_shade: 1.0, roadway_worn: false }
+        RoadSpec { name: String::new(), lanes_fwd: 1, lanes_back: 1, lane_width: 3.5, median: 0.0, median_raised: false, footway: 3.0, footway_right: None, kerb: 0.15, pocket: 0.0, roadway_tex: PathBuf::new(), footway_tex: PathBuf::new(), footway_right_tex: PathBuf::new(), median_tex: PathBuf::new(), marked: false, markings: Vec::new(), left_hand: false, shoulder: [0.0; 2], verge: [0.0; 2], verge_tex: PathBuf::new(), roadway_tile: 0.0, roadway_shade: 1.0, roadway_worn: false, photo: String::new(), gutter: 0.0, footway_v: footway_v() }
     }
 }
 
@@ -213,7 +230,9 @@ impl RoadSpec {
     /// ten, a whole number of the first dashed line's periods so its dashes go on unbroken.
     pub fn mark_period(&self) -> f32 {
         let first = self.markings.iter().filter(|m| matches!(m.style, MarkStyle::Dashed | MarkStyle::SolidDashed)).map(|m| (m.dash + m.gap).max(0.5)).next().unwrap_or(10.0);
-        (first * (10.0 / first).round().max(1.0)).clamp(2.0, 40.0)
+        // (a picture made from photographs covers twice as much: what is on it comes again less)
+        let about = if self.photo_of().is_some() { 20.0 } else { 10.0 };
+        (first * (about / first).round().max(1.0)).clamp(2.0, 40.0)
     }
 
     /// A dashed line's period as painted: the texture's length holds a whole number of them.
@@ -231,11 +250,18 @@ impl RoadSpec {
     /// The roadway gets a texture of its own: painted lines, or its picture laid at its real
     /// size, shaded or worn.
     pub fn painted(&self) -> bool {
-        self.marked || self.roadway_tile > 0.0 || self.roadway_worn || (self.roadway_shade - 1.0).abs() > 0.01
+        self.photo_of().is_some() || self.marked || self.roadway_tile > 0.0 || self.roadway_worn || (self.roadway_shade - 1.0).abs() > 0.01
+    }
+
+    /// The surface its roadway's picture is made from photographs of.
+    pub fn photo_of(&self) -> Option<openmapper_streetphoto::Road> {
+        openmapper_streetphoto::Road::ALL.into_iter().find(|r| r.code() == self.photo)
     }
 
     fn roadway_tex_name(&self) -> String {
-        if self.painted() {
+        if self.photo_of().is_some() {
+            crate::street_photo::roadway_name(self)
+        } else if self.painted() {
             format!("{}_lines.bmp", self.file_stem())
         } else {
             self.roadway_tex.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default()
@@ -423,6 +449,7 @@ impl RoadSpec {
         let own_median = mid > 0.0 && !self.median_tex.as_os_str().as_encoded_bytes().is_empty();
         let raised = mid > 0.0 && self.median_raised;
         let rv = self.roadway_v();
+        let fv = self.footway_v;
         let mut s = format!("File created with openMapper\n\n[friendlyname]\n{}\n\n", self.name.trim());
         // the ground and the wheels: footways high, the roadway low
         let height = |s: &mut String, a: f32, b: f32, h: f32| {
@@ -489,16 +516,25 @@ impl RoadSpec {
             profile(&mut s, 0, (xl, road_h, 0.0, rv), (ml, road_h, u_mid, rv));
             profile(&mut s, 0, (mr, road_h, u_mid, rv), (xr, road_h, 1.0, rv));
             if raised && side_tex {
-                profile(&mut s, side_ix, (ml, road_h, 0.995, 0.2), (ml, y(true), 0.953, 0.2));
-                profile(&mut s, side_ix, (mr, y(true), 0.953, 0.2), (mr, road_h, 0.995, 0.2));
+                profile(&mut s, side_ix, (ml, road_h, 0.995, fv), (ml, y(true), 0.953, fv));
+                profile(&mut s, side_ix, (mr, y(true), 0.953, fv), (mr, road_h, 0.995, fv));
             }
-            profile(&mut s, median_ix, (ml, y(raised), 0.0, mid), (mr, y(raised), 1.0, mid));
+            // (a strip made from photographs lies at its real size; the others as they always have)
+            let (u1, v) = if self.photo_of().is_some() { (mid / 2.0, fv.max(0.2)) } else { (1.0, mid) };
+            // (with the kerb's top along it, where there is room)
+            let rim = if raised && side_tex && self.photo_of().is_some() && mid > 1.2 { 0.15 } else { 0.0 };
+            if rim > 0.0 {
+                let u = if vl > 0.0 { 0.913 } else { 0.953 - rim * 0.766 / fl.max(1.0) };
+                profile(&mut s, side_ix, (ml, side_h, 0.953, fv), (ml + rim, side_h, u, fv));
+                profile(&mut s, side_ix, (mr - rim, side_h, u, fv), (mr, side_h, 0.953, fv));
+            }
+            profile(&mut s, median_ix, (ml + rim, y(raised), 0.0, v), (mr - rim, y(raised), u1, v));
         } else {
             profile(&mut s, 0, (xl, road_h, 0.0, rv), (xr, road_h, 1.0, rv));
             if raised && side_tex {
-                profile(&mut s, side_ix, (ml, road_h, 0.995, 0.2), (ml, side_h, 0.953, 0.2));
-                profile(&mut s, side_ix, (ml, side_h, 0.953, 0.2), (mr, side_h, 0.187, 0.2));
-                profile(&mut s, side_ix, (mr, side_h, 0.953, 0.2), (mr, road_h, 0.995, 0.2));
+                profile(&mut s, side_ix, (ml, road_h, 0.995, fv), (ml, side_h, 0.953, fv));
+                profile(&mut s, side_ix, (ml, side_h, 0.953, fv), (mr, side_h, 0.187, fv));
+                profile(&mut s, side_ix, (mr, side_h, 0.953, fv), (mr, road_h, 0.995, fv));
             }
         }
         if side_tex {
@@ -507,24 +543,34 @@ impl RoadSpec {
             if fl > 0.0 {
                 if vl > 0.0 {
                     // (the kerb's top, the verge, then the footway)
-                    profile(&mut s, t, (xl - 0.2, side_h, 0.900, 0.2), (xl, side_h, 0.953, 0.2));
+                    profile(&mut s, t, (xl - 0.2, side_h, 0.900, fv), (xl, side_h, 0.953, fv));
                     profile(&mut s, verge_ix, (xl - vl, side_h, 0.0, 0.2), (xl - 0.2, side_h, (vl - 0.2).max(0.1) / 2.0, 0.2));
-                    profile(&mut s, t, (xl - vl - fl, side_h, 0.187, 0.2), (xl - vl, side_h, 0.900, 0.2));
+                    profile(&mut s, t, (xl - vl - fl, side_h, 0.187, fv), (xl - vl, side_h, 0.900, fv));
                 } else {
-                    profile(&mut s, t, (xl - fl, side_h, 0.187, 0.2), (xl, side_h, 0.953, 0.2));
+                    profile(&mut s, t, (xl - fl, side_h, 0.187, fv), (xl, side_h, 0.953, fv));
                 }
-                profile(&mut s, t, (xl, side_h, 0.953, 0.2), (xl, road_h, 0.995, 0.2));
+                profile(&mut s, t, (xl, side_h, 0.953, fv), (xl, road_h, 0.995, fv));
             }
             if fr > 0.0 {
                 let t = right_ix;
-                profile(&mut s, t, (xr2, road_h, 0.995, 0.2), (xr2, side_h, 0.953, 0.2));
+                profile(&mut s, t, (xr2, road_h, 0.995, fv), (xr2, side_h, 0.953, fv));
                 if vr > 0.0 {
-                    profile(&mut s, t, (xr2, side_h, 0.953, 0.2), (xr2 + 0.2, side_h, 0.900, 0.2));
+                    profile(&mut s, t, (xr2, side_h, 0.953, fv), (xr2 + 0.2, side_h, 0.900, fv));
                     profile(&mut s, verge_ix, (xr2 + 0.2, side_h, 0.0, 0.2), (xr2 + vr, side_h, (vr - 0.2).max(0.1) / 2.0, 0.2));
-                    profile(&mut s, t, (xr2 + vr, side_h, 0.900, 0.2), (xr2 + vr + fr, side_h, 0.187, 0.2));
+                    profile(&mut s, t, (xr2 + vr, side_h, 0.900, fv), (xr2 + vr + fr, side_h, 0.187, fv));
                 } else {
-                    profile(&mut s, t, (xr2, side_h, 0.953, 0.2), (xr2 + fr, side_h, 0.187, 0.2));
+                    profile(&mut s, t, (xr2, side_h, 0.953, fv), (xr2 + fr, side_h, 0.187, fv));
                 }
+            }
+        }
+        // the concrete gutters, a hair over the roadway they are cast into
+        if side_tex && self.gutter > 0.0 {
+            let (g, h) = (self.gutter, road_h + 0.004);
+            if fl > 0.0 {
+                profile(&mut s, side_ix, (xl, h, 0.18, fv), (xl + g, h, 0.004, fv));
+            }
+            if fr > 0.0 && pw <= 0.0 {
+                profile(&mut s, right_ix, (xr - g, h, 0.004, fv), (xr, h, 0.18, fv));
             }
         }
         if pw > 0.0 {
@@ -568,7 +614,7 @@ impl RoadSpec {
     /// (`Splines\openMapper\<name>.sli`).
     pub fn write(&self, content: &Path) -> anyhow::Result<String> {
         anyhow::ensure!(self.lanes_fwd + self.lanes_back > 0, "a road needs a lane");
-        anyhow::ensure!(self.roadway_tex.is_file(), "the roadway texture is missing");
+        anyhow::ensure!(self.photo_of().is_some() || self.roadway_tex.is_file(), "the roadway texture is missing");
         let dir = content.join("Splines").join("openMapper");
         let tex_dir = dir.join("texture");
         std::fs::create_dir_all(&tex_dir)?;
@@ -586,7 +632,9 @@ impl RoadSpec {
             }
         }
         let stem = self.file_stem();
-        if self.painted() {
+        if self.photo_of().is_some() {
+            crate::street_photo::write_roadway(self, &tex_dir)?;
+        } else if self.painted() {
             let img = self.painted_roadway().ok_or_else(|| anyhow::anyhow!("the roadway texture could not be read"))?;
             image::DynamicImage::ImageRgba8(img).to_rgb8().save(tex_dir.join(self.roadway_tex_name()))?;
         }

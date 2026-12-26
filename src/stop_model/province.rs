@@ -68,6 +68,65 @@ impl Look {
     }
 
     /// Corrugated sheet on two painted pipes, a plank between them.
+    /// The concrete one: after the shelter by 1983 Avenida Eva Perón, Morón.
+    pub(super) fn cement(&self, b: &mut Build, places: &mut Vec<[f64; 5]>) {
+        let z = self.walk as f32;
+        // the columns stand back from the kerb, the slab reaches over both ways from them
+        let (x, half) = (1.45f32, 1.42f32);
+        let (x0, x1, y0, y1) = (0.50f32, 2.40, -1.88f32, 1.88);
+        let (under, top) = (z + 2.28, z + 2.60);
+        let per = 1.6;
+        // the slab, its deep edge all round (hollow under: a rim hangs from it)
+        b.block(CEMENT, Vec3::new(x0, y0, top - 0.12), Vec3::new(x1, y1, top), per);
+        let rim = 0.13;
+        for (lo, hi) in [
+            (Vec3::new(x0, y0, under), Vec3::new(x0 + rim, y1, top - 0.12)),
+            (Vec3::new(x1 - rim, y0, under), Vec3::new(x1, y1, top - 0.12)),
+            (Vec3::new(x0 + rim, y0, under), Vec3::new(x1 - rim, y0 + rim, top - 0.12)),
+            (Vec3::new(x0 + rim, y1 - rim, under), Vec3::new(x1 - rim, y1, top - 0.12)),
+        ] {
+            b.block(CEMENT, lo, hi, per);
+        }
+        for side in [-1.0f32, 1.0] {
+            let y = half * side;
+            // the column: two ribs with a groove between them, seen from its sides
+            let (w, d) = (0.13f32, 0.17f32);
+            b.block(CEMENT, Vec3::new(x - d, y - w * 0.62, z - 0.25), Vec3::new(x + d, y + w * 0.62, top - 0.12), per);
+            for s in [-1.0f32, 1.0] {
+                let c = x + s * (d - 0.055);
+                b.block(CEMENT, Vec3::new(c - 0.055, y - w, z - 0.25), Vec3::new(c + 0.055, y + w, under - 0.42), per);
+            }
+            // (and widening to the slab's front and back edges at its top)
+            let (h0, h1) = (under - 0.42, top - 0.12);
+            for s in [-1.0f32, 1.0] {
+                let edge = if s < 0.0 { x0 + rim } else { x1 - rim };
+                let near = x + s * d;
+                let p = |px: f32, dy: f32, pz: f32| Vec3::new(px, y + dy, pz);
+                for t in [-w, w] {
+                    b.quad(CEMENT, [p(near, t, h0), p(edge, t, under), p(edge, t, h1), p(near, t, h1)], Vec3::Y * t, per);
+                }
+                b.quad(CEMENT, [p(near, -w, h0), p(near, w, h0), p(edge, w, under), p(edge, -w, under)], Vec3::new(s, 0.0, -1.0), per);
+            }
+            for t in [-w, w] {
+                b.quad(CEMENT, [Vec3::new(x - d, y + t, h0), Vec3::new(x + d, y + t, h0), Vec3::new(x + d, y + t, h1), Vec3::new(x - d, y + t, h1)], Vec3::Y * t, per);
+            }
+            b.quad(CEMENT, [Vec3::new(x - d, y - w, h0), Vec3::new(x + d, y - w, h0), Vec3::new(x + d, y + w, h0), Vec3::new(x - d, y + w, h0)], Vec3::NEG_Z, per);
+            // the seat out of it, towards the other: thick where it leaves the column
+            let (a, e) = (y - side * w * 0.62, y - side * 0.58);
+            let (s0, s1, up) = (x - 0.19, x + 0.19, z + 0.50);
+            let q = |px: f32, py: f32, pz: f32| Vec3::new(px, py, pz);
+            b.quad(CEMENT, [q(s0, a, up), q(s1, a, up), q(s1, e, up), q(s0, e, up)], Vec3::Z, per);
+            b.quad(CEMENT, [q(s0, a, up - 0.17), q(s1, a, up - 0.17), q(s1, e, up - 0.08), q(s0, e, up - 0.08)], Vec3::NEG_Z, per);
+            b.quad(CEMENT, [q(s0, e, up - 0.08), q(s1, e, up - 0.08), q(s1, e, up), q(s0, e, up)], Vec3::NEG_Y * side, per);
+            for (px, n) in [(s0, Vec3::NEG_X), (s1, Vec3::X)] {
+                b.quad(CEMENT, [q(px, a, up - 0.17), q(px, e, up - 0.08), q(px, e, up), q(px, a, up)], n, per);
+            }
+            places.push([x as f64, (y - side * 0.4) as f64, self.walk, 0.50, 0.0]);
+        }
+        if self.totem { self.pole(b, Vec3::new(0.55, y0 - 0.8, z)) }
+        for (x, y) in [(0.9, 0.3), (0.8, -0.8), (1.1, 1.0), (0.9, 2.6), (1.2, 3.4), (1.0, -3.2)] { places.push([x, y, self.walk, 0.0, 0.0]) }
+    }
+
     pub(super) fn sheet(&self, b: &mut Build, places: &mut Vec<[f64; 5]>) {
         let z = self.walk as f32;
         let (x, half) = (1.15f32, 1.25f32);

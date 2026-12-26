@@ -61,6 +61,13 @@ pub struct FootTex {
     pub u_top: f64,
     pub u_foot: f64,
     pub v_per_m: f64,
+    /// The concrete gutter at the kerb's foot (m, 0: none), which such a picture holds.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub gutter: f64,
+}
+
+fn is_zero(v: &f64) -> bool {
+    *v == 0.0
 }
 
 /// A road's cross-section where it meets the junction, seen looking out along the arm.
@@ -140,7 +147,11 @@ impl Profile {
         let lane_lo = cars.iter().map(|l| l.x - l.width / 2.0).fold(f64::INFINITY, f64::min);
         let lane_hi = cars.iter().map(|l| l.x + l.width / 2.0).fold(f64::NEG_INFINITY, f64::max);
         let (mid_lo, mid_hi) = if lane_lo.is_finite() { (lane_lo, lane_hi) } else { (-(model.half_width as f64).max(1.0), (model.half_width as f64).max(1.0)) };
-        let mut flat: Vec<(f64, f64)> = bands.iter().filter(|b| (b.2 - road_z).abs() < 0.04 && (b.3 - road_z).abs() < 0.04 && b.1 - b.0 > 0.01).map(|b| (b.0, b.1)).collect();
+        // (an earth street has no kerbs: its grass and its path lie level with the roadway, and
+        // are told from it by their pictures)
+        let picture = |t: usize| def.textures.get(t).and_then(|_| model.materials.get(t)).and_then(|m| m.texture.clone());
+        let beside = |b: &Band| picture(b.4).is_some_and(|f| crate::street_photo::is_grass(&f) || (crate::street_photo::is_footway(&f) && b.5.min(b.6) > 0.185));
+        let mut flat: Vec<(f64, f64)> = bands.iter().filter(|b| !beside(b)).filter(|b| (b.2 - road_z).abs() < 0.04 && (b.3 - road_z).abs() < 0.04 && b.1 - b.0 > 0.01).map(|b| (b.0, b.1)).collect();
         flat.sort_by(|a, b| a.0.total_cmp(&b.0));
         let mut merged: Vec<(f64, f64)> = Vec::new();
         for (a, b) in flat {
@@ -163,7 +174,8 @@ impl Profile {
             let top = near.iter().map(|b| b.2.max(b.3)).fold(road_z, f64::max);
             let kerb = top - road_z;
             let walkers = lanes.iter().filter(|l| l.kind == 1 && (l.x - edge) * out > 0.0).map(|l| (l.x - edge).abs() * 2.0).fold(0.0, f64::max);
-            if kerb < 0.03 {
+            let level = kerb < 0.03 && near.iter().any(|b| beside(b));
+            if kerb < 0.03 && !level {
                 return (0.0, walkers.min(8.0), None);
             }
             // (the footway: the surfaces at the kerb's height running on from it)
@@ -177,7 +189,13 @@ impl Profile {
                     break;
                 }
                 // (the widest surface's picture: the paving, not the narrow top of the kerb)
-                if b - a > widest {
+                // (made from photographs, its footway's picture always: grass is never a corner's)
+                let own = picture(band.4).is_some_and(|f| crate::street_photo::is_footway(&f));
+                if picture(band.4).is_some_and(|f| crate::street_photo::is_grass(&f)) {
+                    reach = reach.max(b);
+                    continue;
+                }
+                if b - a > widest || (own && b - a > 0.5) {
                     widest = b - a;
                     // (u at the kerb's side and at the outer side of this surface)
                     let (u_in, u_out) = if out > 0.0 { (band.5, band.6) } else { (band.6, band.5) };
@@ -185,11 +203,13 @@ impl Profile {
                     // (the kerb's own face, where the profile has one: its u at the foot)
                     let face = bands.iter().find(|f| (f.0 - edge).abs() < 0.1 && (f.1 - edge).abs() < 0.1 && f.4 == band.4);
                     let (u_top, u_foot) = face.map(|f| if f.2 < f.3 { (f.6, f.5) } else { (f.5, f.6) }).unwrap_or((u_in, u_in));
-                    tex = file.map(|file| FootTex { file, u_kerb: u_in, u_outer: u_out, u_top, u_foot, v_per_m: band.7.max(0.01) });
+                    let gutter = bands.iter().filter(|g| g.4 == band.4 && (g.2 - road_z).abs() < 0.04).map(past).filter(|(a, b)| b.abs() < 0.05 && *a > -1.0).map(|(a, b)| b - a).fold(0.0, f64::max);
+                    let gutter = if file.as_deref().is_some_and(crate::street_photo::is_footway) { gutter } else { 0.0 };
+                    tex = file.map(|file| FootTex { file, u_kerb: u_in, u_outer: u_out, u_top, u_foot, v_per_m: band.7.max(0.01), gutter });
                 }
                 reach = reach.max(b);
             }
-            (kerb, reach.max(walkers).min(8.0), tex)
+            (kerb, if level { reach } else { reach.max(walkers) }.min(8.0), tex)
         };
         let (kr, wr, tr) = side(right, 1.0);
         let (kl, wl, tl) = side(left, -1.0);

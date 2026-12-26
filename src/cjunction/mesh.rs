@@ -128,6 +128,21 @@ impl Junction {
                 }
                 f
             };
+            // (the concrete gutter runs on round the corner, a hair over the roadway)
+            let gutter = tex.as_ref().map(|t| t.gutter).unwrap_or(0.0);
+            if gutter > 0.0 && m >= 2 {
+                let side = |q: usize| {
+                    let way = |i: usize, j: usize| (c.kerb[j] - c.kerb[i]).normalize_or_zero();
+                    let (a, b) = (way(q.saturating_sub(1), q), way(q, (q + 1).min(m - 1)));
+                    let d = (a + b).normalize_or_zero();
+                    c.kerb[q] + DVec2::new(d.y, -d.x) * gutter
+                };
+                for q in 0..m - 1 {
+                    let (v0, v1) = (c.along[q] * v_m, c.along[q + 1] * v_m);
+                    let h = PAINT_LIFT * 0.4;
+                    quad(&mut out, [lift(side(q), h), lift(c.kerb[q], h), lift(c.kerb[q + 1], h), lift(side(q + 1), h)], [DVec2::new(0.004, v0), DVec2::new(0.18, v0), DVec2::new(0.18, v1), DVec2::new(0.004, v1)], up, &walk);
+                }
+            }
             let low = |q: usize| c.at(q).1 * (1.0 - 0.85 * dropped(q));
             for q in 0..m.saturating_sub(1) {
                 let (h0, h1) = (c.at(q).1, c.at(q + 1).1);
@@ -162,7 +177,14 @@ impl Junction {
                 hatch(&mut out, ring, &|p| lift(p, PAINT_LIFT));
                 continue;
             }
-            let own = isl.surface.clone().map(Stuff::Surface);
+            // (a picture made from photographs is of one footway, not to be laid any way: an
+            // island has grass where there is room for it, cement where not)
+            let photo = || {
+                let t = tex.as_ref().filter(|t| crate::street_photo::is_footway(&t.file))?;
+                let large = super::geom::area2(ring).abs() / 2.0 > 14.0;
+                crate::street_photo::island(&t.file, large).map(|p| p.display().to_string())
+            };
+            let own = isl.surface.clone().or_else(|| if isl.area { None } else { photo() }).map(Stuff::Surface);
             if isl.area {
                 // (a patch of another surface laid on the road, under the paint)
                 if let Some(tris) = triangulate(ring) {
@@ -544,7 +566,7 @@ mod tests {
 
     #[test]
     fn two_packs_pictures_of_one_name_both_go_with_the_junction() {
-        let foot = |f: &str| Stuff::Walk(Some(super::super::FootTex { file: PathBuf::from(f), u_kerb: 0.0, u_outer: 1.0, u_top: 0.0, u_foot: 0.1, v_per_m: 0.2 }));
+        let foot = |f: &str| Stuff::Walk(Some(super::super::FootTex { file: PathBuf::from(f), u_kerb: 0.0, u_outer: 1.0, u_top: 0.0, u_foot: 0.1, v_per_m: 0.2, gutter: 0.0 }));
         let tri = |stuff| Tri { p: [DVec3::ZERO, DVec3::X, DVec3::Y], uv: [DVec2::ZERO; 3], stuff };
         let tris = [tri(foot("/a/Marcel/texture/str_side1.bmp")), tri(foot("/b/Other/texture/STR_SIDE1.bmp")), tri(foot("/a/Marcel/texture/str_side1.bmp"))];
         let (m, files) = model(&tris, None);

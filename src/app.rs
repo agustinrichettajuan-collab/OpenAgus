@@ -161,6 +161,7 @@ pub struct App {
     mapgen: crate::ui_mapgen::MapgenUi,
     /// Buildings for a rectangle marked on the map.
     zone: crate::ui_zone::ZoneUi,
+    streets: crate::ui_streets::StreetsUi,
     /// Photos on a building's walls.
     facade: crate::ui_facade::FacadeUi,
     /// Map > GPS tracks to trace.
@@ -295,6 +296,7 @@ impl App {
             gtfs: Default::default(),
             mapgen: Default::default(),
             zone: Default::default(),
+            streets: Default::default(),
             facade: Default::default(),
             trace: Default::default(),
             importer: Default::default(),
@@ -639,9 +641,10 @@ impl ApplicationHandler for App {
                 if let Some(b) = &mut self.ed.select_box {
                     b[1] = p;
                 }
-                if self.zone.open {
+                if self.zone.open || self.streets.open {
                     let at = self.zone_point();
                     self.zone.moved(at);
+                    self.streets.area.moved(at);
                 }
                 // (a path's end of the crossing being edited, taken on the map: it follows)
                 if self.crossing.map_dragging().is_some() {
@@ -695,7 +698,7 @@ impl ApplicationHandler for App {
                             || (pressed && !over_ui && !self.keys.alt && !self.crossing.open && self.cj.begin_node(&self.ed, self.assets.as_mut(), &self.cam, self.view, self.mouse.pos))
                         {
                             // The handle owns this gesture, including release outside the map.
-                        } else if (!pressed && self.zone.release()) || (pressed && !over_ui && !self.keys.alt && self.zone_press()) {
+                        } else if (!pressed && (self.zone.release() || self.streets.area.release())) || (pressed && !over_ui && !self.keys.alt && self.zone_press()) {
                             // (the rectangle the buildings go in, drawn or changed)
                         } else if pressed && !over_ui && self.crossing_pick_on_map() {
                             // (an end of the crossing's paths, taken on the map: the drag

@@ -10,6 +10,8 @@ pub mod green;
 pub mod ground;
 pub mod osm;
 pub mod roads;
+pub mod sight;
+pub mod streets;
 
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::Arc;
@@ -73,6 +75,8 @@ pub struct Options {
     pub barriers: bool,
     /// The ground painted by what is there: grass in parks, forest floor in woods, fields.
     pub ground: bool,
+    /// The streets' pictures made from photographs of real surfaces.
+    pub photos: bool,
 }
 
 impl Default for Options {
@@ -104,6 +108,7 @@ impl Default for Options {
             furniture: true,
             barriers: true,
             ground: true,
+            photos: true,
         }
     }
 }

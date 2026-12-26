@@ -1499,6 +1499,18 @@ fn roadway_texture(arms: &[ArmGeo], tex_dir: Option<&Path>, asphalt: Option<&Pat
     let width = |g: &ArmGeo| ((g.left_w + g.right_w) * 4.0).round() as i64;
     let source = main.filter(|i| arms[*i].road_tex.is_some()).or_else(|| (0..arms.len()).filter(|i| arms[*i].road_tex.is_some()).max_by_key(|i| (width(&arms[*i]), std::cmp::Reverse(*i))));
     match (source.and_then(|i| arms[i].road_tex.clone()), tex_dir) {
+        // (a road made from photographs has its surface alone beside it)
+        (Some((tex, ..)), Some(dir)) if crate::street_photo::plain_of(&tex).is_some() => {
+            let plain = crate::street_photo::plain_of(&tex).unwrap_or_default();
+            let to = dir.join(plain.file_name().unwrap_or_default());
+            if !to.is_file() && (std::fs::create_dir_all(dir).is_err() || std::fs::copy(&plain, &to).is_err()) {
+                return (asphalt.map(Path::to_path_buf), 8.0, along);
+            }
+            for ext in ["cfg", "surf"] {
+                let _ = std::fs::copy(format!("{}.{ext}", plain.display()), format!("{}.{ext}", to.display()));
+            }
+            (Some(to), crate::street_photo::PLAIN_M, along)
+        }
         (Some((tex, u, range, period, width, lane)), Some(dir)) => {
             // (most of a lane: slabs and patches keep their size; the markings at its edges
             // stay out. Named, formatted and accompanied as the road's own texture is)

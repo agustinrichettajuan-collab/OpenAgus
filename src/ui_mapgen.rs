@@ -201,6 +201,7 @@ impl MapgenUi {
                                 ui.checkbox(&mut o.service_roads, tr("Service", "Служебные")).on_hover_text(tr("Yards, car parks' ways in, depots", "Дворы, въезды на парковки, депо"));
                             });
                         }
+                        ui.checkbox(&mut o.photos, tr("Photos of real surfaces", "Photos of real surfaces")).on_hover_text(tr("Asphalt, concrete, cobbles, earth, footways and kerbs from photographs, the paint worn", "Asphalt, concrete, cobbles, earth, footways and kerbs from photographs, the paint worn"));
                         ui.checkbox(&mut o.paths, tr("Footpaths and cycleways", "Пешеходные и велодорожки"));
                         ui.checkbox(&mut o.crossings, tr("Zebra crossings", "Пешеходные переходы"));
                         ui.checkbox(&mut o.tracks, tr("Railways and tram tracks", "Железные дороги и трамвайные пути")).on_hover_text(tr("Laid as single splines, without switches or junctions: a start to finish by hand", "Кладутся отдельными сплайнами, без стрелок и узлов: заготовка для ручной доводки"));

@@ -375,6 +375,7 @@ impl App {
             self.signals.paint(&ctx, &self.cam, self.view);
             crate::ui_edit::paint_box(&ctx, &self.ed);
             self.zone.paint(&ctx, &self.ed, &self.cam, self.view);
+            self.streets.paint(&ctx, &self.ed, &self.cam, self.view);
             self.facade.paint(&ctx, &self.ed, &self.cam, self.view);
             crate::ui_edit::paint_ruler(&ctx, &self.ed, &self.cam, self.view);
             crate::ruler_area::paint(&ctx, &self.ed, &self.cam, self.view);
@@ -418,6 +419,13 @@ impl App {
                     self.geo.open = true;
                 }
                 self.zone.tick(&ctx, &mut self.ed, self.assets.as_mut(), self.roots.as_ref(), self.geo.georef());
+                if self.streets.open {
+                    let air = self.geo.from_air(&self.prefs.geo);
+                    if self.streets.window(&ctx, &self.ed, self.geo.georef(), air.as_ref().map(|s| s.name.as_str())) {
+                        self.geo.open = true;
+                    }
+                    self.streets.tick(&ctx, &mut self.ed, self.assets.as_mut(), self.roots.as_ref(), self.geo.georef(), air.map(|s| (s, self.prefs.geo.clone())));
+                }
                 dressed = self.facade.window(&ctx, &self.ed, self.roots.as_ref());
                 self.ui.views.follow(self.ed.doc.as_ref().map(|d| d.dir.as_path()));
                 self.ui.views.window(&ctx, &mut self.cam);

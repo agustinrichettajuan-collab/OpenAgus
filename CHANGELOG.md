@@ -4,6 +4,12 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.5 - 2026-12-26
+
+- Streets of a zone: a rectangle marked on the map, the streets OpenStreetMap has there, each measured on the satellite picture (width, boulevard, paving), a list to put them right, laid as one undo step and joined to the streets the map has; optionally with the person's own road types.
+- The streets' pictures made from photographs of real surfaces (asphalt, concrete slabs, cobbles, earth, footways, kerbs, gutters) with worn paint; styles of Argentine streets in the road designer.
+- Level crossings: red and white railings that lead those on foot to and fro, a tactile strip, a guard's hut. Bus stops: the concrete shelter.
+
 ## 0.8.4 - 2026-12-26
 
 - The game view (tools along the bottom, with cards and pictures) is there for every tool: objects by kind, game logic, traffic rules, terrain, paint and tiles, with a bar of all the tools under it and the properties of what is selected in a card over the map.

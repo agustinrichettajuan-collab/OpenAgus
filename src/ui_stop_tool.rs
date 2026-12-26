@@ -44,9 +44,9 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
                 ui.add(egui::TextEdit::singleline(&mut set.name).desired_width(150.0));
             });
             prop_row(ui, tr("Colour", "Цвет"), |ui| {
-                egui::ComboBox::from_id_salt("stop tint").selected_text(set.tint.name()).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("stop tint").selected_text(tint_name(set.kind, set.tint)).show_ui(ui, |ui| {
                     for t in Tint::ALL {
-                        ui.selectable_value(&mut set.tint, t, t.name());
+                        ui.selectable_value(&mut set.tint, t, tint_name(set.kind, t));
                     }
                 });
             });
@@ -72,7 +72,7 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         match set.kind {
             Kind::Platform => totem(ui, &mut set.totem),
             Kind::Safe => { check(ui, &mut set.totem, tr("Round sign with the bus on its roof", "Round sign with the bus on its roof")); }
-            Kind::Shelter | Kind::Sheet => { check(ui, &mut set.totem, tr("Pole with the bus sign", "Pole with the bus sign")); }
+            Kind::Shelter | Kind::Sheet | Kind::Cement => { check(ui, &mut set.totem, tr("Pole with the bus sign", "Pole with the bus sign")); }
             Kind::Pole => {}
         }
         // (where its room comes from)
@@ -114,4 +114,9 @@ pub fn styles(ui: &mut egui::Ui, now: Style) -> Option<Style> {
 /// Whether a platform has its totem.
 pub fn totem(ui: &mut egui::Ui, on: &mut bool) {
     check(ui, on, tr("Totem with the bus sign and a plan", "Totem with the bus sign and a plan")).on_hover_text(tr("The tall post at the front of the platform. Without it, a berth's letter hangs from the first column", "The tall post at the front of the platform. Without it, a berth's letter hangs from the first column"));
+}
+
+/// A colour's name; the concrete shelter's white one is bare, as it was cast.
+fn tint_name(kind: Kind, t: Tint) -> &'static str {
+    if kind == Kind::Cement && t == Tint::White { tr("Bare concrete", "Bare concrete") } else { t.name() }
 }

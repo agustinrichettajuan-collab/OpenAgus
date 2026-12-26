@@ -6661,3 +6661,61 @@ Placed with a click	Se pone con un clic
 The objects you star (right click on one) and those you used lately are kept here	Acá quedan los objetos que marcás con estrella (clic derecho en uno) y los últimos que usaste
 The tools along the bottom with their pictures, as in a city builder, and the map in the rest of the window. A button there brings this panel back	Las herramientas abajo, con sus imágenes, como en un juego de ciudades, y el mapa en el resto de la ventana. Un botón de ahí trae de vuelta este panel
 Game view: the tools along the bottom, as in a city builder	Vista de juego: las herramientas abajo, como en un juego de ciudades
+Concrete shelter (Morón)	Refugio de cemento (Morón)
+Bare concrete	Cemento a la vista
+Streets of a zone	Calles de una zona
+Streets of a zone…	Calles de una zona…
+Mark a rectangle and make its real streets, measured on the satellite picture	Marcá un rectángulo y armá sus calles reales, medidas en la foto satelital
+Railings for those on foot	Barandas para los peatones
+Red and white railings on each footway, set so that who walks has to turn and look both ways, with a yellow strip before the track	Barandas rojas y blancas en cada vereda, en zigzag para que el que cruza mire a los dos lados, con una franja amarilla antes de la vía
+The guard's hut	Garita del guardabarrera
+Photos of real surfaces	Fotos de superficies reales
+Asphalt, concrete, cobbles, earth, footways and kerbs from photographs, the paint worn	Asfalto, hormigón, adoquín, tierra, veredas y cordones hechos con fotos, con la pintura gastada
+Motorway	Autopista
+Main street	Calle principal
+Access	Acceso
+Track	Huella
+Old asphalt	Asfalto gastado
+New asphalt	Asfalto nuevo
+Cobbles	Adoquín
+Earth	Tierra
+Each house its own	Cada casa la suya
+Cement	Cemento
+Slabs	Losetas
+Measured on the satellite picture	Medido en la foto satelital
+OpenStreetMap says it	Lo dice OpenStreetMap
+Trees or shadows hide it: the usual width of such a street	Lo tapan árboles o sombras: ancho típico de una calle así
+Set by you	Lo pusiste vos
+The map has no place on the Earth yet. Find it first in the real place window; then the streets of that place can be put on it.	El mapa todavía no tiene un lugar real. Primero buscalo en la ventana de lugar real; después se pueden poner las calles de ese lugar.
+Drag a rectangle on the map. Streets appear only inside it; its corners can be moved afterwards.	Arrastrá un rectángulo en el mapa. Las calles aparecen solo adentro; después podés mover las esquinas.
+Measure on the satellite picture	Medir en la foto satelital
+Each street's width, boulevard and paving are read from the picture:	El ancho, el boulevard y el piso de cada calle se leen de la foto:
+Leave the streets already there	No tocar las calles que ya están
+No street is made over one the map has; the new ones join it	No arma ninguna calle encima de una que ya está; las nuevas se unen a ella
+Accesses and lanes	Accesos y pasajes
+My own road types where they fit	Usar mis calles donde vayan
+The road types already on this map: a street gets the one of its lanes nearest to its width	Los tipos de calle que ya usaste en este mapa: cada calle toma el que tiene sus carriles y el ancho más parecido
+Asking OpenStreetMap for the streets	Pidiendo las calles a OpenStreetMap
+Measuring them on the satellite picture	Midiéndolas en la foto satelital
+Designing the streets	Diseñando las calles
+Too large: mark a zone of up to 9 km².	Muy grande: marcá una zona de hasta 9 km².
+Look for the streets	Buscar las calles
+already on the map, left alone:	ya están en el mapa, no se tocan:
+Street name	Calle
+Paved with	Piso
+Kerb to kerb of each of its two halves	De cordón a cordón, cada una de sus dos manos
+Kerb to kerb	De cordón a cordón
+Lanes one way	Carriles de ida
+Lanes the other way	Carriles de vuelta
+OpenStreetMap draws its two halves apart: the boulevard is what lies between them	OpenStreetMap dibuja las dos manos por separado: el boulevard es lo que queda en el medio
+0: none	0: no lleva
+Back to what was found	Volver a lo que se encontró
+Make the streets (one undo step)	Armar las calles (un solo paso para deshacer)
+Every street there is on the map already	Todas las calles de ahí ya están en el mapa
+OpenStreetMap has no streets there	OpenStreetMap no tiene calles ahí
+The satellite picture could not be had: usual widths are used.	No se pudo bajar la foto satelital: se usan anchos típicos.
+Streets made:	Calles hechas:
+with your own road types:	con tus propias calles:
+No asphalt texture was found in the installation's Texture folder	No se encontró ninguna textura de asfalto en la carpeta Texture de la instalación
+Neighbourhood street	Calle de barrio
+Footway and tiles	Vereda y baldosa

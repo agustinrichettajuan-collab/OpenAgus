@@ -8,7 +8,7 @@ use openmapper_roadnet::section::{self, lane_range, min_roadway, style_catalogue
 use openmapper_roadnet::streets::{Ring, Sidewalk, Street, StreetNet};
 use openmapper_roadnet::topo::Kind;
 
-const REGIONS: [Region; 6] = [Region::PostSoviet, Region::CentralEurope, Region::SouthernEurope, Region::British, Region::NorthAmerica, Region::Generic];
+const REGIONS: [Region; 7] = [Region::PostSoviet, Region::CentralEurope, Region::SouthernEurope, Region::British, Region::NorthAmerica, Region::Argentina, Region::Generic];
 const ROADS: [Kind; 11] = [
     Kind::Motorway,
     Kind::Trunk,
@@ -385,7 +385,7 @@ fn markings_by_class_and_region() {
             s.lanes = Some((1, 1));
             let sec = one(s, region, 0);
             assert_ne!(sec.markings.centre, Line::None, "{region:?}");
-            assert_eq!(sec.markings.yellow_centre, region == Region::NorthAmerica);
+            assert_eq!(sec.markings.yellow_centre, matches!(region, Region::NorthAmerica | Region::Argentina));
             assert_eq!(sec.markings.lanes, Line::None);
             let mut s = street(Kind::Primary, &format!("Wide {i}"), i);
             s.lanes = Some((3, 3));
@@ -564,7 +564,8 @@ fn bare_roads_and_one_way_minor_roads() {
                 let sec = one(s, region, 1);
                 assert_eq!((sec.lanes_fwd, sec.lanes_back), (1, 0));
                 let parking_style = section::style_named(&sec.style).is_some_and(|st| st.parking > 0.0);
-                let most = if kind == Kind::Busway { 4.6 } else if parking_style { 6.6 } else { 4.6 };
+                let parked = region == Region::Argentina && matches!(kind, Kind::Residential | Kind::Unclassified);
+                let most = if kind == Kind::Busway { 4.6 } else if parked { 7.1 } else if parking_style { 6.6 } else { 4.6 };
                 assert!(sec.roadway_width() <= most + 1e-9, "{region:?} {kind:?}: {:.2} {}", sec.roadway_width(), sec.style);
             }
             for kind in ROADS {

@@ -134,7 +134,7 @@ fn a_level_crossing_is_laid_and_taken_away() {
     ed.delete_selected();
     assert!(objects(&ed, "LevelCrossings").is_empty() && splines(&ed).iter().all(|s| !s.0.contains("_crossing")));
     ed.undo();
-    assert_eq!(objects(&ed, "LevelCrossings").len(), 5);
+    assert_eq!((objects(&ed, "LevelCrossings").len(), objects(&ed, "\\Walkers\\railings").len()), (9, 4), "the railings on both footways, either side");
     ed.undo();
     ed.undo();
     assert_eq!(splines(&ed), before);
@@ -158,7 +158,7 @@ fn level_crossings_on_two_tracks_on_a_slant_and_everywhere() {
     let (k, id) = ed.level_crossing_at(DVec2::new(270., 150.), 40.0).unwrap();
     ed.select(Some(Sel::Object(k, id)));
     ed.delete_selected();
-    assert_eq!(objects(&ed, "LevelCrossings").len(), 3);
+    assert_eq!(objects(&ed, "LevelCrossings").len(), 7);
     whole(&ed, &mut a, &d);
     ed.undo();
     ed.undo();
@@ -266,4 +266,36 @@ fn level_crossings_to_look_at() {
         super::bridge_tests::dump3(&ed, &d, &out, name);
         let _ = std::fs::remove_dir_all(d);
     }
+}
+
+/// Who walks goes to and fro through the railings: the footway's paths join end to end, and
+/// none runs through a fence.
+#[test]
+fn the_footways_lead_through_the_railings() {
+    for left in [false, true] {
+        for wide in [6u8, 8, 14] {
+            let m = lc::Maze { wide, left };
+            let half = wide as f64 * 0.125;
+            let way = m.walk();
+            // (each fence across: where the way crosses it, it is in the gap)
+            let at = |y: f64| way.windows(2).find(|w| w[0].1 <= y && w[1].1 >= y).map(|w| w[0].0 + (w[1].0 - w[0].0) * (y - w[0].1) / (w[1].1 - w[0].1)).unwrap();
+            let s = if left { -1.0 } else { 1.0 };
+            assert!(at(0.0) * s > half - 0.9 + 0.2 && at(0.0) * s < half - 0.2, "{wide} {left}: in at {}", at(0.0));
+            assert!(at(lc::MAZE) * s < -(half - 0.9 + 0.2) && at(lc::MAZE) * s > -half + 0.2, "{wide} {left}: out at {}", at(lc::MAZE));
+        }
+    }
+    let (mut ed, mut a, d) = net("lcwalk", &[(true, [(20., 150.), (580., 150.)])]);
+    track(&mut ed, &mut a, &d, (300., 20.), 0.0, 260.0, 0.0);
+    ed.level.settings.hut = true;
+    press(&mut ed, &mut a, (300., 150.));
+    assert_eq!((objects(&ed, "railings").len(), objects(&ed, "guards_hut").len()), (4, 1));
+    // (clear of a train: a metre and a half either side of the rails' middle, and some)
+    for m in objects(&ed, "railings") {
+        assert!((m.0.x - 300.0).abs() > 4.5 && (m.0.y - 150.0).abs() > 4.0, "{m:?}");
+    }
+    whole(&ed, &mut a, &d);
+    ed.level.settings.walkers = false;
+    press(&mut ed, &mut a, (300., 150.));
+    assert!(objects(&ed, "Walkers").is_empty());
+    let _ = std::fs::remove_dir_all(d);
 }

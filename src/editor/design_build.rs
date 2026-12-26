@@ -22,6 +22,40 @@ pub struct DesignLooks {
     pub concrete: Option<std::path::PathBuf>,
     /// The path spline footpaths are laid with (empty: none).
     pub path: String,
+    /// The streets' pictures made from photographs of real surfaces (`street_photo`).
+    pub photos: bool,
+    /// Road types of the person's own: a street gets the one of its lanes nearest to its
+    /// width, where there is one near enough.
+    pub own: Vec<OwnType>,
+}
+
+/// A road type of the person's own, as a street is matched with it.
+#[derive(Clone, Debug, PartialEq)]
+pub struct OwnType {
+    pub rel: String,
+    /// Lanes along it and against it, its roadway (kerb to kerb), its footways (m).
+    pub lanes: (u8, u8),
+    pub width: f64,
+    pub walk: f64,
+}
+
+/// How much wider or narrower than the street an own road type may be (m).
+const OWN_NEAR: f64 = 2.6;
+
+impl OwnType {
+    /// What a road type is, read from its lanes and its shape (None: no road for cars).
+    pub fn of(rel: &str, m: &crate::assets::SplineModel) -> Option<OwnType> {
+        let p = crate::cjunction::Profile::read(m, false, false);
+        let (inward, out) = p.lane_counts();
+        (inward + out > 0 && out > 0).then(|| OwnType { rel: rel.into(), lanes: (out as u8, inward as u8), width: p.roadway_width(), walk: p.walk_left.max(p.walk_right) })
+    }
+
+    fn nearest<'a>(own: &'a [OwnType], s: &Section) -> Option<&'a OwnType> {
+        let walk = s.sides[0].sidewalk.max(s.sides[1].sidewalk);
+        let width = s.roadway_width();
+        let far = |t: &OwnType| (t.width - width).abs() + if (t.walk > 0.3) != (walk > 0.3) { 1.5 } else { (t.walk - walk).abs() * 0.2 };
+        own.iter().filter(|t| t.lanes == (s.lanes_fwd, s.lanes_back) && (t.width - width).abs() <= OWN_NEAR).min_by(|a, b| far(a).total_cmp(&far(b)))
+    }
 }
 
 /// What laying the design made.
@@ -37,6 +71,8 @@ pub struct DesignReport {
     pub ends: usize,
     /// Road types made (one per distinct cross-section).
     pub types: usize,
+    /// Streets laid with the person's own road types.
+    pub own: usize,
     pub problems: Vec<String>,
     /// The junctions' paving, for keeping trees off it.
     pub cover: PlateCover,
@@ -57,6 +93,21 @@ pub(crate) struct Looks {
     pub walk_asphalt: Option<std::path::PathBuf>,
     pub walk_concrete: Option<std::path::PathBuf>,
     pub walk_sett: Option<std::path::PathBuf>,
+    /// Where the pictures made from photographs are written, when they are asked for.
+    pub photos: Option<std::path::PathBuf>,
+}
+
+/// The photographs a surface is made from (none: blocks, which there are none of).
+fn photo_of(s: Surface) -> Option<crate::street_photo::Road> {
+    use crate::street_photo::Road;
+    Some(match s {
+        Surface::Asphalt => Road::Asphalt,
+        Surface::AsphaltWorn => Road::AsphaltOld,
+        Surface::Concrete | Surface::ConcreteSlabs => Road::Concrete,
+        Surface::Sett => Road::Sett,
+        Surface::Dirt | Surface::Gravel | Surface::Grass => Road::Dirt,
+        Surface::PavingStones => return None,
+    })
 }
 
 /// A texture of the installation by its file name (`Texture`, then the splines' texture
@@ -134,7 +185,8 @@ impl Looks {
         let walk_asphalt = footway_picture(kerb, &base.asphalt, 1.3, &tex_dir, "rn_walk_asphalt2.bmp");
         let walk_concrete = slabs.as_ref().and_then(|c| footway_picture(kerb, c, 1.0, &tex_dir, "rn_walk_concrete.bmp"));
         let walk_sett = base.sett.as_ref().and_then(|c| footway_picture(kerb, c, 1.05, &tex_dir, "rn_walk_sett.bmp"));
-        Looks { base: base.clone(), slabs, gravel, dirt, blocks, walk_asphalt, walk_concrete, walk_sett }
+        let photos = base.photos.then(|| tex_dir.clone());
+        Looks { base: base.clone(), slabs, gravel, dirt, blocks, walk_asphalt, walk_concrete, walk_sett, photos }
     }
 
     /// The picture of a roadway's surface, and how many metres one picture of it covers when
@@ -230,6 +282,9 @@ pub(crate) fn spec_of(sec: &Section, looks: &Looks, left_hand: bool) -> RoadSpec
         verge_tex: looks.verge(if s0.verge > 0.0 { s0.verge_surface } else { s1.verge_surface }),
         ..Default::default()
     };
+    if let Some(dir) = &looks.photos {
+        with_photos(&mut spec, sec, dir);
+    }
     spec.markings = markings_of(sec, &spec);
     spec.marked = !spec.markings.is_empty();
     // (one type for each look: a short readable part and a hash of everything)
@@ -240,6 +295,48 @@ pub(crate) fn spec_of(sec: &Section, looks: &Looks, left_hand: bool) -> RoadSpec
     }
     spec.name = format!("rn {} {}x{} {:08x}", sec.style, sec.lanes_fwd, sec.lanes_back, h as u32);
     spec
+}
+
+/// A road type's pictures made from photographs: the roadway's surface, each footway paved
+/// for its own width, the grass, and a concrete gutter where the street has kerbs and room.
+fn with_photos(spec: &mut RoadSpec, sec: &Section, dir: &std::path::Path) {
+    use crate::street_photo::{self as sp, Road, Walk};
+    let Some(road) = photo_of(sec.surface) else { return };
+    spec.photo = road.code().into();
+    spec.footway_v = sp::footway_v();
+    let kerbed = spec.kerb > 0.03;
+    // (the shoulders hold the gutter; concrete slabs run up to the kerb)
+    if kerbed && matches!(road, Road::Asphalt | Road::AsphaltOld | Road::Sett) && spec.shoulder.iter().all(|s| *s >= 0.45) {
+        spec.gutter = 0.5;
+    }
+    let seed = sec.style.bytes().fold(sec.lanes_fwd as u32 * 3, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));
+    let walk = |i: usize| {
+        let side = &sec.sides[i];
+        let paving = match side.sidewalk_surface {
+            _ if !kerbed => Walk::Dirt,
+            Surface::Concrete => Walk::Cement,
+            Surface::ConcreteSlabs => Walk::Slabs,
+            Surface::Sett => Walk::Sett,
+            Surface::Dirt | Surface::Gravel | Surface::Grass => Walk::Dirt,
+            _ => Walk::Mixed,
+        };
+        sp::footway(dir, paving, if side.sidewalk > 0.0 { side.sidewalk as f32 } else { 2.0 }, side.verge > 0.0 && side.sidewalk > 0.0, road == Road::Sett, seed.wrapping_add(i as u32))
+    };
+    if let Some(f) = walk(0) {
+        spec.footway_tex = f;
+    }
+    if let Some(f) = walk(1) {
+        spec.footway_right_tex = f;
+    }
+    if let Some(g) = sp::verge(dir) {
+        spec.verge_tex = g.clone();
+        if sec.median == Median::Grass {
+            spec.median_tex = g;
+        } else if sec.median == Median::Kerbed && spec.median_raised {
+            // (a narrow raised strip is of cement)
+            spec.median_tex = sp::cement(dir).unwrap_or(g);
+        }
+    }
 }
 
 /// The painted lines of a cross-section, across the road type's roadway.
@@ -433,7 +530,14 @@ impl Editor {
         let mut made: std::collections::HashMap<String, (String, f64)> = Default::default();
         let mut typ: Vec<Option<(String, f64, RoadSpec)>> = Vec::with_capacity(d.streets.len());
         for st in &d.streets {
-            let spec = spec_of(&st.section, &rich, left_hand);
+            let mut spec = spec_of(&st.section, &rich, left_hand);
+            if let Some((own, m)) = OwnType::nearest(&looks.own, &st.section).and_then(|o| Some((o, assets.spline_wait(&o.rel, 10_000)?))) {
+                // (its own picture and lines: no piece need end with a dash of ours)
+                spec.marked = false;
+                rep.own += 1;
+                typ.push(Some((own.rel.clone(), m.half_width as f64, spec)));
+                continue;
+            }
             let got = match made.get(&spec.name) {
                 Some(t) => Some(t.clone()),
                 None => match spec.write(&content) {
@@ -632,7 +736,13 @@ impl Editor {
 
         // 5. the junctions and roundabouts, on the design's arms: the roads end on the arms'
         // ends already, so each object is only written over them
-        let ring_looks = crate::cjunction::template::looks(&roots.omsi);
+        let ring_looks = match &rich.photos {
+            Some(dir) => (
+                crate::street_photo::lawn(dir).map(|p| p.display().to_string()),
+                crate::street_photo::plain(dir, crate::street_photo::Road::Sett).map(|p| p.display().to_string()),
+            ),
+            None => crate::cjunction::template::looks(&roots.omsi),
+        };
         let mut pavement: Vec<[DVec2; 3]> = Vec::new();
         let (asphalt, follow) = (self.asphalt.clone(), self.follow_ground);
         for j in &d.layout.junctions {
@@ -860,8 +970,12 @@ fn dead_end_cap(roots: &crate::install::Roots, map: &str, spec: &RoadSpec, x_sig
         materials.push(openmapper_mesh::Material { name: n.clone(), color: [shade, shade, shade, 1.0], texture: Some(n), ..Default::default() });
         materials.len() as u32 - 1
     };
-    let asphalt = mat(&spec.roadway_tex, spec.roadway_shade.min(1.0));
-    let tile = if spec.roadway_tile > 0.0 { spec.roadway_tile as f64 } else { 6.0 };
+    let photo = spec.photo_of().and_then(|s| crate::street_photo::plain(&roots.content.join("Splines").join("openMapper").join("texture"), s));
+    let asphalt = match &photo {
+        Some(p) => mat(p, 1.0),
+        None => mat(&spec.roadway_tex, spec.roadway_shade.min(1.0)),
+    };
+    let tile = if photo.is_some() { crate::street_photo::PLAIN_M } else if spec.roadway_tile > 0.0 { spec.roadway_tile as f64 } else { 6.0 };
     let walk_l = mat(&spec.footway_tex, 1.0);
     let walk_r = mat(spec.right_tex(), 1.0);
     let verge = if spec.verge_tex.as_os_str().is_empty() { walk_l } else { mat(&spec.verge_tex, 1.0) };
@@ -875,7 +989,7 @@ fn dead_end_cap(roots: &crate::install::Roots, map: &str, spec: &RoadSpec, x_sig
         let t = k as f64 / n as f64;
         b * (1.0 - t) + a * t
     };
-    let mut quad = |m: &mut openmapper_mesh::Mesh, p: [Vec3; 4], uv: [Vec2; 4], material: u32| {
+    let quad = |m: &mut openmapper_mesh::Mesh, p: [Vec3; 4], uv: [Vec2; 4], material: u32| {
         // (counter-clockwise seen from above, whichever way x runs)
         let v: Vec<u32> = p.iter().map(|q| m.add_vertex(*q)).collect();
         let up = (p[1] - p[0]).cross(p[2] - p[0]).z >= 0.0;
@@ -900,7 +1014,7 @@ fn dead_end_cap(roots: &crate::install::Roots, map: &str, spec: &RoadSpec, x_sig
         mesh.add_face(face, uvs, asphalt);
     }
     let arc = |k: usize| std::f64::consts::PI * r * k as f64 / n as f64;
-    let v = |s: f64| (s * 0.2) as f32;
+    let v = |s: f64| (s * spec.footway_v as f64) as f32;
     for k in 0..n {
         let walk = if k < n / 2 { walk_r } else { walk_l };
         let (fa, fb) = (lerp(k, fl, fr), lerp(k + 1, fl, fr));

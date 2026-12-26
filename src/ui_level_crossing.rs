@@ -49,6 +49,10 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor, actions: &mut Vec<Action>) {
                 check(ui, &mut set.both, tr("On both sides, in one-way streets too", "On both sides, in one-way streets too"));
             }
         }
+        check(ui, &mut set.walkers, tr("Railings for those on foot", "Railings for those on foot")).on_hover_text(tr("Red and white railings on each footway, set so that who walks has to turn and look both ways, with a yellow strip before the track", "Red and white railings on each footway, set so that who walks has to turn and look both ways, with a yellow strip before the track"));
+        if set.walkers {
+            check(ui, &mut set.hut, tr("The guard's hut", "The guard's hut"));
+        }
         check(ui, &mut set.level, tr("Bring the road to the rails", "Поднять дорогу к рельсам")).on_hover_text(tr("The road rises or sinks to the top of the rails over some metres before and after them", "Дорога поднимается или опускается к головке рельсов на нескольких метрах до и после них"));
         if let Some(why) = ed.level_crossing_problem() {
             ui.label(RichText::new(why).small().color(pal().error));

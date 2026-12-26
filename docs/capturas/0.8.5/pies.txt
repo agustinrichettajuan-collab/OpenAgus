@@ -1,0 +1,9 @@
+01-antes-ahora-calle.jpg	Calle de barrio, antes y ahora (el «antes» usa texturas de relleno, no las de OMSI)
+02-antes-ahora-avenida.jpg	Avenida, antes y ahora: doble línea amarilla, cordón cuneta y vereda distinta en cada casa
+03-lista.jpg	Calles de una zona: la lista para revisar antes de armarlas
+04-cuadras.jpg	Unas cuadras armadas de una vez: asfalto, hormigón, adoquín, tierra y un boulevard
+05-hormigon.jpg	Calle de hormigón con brea en las juntas
+06-tierra.jpg	Calle de tierra, sin cordón
+07-boulevard.jpg	Avenida con boulevard de pasto
+08-barandas.jpg	Paso a nivel con barandas para los peatones y garita
+09-parada.jpg	Refugio de cemento, como el de Av. Eva Perón en Morón

@@ -4,6 +4,30 @@ Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva,
 programa y publica el release con el texto de su sección y las imágenes de
 `docs/capturas/<versión>/`, en el orden y con los textos de su `pies.txt`.
 
+## 0.8.5 - 2026-12-26
+
+### Nuevo: calles de una zona
+- **Marcás un rectángulo en el mapa y el programa arma las calles reales de ahí adentro.** Está en Mapa > «Calles de una zona…» y en la barra de carreteras. También puede hacer el mapa entero.
+- **Cada calle se mide en la foto satelital**: el ancho, si tiene boulevard y si es de asfalto, hormigón o tierra. Los carriles y el sentido salen de OpenStreetMap.
+- **Antes de armarlas te muestra la lista**, y podés corregir cada calle: ancho, carriles, piso, boulevard y vereda, o sacarla. El punto de color dice de dónde salió el ancho: verde si lo midió en la foto, amarillo si la tapan los árboles y usó el ancho típico.
+- No arma nada encima de las calles que ya tenés: las nuevas se unen a las tuyas. Todo se deshace con un solo paso.
+- Si querés, usa los tipos de calle que ya pusiste en tu mapa, donde coincidan los carriles y el ancho.
+
+### Texturas reales
+- **Las calles y veredas ahora se hacen con fotos de superficies de verdad**: asfalto gastado y con bacheos, hormigón en losas con brea en las juntas, adoquín y tierra. La pintura se ve gastada donde pasan las ruedas.
+- **Calles como las de acá**: cordón cuneta de cemento, vereda distinta en cada casa, pasto con vereda angosta en los barrios, doble línea amarilla en las avenidas, y calle de tierra sin cordón.
+- El generador de mapas de siempre también las usa. Se puede apagar con «Fotos de superficies reales».
+
+### Pasos a nivel y paradas
+- **Barandas rojas y blancas para los peatones**, en zigzag en cada vereda y con la franja amarilla antes de la vía. Se ponen solas al hacer un paso a nivel y se pueden sacar. Los peatones caminan por adentro.
+- **Garita del guardabarrera**, opcional.
+- **Refugio de cemento**, como el de Av. Eva Perón en Morón: pintado y descascarado, o con el cemento a la vista.
+
+### A tener en cuenta
+- La medición se probó con 13 calles de Morón y Castelar: midió 12. Donde hay árboles o sombras conviene mirar la lista.
+- Las texturas nuevas son de Poly Haven, con licencia libre (CC0).
+- Falta probarlo adentro de OMSI.
+
 ## 0.8.4 - 2026-12-26
 
 ### Nuevo

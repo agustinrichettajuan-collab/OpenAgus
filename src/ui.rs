@@ -129,6 +129,7 @@ pub enum Action {
     ExportBuilding { rel: String, uv: bool },
     /// The window of a zone's buildings, its rectangle drawn on the map.
     ZoneBuildings,
+    ZoneStreets,
     /// Photos on the walls of this object.
     Facade(crate::doc::Sel),
     /// The same, the picture copied from the screen put on the wall seen.

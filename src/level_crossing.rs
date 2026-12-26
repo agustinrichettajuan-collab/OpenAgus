@@ -76,11 +76,16 @@ pub struct Settings {
     pub level: bool,
     /// Barriers where the cars of a one-way street come out too.
     pub both: bool,
+    /// Red and white railings on the footways, set so that who walks has to turn to and fro and
+    /// look both ways, with a ribbed yellow strip before the track.
+    pub walkers: bool,
+    /// The guard's hut beside it.
+    pub hut: bool,
 }
 
 impl Default for Settings {
     fn default() -> Settings {
-        Settings { kind: Kind::Half, bell: true, ask: 500.0, warn: 5.0, level: true, both: true }
+        Settings { kind: Kind::Half, bell: true, ask: 500.0, warn: 5.0, level: true, both: true, walkers: true, hut: false }
     }
 }
 
@@ -372,6 +377,167 @@ impl Post {
             ..Default::default()
         }
     }
+}
+
+// ------------------------------------------------------------------------- the footways' maze
+
+/// The railings on a footway before the track, `wide` quarter metres from one side to the
+/// other: who walks to the track (+y) goes in on the one side and out on the other.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Maze {
+    pub wide: u8,
+    /// The way in lies on the left (the way out on the right), or the other way round.
+    pub left: bool,
+}
+
+/// How long the maze is along the footway (m); its frame's origin is where it is come to.
+pub const MAZE: f64 = 2.0;
+/// The strip's place past it, to its far edge (m).
+pub const MAZE_STRIP: f64 = 2.65;
+/// The narrowest footway it fits on, and how wide its ways in and out are (m).
+pub const MAZE_LEAST: f64 = 1.5;
+const GAP: f32 = 0.9;
+const TACTILE: &str = "om_tactile.png";
+const HUT_ROOF: &str = "om_zinc.png";
+
+/// A pipe with its red and white along it, a pair of them every `pair` metres.
+fn pipe(mesh: &mut Mesh, a: Vec3, b: Vec3, r: f32, pair: f32, from: f32) {
+    const N: usize = 10;
+    let along = (b - a).normalize_or(Vec3::Z);
+    let x = if along.z.abs() > 0.9 { Vec3::X } else { Vec3::Z.cross(along).normalize() };
+    let y = along.cross(x);
+    // (the picture holds four pairs)
+    let pair = pair * 4.0;
+    let l = (b - a).length();
+    let ring = |at: Vec3| -> Vec<Vec3> { (0..N).map(|i| { let t = i as f32 / N as f32 * std::f32::consts::TAU; at + (x * t.cos() + y * t.sin()) * r }).collect() };
+    let (p, q) = (ring(a), ring(b));
+    let v = |i: usize| (STRIPES as f32 + 0.06 + i as f32 / N as f32 * 0.88) / 4.0;
+    for i in 0..N {
+        let j = (i + 1) % N;
+        let c = [p[i], p[j], q[j], q[i]].map(|p| mesh.add_vertex(p)).to_vec();
+        let (u0, u1) = (from / pair, (from + l) / pair);
+        let f = mesh.add_face(c, vec![Vec2::new(u0, v(i)), Vec2::new(u0, v(i + 1)), Vec2::new(u1, v(i + 1)), Vec2::new(u1, v(i))], 0);
+        mesh.faces[f].smooth = true;
+    }
+    let caps: [(Vec<u32>, f32); 2] = [(p.iter().rev().map(|p| mesh.add_vertex(*p)).collect(), from), (q.iter().map(|p| mesh.add_vertex(*p)).collect(), from + l)];
+    for (c, at) in caps {
+        mesh.add_face(c, vec![Vec2::new(at / pair, (STRIPES as f32 + 0.5) / 4.0); N], 0);
+    }
+}
+
+/// A fence from `a` to `b` (on the ground): posts and three rails.
+fn fence(mesh: &mut Mesh, a: Vec3, b: Vec3, turn: f32) {
+    let l = (b - a).length();
+    let n = (l / 2.2).ceil().max(1.0) as usize;
+    for i in 0..=n {
+        let p = a.lerp(b, i as f32 / n as f32);
+        // (red at its foot and its top, white between: half a metre each)
+        pipe(mesh, p - Vec3::Z * 0.25, p + Vec3::Z * 1.12, 0.055, 0.92, 0.12);
+    }
+    for (k, z) in [0.34f32, 0.68, 1.03].into_iter().enumerate() {
+        pipe(mesh, a + Vec3::Z * z, b + Vec3::Z * z, 0.028, 1.9, turn + k as f32 * 0.5);
+    }
+}
+
+impl Maze {
+    /// Where who walks through it goes: (across, along) one after another.
+    pub fn walk(&self) -> [(f64, f64); 4] {
+        let w = self.wide as f64 * 0.25;
+        let (a, b) = (-(w - GAP as f64) / 2.0, (w - GAP as f64) / 2.0);
+        let (i, o) = if self.left { (a, b) } else { (b, a) };
+        [(i, -0.35), (i, MAZE * 0.42), (o, MAZE * 0.58), (o, MAZE + 0.35)]
+    }
+
+    pub fn file(&self, content: &Path) -> anyhow::Result<String> {
+        let rel = format!("{FOLDER}\\Walkers\\railings_{:02}{}.sco", self.wide, if self.left { "_l" } else { "" });
+        save_beside(content, &rel, || self.source())?;
+        Ok(rel)
+    }
+
+    pub fn source(&self) -> Source {
+        let half = self.wide as f32 * 0.125;
+        let m = if self.left { -1.0f32 } else { 1.0 };
+        let mut b = Mesh::default();
+        let long = MAZE as f32;
+        let p = |x: f32, y: f32| Vec3::new(x * m, y, 0.0);
+        // (the way in on the +x side: the first fence from the other one, the second from it)
+        fence(&mut b, p(-half, 0.0), p(half - GAP, 0.0), 0.0);
+        fence(&mut b, p(half, long), p(-half + GAP, long), 0.95);
+        // the sides, so that nobody goes round
+        fence(&mut b, p(-half, 0.0), p(-half, long + 0.55), 0.5);
+        fence(&mut b, p(half, -0.55), p(half, long), 0.3);
+        // the ribbed strip before the track
+        let mut t = Mesh::default();
+        let (y0, y1, z) = (long + 0.25, MAZE_STRIP as f32, 0.018);
+        let c = [Vec3::new(-half, y0, z), Vec3::new(half, y0, z), Vec3::new(half, y1, z), Vec3::new(-half, y1, z)].map(|p| t.add_vertex(p)).to_vec();
+        t.add_face(c, [(-half, y0), (half, y0), (half, y1), (-half, y1)].map(|(x, y)| Vec2::new(x / 0.4, y / 0.4)).to_vec(), 1);
+        Source {
+            name: format!("Level crossing railings {:.2} m", half * 2.0),
+            model: Model { parts: vec![Part::new("Railings", b), Part::new("Strip", t)], materials: vec![painted(PICTURE), painted(TACTILE)] },
+            abs_height: true,
+            collision: true,
+            ..Default::default()
+        }
+    }
+}
+
+fn painted(file: &str) -> Material {
+    Material { name: file.trim_end_matches(".png").into(), color: [1.0; 4], texture: Some(file.into()), specular: [0.08; 3], ..Default::default() }
+}
+
+fn save_beside(content: &Path, rel: &str, src: impl FnOnce() -> Source) -> anyhow::Result<()> {
+    let path = omsi_cfg::resolve_path(content, rel);
+    if path.is_file() {
+        return Ok(());
+    }
+    let tex = path.parent().unwrap_or(content).join("texture");
+    std::fs::create_dir_all(&tex)?;
+    crate::surfaces::renew(&tex, PICTURE, || crate::surfaces::picture(PICTURE))?;
+    crate::surfaces::keep(&tex, TACTILE, || crate::surfaces::tactile(13))?;
+    crate::surfaces::keep(&tex, HUT_ROOF, || crate::stop_model::zinc())?;
+    crate::surfaces::keep(&tex, "om_hut_wall.png", || image::DynamicImage::ImageRgb8(openmapper_streetphoto::weathered(Some([0.95, 0.94, 0.9]), 1.6, 512)).to_rgba8())?;
+    crate::editable::save(&Roots { omsi: content.to_path_buf(), content: content.to_path_buf() }, rel, &src())?;
+    Ok(())
+}
+
+/// The guard's hut: white walls, a door, windows on the track and the road, a sheet roof.
+pub fn hut(content: &Path) -> anyhow::Result<String> {
+    let rel = format!("{FOLDER}\\Walkers\\guards_hut.sco");
+    save_beside(content, &rel, || {
+        let at = Mat4::from_translation;
+        let (mut w, mut b, mut r) = (Mesh::default(), Mesh::default(), Mesh::default());
+        let by_metre = |p: Vec3, _: f32, _: f32| if p.x.abs() > 1.19 { Vec2::new(p.y, -p.z) / 1.6 } else { Vec2::new(p.x, -p.z) / 1.6 };
+        solid(&mut w, Vec3::new(2.4, 1.9, 2.5), at(Vec3::new(0.0, 0.0, 1.1)), &by_metre);
+        boxed(&mut b, Vec3::new(3.0, 2.5, 0.22), at(Vec3::new(0.0, 0.0, -0.02)), STONE);
+        // windows, each dark glass in a frame with bars, and the door
+        for (x, y, wide, turn) in [(-0.45f32, -0.96f32, 0.9f32, 0.0f32), (1.21, 0.1, 0.9, 90.0), (0.4, 0.96, 0.8, 180.0)] {
+            let m = at(Vec3::new(x, y, 1.45)) * Mat4::from_rotation_z(turn.to_radians());
+            boxed(&mut b, Vec3::new(wide + 0.12, 0.05, 0.92), m, GREY);
+            boxed(&mut b, Vec3::new(wide, 0.07, 0.8), m, DARK);
+            for i in 0..5 {
+                let dx = (i as f32 / 4.0 - 0.5) * (wide - 0.1);
+                boxed(&mut b, Vec3::new(0.018, 0.1, 0.8), m * at(Vec3::new(dx, 0.0, 0.0)), STEEL);
+            }
+        }
+        boxed(&mut b, Vec3::new(0.86, 0.06, 2.02), at(Vec3::new(0.65, -0.96, 1.02)), GREY);
+        boxed(&mut b, Vec3::new(0.76, 0.08, 1.94), at(Vec3::new(0.65, -0.96, 1.0)), STEEL);
+        // the roof, leaning back, over a porch on two pipes
+        let slope = (-6.0f32).to_radians();
+        solid(&mut r, Vec3::new(3.2, 3.4, 0.05), at(Vec3::new(0.0, -0.35, 2.52)) * Mat4::from_rotation_x(slope), &|p, _, _| Vec2::new(p.x, p.y) / 2.0);
+        for x in [-1.45f32, 1.45] {
+            rod(&mut b, Vec3::new(x, -1.9, 0.0), Vec3::new(x, -1.9, 2.64), 0.035, 0.035, STEEL, false);
+        }
+        for f in w.faces.iter_mut() { f.material = 1 }
+        for f in r.faces.iter_mut() { f.material = 2 }
+        Source {
+            name: "Level crossing guard's hut".into(),
+            model: Model { parts: vec![Part::new("Body", b), Part::new("Walls", w), Part::new("Roof", r)], materials: vec![painted(PICTURE), painted("om_hut_wall.png"), painted(HUT_ROOF)] },
+            abs_height: true,
+            collision: true,
+            ..Default::default()
+        }
+    })?;
+    Ok(rel)
 }
 
 // -------------------------------------------------------------------------- the crossing itself

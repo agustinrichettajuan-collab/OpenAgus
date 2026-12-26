@@ -662,6 +662,15 @@ impl GeoUi {
         self.ranked(prefs, lat).into_iter().next().map(|r| r.0).or_else(|| all.into_iter().find(|s| s.name == sources::ESRI))
     }
 
+    /// The picture from the air the streets are measured on: the one loaded from, unless that
+    /// is a drawn map.
+    pub(crate) fn from_air(&self, prefs: &GeoPrefs) -> Option<Source> {
+        let lat = self.georef().map(|g| g.lat_lon(glam::DVec2::ZERO).0).unwrap_or(0.0);
+        self.source(prefs, lat)
+            .filter(|s| !s.is_terrain() && s.kind != sources::Kind::OsmMap)
+            .or_else(|| prefs.all().into_iter().find(|s| s.name == sources::ESRI))
+    }
+
     fn probe_here(&mut self, prefs: &GeoPrefs, lat: f64, lon: f64) {
         if self.probe.as_ref().map(|p| (p.at.0 - lat).abs() < 1e-3 && (p.at.1 - lon).abs() < 1e-3).unwrap_or(false) {
             return;

@@ -1,0 +1,13 @@
+[package]
+name = "openmapper-streetphoto"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Open Agus: the streets' pictures made from photographs of real surfaces (asphalt, concrete, cobbles, earth, footways, kerbs), at their real size and with worn paint."
+publish = false
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }

@@ -39,19 +39,22 @@ pub enum Kind {
     Safe,
     /// Corrugated sheet on two painted pipes, with a plank to sit on: the plain one there.
     Sheet,
+    /// A slab of concrete with a deep edge on two columns that widen at their tops, a small
+    /// seat out of each: the old ones of Morón's avenues.
+    Cement,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 5] = [Kind::Pole, Kind::Sheet, Kind::Safe, Kind::Shelter, Kind::Platform];
+    pub const ALL: [Kind; 6] = [Kind::Pole, Kind::Sheet, Kind::Cement, Kind::Safe, Kind::Shelter, Kind::Platform];
 
     /// How much room it takes away from the kerb (m); `width`: a platform's.
     pub fn deep(self, width: f64) -> f64 {
-        match self { Kind::Pole => 1.0, Kind::Sheet => 2.1, Kind::Shelter | Kind::Safe => 2.4, Kind::Platform => width }
+        match self { Kind::Pole => 1.0, Kind::Sheet => 2.1, Kind::Cement => 2.5, Kind::Shelter | Kind::Safe => 2.4, Kind::Platform => width }
     }
 
     /// The colour that goes with it, where it has one of its own.
     pub fn usual(self) -> Option<Tint> {
-        match self { Kind::Safe => Some(Tint::Cyan), Kind::Sheet => Some(Tint::Blue), _ => None }
+        match self { Kind::Safe => Some(Tint::Cyan), Kind::Sheet | Kind::Cement => Some(Tint::Blue), _ => None }
     }
 
     pub fn name(self) -> &'static str {
@@ -61,6 +64,7 @@ impl Kind {
             Kind::Platform => tr("Bus corridor platform", "Платформа автобусного коридора"),
             Kind::Safe => tr("Parada segura (province)", "Parada segura (province)"),
             Kind::Sheet => tr("Sheet roof on two pipes (province)", "Sheet roof on two pipes (province)"),
+            Kind::Cement => tr("Concrete shelter (Morón)", "Concrete shelter (Morón)"),
         }
     }
 }
@@ -232,7 +236,8 @@ const SAFE_PIN: usize = 23;
 const CORRUGATED: usize = 24;
 const PIPE: usize = 25;
 const PIPE_WHITE: usize = 26;
-const COUNT: usize = 27;
+const CEMENT: usize = 27;
+const COUNT: usize = 28;
 /// The part of the sign's picture its writing is in: larger letters on a band.
 const LARGE: [f32; 4] = [0.07, 0.17, 0.93, 0.83];
 
@@ -355,6 +360,7 @@ impl Look {
             Kind::Platform => self.platform(&mut b, &mut lights, &mut places),
             Kind::Safe => self.safe(&mut b, &mut lights, &mut places),
             Kind::Sheet => self.sheet(&mut b, &mut places),
+            Kind::Cement => self.cement(&mut b, &mut places),
         }
         // (people look at the road)
         for p in &mut places {
@@ -819,7 +825,7 @@ impl Look {
     }
 
     fn stem(&self) -> String {
-        match self.kind { Kind::Pole => "pole", Kind::Shelter => "shelter", Kind::Platform => "platform", Kind::Safe => "safe", Kind::Sheet => "sheet" }.to_string()
+        match self.kind { Kind::Pole => "pole", Kind::Shelter => "shelter", Kind::Platform => "platform", Kind::Safe => "safe", Kind::Sheet => "sheet", Kind::Cement => "cement" }.to_string()
     }
 
     /// The stop's object: its relative path, written the first time.
@@ -863,11 +869,12 @@ impl Look {
         mats.push(Material { specular: [0.12; 3], ..mat("Zinc", "om_zinc.png") });
         mats.push(mat("Pipe", &tinted("pipe")));
         mats.push(mat("PipeWhite", "om_pipe_white.png"));
+        mats.push(mat("Cement", &tinted("cement")));
         let dyed = surfaces::dye(&mut mats);
         let mut parts: Vec<Part> = Vec::new();
         // (what is seen through last)
         for m in (0..COUNT).filter(|m| ![GLASS, NAME, SMALL, FILM, LEAF].contains(m)).chain([NAME, SMALL, FILM, LEAF, GLASS]) {
-            if !b.mesh[m].is_empty() { parts.push(Part::new(["Paving", "Kerb", "Tactile", "Steel", "Dark", "Tint", "Slats", "Glass", "Diffuser", "Plan", "Name", "Letter", "Sign", "Mesh", "Film", "Leaf", "Bumper", "Cream", "Pierced", "Beacon", "Words", "Poster", "Button", "Pin", "Zinc", "Pipe", "PipeWhite"][m], b.mesh[m].clone())) }
+            if !b.mesh[m].is_empty() { parts.push(Part::new(["Paving", "Kerb", "Tactile", "Steel", "Dark", "Tint", "Slats", "Glass", "Diffuser", "Plan", "Name", "Letter", "Sign", "Mesh", "Film", "Leaf", "Bumper", "Cream", "Pierced", "Beacon", "Words", "Poster", "Button", "Pin", "Zinc", "Pipe", "PipeWhite", "Cement"][m], b.mesh[m].clone())) }
         }
         let ink = self.tint.ink();
         let src = Source {
@@ -914,6 +921,11 @@ impl Look {
             surfaces::keep(&tex, &tinted("pipe"), || province::pipe(self.tint, 27))?;
             surfaces::keep(&tex, "om_pipe_white.png", || province::pipe(Tint::White, 28))?;
         }
+        if self.kind == Kind::Cement {
+            // (white: left as it was cast)
+            let coat = (self.tint != Tint::White).then(|| self.tint.rgb());
+            surfaces::keep(&tex, &tinted("cement"), || image::DynamicImage::ImageRgb8(openmapper_streetphoto::weathered(coat, 1.6, 512)).to_rgba8())?;
+        }
         if self.kind == Kind::Platform && self.style.framed() {
             surfaces::keep(&tex, "om_mesh.png", || surfaces::mesh(21))?;
             surfaces::keep(&tex, "om_film.png", || surfaces::film(22, [0.93, 0.89, 0.84], [0.45, 0.20, 0.13]))?;
@@ -940,6 +952,11 @@ impl Look {
 }
 
 /// Whether the object is one of these stops.
+/// Corrugated sheet, weathered (a picture two metres across).
+pub fn zinc() -> image::RgbaImage {
+    province::zinc(26)
+}
+
 pub fn is_own(file: &str) -> bool {
     file.replace('/', "\\").to_lowercase().starts_with(&format!("{}\\", FOLDER.to_lowercase()))
 }

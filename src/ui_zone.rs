@@ -18,12 +18,10 @@ use crate::i18n::tr;
 use crate::icons::{self, Icon};
 use crate::install::Roots;
 use crate::theme::pal;
+use crate::ui_area::Area;
 use crate::zone::plan::{self, Found, Lot, Options, Progress, Zone};
 use crate::zone::shelf::{self, Front, Shelf};
 use crate::zone::{self, site::Site};
-
-/// How near a corner the pointer takes it (points).
-const GRIP: f32 = 13.0;
 
 enum Job {
     /// The map's own models read first, how many are left: then looked up, or put.
@@ -42,11 +40,7 @@ enum Next {
 #[derive(Default)]
 pub struct ZoneUi {
     pub open: bool,
-    /// The next drag on the map draws the rectangle.
-    drawing: bool,
-    /// The corner that stays while the opposite one is dragged, and the way the sides run.
-    drag: Option<(DVec2, DVec2)>,
-    zone: Option<Zone>,
+    pub area: Area,
     /// The map the rectangle is on.
     map: Option<PathBuf>,
     opt: Options,
@@ -71,107 +65,52 @@ impl ZoneUi {
     /// The bar's button: the window, with the rectangle to draw when there is none.
     pub fn toggle(&mut self) {
         self.open = !self.open;
-        self.drag = None;
-        self.drawing = self.open && self.zone.is_none();
+        self.area.drag = None;
+        self.area.drawing = self.open && self.area.zone.is_none();
     }
 
     /// Esc: the rectangle being drawn is let go. Whether there was one.
     pub fn cancel(&mut self) -> bool {
-        let was = self.open && (self.drawing || self.drag.is_some());
-        if self.drag.take().is_some() {
-            self.zone = None;
-        }
-        self.drawing = false;
-        was
+        self.open && self.area.cancel()
     }
 
-    /// The left button went down on the map at `p`; `along`: the view's own right in plan;
-    /// `near`: whether a map point is under the pointer. Whether the zone takes the drag.
+    /// The left button went down on the map (see [`Area::press`]). Whether the zone takes it.
     pub fn press(&mut self, p: Option<DVec3>, along: DVec2, near: impl Fn(DVec2) -> bool) -> bool {
-        if !self.open || self.job.is_some() {
+        if !self.open || self.job.is_some() || !self.area.press(p, along, near) {
             return false;
         }
-        let Some(p) = p else { return self.drawing };
-        if self.drawing {
-            self.found = None;
-            self.status = None;
-            self.zone = Some(Zone::new(p.truncate(), p.truncate(), along));
-            self.drag = Some((p.truncate(), along));
-            return true;
-        }
-        let Some(z) = self.zone else { return false };
-        let c = z.corners();
-        let Some(i) = (0..4).find(|i| near(c[*i])) else { return false };
-        self.drag = Some((c[(i + 2) % 4], z.along));
         self.found = None;
+        self.status = None;
         true
     }
 
     /// The pointer moved to `p` on the map.
     pub fn moved(&mut self, p: Option<DVec3>) {
-        if let (Some((from, along)), Some(p)) = (self.drag, p) {
-            self.zone = Some(Zone::new(from, p.truncate(), along));
-        }
+        self.area.moved(p);
     }
 
     /// The button came up. Whether the drag was the zone's.
     pub fn release(&mut self) -> bool {
-        if self.drag.take().is_none() {
-            return false;
-        }
-        // (a click without a drag draws nothing: the next one may)
-        if self.zone.is_some_and(|z| z.size.x.abs().min(z.size.y.abs()) < 5.0) {
-            self.zone = None;
-            self.drawing = true;
-        } else {
-            self.drawing = false;
-        }
-        true
+        self.area.release()
     }
 
-    /// The rectangle over the view, lying on the ground.
+    /// The rectangle over the view, and what was found in it.
     pub fn paint(&self, ctx: &egui::Context, ed: &Editor, cam: &crate::camera::Camera, view: egui::Rect) {
-        let (Some(z), Some(doc), true) = (self.zone.filter(|_| self.open), ed.doc.as_ref(), view.is_positive()) else { return };
-        let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Background, egui::Id::new("building zone"))).with_clip_rect(view);
-        let at = |p: DVec2| crate::selection::project(cam, p.extend(doc.ground(p) + 0.3), view.width(), view.height()).map(|(x, y)| view.min + egui::vec2(x, y));
-        let c = z.corners();
-        let colour = Color32::from_rgb(255, 170, 40);
-        for i in 0..4 {
-            let (a, b) = (c[i], c[(i + 1) % 4]);
-            let n = (a.distance(b) / 10.0).ceil().clamp(1.0, 60.0) as usize;
-            let line: Vec<_> = (0..=n).map(|k| at(a.lerp(b, k as f64 / n as f64))).collect();
-            for w in line.windows(2) {
-                if let [Some(p), Some(q)] = w {
-                    painter.line_segment([*p, *q], Stroke::new(4.0, Color32::from_black_alpha(110)));
-                    painter.line_segment([*p, *q], Stroke::new(2.0, colour));
-                }
-            }
+        if !self.open || self.area.zone.is_none() {
+            return;
         }
-        // what was found, each outline
-        if let Some(f) = &self.found {
-            for l in f.lots.iter().take(3000) {
-                for r in l.rings() {
-                    let pts: Vec<_> = r.iter().filter_map(|p| at(*p)).collect();
-                    if pts.len() == r.len() && pts.iter().any(|p| view.contains(*p)) {
-                        painter.add(egui::Shape::closed_line(pts, Stroke::new(1.5, Color32::from_rgb(90, 200, 255))));
+        self.area.paint(ctx, ed, cam, view, |painter, at| {
+            if let Some(f) = &self.found {
+                for l in f.lots.iter().take(3000) {
+                    for r in l.rings() {
+                        let pts: Vec<_> = r.iter().filter_map(|p| at(*p)).collect();
+                        if pts.len() == r.len() && pts.iter().any(|p| view.contains(*p)) {
+                            painter.add(egui::Shape::closed_line(pts, Stroke::new(1.5, Color32::from_rgb(90, 200, 255))));
+                        }
                     }
                 }
             }
-        }
-        for p in c.iter().filter_map(|p| at(*p)) {
-            painter.circle(p, 6.0, colour, Stroke::new(1.5, Color32::BLACK));
-        }
-        let s = z.size.abs();
-        if let Some(p) = at(c.iter().copied().sum::<DVec2>() * 0.25).filter(|_| self.drag.is_some()) {
-            let g = painter.layout_no_wrap(format!("{:.0} × {:.0} m", s.x, s.y), egui::FontId::proportional(14.0), Color32::BLACK);
-            let r = egui::Rect::from_center_size(p, g.size() + egui::vec2(12.0, 6.0));
-            painter.rect_filled(r, 3.0, colour);
-            painter.galley(r.min + egui::vec2(6.0, 3.0), g, Color32::BLACK);
-        }
-    }
-
-    pub fn near_corner(cam: &crate::camera::Camera, view: egui::Rect, mouse: (f32, f32), ground: impl Fn(DVec2) -> f64, p: DVec2) -> bool {
-        crate::selection::project(cam, p.extend(ground(p) + 0.3), view.width(), view.height()).is_some_and(|(x, y)| (view.min + egui::vec2(x, y)).distance(egui::pos2(mouse.0, mouse.1)) < GRIP)
+        });
     }
 
     /// The window. `place`: where the map lies on the Earth. Whether the place's window is
@@ -180,7 +119,7 @@ impl ZoneUi {
         let map = ed.doc.as_ref().map(|d| d.dir.clone());
         if map != self.map {
             self.stop();
-            *self = ZoneUi { opt: self.opt.clone(), folder: self.folder.take(), front: self.front, open: self.open, drawing: self.open, map, ..Default::default() };
+            *self = ZoneUi { opt: self.opt.clone(), folder: self.folder.take(), front: self.front, open: self.open, area: Area { drawing: self.open, ..Default::default() }, map, ..Default::default() };
         }
         if !self.open {
             return false;
@@ -199,15 +138,15 @@ impl ZoneUi {
             // 1. the rectangle
             ui.horizontal(|ui| {
                 let text = tr("Mark a zone", "Выделить участок");
-                if ui.add_enabled(!busy, egui::Button::new(icons::labelled(Icon::Polygon, text)).selected(self.drawing)).clicked() {
-                    self.drawing = !self.drawing;
+                if ui.add_enabled(!busy, egui::Button::new(icons::labelled(Icon::Polygon, text)).selected(self.area.drawing)).clicked() {
+                    self.area.drawing = !self.area.drawing;
                 }
-                if let Some(z) = self.zone {
+                if let Some(z) = self.area.zone {
                     let s = z.size.abs();
                     ui.label(format!("{:.0} × {:.0} m", s.x, s.y));
                 }
             });
-            if self.drawing {
+            if self.area.drawing {
                 ui.label(RichText::new(tr("Drag a rectangle on the map. Buildings appear only inside it; its corners can be moved afterwards.", "Протяните прямоугольник на карте. Здания появятся только внутри него; потом можно подвинуть его углы.")).color(pal().accent));
             }
             ui.separator();
@@ -269,9 +208,9 @@ impl ZoneUi {
                 }
                 return;
             }
-            let area = self.zone.map(|z| z.area()).unwrap_or(0.0);
+            let area = self.area.zone.map(|z| z.area()).unwrap_or(0.0);
             let too_big = area > plan::LARGEST;
-            if ui.add_enabled(self.zone.is_some() && !too_big && self.found.is_none(), egui::Button::new(icons::labelled(Icon::Search, tr("Look for buildings", "Найти здания")))).clicked() {
+            if ui.add_enabled(self.area.zone.is_some() && !too_big && self.found.is_none(), egui::Button::new(icons::labelled(Icon::Search, tr("Look for buildings", "Найти здания")))).clicked() {
                 self.look = true;
             }
             if too_big {
@@ -306,7 +245,7 @@ impl ZoneUi {
                     self.make = true;
                 }
             }
-            if ui.add_enabled(self.zone.is_some(), egui::Button::new(icons::labelled(Icon::Building, tr("Bring those already here up to the street", "Bring those already here up to the street")))).on_hover_text(tr("The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step", "The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step")).clicked() {
+            if ui.add_enabled(self.area.zone.is_some(), egui::Button::new(icons::labelled(Icon::Building, tr("Bring those already here up to the street", "Bring those already here up to the street")))).on_hover_text(tr("The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step", "The buildings Open Agus made that stand in the zone: none is added or taken away. Other objects are left alone. One undo step")).clicked() {
                 self.line_up = true;
             }
             if ui.button(crate::icons::labelled(crate::icons::Icon::Road, tr("Garage entrances before the gates", "Въезды перед гаражными воротами"))).on_hover_text(tr("Before every garage gate of the buildings made here that has a kerb in front, all over the map. Where there is one already none is put", "Перед каждыми гаражными воротами построенных здесь зданий, перед которыми есть бордюр, по всей карте. Где уже есть, не ставится")).clicked() {
@@ -324,8 +263,8 @@ impl ZoneUi {
         });
         if !open {
             self.open = false;
-            self.drawing = false;
-            self.drag = None;
+            self.area.drawing = false;
+            self.area.drag = None;
             self.stop();
         }
         place_window
@@ -474,7 +413,7 @@ impl ZoneUi {
             }
             Some(Job::Read(left, next)) => {
                 let line_up = matches!(next, Next::LineUp);
-                let (Some(z), Some(doc)) = (self.zone, ed.doc.as_ref()) else {
+                let (Some(z), Some(doc)) = (self.area.zone, ed.doc.as_ref()) else {
                     self.job = None;
                     return;
                 };
@@ -522,7 +461,7 @@ impl ZoneUi {
     /// The window as it is once a zone was looked up, to look at.
     pub fn sample() -> ZoneUi {
         let found = Found { lots: vec![Lot { at: DVec2::ZERO, house: zone::look::House { rings: vec![vec![DVec2::ZERO, DVec2::X, DVec2::Y]], sides: vec![], kind: zone::look::Kind::House, floors: 1, height: 3.0, seed: 1 }, object: None }; 214], taken: 17, road: 3, small: 9, empty: 0, shelf: None, known: 12, estimated: 197, guessed: 5, no_heights: None };
-        ZoneUi { open: true, zone: Some(Zone::new(DVec2::ZERO, DVec2::new(312.0, 188.0), DVec2::X)), found: Some(found), ..Default::default() }
+        ZoneUi { open: true, area: Area { zone: Some(Zone::new(DVec2::ZERO, DVec2::new(312.0, 188.0), DVec2::X)), ..Default::default() }, found: Some(found), ..Default::default() }
     }
 }
 
@@ -542,15 +481,15 @@ mod tests {
         assert!(z.press(p(10.0, 10.0), DVec2::X, |_| false));
         z.moved(p(110.0, 60.0));
         assert!(z.release());
-        assert_eq!(z.zone.unwrap().size, DVec2::new(100.0, 50.0));
+        assert_eq!(z.area.zone.unwrap().size, DVec2::new(100.0, 50.0));
         // drawn: a click elsewhere is the map's again, one on a corner drags that corner
         assert!(!z.press(p(50.0, 30.0), DVec2::X, |_| false));
         assert!(!z.release());
         assert!(z.press(p(110.0, 60.0), DVec2::X, |c| c.distance(DVec2::new(110.0, 60.0)) < 1.0));
         z.moved(p(60.0, 90.0));
         z.release();
-        assert_eq!(z.zone.unwrap().size, DVec2::new(50.0, 80.0));
-        assert_eq!(z.zone.unwrap().at, DVec2::new(10.0, 10.0));
+        assert_eq!(z.area.zone.unwrap().size, DVec2::new(50.0, 80.0));
+        assert_eq!(z.area.zone.unwrap().at, DVec2::new(10.0, 10.0));
     }
 
     /// The window, to look at (`LOOK_OUT=dir`).
@@ -577,10 +516,10 @@ mod tests {
         let mut z = ZoneUi::default();
         z.toggle();
         z.press(p(0.0, 0.0), DVec2::X, |_| false);
-        assert!(z.release() && z.zone.is_none() && z.drawing);
+        assert!(z.release() && z.area.zone.is_none() && z.area.drawing);
         z.press(p(0.0, 0.0), DVec2::X, |_| false);
         z.moved(p(50.0, 50.0));
-        assert!(z.cancel() && z.zone.is_none());
+        assert!(z.cancel() && z.area.zone.is_none());
         assert!(!z.cancel());
     }
 }

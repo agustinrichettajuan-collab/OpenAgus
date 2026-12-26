@@ -138,7 +138,7 @@ impl Reader {
         self.cat.tram_track = tram;
         self.cat.rail_track = rail;
         self.cat.asphalt = crate::junction::asphalt_texture(omsi);
-        self.cat.paving = find_texture(omsi, &["gehweg", "pavement", "sidewalk", "pflaster", "footpath", "bstein", "trottoir"]);
+        self.cat.paving = paving(omsi);
         let deco = |words: &[&str]| -> Option<String> {
             let mut v: Vec<&str> = lib.assets.iter().filter(|a| a.kind == Kind::Spline && a.category == Category::Decoration && has(&format!("{} {}", a.dir, a.name), words)).map(|a| a.rel.as_str()).collect();
             v.sort_unstable();
@@ -261,6 +261,11 @@ pub fn track_types(lib: &Library) -> (Option<String>, Option<String>) {
 }
 
 /// A texture of the installation's `Texture` folder whose name has one of the words.
+/// The installation's footway paving.
+pub fn paving(omsi: &std::path::Path) -> Option<PathBuf> {
+    find_texture(omsi, &["gehweg", "pavement", "sidewalk", "pflaster", "footpath", "bstein", "trottoir"])
+}
+
 fn find_texture(omsi: &std::path::Path, words: &[&str]) -> Option<PathBuf> {
     let dir = std::fs::read_dir(omsi).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().map(|f| f.to_string_lossy().eq_ignore_ascii_case("texture")).unwrap_or(false))?;
     let mut v: Vec<PathBuf> = std::fs::read_dir(&dir).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_file() && has(&p.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default(), words)).collect();

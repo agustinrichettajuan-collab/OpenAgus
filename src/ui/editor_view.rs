@@ -452,6 +452,9 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 if menu_item(ui, Icon::Satellite, tr("Real place: satellite, terrain, OSM…", "Реальное место: спутник, рельеф, OSM…"), &key(Cmd::Imagery), true) {
                     actions.push(Action::Geo);
                 }
+                if menu_item(ui, Icon::Road, tr("Streets of a zone…", "Streets of a zone…"), "", true) {
+                    actions.push(Action::ZoneStreets);
+                }
                 if menu_item(ui, Icon::Building, tr("Buildings of a zone…", "Здания участка…"), "", true) {
                     actions.push(Action::ZoneBuildings);
                 }

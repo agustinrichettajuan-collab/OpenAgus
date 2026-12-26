@@ -664,11 +664,20 @@ impl Draft {
         d.junction.left_hand = doc.global.left_hand_traffic;
         let mut surface = Vec::new();
         let mut through = Vec::new();
+        let mut plain: Option<(f64, std::path::PathBuf)> = None;
         for &(k, id, at_end) in ends {
             let s = doc.spline(k, id)?;
             let m = assets.spline_wait(&s.file, 2000).filter(|m| is_road(m))?;
             let (p, out) = end_of(doc, k, id, at_end)?;
             let profile = Profile::read(&m, at_end, s.mirror);
+            // (roads made from photographs: the junction of the widest one's surface)
+            if let Some(p) = m.materials.iter().filter_map(|x| x.texture.as_deref()).find_map(crate::street_photo::plain_of) {
+                // (an earth street stops at the paved one's edge, however narrow that is)
+                let w = if p.to_string_lossy().contains("oa_tierra") { 0.0 } else { profile.roadway_width() };
+                if plain.as_ref().is_none_or(|(b, _)| w > *b + 0.01) {
+                    plain = Some((w, p));
+                }
+            }
             let along = WAY_OUT.min(crate::editor::reach_along(doc, k, id, at_end) * 0.7);
             let far = crate::roundabout::back_along(doc, (k, id, at_end), along).map(|q| q.0).filter(|q| (q.truncate() - p.truncate()).length() > 3.0);
             let heading = far.map(|q| roads::heading_of(q.truncate() - p.truncate())).unwrap_or(out);
@@ -679,6 +688,14 @@ impl Draft {
             d.junction.arms.push(Arm { heading, shift, road: s.file.clone(), profile, ..Default::default() });
             d.links.push(Some(Link::End { key: k, id, at_end }));
         }
+        // (named from the content folder, so the map can go to another computer)
+        d.junction.asphalt = plain.map(|(_, p)| {
+            let parts: Vec<String> = p.components().map(|c| c.as_os_str().to_string_lossy().to_string()).collect();
+            match parts.iter().rposition(|c| c.eq_ignore_ascii_case("splines")) {
+                Some(i) => parts[i..].join("\\"),
+                None => p.display().to_string(),
+            }
+        });
         let (slope, z0) = slope_through(centre, &surface);
         d.junction.slope = if surface.len() >= 3 { slope } else { [0.0, 0.0] };
         d.z = if z0.is_finite() { z0 } else { doc.ground(centre) + 0.1 };

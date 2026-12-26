@@ -51,6 +51,9 @@ pub enum Region {
     British,
     /// The USA and Canada: wide lanes, yellow centre lines.
     NorthAmerica,
+    /// Argentina and Uruguay: concrete gutters, footways each house paves its own way, streets
+    /// of asphalt, concrete slabs, cobbles and earth, a double yellow line on avenues.
+    Argentina,
     #[default]
     Generic,
 }
@@ -72,6 +75,9 @@ impl Region {
         }
         if (40.0..75.0).contains(&lat) && (23.0..180.0).contains(&lon) {
             return Region::PostSoviet;
+        }
+        if (-55.5..-21.7).contains(&lat) && (-73.6..-53.0).contains(&lon) {
+            return Region::Argentina;
         }
         Region::Generic
     }

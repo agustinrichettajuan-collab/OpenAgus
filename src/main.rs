@@ -89,6 +89,8 @@ mod building_gen;
 mod zone;
 mod facade;
 mod ui_facade;
+mod ui_area;
+mod ui_streets;
 mod ui_zone;
 #[cfg(test)]
 mod ui_shot;
@@ -103,6 +105,7 @@ mod scatter;
 mod render;
 mod reshape;
 mod road_maker;
+mod street_photo;
 mod road_rules;
 mod road_kinds;
 mod road_type_rows;

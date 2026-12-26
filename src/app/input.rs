@@ -7,7 +7,7 @@ impl App {
 
     pub(super) fn key(&mut self, code: Option<KeyCode>, logical: &Key, pressed: bool, el: &ActiveEventLoop) {
         let map = Keymap::of(&self.prefs.keys, Preset::of(&self.prefs.keys_set, self.prefs.omsi_controls));
-        if pressed && code == Some(KeyCode::Escape) && (self.cj.cancel_node() || self.zone.cancel()) {
+        if pressed && code == Some(KeyCode::Escape) && (self.cj.cancel_node() || self.zone.cancel() || self.streets.cancel()) {
             return;
         }
         if let Some(code) = code {
@@ -427,7 +427,7 @@ impl App {
 
     /// The left button on the map while the zone's window is open: whether it is the zone's.
     pub(super) fn zone_press(&mut self) -> bool {
-        if !self.zone.open {
+        if !self.zone.open && !self.streets.open {
             return false;
         }
         let at = self.zone_point();
@@ -438,7 +438,8 @@ impl App {
         let along = ((b.0 + b.1).truncate() - (a.0 + a.1).truncate()).normalize_or(glam::DVec2::X);
         let (cam, mouse, ed) = (&self.cam, self.mouse.pos, &self.ed);
         let ground = |p: glam::DVec2| ed.doc.as_ref().map(|d| d.ground(p)).unwrap_or(0.0);
-        self.zone.press(at, along, |p| crate::ui_zone::ZoneUi::near_corner(cam, v, mouse, ground, p))
+        let near = |p| crate::ui_area::Area::near_corner(cam, v, mouse, ground, p);
+        if self.streets.open { self.streets.press(at, along, near) } else { self.zone.press(at, along, near) }
     }
 
     pub(super) fn grab_point(&self) -> Option<DVec3> {

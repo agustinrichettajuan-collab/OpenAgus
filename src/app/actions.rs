@@ -1529,7 +1529,14 @@ impl App {
                     None => {}
                 }
             }
-            Action::ZoneBuildings => self.zone.toggle(),
+            Action::ZoneBuildings => {
+                self.zone.toggle();
+                self.streets.open &= !self.zone.open;
+            }
+            Action::ZoneStreets => {
+                self.streets.toggle();
+                self.zone.open &= !self.streets.open;
+            }
             a @ (Action::Facade(_) | Action::FacadePaste(_)) => {
                 let (sel, paste) = match a { Action::FacadePaste(s) => (s, true), Action::Facade(s) => (s, false), _ => return };
                 if let Some(roots) = &self.roots {

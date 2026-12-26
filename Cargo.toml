@@ -1,6 +1,6 @@
 [package]
 name = "openmapper"
-version = "0.8.2"
+version = "0.8.3"
 edition = "2024"
 rust-version = "1.93"
 license = "AGPL-3.0-only"
@@ -25,6 +25,8 @@ omsi-script = { git = "https://github.com/openOMSI-org/openOMSI", rev = "a2828c9
 omsi-world = { git = "https://github.com/openOMSI-org/openOMSI", rev = "a2828c998a059afabee706729935992b2f7fc031" }
 
 wgpu = { version = "29", default-features = false, features = ["std", "parking_lot", "metal", "vulkan", "dx12", "gles", "wgsl"] }
+# (a picture copied from the screen, put on a wall: egui hands on text alone)
+arboard = { version = "3.6", default-features = false, features = ["image-data"] }
 winit = "0.30"
 egui = { git = "https://github.com/openOMSI-org/egui-openomsi", rev = "0119a7a0a8de46a931640912685605223f28da04", features = ["persistence"] }
 # (the windows' places and the panels kept between runs, as egui writes them)

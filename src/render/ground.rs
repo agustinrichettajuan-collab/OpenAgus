@@ -165,10 +165,16 @@ impl Renderer {
             self.warm_collect_at = Some(std::time::Instant::now());
             self.warm_done = 0;
             self.warm_missing = false;
+            // (as many as had arrived when it set out: one that comes while it is under way,
+            // past the picture it wanted, is news to the next walk)
+            self.warm_seen_arrived = assets.textures_arrived;
         } else if finished && self.warm_missing && !stale {
             // (called again when pictures arrived: a walk that missed some goes again for them)
             self.warm_done = 0;
             self.warm_missing = false;
+            // (as many as had arrived when it set out: one that comes while it is under way,
+            // past the picture it wanted, is news to the next walk)
+            self.warm_seen_arrived = assets.textures_arrived;
         }
         let mats = std::mem::take(&mut self.warm_mats);
         let start = std::time::Instant::now();

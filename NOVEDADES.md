@@ -1,7 +1,35 @@
 # Novedades de OpenAgus
 
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
-programa y publica el release con el texto de su sección.
+programa y publica el release con el texto de su sección y las imágenes de
+`docs/capturas/<versión>/`, en el orden y con los textos de su `pies.txt`.
+
+## 0.8.3 - 2026-12-26
+
+### Nuevo: boulevares
+- **Boulevares con un clic** en las calles que ya tenés (Carreteras > Boulevares): finitos de cemento, finitos con pasto en el medio, con pasto, con baldosas, y anchos de ladrillo para poner una parada. Otro clic lo cambia y otro lo saca. También podés dibujar calles nuevas que ya salgan con boulevard, y ponerle árboles.
+- **No ensanchan la avenida.** El lugar sale de los carriles o de las veredas, como elijas, y no se pierde ningún carril. La calle crece solo donde no alcanza con ninguno de los dos.
+- **Dársena para girar a la izquierda.** Clic en la calle cerca del cruce: la dársena se saca del boulevard, con sus flechas, y el semáforo queda con flecha para el giro.
+- **Relleno donde la calle se abre en dos.** Cuando el boulevard llega a una bifurcación, el hueco entre las dos calles queda como una isla con cordón. Se hace solo, y también con un clic entre las dos calles.
+- **Paradas en el boulevard**: entran en los que son anchos, del lado de la puerta del colectivo.
+
+### Nuevo: paradas y postes
+- **Paradas de provincia**: «Parada segura» y techo de chapa sobre dos caños pintados.
+- **Más postes**: columna en Y, columna curva, faroles de uno y tres globos, torre con reflectores, poste de madera con cable trenzado, media tensión, dos postes con transformador y poste de teléfono.
+
+### Nuevo: fotos en los edificios
+- **Pegar capturas.** Hacé una captura (Impr Pant, o Windows + Shift + S) y pegala con Ctrl + V en la ventana de fotos, o con el edificio seleccionado. También está en el clic derecho.
+- **Varias fotos en la misma pared**, por capas: se suben, se bajan y se sacan.
+- **Punto por punto**: cada esquina de la foto se mueve por separado.
+- **Recortar y enderezar**: ponés cuatro puntos en las esquinas del frente y queda derecho aunque la foto esté sacada de costado.
+
+### Arreglado
+- A veces una parte de un cruce recién hecho no se veía hasta mover otra cosa.
+
+### A tener en cuenta
+- La dársena necesita un boulevard de unos 3 m para no tocar el ancho de la calle. En los finitos, la calle se ensancha un poco antes del cruce.
+- Si después movés las calles de una bifurcación rellena, hacé otro clic en el hueco para que se rehaga.
+- Desde esta versión, cada release trae imágenes de lo nuevo.
 
 ## 0.8.2 - 2026-12-26
 

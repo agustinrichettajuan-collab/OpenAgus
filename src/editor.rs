@@ -640,6 +640,11 @@ pub struct Editor {
     pub poles: pole_tool::Tool,
     /// The way the cars go, a click a street (`flow_tool`).
     pub flows: flow_tool::Tool,
+    pub boulevard: boulevard_tool::Tool,
+    /// Asked for in the panel: the road type chosen gets the boulevard, at the next tick.
+    pub boulevard_draw: bool,
+    /// The strips in the middle of the road types looked at.
+    pub(super) islands: std::collections::HashMap<String, Option<(f64, f64, f64)>>,
     /// The level crossing tool.
     pub level: level_crossings::Tool,
     /// The Roads tool's Multi-Spline tool: a set of spline types drawn side by side at once,
@@ -1040,6 +1045,9 @@ impl Default for Editor {
             stops: Default::default(),
             poles: Default::default(),
             flows: Default::default(),
+            boulevard: Default::default(),
+            boulevard_draw: false,
+            islands: Default::default(),
             busway: Default::default(),
             multi: Default::default(),
             pocket_len: 20.0,
@@ -2081,6 +2089,8 @@ pub mod bridges;
 pub mod level_crossings;
 pub mod stop_tool;
 pub mod busway_tool;
+pub mod boulevard_tool;
+pub mod boulevard_fill;
 pub mod flow_tool;
 pub mod pole_tool;
 pub mod under;
@@ -2088,6 +2098,8 @@ pub mod under;
 mod busway_tests;
 #[cfg(test)]
 mod flow_tests;
+#[cfg(test)]
+mod boulevard_tests;
 #[cfg(test)]
 pub(crate) mod look_tests;
 #[cfg(test)]

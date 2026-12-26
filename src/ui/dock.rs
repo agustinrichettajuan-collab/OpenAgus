@@ -21,6 +21,7 @@ pub enum Tab {
     Paths,
     Tracks,
     Bridges,
+    Boulevards,
     Junctions,
     Barriers,
     Stops,
@@ -30,7 +31,7 @@ pub enum Tab {
 }
 
 impl Tab {
-    const ALL: [Tab; 12] = [Tab::Favourites, Tab::Streets, Tab::Avenues, Tab::Paths, Tab::Tracks, Tab::Bridges, Tab::Junctions, Tab::Barriers, Tab::Stops, Tab::Poles, Tab::Ways, Tab::Swap];
+    const ALL: [Tab; 13] = [Tab::Favourites, Tab::Streets, Tab::Avenues, Tab::Paths, Tab::Tracks, Tab::Bridges, Tab::Boulevards, Tab::Junctions, Tab::Barriers, Tab::Stops, Tab::Poles, Tab::Ways, Tab::Swap];
 
     /// One with roads to choose, not a tool.
     fn shelf(self) -> bool {
@@ -45,6 +46,7 @@ impl Tab {
             Tab::Paths => tr("Walkways", "Walkways"),
             Tab::Tracks => tr("Tracks", "Tracks"),
             Tab::Bridges => tr("Bridges and tunnels", "Bridges and tunnels"),
+            Tab::Boulevards => tr("Boulevards", "Boulevards"),
             Tab::Junctions => tr("Junctions", "Перекрёстки"),
             Tab::Barriers => tr("Barriers", "Barriers"),
             Tab::Stops => tr("Bus stops", "Остановки"),
@@ -62,6 +64,7 @@ impl Tab {
             Tab::Paths => Icon::Footprint,
             Tab::Tracks => Icon::Tram,
             Tab::Bridges => Icon::Tunnel,
+            Tab::Boulevards => Icon::Tree,
             Tab::Junctions => Icon::Roundabout,
             Tab::Barriers => Icon::Barrier,
             Tab::Stops => Icon::Bus,
@@ -73,6 +76,7 @@ impl Tab {
 
     fn hint(self) -> &'static str {
         match self {
+            Tab::Boulevards => tr("Choose one and click on a street", "Choose one and click on a street"),
             Tab::Barriers => tr("Click where a road crosses a track", "Click where a road crosses a track"),
             Tab::Poles => tr("Click on a side of a street", "Click on a side of a street"),
             Tab::Ways => tr("Click on a street to turn it", "Click on a street to turn it"),
@@ -131,6 +135,8 @@ impl Dock {
             Some(Tab::Poles)
         } else if ed.flows.on {
             Some(Tab::Ways)
+        } else if ed.boulevard.on {
+            Some(Tab::Boulevards)
         } else if ed.busway.on || ed.stops.on || ed.bus_pocket {
             Some(Tab::Stops)
         } else if ed.roundabout || ed.fork_tool || ed.insert_crossing.on || ed.drawing_mode() == RoadMode::Grid {
@@ -141,7 +147,7 @@ impl Dock {
         self.tab = match (tool, self.tab) {
             (Some(t), _) => t,
             // (the tool was let go of, by a right click or a key)
-            (None, Tab::Swap | Tab::Barriers | Tab::Poles | Tab::Ways) => self.shelf,
+            (None, Tab::Swap | Tab::Barriers | Tab::Poles | Tab::Ways | Tab::Boulevards) => self.shelf,
             (None, t) => t,
         };
         self.tab
@@ -161,6 +167,7 @@ impl Dock {
             Tab::Barriers => ed.level.on = true,
             Tab::Poles => ed.poles.on = true,
             Tab::Ways => ed.flows.on = true,
+            Tab::Boulevards => ed.boulevard.on = true,
             Tab::Swap => {
                 if !ed.swapping() {
                     ed.toggle_swapping();
@@ -464,6 +471,31 @@ fn body(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thu
                 ed.replan = true;
             }
         }
+        Tab::Boulevards => {
+            use crate::boulevard::{Look, Paint, Top};
+            let room = ed.boulevard.look.room;
+            use crate::editor::boulevard_tool::Does;
+            let of = |width: f64, top: Top, paint: Paint, border: f64| Look { width, top, paint, border, room };
+            let ready = [
+                (tr("Thin, of cement", "Thin, of cement"), of(0.6, Top::Concrete, Paint::Plain, 0.15)),
+                (tr("Thin, grass in its middle", "Thin, grass in its middle"), of(1.2, Top::Grass, Paint::Plain, 0.3)),
+                (tr("With grass", "With grass"), of(3.0, Top::Grass, Paint::Plain, 0.15)),
+                (tr("Wide, with grass", "Wide, with grass"), of(6.0, Top::Grass, Paint::Plain, 0.15)),
+                (tr("With paving slabs", "With paving slabs"), of(3.0, Top::Paving, Paint::Yellow, 0.15)),
+                (tr("Wide, for a bus stop", "Wide, for a bus stop"), of(4.5, Top::Brick, Paint::Yellow, 0.15)),
+            ];
+            let (does, look) = (ed.boulevard.does, ed.boulevard.look);
+            let mut list: Vec<_> = ready.iter().map(|(n, l)| (s(n), format!("{:.1} m · {}", l.width, l.top.name()), does == Does::Lay && look.top == l.top && (look.width - l.width).abs() < 0.05 && (look.border - l.border).abs() < 0.01, Picture::Boulevard(l.top, l.paint, l.width as f32))).collect();
+            list.push((s(tr("Lane for turning left", "Lane for turning left")), s(tr("With its traffic light", "With its traffic light")), does == Does::Turn, Picture::Turn));
+            list.push((s(tr("Fill where a road splits", "Fill where a road splits")), s(tr("Click between the two roads", "Click between the two roads")), does == Does::Fill, Picture::Split));
+            list.push((s(tr("Take it out", "Take it out")), s(tr("The street as it was", "The street as it was")), does == Does::Remove, Picture::Icon(Icon::Delete)));
+            if let Some(i) = cards(ui, "boulevards", &list) {
+                match ready.get(i) {
+                    Some((_, l)) => (ed.boulevard.does, ed.boulevard.look) = (Does::Lay, *l),
+                    None => ed.boulevard.does = [Does::Turn, Does::Fill, Does::Remove][(i - ready.len()).min(2)],
+                }
+            }
+        }
         Tab::Ways => {
             let on = ed.flows.on_through;
             let list = [
@@ -479,10 +511,15 @@ fn body(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thu
             list.extend(Place::ALL.into_iter().map(|p| (s(p.name()), s(tr("Bus corridor", "Bus corridor")), ed.busway.on && ed.busway.settings.place == p, Picture::Station(p))));
             if let Some(i) = cards(ui, "stops", &list) {
                 let_go(ed);
-                match i {
-                    0..=2 => (ed.stops.on, ed.stops.settings.kind) = (true, Stop::ALL[i]),
-                    3 => ed.bus_pocket = true,
-                    _ => (ed.busway.on, ed.busway.settings.place) = (true, Place::ALL[i - 4]),
+                let n = Stop::ALL.len();
+                if i < n {
+                    let k = Stop::ALL[i];
+                    if let (Some(t), true) = (k.usual(), ed.stops.settings.kind != k) { ed.stops.settings.tint = t }
+                    (ed.stops.on, ed.stops.settings.kind) = (true, k);
+                } else if i == n {
+                    ed.bus_pocket = true;
+                } else {
+                    (ed.busway.on, ed.busway.settings.place) = (true, Place::ALL[i - n - 1]);
                 }
             }
         }
@@ -703,6 +740,7 @@ fn settings(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library,
             caption(ui, tr("Click: replace. Shift + click: the whole avenue. Ctrl + click: take that road as the new one. Right click: finish", "Click: replace. Shift + click: the whole avenue. Ctrl + click: take that road as the new one. Right click: finish"));
         }
         Tab::Poles => crate::ui_pole_tool::options(ui, ed),
+        Tab::Boulevards => crate::ui_boulevard::rows(ui, ed),
         Tab::Ways => {
             caption(ui, tr("Blue: both ways. Orange: one way, as the arrow points", "Blue: both ways. Orange: one way, as the arrow points"));
             caption(ui, tr("Each click: one way, the other way, both ways", "Each click: one way, the other way, both ways"));
@@ -773,6 +811,9 @@ enum Picture {
     Bay,
     Station(Place),
     Way(bool),
+    Boulevard(crate::boulevard::Top, crate::boulevard::Paint, f32),
+    Turn,
+    Split,
     Ring(bool),
     Blocks,
     Fork(i8),
@@ -859,11 +900,59 @@ impl Picture {
                         line((0.5, 0.9), (0.5, 0.18), 3.2, STEEL);
                         for s in if kind == Post::Twin { vec![-1.0, 1.0] } else { vec![1.0] } { line((0.5, 0.18), (0.5 + 0.2 * s, 0.13), 2.6, STEEL); glow(0.5 + 0.21 * s, 0.145) }
                     }
+                    Post::Fork => {
+                        line((0.5, 0.9), (0.5, 0.42), 3.4, STEEL);
+                        for s in [-1.0, 1.0] { line((0.5, 0.42), (0.5 + 0.07 * s, 0.25), 2.8, STEEL); line((0.5 + 0.07 * s, 0.25), (0.5 + 0.24 * s, 0.14), 2.6, STEEL); glow(0.5 + 0.26 * s, 0.145) }
+                    }
+                    Post::Curved => {
+                        line((0.44, 0.9), (0.44, 0.34), 3.4, STEEL);
+                        for (a, b) in [((0.44, 0.34), (0.45, 0.22)), ((0.45, 0.22), (0.49, 0.145)), ((0.49, 0.145), (0.56, 0.115)), ((0.56, 0.115), (0.66, 0.11))] { line(a, b, 2.8, STEEL) }
+                        glow(0.68, 0.125);
+                    }
+                    Post::Globe | Post::Globes => {
+                        let iron = Color32::from_rgb(38, 44, 42);
+                        line((0.5, 0.9), (0.5, 0.36), 3.2, iron);
+                        line((0.46, 0.89), (0.54, 0.89), 5.0, iron);
+                        let ball = |x: f32, y: f32| { p.circle_filled(at(x, y), 13.0 * k, Color32::from_rgba_unmultiplied(255, 226, 160, 50)); p.circle_filled(at(x, y), 7.5 * k, Color32::from_rgb(246, 240, 224)); };
+                        if kind == Post::Globe { ball(0.5, 0.28) } else {
+                            for s in [-1.0, 1.0] { line((0.5, 0.52), (0.5 + 0.13 * s, 0.50), 2.2, iron); line((0.5 + 0.13 * s, 0.50), (0.5 + 0.13 * s, 0.44), 2.2, iron); ball(0.5 + 0.13 * s, 0.36) }
+                            ball(0.5, 0.22);
+                        }
+                    }
+                    Post::Mast => {
+                        line((0.5, 0.9), (0.5, 0.12), 3.6, STEEL);
+                        line((0.34, 0.14), (0.66, 0.14), 2.2, STEEL);
+                        for x in [0.33, 0.44, 0.56, 0.67] { glow(x, 0.165) }
+                    }
                     Post::Lantern => {
                         line((0.5, 0.9), (0.5, 0.42), 3.4, Color32::from_rgb(38, 44, 42));
                         line((0.46, 0.89), (0.54, 0.89), 5.0, Color32::from_rgb(38, 44, 42));
                         glow(0.5, 0.33);
                         line((0.465, 0.24), (0.535, 0.24), 3.4, Color32::from_rgb(38, 44, 42));
+                    }
+                    Post::Bundle | Post::Phone => {
+                        let c = Color32::from_rgb(140, 101, 66);
+                        let top = if kind == Post::Phone { 0.30 } else { 0.18 };
+                        for x in [0.24, 0.78] { line((x, 0.9), (x, top), if kind == Post::Phone { 3.2 } else { 4.2 }, c) }
+                        let hung: &[(f32, f32)] = if kind == Post::Phone { &[(0.33, 1.6), (0.38, 1.0)] } else { &[(0.23, 3.4), (0.36, 1.6), (0.41, 1.0)] };
+                        for (y, w) in hung {
+                            let pts: Vec<egui::Pos2> = (0..=12).map(|i| { let t = i as f32 / 12.0; at(0.24 + 0.54 * t, y + 0.10 * 4.0 * t * (1.0 - t)) }).collect();
+                            p.add(egui::Shape::line(pts, Stroke::new(w * k, Color32::from_rgb(22, 23, 26))));
+                        }
+                    }
+                    Post::Double => {
+                        for x in [0.38, 0.62] { line((x, 0.9), (x, 0.12), 4.2, CONCRETE) }
+                        line((0.31, 0.17), (0.69, 0.17), 2.8, STEEL);
+                        line((0.34, 0.60), (0.66, 0.60), 3.2, STEEL);
+                        poly(&[(0.43, 0.40), (0.57, 0.40), (0.57, 0.58), (0.43, 0.58)], Color32::from_rgb(120, 126, 128));
+                        for x in [0.46, 0.50, 0.54] { line((x, 0.40), (x, 0.35), 2.0, Color32::from_rgb(110, 64, 42)) }
+                    }
+                    Post::Medium => {
+                        for x in [0.24, 0.78] { line((x, 0.9), (x, 0.17), 4.8, CONCRETE); line((x - 0.09, 0.22), (x + 0.09, 0.22), 2.6, STEEL); for d in [-0.08, 0.0, 0.08] { line((x + d, if d == 0.0 { 0.17 } else { 0.22 }), (x + d, if d == 0.0 { 0.10 } else { 0.15 }), 3.2, Color32::from_rgb(110, 64, 42)) } }
+                        for (y, dx) in [(0.15, -0.08), (0.15, 0.08), (0.10, 0.0)] {
+                            let pts: Vec<egui::Pos2> = (0..=12).map(|i| { let t = i as f32 / 12.0; at(0.24 + dx + 0.54 * t, y + 0.07 * 4.0 * t * (1.0 - t)) }).collect();
+                            p.add(egui::Shape::line(pts, Stroke::new(1.1 * k, Color32::from_rgb(22, 23, 26))));
+                        }
                     }
                     Post::Wood | Post::Concrete => {
                         let c = if kind == Post::Wood { Color32::from_rgb(140, 101, 66) } else { CONCRETE };
@@ -882,6 +971,27 @@ impl Picture {
                 let glass = Color32::from_rgba_unmultiplied(170, 214, 226, 110);
                 match kind {
                     Stop::Pole => sign(0.5),
+                    Stop::Safe => {
+                        let (blue, black) = (Color32::from_rgb(20, 150, 200), Color32::from_rgb(24, 24, 27));
+                        poly(&[(0.30, 0.42), (0.68, 0.42), (0.68, 0.66), (0.30, 0.66)], blue);
+                        for (x, y) in [(0.34, 0.48), (0.41, 0.58), (0.47, 0.46), (0.53, 0.60), (0.60, 0.50), (0.64, 0.61), (0.37, 0.62), (0.56, 0.45)] { p.circle_filled(at(x, y), 1.9 * k, Color32::from_rgb(56, 60, 68)); }
+                        poly(&[(0.14, 0.34), (0.27, 0.34), (0.27, 0.80), (0.14, 0.80)], black);
+                        poly(&[(0.16, 0.38), (0.25, 0.38), (0.25, 0.64), (0.16, 0.64)], blue);
+                        poly(&[(0.70, 0.34), (0.79, 0.34), (0.79, 0.80), (0.70, 0.80)], blue);
+                        line((0.80, 0.34), (0.80, 0.80), 2.6, black);
+                        line((0.32, 0.70), (0.67, 0.70), 3.2, blue);
+                        poly(&[(0.12, 0.25), (0.83, 0.25), (0.83, 0.34), (0.12, 0.34)], blue);
+                        poly(&[(0.83, 0.25), (0.90, 0.22), (0.90, 0.32), (0.83, 0.34)], black);
+                        p.circle_filled(at(0.77, 0.14), 6.8 * k, black);
+                        icons::paint(p, Icon::Bus, at(0.77, 0.14), 9.0 * k, Color32::WHITE);
+                    }
+                    Stop::Sheet => {
+                        let blue = Color32::from_rgb(52, 84, 150);
+                        for x in [0.32, 0.68] { line((x, 0.80), (x, 0.32), 3.6, Color32::from_rgb(208, 208, 200)); line((x, 0.80), (x, 0.66), 3.6, blue); line((x, 0.46), (x, 0.32), 3.6, blue) }
+                        line((0.32, 0.64), (0.68, 0.64), 3.4, Color32::from_rgb(140, 101, 66));
+                        poly(&[(0.16, 0.26), (0.84, 0.26), (0.88, 0.32), (0.12, 0.32)], Color32::from_rgb(150, 154, 156));
+                        for i in 0..15 { let x = 0.17 + i as f32 * 0.047; line((x, 0.265), (x - 0.004, 0.315), 1.0, Color32::from_rgb(110, 112, 112)) }
+                    }
                     Stop::Shelter => {
                         poly(&[(0.24, 0.36), (0.66, 0.36), (0.66, 0.80), (0.24, 0.80)], glass);
                         for x in [0.24, 0.66] { line((x, 0.82), (x, 0.32), 2.6, STEEL) }
@@ -920,6 +1030,53 @@ impl Picture {
                     Place::Facing => { deck(0.26, 0.74, 0.69); deck(0.26, 0.74, 0.31) }
                     Place::Central => deck(0.24, 0.76, 0.5),
                 }
+            }
+            Picture::Boulevard(top, paint, wide) => {
+                use crate::boulevard::{Paint, Top};
+                street(0.06);
+                // (its half width at the foot and at the far end)
+                let (f, b) = (0.035 + wide * 0.020, 0.013 + wide * 0.0072);
+                let edge = match paint { Paint::Yellow => YELLOW, Paint::White => PAINT, _ => PAVING };
+                poly(&[(0.5 - f - 0.022, 1.0), (0.5 + f + 0.022, 1.0), (0.5 + b + 0.008, 0.0), (0.5 - b - 0.008, 0.0)], edge);
+                let c = match top { Top::Grass => Color32::from_rgb(98, 134, 66), Top::Paving => Color32::from_rgb(186, 180, 168), Top::Brick => Color32::from_rgb(150, 84, 66), Top::Concrete => CONCRETE };
+                poly(&[(0.5 - f, 1.0), (0.5 + f, 1.0), (0.5 + b, 0.0), (0.5 - b, 0.0)], c);
+                match top {
+                    // trees down it, the far ones smaller
+                    Top::Grass if wide > 2.0 => for (y, s) in [(0.10, 0.45f32), (0.26, 0.65), (0.52, 1.0)] {
+                        line((0.5, y + 0.02), (0.5, y + 0.22 * s + 0.02), 2.6 * s, Color32::from_rgb(98, 74, 52));
+                        p.circle_filled(at(0.5, y), 11.0 * s * k, Color32::from_rgb(58, 104, 48));
+                        p.circle_filled(at(0.485, y - 0.03 * s), 7.0 * s * k, Color32::from_rgb(84, 134, 62));
+                    },
+                    Top::Brick => {
+                        line((0.5, 0.80), (0.5, 0.36), 2.4, STEEL);
+                        p.rect_filled(egui::Rect::from_center_size(at(0.5, 0.36), Vec2::new(13.0, 16.0) * k), CornerRadius::same(2), Color32::from_rgb(40, 92, 176));
+                        icons::paint(p, Icon::Bus, at(0.5, 0.36), 10.0 * k, Color32::WHITE);
+                    }
+                    _ => {}
+                }
+            }
+            Picture::Turn => {
+                poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], GRASS);
+                poly(&[(0.16, 0.0), (0.84, 0.0), (0.84, 1.0), (0.16, 1.0)], ASPHALT);
+                poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 0.30), (0.0, 0.30)], ASPHALT);
+                // the boulevard, cut back beside the lane
+                poly(&[(0.42, 0.34), (0.455, 0.34), (0.455, 0.76), (0.42, 0.76)], Color32::from_rgb(98, 134, 66));
+                poly(&[(0.42, 0.76), (0.455, 0.76), (0.58, 0.95), (0.58, 1.0), (0.42, 1.0)], Color32::from_rgb(98, 134, 66));
+                line((0.59, 0.34), (0.59, 0.78), 1.6, PAINT);
+                let c = Color32::from_rgb(255, 176, 40);
+                line((0.525, 0.72), (0.525, 0.24), 3.2, c);
+                arrow((0.535, 0.17), (0.26, 0.17), c);
+                line((0.525, 0.24), (0.51, 0.18), 3.2, c);
+                arrow((0.72, 0.86), (0.72, 0.42), PAINT);
+            }
+            Picture::Split => {
+                poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], GRASS);
+                line((0.5, 1.02), (0.5, 0.66), 15.0, ASPHALT);
+                line((0.47, 0.72), (0.12, -0.05), 9.0, ASPHALT);
+                line((0.53, 0.72), (0.88, -0.05), 9.0, ASPHALT);
+                poly(&[(0.5, 0.60), (0.27, 0.06), (0.73, 0.06)], Color32::from_rgb(98, 156, 66));
+                line((0.5, 0.60), (0.27, 0.06), 1.6, PAINT);
+                line((0.5, 0.60), (0.73, 0.06), 1.6, PAINT);
             }
             Picture::Way(through) => {
                 poly(&[(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], GRASS);
@@ -1076,8 +1233,8 @@ mod tests {
             assert!(!go(&mut st, &mut ed, p, false).1, "the map would get what is done at {p:?}");
         }
         // the tabs along its foot
-        let each = (dock.width() - 37.0) / 12.0;
-        go(&mut st, &mut ed, egui::pos2(dock.left() + 12.0 + 13.0 + each * 7.5, dock.bottom() - 30.0), true);
+        let each = (dock.width() - 37.0) / 13.0;
+        go(&mut st, &mut ed, egui::pos2(dock.left() + 12.0 + 13.0 + each * 8.5, dock.bottom() - 30.0), true);
         assert!(ed.level.on && st.dock.tab == Tab::Barriers);
         // the second card: one long arm
         go(&mut st, &mut ed, egui::pos2(dock.left() + 12.0 + CARD.x * 1.5 + 9.0, dock.bottom() - 160.0), true);
@@ -1098,7 +1255,7 @@ mod tests {
     fn dock_to_look_at() {
         let Ok(out) = std::env::var("LOOK_OUT") else { return };
         crate::i18n::set(crate::i18n::from_code("es"));
-        for (name, tab, w, h, more) in [("dock_streets", Tab::Favourites, 1920u32, 1000u32, false), ("dock_barriers", Tab::Barriers, 1920, 1000, false), ("dock_stops", Tab::Stops, 1920, 1000, false), ("dock_poles", Tab::Poles, 1500, 900, false), ("dock_junctions", Tab::Junctions, 1920, 1000, false), ("dock_bridges", Tab::Bridges, 1920, 1000, false), ("dock_swap", Tab::Swap, 1280, 720, false), ("dock_more", Tab::Ways, 1366, 768, true), ("dock_off", Tab::Streets, 1366, 768, false)] {
+        for (name, tab, w, h, more) in [("dock_streets", Tab::Favourites, 1920u32, 1000u32, false), ("dock_barriers", Tab::Barriers, 1920, 1000, false), ("dock_stops", Tab::Stops, 1920, 1000, false), ("dock_poles", Tab::Poles, 1500, 900, false), ("dock_junctions", Tab::Junctions, 1920, 1000, false), ("dock_bridges", Tab::Bridges, 1920, 1000, false), ("dock_boulevards", Tab::Boulevards, 1920, 1000, false), ("dock_swap", Tab::Swap, 1280, 720, false), ("dock_more", Tab::Ways, 1366, 768, true), ("dock_off", Tab::Streets, 1366, 768, false)] {
             let (mut st, mut ed) = (UiState::default(), Editor::default());
             ed.open(crate::selection::tests::flat_map(2));
             ed.set_tool(Tool::Roads);

@@ -131,6 +131,8 @@ pub enum Action {
     ZoneBuildings,
     /// Photos on the walls of this object.
     Facade(crate::doc::Sel),
+    /// The same, the picture copied from the screen put on the wall seen.
+    FacadePaste(crate::doc::Sel),
     /// A look (the original or a texture variant) put on the selected objects, or on every
     /// object of their kind.
     PutLook { rel: String, all: bool },

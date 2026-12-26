@@ -96,7 +96,7 @@ fn a_turning_lane_is_laid_out_from_the_road_type() {
     assert!(layout(&road(false), false, false, 0.0, None, false).is_err());
     let median = layout(&road(true), false, false, 0.0, None, true).unwrap();
     assert_eq!((median.x_a, median.x_b), (-1.0, 1.0));
-    assert!((median.shift - (3.75 + NARROWEST_ISLAND - 2.0)).abs() < 1e-9, "{}", median.shift);
+    assert!((median.width - LEAST_IN_MEDIAN).abs() < 1e-9 && (median.shift - (LEAST_IN_MEDIAN + NARROWEST_ISLAND - 2.0)).abs() < 1e-9, "{}", median.shift);
     assert!((median.nose.unwrap() - NARROWEST_ISLAND * 0.5).abs() < 1e-9);
     let island = layout(&road(true), false, false, 0.0, None, false).unwrap();
     assert_eq!((island.width, island.shift, island.nose), (0.0, 0.0, Some(1.0)));

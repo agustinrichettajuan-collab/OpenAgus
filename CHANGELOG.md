@@ -4,6 +4,14 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.3 - 2026-12-26
+
+- Boulevards: laid with a click on existing streets or drawn with new ones; thin ones of cement or with grass, wide ones for a bus stop; their room comes out of the lanes or the footways and no lane is lost.
+- Lanes for turning left cut out of a boulevard, with traffic lights; the gap where a road splits in two filled as an island.
+- Two bus shelters of Buenos Aires province; nine more street lamp and cable posts.
+- Photos on walls: pasted from the clipboard, several one over the other, moved corner by corner, cut out and straightened.
+- Fixed: a part of a new junction could stay undrawn when its picture arrived while others were being put up.
+
 ## 0.8.2 - 2026-12-26
 
 ### Fixed

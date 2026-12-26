@@ -139,7 +139,7 @@ pub fn made(roots: &Roots, rel: &str) -> Option<Made> {
 const EPS: f64 = 1e-6;
 
 /// The height of the lowest strip at `x`.
-fn road_at(s: &Sli, x: f64) -> Option<f64> {
+pub(crate) fn road_at(s: &Sli, x: f64) -> Option<f64> {
     s.profiles.iter().flat_map(|p| p.pts.windows(2)).filter_map(|w| {
         let (a, b) = (w[0].x, w[1].x);
         ((a - b).abs() > EPS && a.min(b) - EPS <= x && x <= a.max(b) + EPS).then(|| w[0].h + (w[1].h - w[0].h) * (x - a) / (b - a))
@@ -148,7 +148,7 @@ fn road_at(s: &Sli, x: f64) -> Option<f64> {
 
 /// Where the corridor goes in: what lies left of the first is kept, and right of the second;
 /// the way of the lanes beside it on each side.
-fn middle(s: &Sli, left_hand: bool) -> Result<(f64, f64, Option<i32>, Option<i32>), String> {
+pub(crate) fn middle(s: &Sli, left_hand: bool) -> Result<(f64, f64, Option<i32>, Option<i32>), String> {
     use crate::i18n::tr;
     let mut cars: Vec<(f64, f64, i32)> = s.paths.iter().filter(|p| p.kind == 0).map(|p| (p.x, p.width, p.dir)).collect();
     cars.sort_by(|a, b| a.0.total_cmp(&b.0));
@@ -181,7 +181,7 @@ fn middle(s: &Sli, left_hand: bool) -> Result<(f64, f64, Option<i32>, Option<i32
 
 /// The strips, grounds and holes of `s` between `lo` and `hi` moved by `by`, put into `out`
 /// (its textures are the same), and its paths there with their numbers.
-fn keep(s: &Sli, lo: f64, hi: f64, by: f64, out: &mut Sli) -> Vec<(usize, LanePath)> {
+pub(crate) fn keep(s: &Sli, lo: f64, hi: f64, by: f64, out: &mut Sli) -> Vec<(usize, LanePath)> {
     for p in &s.profiles {
         let mut runs: Vec<Vec<Pnt>> = Vec::new();
         for w in p.pts.windows(2) {
@@ -225,7 +225,7 @@ fn keep(s: &Sli, lo: f64, hi: f64, by: f64, out: &mut Sli) -> Vec<(usize, LanePa
 }
 
 /// The number of a texture in the type, put there if it is not.
-fn tex(s: &mut Sli, name: &str, alpha: Option<i32>) -> usize {
+pub(crate) fn tex(s: &mut Sli, name: &str, alpha: Option<i32>) -> usize {
     s.textures.iter().position(|t| t.name().eq_ignore_ascii_case(name)).unwrap_or_else(|| {
         s.textures.push(El::new(Texture { alpha, ..Texture::new(name) }));
         s.textures.len() - 1
@@ -238,7 +238,7 @@ const WORDS: f64 = 48.0;
 
 impl Sli {
     /// The same file with nothing drawn, driven on or levelled yet.
-    fn emptied(&self) -> Sli {
+    pub(crate) fn emptied(&self) -> Sli {
         let mut s = self.clone();
         s.profiles.clear();
         s.paths.clear();
@@ -297,14 +297,14 @@ fn island(s: &mut Sli, x0: f64, x1: f64, h: f64) {
 
 /// The narrowest the cars' lanes get beside a corridor, beside one of its stations, and the only
 /// one of its way (m).
-const LANE_LEAST: f64 = 2.7;
+pub(crate) const LANE_LEAST: f64 = 2.7;
 const STATION_LEAST: f64 = 2.6;
 /// How far the bus lanes shift away from a platform, at most (m).
 const SHIFT: f64 = 1.5;
-const LAST_LEAST: f64 = 2.9;
+pub(crate) const LAST_LEAST: f64 = 2.9;
 
 /// The cars' lanes of a half (`sg` 1 right, -1 left, from `b` outward): how many, and how wide.
-fn lanes_beside(s: &Sli, sg: f64, b: f64) -> (usize, f64) {
+pub(crate) fn lanes_beside(s: &Sli, sg: f64, b: f64) -> (usize, f64) {
     let mut x: Vec<(f64, f64)> = s.paths.iter().filter(|p| p.kind == 0 && p.x * sg > b).map(|p| (p.x * sg, p.width)).collect();
     x.sort_by(|a, b| a.0.total_cmp(&b.0));
     (x.len(), if x.len() > 1 { (x[x.len() - 1].0 - x[0].0) / (x.len() - 1) as f64 } else { x.first().map_or(3.3, |l| (l.1 / 0.9).clamp(2.8, 4.0)) })

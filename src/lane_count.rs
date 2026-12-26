@@ -358,6 +358,16 @@ pub fn changed(roots: &Roots, rel: &str, side: Side, add: bool) -> anyhow::Resul
         let gone = moved.gone.and_then(|g| was.ids.iter().position(|n| *n == g));
         return Ok((t.rel, Moved { by: (t.frame.kerbs[i] - was.kerbs[i]) * sign(side), from: was.kerbs[i] * sign(side) - 0.4, gone }));
     }
+    // (a road with a boulevard: the road it was made from, and the boulevard in it again)
+    if let Some(m) = crate::boulevard::made(roots, rel) {
+        let (of, moved) = changed(roots, &m.of, side, add)?;
+        let kerbs = |rel: &str| omsi_cfg::vfs::read_text(&omsi_cfg::resolve_path(&roots.content, rel)).ok().and_then(|t| crate::bay::roadway(&t));
+        let was = kerbs(rel);
+        let new = crate::boulevard::make(roots, &of, &m.look, m.left_hand)?;
+        let at = |k: Option<(f32, f32, f32)>| k.map(|k| if side == Side::Right { k.1 as f64 } else { k.0 as f64 });
+        let (a, b) = (at(was), at(kerbs(&new)));
+        return Ok((new, match (a, b) { (Some(a), Some(b)) => Moved { by: (b - a) * sign(side), from: a * sign(side) - 0.4, gone: moved.gone }, _ => moved }));
+    }
     let find = |rel: &str| [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file());
     let from = find(rel).ok_or_else(|| anyhow::anyhow!("{rel} is not installed"))?;
     let mut s = Sli::from_bytes(&std::fs::read(&from)?);
@@ -423,6 +433,10 @@ fn ways(n: usize, to: Flow, left: bool) -> Vec<i32> {
 pub fn flowed(roots: &Roots, rel: &str, to: Flow, left: bool) -> anyhow::Result<String> {
     if crate::busway::is_busway(rel) {
         anyhow::bail!(crate::i18n::tr("Take the bus corridor off this road first", "Take the bus corridor off this road first"));
+    }
+    if let Some(m) = crate::boulevard::made(roots, rel) {
+        let of = flowed(roots, &m.of, to, left)?;
+        return crate::boulevard::make(roots, &of, &m.look, left);
     }
     let find = |rel: &str| [&roots.content, &roots.omsi].iter().map(|r| omsi_cfg::resolve_path(r, rel)).find(|p| p.is_file());
     let from = find(rel).ok_or_else(|| anyhow::anyhow!("{rel} is not installed"))?;

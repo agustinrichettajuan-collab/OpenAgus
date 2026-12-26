@@ -1,6 +1,6 @@
 # Arma Open Agus para Windows con cada cambio subido a main. Si Cargo.toml trae una version que
 # todavia no tiene release, ademas pasa las pruebas y publica el release, con las notas de esa
-# version de NOVEDADES.md.
+# version de NOVEDADES.md y sus imagenes de docs/capturas/<version>.
 name: Windows rapido
 
 on:
@@ -118,6 +118,23 @@ jobs:
         run: |
           awk -v v="$VERSION" 'index($0, "## " v " ") == 1 {on=1; next} /^## / {on=0} on' NOVEDADES.md > notas.md
           [ -s notas.md ] || { echo "::error::no hay notas para $VERSION"; exit 1; }
+          # Las imagenes de docs/capturas/<version> van arriba de las notas, cada una con su
+          # texto de pies.txt (archivo, tabulador, texto).
+          fotos="docs/capturas/$VERSION"
+          if [ -f "$fotos/pies.txt" ]; then
+            {
+              echo "### Así se ve"
+              while IFS=$'\t' read -r archivo pie || [ -n "$archivo" ]; do
+                [ -f "$fotos/$archivo" ] || { echo "::error::falta $fotos/$archivo" >&2; exit 1; }
+                printf '\n**%s**\n\n![%s](https://raw.githubusercontent.com/%s/%s/%s/%s)\n' "$pie" "$pie" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$fotos" "$archivo"
+              done < "$fotos/pies.txt"
+              echo
+              cat notas.md
+            } > con-fotos.md
+            mv con-fotos.md notas.md
+          else
+            echo "::warning::la version $VERSION no tiene imagenes en $fotos"
+          fi
           cat >> notas.md <<FIN
 
           ---

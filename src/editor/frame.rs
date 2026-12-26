@@ -127,6 +127,9 @@ impl Editor {
         self.multi_learn(assets);
         self.lane_links_tick(assets);
         self.medians_tick(assets);
+        if std::mem::take(&mut self.boulevard_draw) {
+            self.draw_with_boulevard(assets);
+        }
         if let Some((k, id, length, radius)) = self.shape_request.take() {
             self.set_spline_shape(assets, k, id, length, radius);
         }

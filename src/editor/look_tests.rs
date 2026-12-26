@@ -38,6 +38,7 @@ pub(super) fn look(ed: &mut Editor, a: &mut Assets, d: &std::path::Path, out: &s
         if good >= 3 { break }
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
+    println!("LOOK {out}: {} frames good, {}", good, r.progress());
     crate::app::read_frame(&gpu, &target).unwrap().save(out).unwrap();
 }
 
@@ -183,6 +184,40 @@ fn tools_to_look_at() {
         ed.poles.on = false;
         settle(&mut ed, &mut a);
         look(&mut ed, &mut a, &d, &to(name), DVec3::new(275., 148., 3.), 34.0, 68.0, 6.0, hour);
+        let _ = std::fs::remove_dir_all(d);
+    }
+    // (every kind of post, one beside the other; the province's stops)
+    if on("poles_all") {
+        let (mut ed, mut a, d, _, _) = streets("poles_all");
+        let content = ed.content_dir.clone().unwrap();
+        for (i, k) in crate::pole_model::Kind::ALL.into_iter().enumerate() {
+            let (tall, _) = k.usual();
+            let look = crate::pole_model::Look { kind: k, tall, arm: 1.8, glow: Default::default(), lamp: matches!(k, crate::pole_model::Kind::Wood | crate::pole_model::Kind::Bundle), transformer: k == crate::pole_model::Kind::Concrete };
+            let file = look.file(&content).unwrap();
+            let o = MapObject { file, id: 900_000 + i as i64, pos: [60.0 + i as f64 * 5.2, 160.0, 0.0], rot: [0.0; 3], ..Default::default() };
+            ed.doc.as_mut().unwrap().tiles.get_mut(&(0, 0)).unwrap().tile.objects.push(o);
+        }
+        settle(&mut ed, &mut a);
+        look(&mut ed, &mut a, &d, &to("poles_all"), DVec3::new(76., 160., 5.), 44.0, 0.0, 4.0, 13.0);
+        look(&mut ed, &mut a, &d, &to("poles_all2"), DVec3::new(112., 160., 5.), 44.0, 0.0, 4.0, 13.0);
+        look(&mut ed, &mut a, &d, &to("poles_low"), DVec3::new(83., 160., 2.8), 14.0, 0.0, 3.0, 13.0);
+        let _ = std::fs::remove_dir_all(d);
+    }
+    for (name, kind, yaw) in [("prov_safe", crate::stop_model::Kind::Safe, 40.0), ("prov_sheet", crate::stop_model::Kind::Sheet, 10.0)] {
+        if !on(name) { continue }
+        let (mut ed, mut a, d, _, _) = streets(name);
+        ed.stops.settings = super::stop_tool::Settings { kind, tint: kind.usual().unwrap(), name: "Derqui".into(), ..Default::default() };
+        ed.stops.on = true;
+        ed.cursor = Some(DVec3::new(160., 154., 0.0));
+        ed.plan_road(&mut a);
+        ed.stop_click(&mut a, &Library::default());
+        println!("SHOW {name} {:?}", ed.toasts.iter().map(|t| t.text.clone()).collect::<Vec<_>>());
+        ed.stops.on = false;
+        ed.select(None);
+        ed.set_tool(crate::editor::Tool::Select);
+        settle(&mut ed, &mut a);
+        look(&mut ed, &mut a, &d, &to(name), DVec3::new(160., 156., 1.4), 7.5, yaw, 4.0, 13.0);
+        look(&mut ed, &mut a, &d, &to(&format!("{name}_b")), DVec3::new(160., 156., 1.4), 8.0, -40.0, 8.0, 13.0);
         let _ = std::fs::remove_dir_all(d);
     }
     for (name, style) in [("stop_amber", crate::stop_model::Style::Amber), ("stop_screened", crate::stop_model::Style::Screened), ("stop_mesh", crate::stop_model::Style::Mesh), ("stop_green", crate::stop_model::Style::Green)] {

@@ -52,14 +52,14 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
                 ui.add(egui::DragValue::new(&mut set.apart).range(6.0..=70.0).speed(0.2).suffix(" m"));
             });
             prop_row(ui, tr("Height", "Высота"), |ui| {
-                ui.add(egui::DragValue::new(&mut set.tall).range(3.0..=16.0).speed(0.05).fixed_decimals(1).suffix(" m"));
+                ui.add(egui::DragValue::new(&mut set.tall).range(3.0..=25.0).speed(0.05).fixed_decimals(1).suffix(" m"));
             });
             if set.side != Side::Middle {
                 prop_row(ui, tr("From the kerb", "From the kerb"), |ui| {
                     ui.add(egui::DragValue::new(&mut set.off).range(0.2..=6.0).speed(0.02).suffix(" m"));
                 });
             }
-            if lit && set.kind != Kind::Lantern {
+            if lit && set.kind.arm() {
                 prop_row(ui, tr("Arm", "Arm"), |ui| {
                     ui.add(egui::DragValue::new(&mut set.arm).range(0.5..=4.0).speed(0.02).fixed_decimals(1).suffix(" m"));
                 });
@@ -76,7 +76,7 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         });
         if set.kind.cables() {
             check(ui, &mut set.lamp, tr("With a street light on each", "With a street light on each"));
-            check(ui, &mut set.transformer, tr("A transformer on one of them", "A transformer on one of them"));
+            if set.kind.tank() { check(ui, &mut set.transformer, tr("A transformer on one of them", "A transformer on one of them")); }
         }
         check(ui, &mut set.on_through, tr("Go on through the junctions", "Go on through the junctions")).on_hover_text(tr("The whole street, as far as a road goes on straight behind each junction. Off: from one junction to the next", "The whole street, as far as a road goes on straight behind each junction. Off: from one junction to the next"));
         check(ui, &mut set.remove, tr("Take them away", "Take them away")).on_hover_text(tr("A click takes away the posts and lights that stand along there", "A click takes away the posts and lights that stand along there"));

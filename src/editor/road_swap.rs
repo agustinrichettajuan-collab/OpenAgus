@@ -63,6 +63,13 @@ impl Edges {
     }
 }
 
+/// A type roads are given: its file, its lanes, and the way its cars go.
+pub(super) struct Target {
+    base: String,
+    lanes: Vec<(i32, i32, f64)>,
+    flow: Option<Flow>,
+}
+
 /// What moves across a road from one type to another: what stands behind each kerb, with the
 /// kerb; and how much farther the road reaches (from where nothing stands on it), for the
 /// streets that come out on that side.
@@ -216,39 +223,67 @@ impl Editor {
     /// The roads picked (as much of each as `span` says) given the type `rel`. Whether any was.
     pub(super) fn swap_roads(&mut self, assets: &mut Assets, picked: &[(TileKey, i64)], rel: &str, span: Span) -> bool {
         let roots = assets.roots();
+        let new = match self.target(assets, &roots, rel) {
+            Ok(t) => t,
+            Err(e) => { self.error(e); return false }
+        };
+        self.swap_with(assets, picked, span, tr("Road replaced", "Road replaced"), Some(new), &|_, _| unreachable!())
+    }
+
+    /// A type to put roads in place of others with; or why it is none.
+    fn target(&self, assets: &mut Assets, roots: &crate::install::Roots, rel: &str) -> Result<Target, String> {
         if ["_bay_", "_station_"].iter().any(|x| rel.to_lowercase().starts_with("splines\\openmapper\\") && rel.to_lowercase().contains(x)) {
-            self.error(tr("That is a piece made for one place (a bus bay, a station): choose a whole road", "That is a piece made for one place (a bus bay, a station): choose a whole road"));
-            return false;
+            return Err(tr("That is a piece made for one place (a bus bay, a station): choose a whole road", "That is a piece made for one place (a bus bay, a station): choose a whole road").into());
         }
         // (a type taken from a bridge: the road without its deck; those over the ground get theirs)
-        let base = if crate::bridge::info(&roots.content, rel).is_some() { crate::bridge::made(&roots, rel, None).unwrap_or_else(|_| rel.to_string()) } else { rel.to_string() };
+        let base = if crate::bridge::info(&roots.content, rel).is_some() { crate::bridge::made(roots, rel, None).unwrap_or_else(|_| rel.to_string()) } else { rel.to_string() };
         let Some(new) = assets.spline_wait(&base, 5000).filter(|m| is_road(m)) else {
-            self.error(tr("Pick a road type in the catalogue first", "Сначала выберите тип дороги в каталоге"));
-            return false;
+            return Err(tr("Pick a road type in the catalogue first", "Сначала выберите тип дороги в каталоге").into());
         };
-        let new_lanes = lanes_of(&new);
-        let new_flow = Flow::of(new.def.paths.iter().filter(|p| p.kind == 0).map(|p| p.direction).collect::<Vec<_>>().iter());
+        Ok(Target { base, lanes: lanes_of(&new), flow: Flow::of(new.def.paths.iter().filter(|p| p.kind == 0).map(|p| p.direction).collect::<Vec<_>>().iter()) })
+    }
+
+    /// The roads picked given the type `one`; or, where there is none, each the one `each` makes
+    /// of its own (its file without a bridge's deck, and whether cars drive on its left half).
+    #[allow(clippy::type_complexity)]
+    pub(super) fn swap_with(&mut self, assets: &mut Assets, picked: &[(TileKey, i64)], span: Span, what: &'static str, one: Option<Target>, each: &dyn Fn(&str, bool) -> anyhow::Result<String>) -> bool {
+        let roots = assets.roots();
+        let mut made_of: std::collections::HashMap<(String, bool), Result<Target, String>> = Default::default();
         let made = roots.content.join("Splines").join("openMapper");
         let count = || std::fs::read_dir(&made).map(|d| d.count()).unwrap_or(0);
         let types_before = count();
         let mut done: std::collections::HashSet<i64> = Default::default();
         let mut todo: Vec<(TileKey, i64, bool, String, String)> = Vec::new();
-        let mut types: Vec<(String, String)> = vec![(base.to_lowercase(), base.clone())];
+        let mut types: Vec<(String, String)> = one.iter().map(|t| (t.base.to_lowercase(), t.base.clone())).collect();
         let mut rules: std::collections::HashMap<i64, Vec<omsi_map::MapRule>> = Default::default();
         let mut why: Option<String> = None;
         let mut same = false;
-        for one in picked {
-            if done.contains(&one.1) {
+        for road in picked {
+            if done.contains(&road.1) {
                 continue;
             }
-            let pieces: Vec<Piece> = self.pieces_of(assets, &[*one], span);
+            let pieces: Vec<Piece> = self.pieces_of(assets, &[*road], span);
             // (a one-way street in place of another goes the way that one went)
             let now = self.flow_of(assets, &pieces);
+            let new_flow = one.as_ref().and_then(|t| t.flow);
             let way = match (new_flow, now) {
                 (Some(Flow::Both) | None, _) => None,
                 (Some(_), Some(n)) if n != Flow::Both => Some(n),
                 (f, _) => f,
             };
+            // (each kind of road there, and what is made of it)
+            if one.is_none() {
+                let Some(doc) = self.doc.as_ref() else { return false };
+                let left = doc.global.left_hand_traffic;
+                let kinds: std::collections::HashSet<(String, bool)> = pieces.iter().filter_map(|p| doc.spline(p.key, p.id)).map(|s| (s.file.clone(), left != s.mirror)).collect();
+                for (file, left) in kinds {
+                    let key = (file.to_lowercase(), left);
+                    if made_of.contains_key(&key) || !assets.spline(&file).is_some_and(|m| is_road(&m)) { continue }
+                    let plain = if crate::bridge::info(&roots.content, &file).is_some() { crate::bridge::made(&roots, &file, None).unwrap_or(file) } else { file };
+                    let t = each(&plain, left).map_err(|e| e.to_string()).and_then(|rel| self.target(assets, &roots, &rel));
+                    made_of.insert(key, t);
+                }
+            }
             let Some(doc) = self.doc.as_ref() else { return false };
             let left = doc.global.left_hand_traffic;
             for p in &pieces {
@@ -267,7 +302,15 @@ impl Editor {
                     continue;
                 }
                 let Some(old) = assets.spline(&s.file).filter(|m| is_road(m)) else { continue };
-                let mut to = base.clone();
+                let new = match &one {
+                    Some(t) => t,
+                    None => match made_of.get(&(low.clone(), left != s.mirror)) {
+                        Some(Ok(t)) => t,
+                        Some(Err(e)) => { why = Some(e.clone()); continue }
+                        None => continue,
+                    },
+                };
+                let mut to = new.base.clone();
                 if let Some(w) = way {
                     let w = if p.flip != s.mirror { w.turned() } else { w };
                     if Some(w) != new_flow {
@@ -288,11 +331,11 @@ impl Editor {
                     continue;
                 }
                 // (the looks its junctions have are the new road's, whatever is under it)
-                let t = (base.to_lowercase(), to.clone());
+                let t = (if one.is_some() { new.base.to_lowercase() } else { low.clone() }, to.clone());
                 if !types.contains(&t) {
                     types.push(t);
                 }
-                rules.insert(p.id, rules_for(&s.rules, &lanes_of(&old), &new_lanes, &crate::busway::bus_lanes(&s.file)));
+                rules.insert(p.id, rules_for(&s.rules, &lanes_of(&old), &new.lanes, &crate::busway::bus_lanes(&s.file)));
                 todo.push((p.key, p.id, s.mirror, s.file.clone(), to));
             }
         }
@@ -314,14 +357,14 @@ impl Editor {
             (k, id, mirror, to, across)
         }).collect();
         let (told, step) = (why.is_some(), self.history.count());
-        self.retype_roads(assets, &roots, tr("Road replaced", "Road replaced"), types, work, span, why, &rules);
+        self.retype_roads(assets, &roots, what, types, work, span, why, &rules);
         // (a type made for it, one on a bridge or turned the other way, goes into the catalogue)
         self.new_types |= count() != types_before;
         if self.history.count() == step {
             return false;
         }
         if !told {
-            self.toast(format!("{} · {long:.0} m", tr("Road replaced", "Road replaced")));
+            self.toast(format!("{what} · {long:.0} m"));
         }
         true
     }

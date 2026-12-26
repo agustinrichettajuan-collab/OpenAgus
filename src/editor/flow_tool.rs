@@ -26,9 +26,9 @@ struct Seen {
 
 /// A stretch of road up to its junctions: its line the way it is drawn, and the way it goes.
 #[derive(Clone)]
-struct Section {
-    ids: Vec<i64>,
-    line: Vec<DVec3>,
+pub(super) struct Section {
+    pub ids: Vec<i64>,
+    pub line: Vec<DVec3>,
     flow: Flow,
 }
 
@@ -123,7 +123,7 @@ impl Editor {
     }
 
     /// The section whose button or road is nearest a place.
-    fn section_at(&self, assets: &mut Assets, p: DVec2) -> Option<Section> {
+    pub(super) fn section_at(&self, assets: &mut Assets, p: DVec2) -> Option<Section> {
         self.look_sections(assets, p);
         let seen = self.flows.seen.borrow();
         let off = |s: &Section| -> f64 {

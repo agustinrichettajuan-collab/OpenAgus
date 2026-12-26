@@ -131,6 +131,8 @@ pub enum Do {
     Looks(String),
     /// A photo on each of a building's walls.
     WallPhotos(Sel),
+    /// The picture copied from the screen on the wall that is seen.
+    WallPaste(Sel),
     /// A made building out as OBJ, or (true) its UV layout to paint on.
     ExportBuilding(String, bool),
     // a road
@@ -224,6 +226,7 @@ impl Do {
             Do::Reveal(_) => Icon::Folder,
             Do::Looks(_) => Icon::Texture,
             Do::WallPhotos(_) => Icon::Building,
+            Do::WallPaste(_) => Icon::Paste,
             Do::ExportBuilding(_, _) => Icon::UploadFile,
             Do::Reverse => Icon::Reverse,
             Do::JoinNext | Do::JoinPrev => Icon::Link,
@@ -300,6 +303,7 @@ impl Do {
             Do::Reveal(_) => tr("Open its folder", "Открыть его папку").into(),
             Do::Looks(_) => tr("Textures and looks…", "Текстуры и облики…").into(),
             Do::WallPhotos(_) => tr("Photos on its walls…", "Фото на стенах…").into(),
+            Do::WallPaste(_) => tr("Paste a screenshot on its wall", "Paste a screenshot on its wall").into(),
             Do::ExportBuilding(_, false) => tr("Export the building (OBJ)…", "Экспорт здания (OBJ)…").into(),
             Do::ExportBuilding(_, true) => tr("UV layout to paint…", "UV-развёртка для раскраски…").into(),
             Do::WholeRoad => tr("The whole road", "Всю дорогу").into(),
@@ -414,6 +418,7 @@ impl Do {
             Do::Reveal(_) => tr("Its file shown in the file manager", "Его файл показывается в файловом менеджере"),
             Do::Looks(_) => tr("Its looks (texture variants) side by side; one click puts one on, or change a picture of it", "Его облики (варианты текстур) рядом; один клик надевает, или поменяйте его картинку"),
             Do::WallPhotos(_) => tr("A photo of your own on each wall of a building, stretched and moved until it fits", "Своё фото на каждой стене здания: растянуть и подвинуть, пока не подойдёт"),
+            Do::WallPaste(_) => tr("What you copied with Print Screen goes on the wall that is seen, to be stretched and moved there", "What you copied with Print Screen goes on the wall that is seen, to be stretched and moved there"),
             Do::ExportBuilding(_, false) => tr("The made building as a Wavefront OBJ with its textures (PNG)", "Сгенерированное здание в Wavefront OBJ с текстурами (PNG)"),
             Do::ExportBuilding(_, true) => tr("This building becomes a copy of its own with one texture; its UV layout (2048 px PNG) and that texture are written to paint on", "Это здание становится своей копией с одной текстурой; UV-развёртка (PNG 2048 px) и эта текстура пишутся для раскраски"),
             Do::WholeRoad => tr("Every piece linked on from this one (or double-click the road)", "Все куски, связанные с этим (или двойной клик по дороге)"),
@@ -682,6 +687,7 @@ pub fn items(t: &Target, f: &Facts) -> Vec<Item> {
                 if matches!(sel, Sel::Object(..)) {
                     v.push(ok(Do::Looks(file.clone())));
                     v.push(ok(Do::WallPhotos(sel)));
+                    v.push(ok(Do::WallPaste(sel)));
                     if let Sel::Object(_, id) = sel {
                         v.push(Item::Do(Do::DrivewayAtGate(id), None));
                     }

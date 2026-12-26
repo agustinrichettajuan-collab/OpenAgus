@@ -378,6 +378,7 @@ pub(super) fn road_settings(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor
     crate::ui_busway::options(ui, ed);
     crate::ui_pole_tool::options(ui, ed);
     crate::ui_flow_tool::options(ui, ed);
+    crate::ui_boulevard::options(ui, ed);
     crate::ui_multispline::tool_options(ui, ed, lib, &mut st.multi_look);
     check(ui, &mut ed.keep_drawing, tr("Go on drawing from the end of the road just built", "Продолжать рисовать с конца построенной дороги"));
     check(ui, &mut ed.snap_roads, tr("Join road ends, roads and junction pieces near the cursor", "Пристыковывать к концам дорог, дорогам и деталям перекрёстков у курсора"));

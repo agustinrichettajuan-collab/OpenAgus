@@ -70,7 +70,7 @@ impl Spot {
     }
 
     /// The kerb `y` metres on, the way the buses go, and their heading there.
-    fn at(&self, y: f64) -> (DVec3, f64) {
+    pub(super) fn at(&self, y: f64) -> (DVec3, f64) {
         let s = self.mid + y * self.way();
         let p = self.line.offset(s, self.kerb);
         (p.extend(self.line.point(s).z + self.road), roads::norm_deg(self.line.heading(s) + if self.along { 0.0 } else { 180.0 }))
@@ -90,7 +90,8 @@ impl Settings {
     pub fn length(&self) -> f64 {
         match self.kind {
             Kind::Pole => 6.0,
-            Kind::Shelter => 7.0,
+            Kind::Shelter | Kind::Safe => 7.0,
+            Kind::Sheet => 6.0,
             Kind::Platform => self.buses.clamp(1, 4) as f64 * BERTH + SLOPES,
         }
     }
@@ -126,6 +127,7 @@ impl Editor {
         let s = doc.spline(k, id).ok_or_else(none)?;
         let sides = self.sides_of(assets, &s.file).ok_or_else(none)?;
         let ms = if s.mirror { -1.0 } else { 1.0 };
+        let island = std::fs::read(assets.resolve(&s.file)).ok().map(|b| crate::sli::Sli::from_bytes(&b));
         let chain = crate::pocket::chain_of(doc, k, id);
         // (the run of the road that is all of this type, round the click)
         let same = |c: &(TileKey, i64, f64)| doc.spline(c.0, c.1).is_some_and(|q| q.file.eq_ignore_ascii_case(&s.file) && q.mirror == s.mirror);
@@ -134,6 +136,29 @@ impl Editor {
         let last = (me..chain.len()).take_while(|i| same(&chain[*i])).last().unwrap_or(me);
         let line = RoadLine { pieces: chain[first..=last].iter().filter_map(|c| doc.spline(c.0, c.1).map(|p| (c.2, omsi_geometry::SplineCurve::from_map(p, tile_origin(c.0))))).collect() };
         let (at, lat) = line.project(p);
+        // (on the boulevard in its middle: at the kerb the click is nearer to, unless only at the
+        // other one the buses have it on the side of their doors)
+        if let Some((lo, hi, up)) = island.as_ref().and_then(crate::boulevard::island).filter(|i| { let x = lat * ms; x > i.0 - 0.4 && x < i.1 + 0.4 }) {
+            let deep = self.stops.settings.kind.deep(self.stops.settings.width);
+            if hi - lo < deep - 0.05 {
+                return Err(format!("{} {deep:.1} m", tr("The boulevard is too narrow for this stop. It needs", "The boulevard is too narrow for this stop. It needs")));
+            }
+            let sli = island.as_ref().unwrap();
+            let way = |right: bool| {
+                let edge = if right { hi } else { lo };
+                let lane = sli.paths.iter().filter(|p| p.kind == 0 && (p.x > edge) == right).min_by(|a, b| (a.x - edge).abs().total_cmp(&(b.x - edge).abs()));
+                lane.map(|l| match l.dir { 0 => ms > 0.0, 1 => ms < 0.0, _ => right != doc.global.left_hand_traffic })
+            };
+            // (the edge's own side: away from the road is towards the other edge)
+            let out = |right: bool| if right { -ms } else { ms };
+            let doors = |right: bool| way(right).map(|along| ((out(right) > 0.0) != along) == doc.global.left_hand_traffic);
+            let near = (lat * ms > (lo + hi) / 2.0) != other;
+            let right = if doors(near) != Some(true) && doors(!near) == Some(true) && !other { !near } else { near };
+            let along = way(right).ok_or_else(none)?;
+            let (a, b) = (line.start() + length / 2.0 + 0.5, line.total() - length / 2.0 - 0.5);
+            if b < a { return Err(tr("The road is too short here for a stop of that length", "Дорога здесь слишком короткая для остановки такой длины").into()) }
+            return Ok(Spot { line, mid: at.clamp(a, b), kerb: if right { hi } else { lo } * ms, out: out(right), along, road: sides[0].1, walk: up.clamp(0.0, 0.4) });
+        }
         let middle = (sides[0].0 + sides[1].0) / 2.0 * ms;
         let right = (lat > middle) != other;
         let (kerb, road, walk, dir) = sides[usize::from(right != (ms > 0.0))];

@@ -648,7 +648,6 @@ impl Renderer {
         // two frames, leaving the number still loading as it was)
         if self.warm_pending || assets.pending != self.warm_seen_pending || (self.warm_missing && assets.textures_arrived != self.warm_seen_arrived) {
             self.warm_seen_pending = assets.pending;
-            self.warm_seen_arrived = assets.textures_arrived;
             self.warm_pending = self.warm_materials(device, queue, assets);
         }
         self.profile.add("sync.materials", profile::ms(t));

@@ -49,9 +49,11 @@ const ISLAND_ROOM: f64 = 3.0;
 /// The nose of an island is rounded with half its width, at most this radius at its corners (m).
 const NOSE_RADIUS: f64 = 2.0;
 /// The narrowest island a median is left as beside a turning lane (m).
-const NARROWEST_ISLAND: f64 = 0.5;
+const NARROWEST_ISLAND: f64 = 0.3;
 /// The turning lane is as wide as the lane it branches off, within these (m).
 const LANE_WIDTHS: (f64, f64) = (2.75, 3.75);
+/// And no narrower than this where it is cut out of a median.
+const LEAST_IN_MEDIAN: f64 = 2.6;
 /// The arrows painted in the turning lane and beside it (m).
 const ARROW: f64 = 5.0;
 /// The lane's markings: a lane line, the broad broken line over the taper (dash and gap) and the
@@ -215,6 +217,8 @@ pub(super) fn layout(model: &SplineModel, mirror: bool, at_end: bool, road_z: f6
         return Err(tr("This road has no raised median to end as an island", "У этой дороги нет приподнятой разделительной полосы, которая могла бы кончиться островком"));
     }
     let width = if lane { (2.0 * (inner - x_b)).clamp(LANE_WIDTHS.0, LANE_WIDTHS.1) } else { 0.0 };
+    // (out of a median it is as wide as that leaves room for: the road is not widened for it)
+    let width = if lane && island { width.min((x_b - x_a - NARROWEST_ISLAND).max(LEAST_IN_MEDIAN)) } else { width };
     // (a median gives up its width first, down to a narrow island; the far half the rest)
     let shift = if island { (width + NARROWEST_ISLAND - (x_b - x_a)).max(0.0) } else { width };
     let nose = island.then(|| ((x_b - x_a + shift - width) * 0.5).min(NOSE_RADIUS));

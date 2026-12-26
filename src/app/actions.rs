@@ -1530,10 +1530,15 @@ impl App {
                 }
             }
             Action::ZoneBuildings => self.zone.toggle(),
-            Action::Facade(sel) => {
+            a @ (Action::Facade(_) | Action::FacadePaste(_)) => {
+                let (sel, paste) = match a { Action::FacadePaste(s) => (s, true), Action::Facade(s) => (s, false), _ => return };
                 if let Some(roots) = &self.roots {
-                    if let Err(e) = self.facade.open_for(&mut self.ed, roots, &self.lib, sel) {
-                        self.ed.error(e.to_string());
+                    match self.facade.open_for(&mut self.ed, roots, &self.lib, sel) {
+                        Ok(()) => {
+                            self.facade.face(&self.ed, &self.cam);
+                            if paste { self.facade.paste() }
+                        }
+                        Err(e) => self.ed.error(e.to_string()),
                     }
                 }
             }
@@ -1952,7 +1957,13 @@ impl App {
                 self.ed.copy(&self.lib);
             }
             Action::Cut => self.ed.cut(&self.lib),
-            Action::Paste => self.ed.paste(&self.lib),
+            // (a picture copied from the screen goes on the wall in the photos' window, or on the
+            // building selected)
+            Action::Paste if self.facade.open => self.facade.paste(),
+            Action::Paste => match self.ed.selection()[..] {
+                [s @ Sel::Object(..)] if self.ed.clip.is_none() && crate::ui_facade::picture_copied() => self.do_action(Action::FacadePaste(s), el),
+                _ => self.ed.paste(&self.lib),
+            },
             Action::PasteAt(at) => {
                 if at.is_some() {
                     self.ed.cursor = at;

@@ -1914,7 +1914,7 @@ Lanes	Carriles
 Lane width	Ancho de carril
 Middle strip	Mediana
 Footways	Aceras
-Kerb	Bordillo
+Kerb	Cordón
 Roadway texture	Textura de calzada
 Footway texture	Textura de acera
 Own…	Propia…
@@ -3944,7 +3944,7 @@ Asphalt	Asfalto
 Concrete	Hormigón
 Cobblestones	Adoquines
 Dirt	Tierra
-Grass	Hierba
+Grass	Pasto
 Gravel	Grava
 Deep snow	Nieve profunda
 Snowfall	Nevada
@@ -6546,3 +6546,94 @@ Map editor for openOMSI and OMSI 2	Editor de mapas para openOMSI y OMSI 2
 Based on openMapper	Basado en openMapper
 A modified version of openMapper, by turbo-devv and its contributors. Licence AGPL-3.0.	Versión modificada de openMapper, de turbo-devv y sus colaboradores. Licencia AGPL-3.0.
 Icons: Material Symbols (Google, Apache 2.0)	Iconos: Material Symbols (Google, Apache 2.0)
+Column with two arms in a Y	Columna con dos brazos en Y
+Column bent over the road	Columna curva sobre la calle
+Lamp with a globe	Farol con un globo
+Lamp with three globes	Farol con tres globos
+High mast with floodlights	Torre alta con reflectores
+Wooden post with bundled cable	Poste de madera con cable trenzado
+Medium-voltage post, three cables	Poste de media tensión, tres cables
+Two posts with a transformer	Dos postes con transformador
+Telephone post	Poste de teléfono
+Boulevards	Boulevares
+Boulevard	Boulevard
+Tick it, then click on a street: it gets a strip in its middle with kerbs and grass, paving or brick on it. Another click with other settings changes it	Tildalo y hacé clic en una calle: queda una franja en el medio con cordones y pasto, baldosas o ladrillo. Otro clic con otros ajustes la cambia
+Lay one, or change it	Poner uno, o cambiarlo
+Lane for turning left	Dársena para girar a la izquierda
+Fill the gap where a road splits	Rellenar donde la calle se abre en dos
+On it	Encima
+Edge	Borde
+How wide the cement along each side is	Cuánto mide el cemento de cada lado
+Its room from	El lugar sale de
+The avenue stays as wide as it is: the lanes or the footways get narrower, and no lane is lost. Only where neither has enough does the street grow	La avenida queda del mismo ancho: se achican los carriles o las veredas, y no se pierde ningún carril. La calle crece solo donde no alcanza con ninguno de los dos
+Trees along it	Árboles a lo largo
+Of the kinds chosen in the plant tool; with none chosen, of those installed	De los elegidos en la herramienta de plantar; si no hay ninguno elegido, de los instalados
+Fill the gap where the road splits	Rellenar donde la calle se abre en dos
+Where the avenue parts into one road each way, the boulevard goes on between them	Donde la avenida se divide en una calle por sentido, el boulevard sigue entre las dos
+Draw new streets with it	Dibujar calles nuevas con este boulevard
+The road type chosen, with this boulevard in it	El tipo de calle elegido, con este boulevard
+A bus stop fits on it: choose one in Bus stops and click on the boulevard	Entra una parada de colectivo: elegila en Paradas y hacé clic en el boulevard
+Click on the street near the junction: the lane is cut out of the boulevard, with its arrows. Another click takes it away	Hacé clic en la calle cerca del cruce: la dársena se saca del boulevard, con sus flechas. Otro clic la quita
+Traffic lights with an arrow for it	Semáforo con flecha para el giro
+Click between two roads that part at a junction: the gap becomes an island with its kerb, like the boulevard	Hacé clic entre dos calles que se separan en un cruce: el hueco queda como una isla con cordón, igual que el boulevard
+At most	Hasta
+Paving slabs	Baldosas
+Red brick	Ladrillo rojo
+Unpainted	Sin pintar
+The lanes	Los carriles
+The footways	Las veredas
+Neither: the street grows	Ninguno: la calle se ensancha
+A boulevard goes on a road with lanes for each way of its own	El boulevard va en una calle con carriles propios para cada sentido
+A one-way street needs two lanes for a boulevard between them	Una calle de una mano necesita dos carriles para poner un boulevard entre ellos
+There is no picture copied. Take a screenshot (Print Screen, or Windows + Shift + S) and paste it here	No hay ninguna imagen copiada. Hacé una captura (Impr Pant, o Windows + Shift + S) y pegala acá
+Add another photo…	Agregar otra foto…
+Paste a screenshot	Pegar captura
+What you copied with Print Screen, or with Windows + Shift + S. Ctrl + V does the same	Lo que copiaste con Impr Pant, o con Windows + Shift + S. Ctrl + V hace lo mismo
+Change this one…	Cambiar esta…
+Another photo in its place	Otra foto en su lugar
+Photo	Foto
+at the bottom	abajo de todo
+Over the next one	Pasar arriba de la siguiente
+Under the one below	Pasar abajo de la anterior
+Move and stretch	Mover y estirar
+The whole photo, or by its sides	La foto entera, o por sus lados
+Point by point	Punto por punto
+Each corner of the photo on its own, wherever it is to go	Cada esquina de la foto por separado, adonde tenga que ir
+Cut out and straighten	Recortar y enderezar
+Put the four points on the corners of the front in the photo: only that is shown, straight even if the photo was taken from one side	Poné los cuatro puntos en las esquinas del frente en la foto: se ve solo eso, derecho aunque la foto esté sacada de costado
+Corners as they were	Esquinas como estaban
+The whole photo	La foto entera
+Drag the four points onto the corners of the front	Arrastrá los cuatro puntos a las esquinas del frente
+No photo on this wall yet: choose one, or paste a screenshot with Ctrl + V	Todavía no hay foto en esta pared: elegí una, o pegá una captura con Ctrl + V
+Drag each point to where that corner of the photo goes · wheel: size	Arrastrá cada punto adonde va esa esquina de la foto · rueda: tamaño
+Parada segura (province)	Parada segura (provincia)
+Sheet roof on two pipes (province)	Techo de chapa en dos caños (provincia)
+Light blue	Celeste
+Round sign with the bus on its roof	Cartel redondo con el colectivo arriba del techo
+Paste a screenshot on its wall	Pegar captura en su pared
+What you copied with Print Screen goes on the wall that is seen, to be stretched and moved there	Lo que copiaste con Impr Pant va a la pared que se ve, para estirarlo y moverlo ahí
+Gap filled	Hueco rellenado
+Click between two roads that part at a junction	Hacé clic entre dos calles que se separan en un cruce
+Gap opened again	Relleno quitado
+The gap where the road splits is filled too	También se rellenó donde la calle se abre en dos
+Click on a street	Hacé clic en una calle
+Boulevard taken out	Boulevard quitado
+This street has no boulevard made with this tool	Esta calle no tiene un boulevard hecho con esta herramienta
+Boulevard laid	Boulevard puesto
+Draw: the new streets have this boulevard	Dibujá: las calles nuevas salen con este boulevard
+There are no trees installed to plant	No hay árboles instalados para plantar
+Click on a street with a boulevard, near the junction where they turn	Hacé clic en una calle con boulevard, cerca del cruce donde se gira
+The lane for turning left is taken away	Dársena de giro quitada
+Lane for turning left made: click again to take it away	Dársena de giro hecha: otro clic la quita
+The boulevard is too narrow for this stop. It needs	El boulevard es muy angosto para esta parada. Necesita
+Choose one and click on a street	Elegí uno y hacé clic en una calle
+Thin, of cement	Finito, de cemento
+Thin, grass in its middle	Finito, con pasto en el medio
+With grass	Con pasto
+Wide, with grass	Ancho, con pasto
+With paving slabs	Con baldosas
+Wide, for a bus stop	Ancho, para una parada
+With its traffic light	Con su semáforo
+Fill where a road splits	Relleno donde se abre en dos
+Click between the two roads	Clic entre las dos calles
+The street as it was	La calle como estaba

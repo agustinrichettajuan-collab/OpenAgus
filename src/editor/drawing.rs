@@ -468,6 +468,9 @@ impl Editor {
                 if self.flows.on && !self.drawing_paths() {
                     self.flow_extras(&mut x, cam, assets);
                 }
+                if self.boulevard.on && !self.drawing_paths() {
+                    self.boulevard_extras(&mut x, cam, assets);
+                }
                 if self.poles.on && !self.drawing_paths() {
                     self.pole_extras(&mut x, cam, w);
                 }

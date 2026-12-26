@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use glam::{Vec2, Vec3};
+use glam::{Mat3, Vec2, Vec3};
 use image::{imageops, Rgba, RgbaImage};
 use openmapper_mesh::{Material, Model};
 use serde::{Deserialize, Serialize};
@@ -125,26 +125,118 @@ pub struct Photo {
     #[serde(default)]
     pub repeat: bool,
     pub back: [u8; 3],
+    /// The part of it that is shown: four points on it as it is turned (0..1, down from its
+    /// top), clockwise from the top left one. What lies between them is pulled straight.
+    #[serde(default = "whole", skip_serializing_if = "is_whole")]
+    pub cut: [[f32; 2]; 4],
+    /// How far each of its corners is moved off its rectangle on the wall (m; right and up),
+    /// in the same order.
+    #[serde(default, skip_serializing_if = "is_still")]
+    pub pull: [[f32; 2]; 4],
+}
+
+/// All of a photo.
+pub fn whole() -> [[f32; 2]; 4] {
+    [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
+}
+
+fn is_whole(c: &[[f32; 2]; 4]) -> bool {
+    *c == whole()
+}
+
+fn is_still(p: &[[f32; 2]; 4]) -> bool {
+    p.iter().flatten().all(|v| *v == 0.0)
+}
+
+/// Whether four corners (clockwise on the screen, y down) make a shape without a dent.
+pub fn sound(q: &[Vec2; 4]) -> bool {
+    (0..4).all(|i| (q[(i + 1) % 4] - q[i]).perp_dot(q[(i + 2) % 4] - q[(i + 1) % 4]) > 1e-5)
+}
+
+/// The square 0..1 laid on four corners, in their order from its (0, 0).
+pub fn onto(q: &[Vec2; 4]) -> Mat3 {
+    let (d1, d2, s) = (q[1] - q[2], q[3] - q[2], q[0] - q[1] + q[2] - q[3]);
+    let det = d1.perp_dot(d2);
+    let (g, h) = if s.length_squared() < 1e-12 || det.abs() < 1e-12 { (0.0, 0.0) } else { (s.perp_dot(d2) / det, d1.perp_dot(s) / det) };
+    let (a, b) = (q[1] - q[0] + q[1] * g, q[3] - q[0] + q[3] * h);
+    Mat3::from_cols(Vec3::new(a.x, a.y, g), Vec3::new(b.x, b.y, h), Vec3::new(q[0].x, q[0].y, 1.0))
+}
+
+/// Where such a one takes a point.
+pub fn through(m: &Mat3, p: Vec2) -> Vec2 {
+    let v = *m * p.extend(1.0);
+    v.truncate() / if v.z.abs() < 1e-9 { 1e-9 } else { v.z }
 }
 
 impl Photo {
+    /// A photo as it lies at first, a metre square.
+    pub fn new(file: String, back: [u8; 3]) -> Photo {
+        Photo { file, x: 0.0, z: 0.0, w: 1.0, h: 1.0, turns: 0, mirror: false, repeat: false, back, cut: whole(), pull: Default::default() }
+    }
+
+    /// Its corners on the wall (m; right and up), clockwise from the top left one.
+    pub fn corners(&self) -> [Vec2; 4] {
+        let (a, b) = (Vec2::new(self.x, self.z), Vec2::new(self.x + self.w, self.z + self.h));
+        [Vec2::new(a.x, b.y), b, Vec2::new(b.x, a.y), a].into_iter().zip(self.pull).map(|(c, p)| c + Vec2::from(p)).collect::<Vec<_>>().try_into().unwrap()
+    }
+
+    pub fn is_pulled(&self) -> bool {
+        !is_still(&self.pull)
+    }
+
+    pub fn is_cut(&self) -> bool {
+        !is_whole(&self.cut)
+    }
+
+    /// How many texels the part shown has, of a photo of `size`.
+    pub fn shown(&self, size: (u32, u32)) -> (u32, u32) {
+        let (w, h) = if self.turns % 2 == 1 { (size.1, size.0) } else { size };
+        let q = self.cut.map(|c| Vec2::from(c) * Vec2::new(w as f32, h as f32));
+        let mean = |a: f32, b: f32| ((a + b) * 0.5).round().max(1.0) as u32;
+        (mean(q[0].distance(q[1]), q[3].distance(q[2])), mean(q[0].distance(q[3]), q[1].distance(q[2])))
+    }
+
+    /// Laid in the middle of the wall in its own proportions, over what is there already.
+    pub fn lay(&mut self, wall: &Wall, size: (u32, u32)) {
+        let (w, h) = self.shown(size);
+        let k = (wall.size.x * 0.5 / w as f32).min(wall.size.y * 0.5 / h as f32);
+        (self.w, self.h) = (w as f32 * k, h as f32 * k);
+        (self.x, self.z) = ((wall.size.x - self.w) * 0.5, (wall.size.y - self.h) * 0.5);
+    }
+
     /// Stretched over the whole wall.
     pub fn fill(&mut self, wall: &Wall) {
         (self.x, self.z, self.w, self.h) = (0.0, 0.0, wall.size.x, wall.size.y);
+        self.pull = Default::default();
     }
 
     /// As wide as the wall in its own proportions, from the ground up.
     pub fn fit(&mut self, wall: &Wall, size: (u32, u32)) {
-        let (w, h) = if self.turns % 2 == 1 { (size.1, size.0) } else { size };
+        let (w, h) = self.shown(size);
+        self.pull = Default::default();
         (self.x, self.z, self.w, self.h) = (0.0, 0.0, wall.size.x, wall.size.x * h as f32 / w.max(1) as f32);
     }
 }
 
-/// A building's photos: what it was before them, and each wall's (by its first face).
+/// A building's photos: what it was before them, and each wall's (by its first face), the one
+/// at the bottom first; the wall round them is of that one's colour.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Facade {
     pub before: Source,
-    pub photos: BTreeMap<String, Photo>,
+    #[serde(deserialize_with = "read_photos")]
+    pub photos: BTreeMap<String, Vec<Photo>>,
+}
+
+/// (a wall had one photo only at first)
+fn read_photos<'de, D: serde::Deserializer<'de>>(d: D) -> Result<BTreeMap<String, Vec<Photo>>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Kept {
+        Many(Vec<Photo>),
+        One(Photo),
+    }
+    let m = BTreeMap::<String, Kept>::deserialize(d)?;
+    Ok(m.into_iter().map(|(k, v)| (k, match v { Kept::Many(v) => v, Kept::One(p) => vec![p] })).filter(|(_, v)| !v.is_empty()).collect())
 }
 
 /// A wall's name in the file.
@@ -177,9 +269,9 @@ impl Facade {
         let mut src = self.before.clone();
         std::fs::create_dir_all(dir.join("texture"))?;
         for (n, w) in walls.iter().enumerate() {
-            let Some(p) = self.photos.get(&key(w)) else { continue };
-            let photo = image::open(photo_dir(roots, rel).join(&p.file))?.to_rgba8();
-            let pic = bake(w, p, &photo);
+            let Some(p) = self.photos.get(&key(w)).filter(|p| !p.is_empty()) else { continue };
+            let read: Vec<RgbaImage> = p.iter().map(|p| Ok(image::open(photo_dir(roots, rel).join(&p.file))?.to_rgba8())).collect::<anyhow::Result<_>>()?;
+            let pic = bake(w, p, &read);
             let name = format!("{stem}_c{}.dds", n + 1);
             std::fs::write(dir.join("texture").join(&name), crate::import3d::textures::dds_dxt(&pic, 0))?;
             let m = src.model.materials.len() as u32;
@@ -203,7 +295,7 @@ impl Facade {
         }
         editable::save(roots, rel, &src)?;
         let f = file_of(roots, rel);
-        if self.photos.is_empty() {
+        if self.photos.values().all(|p| p.is_empty()) {
             let _ = std::fs::remove_file(f);
         } else {
             std::fs::write(f, serde_json::to_vec(self)?)?;
@@ -220,6 +312,11 @@ pub fn take_in(roots: &Roots, rel: &str, from: &Path) -> anyhow::Result<(String,
     let turned = d.orientation().unwrap_or(image::metadata::Orientation::NoTransforms);
     let mut img = image::DynamicImage::from_decoder(d)?;
     img.apply_orientation(turned);
+    take_picture(roots, rel, img)
+}
+
+/// [`take_in`] a picture that is no file: one copied from the screen.
+pub fn take_picture(roots: &Roots, rel: &str, mut img: image::DynamicImage) -> anyhow::Result<(String, RgbaImage)> {
     if img.width().max(img.height()) > PHOTO {
         img = img.resize(PHOTO, PHOTO, imageops::FilterType::Triangle);
     }
@@ -267,11 +364,80 @@ fn picture_size(size: Vec2) -> (u32, u32) {
     (side(size.x * 0.75), side(size.y * 0.75))
 }
 
-/// The wall's own picture, the photo laid on it as `p` says.
-pub fn bake(wall: &Wall, p: &Photo, photo: &RgbaImage) -> RgbaImage {
+/// A picture read between its texels.
+fn between(img: &RgbaImage, x: f32, y: f32) -> [f32; 3] {
+    let (w, h) = (img.width() as i32, img.height() as i32);
+    let (x, y) = (x - 0.5, y - 0.5);
+    let (x0, y0) = (x.floor(), y.floor());
+    let (fx, fy) = (x - x0, y - y0);
+    let at = |i: i32, j: i32| img.get_pixel((x0 as i32 + i).clamp(0, w - 1) as u32, (y0 as i32 + j).clamp(0, h - 1) as u32).0;
+    let (a, b, c, d) = (at(0, 0), at(1, 0), at(0, 1), at(1, 1));
+    std::array::from_fn(|k| (a[k] as f32 * (1.0 - fx) + b[k] as f32 * fx) * (1.0 - fy) + (c[k] as f32 * (1.0 - fx) + d[k] as f32 * fx) * fy)
+}
+
+/// The part of a photo (as it is turned) between four points on it, pulled straight.
+pub fn straight(img: &RgbaImage, cut: &[[f32; 2]; 4]) -> RgbaImage {
+    let size = Vec2::new(img.width() as f32, img.height() as f32);
+    let q = cut.map(|c| Vec2::from(c) * size);
+    let side = |a: f32, b: f32| (a.max(b).ceil() as u32).clamp(2, PHOTO);
+    let (w, h) = (side(q[0].distance(q[1]), q[3].distance(q[2])), side(q[0].distance(q[3]), q[1].distance(q[2])));
+    let m = onto(&q);
+    RgbaImage::from_fn(w, h, |x, y| {
+        let p = through(&m, Vec2::new((x as f32 + 0.5) / w as f32, (y as f32 + 0.5) / h as f32));
+        let c = between(img, p.x, p.y).map(|v| v.round() as u8);
+        Rgba([c[0], c[1], c[2], 255])
+    })
+}
+
+/// The wall's own picture, the photos laid on it one over the other as they say.
+pub fn bake(wall: &Wall, layers: &[Photo], photos: &[RgbaImage]) -> RgbaImage {
     let (pw, ph) = picture_size(wall.size);
-    let mut out = RgbaImage::from_pixel(pw, ph, Rgba([p.back[0], p.back[1], p.back[2], 255]));
-    let photo = oriented(photo, p.turns, p.mirror);
+    let back = layers.first().map_or([200; 3], |p| p.back);
+    let mut out = RgbaImage::from_pixel(pw, ph, Rgba([back[0], back[1], back[2], 255]));
+    for (p, photo) in layers.iter().zip(photos) {
+        let photo = oriented(photo, p.turns, p.mirror);
+        let photo = if p.is_cut() { straight(&photo, &p.cut) } else { photo };
+        if p.is_pulled() { lay_pulled(&mut out, wall, p, &photo) } else { lay_square(&mut out, wall, p, &photo) }
+    }
+    for px in out.pixels_mut() {
+        px.0[3] = 255;
+    }
+    out
+}
+
+/// One whose corners were moved: each texel of the wall looked up on it.
+fn lay_pulled(out: &mut RgbaImage, wall: &Wall, p: &Photo, photo: &RgbaImage) {
+    let scale = Vec2::new(out.width() as f32, out.height() as f32) / wall.size;
+    let q = p.corners().map(|c| Vec2::new(c.x, wall.size.y - c.y) * scale);
+    if !sound(&q) {
+        return;
+    }
+    // (made about as small as it is shown first: no texel of it is skipped)
+    let side = |a: f32, b: f32, of: u32| (a.max(b).ceil() as u32).clamp(2, of.max(2));
+    let (w, h) = (side(q[0].distance(q[1]), q[3].distance(q[2]), photo.width()), side(q[0].distance(q[3]), q[1].distance(q[2]), photo.height()));
+    let small = imageops::resize(photo, w, h, imageops::FilterType::Triangle);
+    let back = onto(&q).inverse();
+    let (lo, hi) = q.iter().fold((Vec2::MAX, Vec2::MIN), |e, c| (e.0.min(*c), e.1.max(*c)));
+    let end = |v: f32, of: u32| v.ceil().clamp(0.0, of as f32) as u32;
+    for y in lo.y.floor().max(0.0) as u32..end(hi.y, out.height()) {
+        for x in lo.x.floor().max(0.0) as u32..end(hi.x, out.width()) {
+            let at = Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+            // (how much of the texel is inside its edges)
+            let part = (0..4).map(|i| { let (a, b) = (q[i], q[(i + 1) % 4]); ((b - a).normalize_or_zero().perp_dot(at - a) + 0.5).clamp(0.0, 1.0) }).fold(1.0, f32::min);
+            if part <= 0.0 {
+                continue;
+            }
+            let u = through(&back, at);
+            let c = between(&small, u.x.clamp(0.0, 1.0) * w as f32, u.y.clamp(0.0, 1.0) * h as f32);
+            let px = out.get_pixel_mut(x, y);
+            for k in 0..3 { px.0[k] = (px.0[k] as f32 * (1.0 - part) + c[k] * part).round() as u8 }
+        }
+    }
+}
+
+/// One laid straight, or again and again beside itself.
+fn lay_square(out: &mut RgbaImage, wall: &Wall, p: &Photo, photo: &RgbaImage) {
+    let (pw, ph) = out.dimensions();
     let (w, h) = (p.w.max(0.05), p.h.max(0.05));
     let scale = Vec2::new(pw as f32, ph as f32) / wall.size;
     let (nx, nz) = if p.repeat {
@@ -300,18 +466,14 @@ pub fn bake(wall: &Wall, p: &Photo, photo: &RgbaImage) -> RgbaImage {
             let (cw, ch) = ((fx(right).ceil() as u32).max(cx + 1) - cx, (fy(low).ceil() as u32).max(cy + 1) - cy);
             let what = (cx, cy, cw, ch, right - left, low - top);
             if kept.as_ref().is_none_or(|k| k.0 != what) {
-                let part = imageops::crop_imm(&photo, cx, cy, cw, ch).to_image();
+                let part = imageops::crop_imm(photo, cx, cy, cw, ch).to_image();
                 kept = Some((what, imageops::resize(&part, right - left, low - top, imageops::FilterType::Triangle)));
             }
             if let Some((_, img)) = &kept {
-                imageops::overlay(&mut out, img, left as i64, top as i64);
+                imageops::overlay(out, img, left as i64, top as i64);
             }
         }
     }
-    for px in out.pixels_mut() {
-        px.0[3] = 255;
-    }
-    out
 }
 
 #[cfg(test)]
@@ -334,9 +496,13 @@ mod tests {
     }
 
     fn on(w: &Wall) -> Photo {
-        let mut p = Photo { file: String::new(), x: 0.0, z: 0.0, w: 1.0, h: 1.0, turns: 0, mirror: false, repeat: false, back: [9, 9, 200] };
+        let mut p = Photo::new(String::new(), [9, 9, 200]);
         p.fill(w);
         p
+    }
+
+    fn one(w: &Wall, p: &Photo) -> RgbaImage {
+        bake(w, std::slice::from_ref(p), &[photo()])
     }
 
     fn at(w: &Wall, img: &RgbaImage, x: f32, z: f32) -> [u8; 3] {
@@ -362,26 +528,70 @@ mod tests {
     fn a_photo_is_stretched_and_moved_over_its_wall() {
         let w = &walls(&house().model).into_iter().find(|w| (w.size.x - 8.0).abs() < 0.01).unwrap();
         let mut p = on(w);
-        let img = bake(w, &p, &photo());
+        let img = one(w, &p);
         assert_eq!((at(w, &img, 1.0, 6.0), at(w, &img, 7.0, 6.0)), ([240, 0, 0], [0, 240, 0]));
         assert_eq!(at(w, &img, 1.0, 0.5), [120, 0, 0]);
         // half as wide, and up by a metre: the rest is the wall's own colour
         (p.w, p.z) = (4.0, 1.0);
-        let img = bake(w, &p, &photo());
+        let img = one(w, &p);
         assert_eq!((at(w, &img, 1.0, 6.0), at(w, &img, 3.0, 6.0), at(w, &img, 5.0, 6.0)), ([240, 0, 0], [0, 240, 0], [9, 9, 200]));
         assert_eq!(at(w, &img, 1.0, 0.5), [9, 9, 200]);
         // moved left past the edge, twice as wide: its right half only
         (p.x, p.w, p.z) = (-8.0, 16.0, 0.0);
-        assert_eq!(at(w, &bake(w, &p, &photo()), 1.0, 6.0), [0, 240, 0]);
+        assert_eq!(at(w, &one(w, &p), 1.0, 6.0), [0, 240, 0]);
         // repeated: again from 4 m on
         (p.x, p.w, p.repeat) = (0.0, 4.0, true);
-        let img = bake(w, &p, &photo());
+        let img = one(w, &p);
         assert_eq!((at(w, &img, 5.0, 6.0), at(w, &img, 7.0, 6.0)), ([240, 0, 0], [0, 240, 0]));
         // mirrored; on its head
         (p.w, p.repeat, p.mirror) = (8.0, false, true);
-        assert_eq!(at(w, &bake(w, &p, &photo()), 1.0, 6.0), [0, 240, 0]);
+        assert_eq!(at(w, &one(w, &p), 1.0, 6.0), [0, 240, 0]);
         (p.mirror, p.turns) = (false, 2);
-        assert_eq!(at(w, &bake(w, &p, &photo()), 1.0, 6.0), [0, 120, 0]);
+        assert_eq!(at(w, &one(w, &p), 1.0, 6.0), [0, 120, 0]);
+    }
+
+    #[test]
+    fn its_corners_are_moved_and_a_part_of_it_is_pulled_straight() {
+        let w = &walls(&house().model).into_iter().find(|w| (w.size.x - 8.0).abs() < 0.01).unwrap();
+        // the top right corner a metre and a half down, the lower right one half a metre up
+        let mut p = on(w);
+        p.pull[1] = [0.0, -1.5];
+        p.pull[2] = [0.0, 0.5];
+        let img = one(w, &p);
+        assert_eq!((at(w, &img, 7.8, 6.2), at(w, &img, 7.8, 0.2)), ([9, 9, 200], [9, 9, 200]), "bare there");
+        assert_eq!((at(w, &img, 0.4, 6.0), at(w, &img, 7.8, 4.5), at(w, &img, 7.8, 1.0)), ([240, 0, 0], [0, 240, 0], [0, 120, 0]));
+        // the light half of its right side alone, over the whole wall
+        let mut p = on(w);
+        p.cut = [[0.55, 0.0], [1.0, 0.05], [1.0, 0.4], [0.55, 0.45]];
+        let img = one(w, &p);
+        for (x, z) in [(0.2, 0.2), (7.8, 0.2), (0.2, 6.2), (7.8, 6.2)] { assert_eq!(at(w, &img, x, z), [0, 240, 0]) }
+        // what goes onto the four corners comes back from them
+        let q = [Vec2::new(3.0, 1.0), Vec2::new(90.0, 12.0), Vec2::new(80.0, 70.0), Vec2::new(-5.0, 60.0)];
+        assert!(sound(&q) && !sound(&[q[0], q[2], q[1], q[3]]));
+        let m = onto(&q);
+        for (u, c) in [(Vec2::ZERO, q[0]), (Vec2::X, q[1]), (Vec2::ONE, q[2]), (Vec2::Y, q[3])] {
+            assert!((through(&m, u) - c).length() < 1e-3 && (through(&m.inverse(), c) - u).length() < 1e-3);
+        }
+    }
+
+    #[test]
+    fn photos_lie_one_over_the_other() {
+        let w = &walls(&house().model).into_iter().find(|w| (w.size.x - 8.0).abs() < 0.01).unwrap();
+        let mut top = on(w);
+        top.back = [1, 2, 3];
+        top.lay(w, (100, 100));
+        assert!((top.w - top.h).abs() < 1e-4 && top.x > 1.0);
+        let blue = RgbaImage::from_pixel(100, 100, Rgba([0, 0, 250, 255]));
+        let img = bake(w, &[on(w), top.clone()], &[photo(), blue.clone()]);
+        assert_eq!((at(w, &img, 4.0, 3.2), at(w, &img, 0.5, 6.0)), ([0, 0, 250], [240, 0, 0]));
+        let img = bake(w, &[top, on(w)], &[blue, photo()]);
+        assert_eq!(at(w, &img, 0.5, 6.0), [240, 0, 0], "the last one is on top");
+        // a file of before, with one photo a wall
+        let old = serde_json::json!({ "before": house(), "photos": { "0.1": { "file": "a.jpg", "x": 0.0, "z": 0.0, "w": 2.0, "h": 3.0, "back": [1, 2, 3] } } });
+        let f: Facade = serde_json::from_value(old).unwrap();
+        assert!(f.photos["0.1"].len() == 1 && !f.photos["0.1"][0].is_cut());
+        let g: Facade = serde_json::from_str(&serde_json::to_string(&f).unwrap()).unwrap();
+        assert_eq!(f.photos, g.photos);
     }
 
     #[test]
@@ -397,7 +607,7 @@ mod tests {
         let w = walls(&f.before.model);
         let (file, img) = take_in(&roots, rel, &from).unwrap();
         assert_eq!(img.dimensions(), (400, 200));
-        f.photos.insert(key(&w[0]), Photo { file, ..on(&w[0]) });
+        f.photos.insert(key(&w[0]), vec![Photo { file, ..on(&w[0]) }]);
         f.apply(&roots, rel, &w).unwrap();
         let now = editable::load(&roots, rel).unwrap();
         assert_eq!(now.model.materials.len(), 2);

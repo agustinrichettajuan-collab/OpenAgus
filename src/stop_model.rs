@@ -18,6 +18,8 @@ use crate::i18n::tr;
 use crate::install::Roots;
 use crate::surfaces;
 
+mod province;
+
 pub const FOLDER: &str = "Sceneryobjects\\openMapper\\Stops";
 /// The lettering of the signs, made from openMapper's own typeface.
 const FONT: &str = "openMapper Sans Bold 48";
@@ -33,16 +35,32 @@ pub enum Kind {
     Shelter,
     /// A bus corridor's raised platform with a long roof.
     Platform,
+    /// The "Parada segura" of Buenos Aires province's streets.
+    Safe,
+    /// Corrugated sheet on two painted pipes, with a plank to sit on: the plain one there.
+    Sheet,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 3] = [Kind::Pole, Kind::Shelter, Kind::Platform];
+    pub const ALL: [Kind; 5] = [Kind::Pole, Kind::Sheet, Kind::Safe, Kind::Shelter, Kind::Platform];
+
+    /// How much room it takes away from the kerb (m); `width`: a platform's.
+    pub fn deep(self, width: f64) -> f64 {
+        match self { Kind::Pole => 1.0, Kind::Sheet => 2.1, Kind::Shelter | Kind::Safe => 2.4, Kind::Platform => width }
+    }
+
+    /// The colour that goes with it, where it has one of its own.
+    pub fn usual(self) -> Option<Tint> {
+        match self { Kind::Safe => Some(Tint::Cyan), Kind::Sheet => Some(Tint::Blue), _ => None }
+    }
 
     pub fn name(self) -> &'static str {
         match self {
             Kind::Pole => tr("Pole with a sign", "Столб с табличкой"),
             Kind::Shelter => tr("Shelter", "Павильон"),
             Kind::Platform => tr("Bus corridor platform", "Платформа автобусного коридора"),
+            Kind::Safe => tr("Parada segura (province)", "Parada segura (province)"),
+            Kind::Sheet => tr("Sheet roof on two pipes (province)", "Sheet roof on two pipes (province)"),
         }
     }
 }
@@ -117,10 +135,11 @@ pub enum Tint {
     Green,
     White,
     Amber,
+    Cyan,
 }
 
 impl Tint {
-    pub const ALL: [Tint; 6] = [Tint::Yellow, Tint::Amber, Tint::Blue, Tint::Red, Tint::Green, Tint::White];
+    pub const ALL: [Tint; 7] = [Tint::Yellow, Tint::Amber, Tint::Cyan, Tint::Blue, Tint::Red, Tint::Green, Tint::White];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -130,6 +149,7 @@ impl Tint {
             Tint::Green => tr("Green", "Зелёный"),
             Tint::White => tr("White", "Белый"),
             Tint::Amber => tr("Amber", "Amber"),
+            Tint::Cyan => tr("Light blue", "Light blue"),
         }
     }
 
@@ -141,6 +161,7 @@ impl Tint {
             Tint::Green => [0.06, 0.45, 0.27],
             Tint::White => [0.93, 0.93, 0.92],
             Tint::Amber => [0.98, 0.60, 0.09],
+            Tint::Cyan => [0.05, 0.58, 0.78],
         }
     }
 
@@ -201,7 +222,17 @@ const MESH: usize = 13;
 const FILM: usize = 14;
 const LEAF: usize = 15;
 const BUMPER: usize = 16;
-const COUNT: usize = 17;
+const CREAM: usize = 17;
+const PIERCED: usize = 18;
+const BEACON: usize = 19;
+const SAFE_WORDS: usize = 20;
+const SAFE_POSTER: usize = 21;
+const SAFE_BUTTON: usize = 22;
+const SAFE_PIN: usize = 23;
+const CORRUGATED: usize = 24;
+const PIPE: usize = 25;
+const PIPE_WHITE: usize = 26;
+const COUNT: usize = 27;
 /// The part of the sign's picture its writing is in: larger letters on a band.
 const LARGE: [f32; 4] = [0.07, 0.17, 0.93, 0.83];
 
@@ -322,6 +353,8 @@ impl Look {
             }
             Kind::Shelter => self.shelter(&mut b, &mut lights, &mut places),
             Kind::Platform => self.platform(&mut b, &mut lights, &mut places),
+            Kind::Safe => self.safe(&mut b, &mut lights, &mut places),
+            Kind::Sheet => self.sheet(&mut b, &mut places),
         }
         // (people look at the road)
         for p in &mut places {
@@ -786,7 +819,7 @@ impl Look {
     }
 
     fn stem(&self) -> String {
-        match self.kind { Kind::Pole => "pole", Kind::Shelter => "shelter", Kind::Platform => "platform" }.to_string()
+        match self.kind { Kind::Pole => "pole", Kind::Shelter => "shelter", Kind::Platform => "platform", Kind::Safe => "safe", Kind::Sheet => "sheet" }.to_string()
     }
 
     /// The stop's object: its relative path, written the first time.
@@ -801,7 +834,7 @@ impl Look {
         mats.push(mat("Tactile", "om_tactile.png"));
         mats.push(Material { specular: [0.35; 3], power: 24.0, ..mat("Steel", "om_steel.png") });
         // (paint is white in its picture: the colour is the material's)
-        mats.push(Material { color: if self.kind == Kind::Platform && self.style.framed() { [0.125, 0.105, 0.095, 1.0] } else { [0.17, 0.18, 0.20, 1.0] }, specular: [0.18; 3], ..mat("Dark", "om_coat.png") });
+        mats.push(Material { color: if self.kind == Kind::Platform && self.style.framed() { [0.125, 0.105, 0.095, 1.0] } else if self.kind == Kind::Safe { [0.09, 0.09, 0.10, 1.0] } else { [0.17, 0.18, 0.20, 1.0] }, specular: [0.18; 3], ..mat("Dark", "om_coat.png") });
         let t = self.tint.rgb();
         // (those bands are lit from behind)
         let lit = if self.kind == Kind::Platform && self.style.framed() { 0.16 } else { 0.0 };
@@ -818,11 +851,23 @@ impl Look {
         mats.push(Material { alpha: 2, specular: [0.4; 3], power: 40.0, ..mat("Film", "om_film.png") });
         mats.push(Material { alpha: 2, specular: [0.4; 3], power: 40.0, ..mat("Leaf", "om_film_green.png") });
         mats.push(Material { specular: [0.15; 3], ..mat("Bumper", "om_bumper.png") });
+        // (those of the province's stops)
+        let tinted = |what: &str| format!("om_{what}_{}.png", format!("{:?}", self.tint).to_lowercase());
+        mats.push(Material { color: [0.96, 0.96, 0.94, 1.0], ..mat("Cream", "om_coat.png") });
+        mats.push(Material { color: [t[0], t[1], t[2], 1.0], alpha: 1, ..mat("Pierced", "om_pierced.png") });
+        mats.push(Material { color: [0.10, 0.22, 0.85, 1.0], emissive: [0.12; 3], specular: [0.5; 3], power: 40.0, ..mat("Beacon", "om_coat.png") });
+        mats.push(mat("Words", &tinted("safe_words")));
+        mats.push(Material { emissive: [0.10; 3], ..mat("Poster", &tinted("safe_poster")) });
+        mats.push(mat("Button", &tinted("safe_button")));
+        mats.push(Material { alpha: 1, ..mat("Pin", "om_safe_pin.png") });
+        mats.push(Material { specular: [0.12; 3], ..mat("Zinc", "om_zinc.png") });
+        mats.push(mat("Pipe", &tinted("pipe")));
+        mats.push(mat("PipeWhite", "om_pipe_white.png"));
         let dyed = surfaces::dye(&mut mats);
         let mut parts: Vec<Part> = Vec::new();
         // (what is seen through last)
         for m in (0..COUNT).filter(|m| ![GLASS, NAME, SMALL, FILM, LEAF].contains(m)).chain([NAME, SMALL, FILM, LEAF, GLASS]) {
-            if !b.mesh[m].is_empty() { parts.push(Part::new(["Paving", "Kerb", "Tactile", "Steel", "Dark", "Tint", "Slats", "Glass", "Diffuser", "Plan", "Name", "Letter", "Sign", "Mesh", "Film", "Leaf", "Bumper"][m], b.mesh[m].clone())) }
+            if !b.mesh[m].is_empty() { parts.push(Part::new(["Paving", "Kerb", "Tactile", "Steel", "Dark", "Tint", "Slats", "Glass", "Diffuser", "Plan", "Name", "Letter", "Sign", "Mesh", "Film", "Leaf", "Bumper", "Cream", "Pierced", "Beacon", "Words", "Poster", "Button", "Pin", "Zinc", "Pipe", "PipeWhite"][m], b.mesh[m].clone())) }
         }
         let ink = self.tint.ink();
         let src = Source {
@@ -856,7 +901,19 @@ impl Look {
         surfaces::keep(&tex, "om_glass.png", || surfaces::glass(18))?;
         surfaces::keep(&tex, "om_diffuser.png", || surfaces::diffuser(19))?;
         surfaces::keep(&tex, "om_plan.png", || surfaces::plan_sheet(20))?;
+        surfaces::keep(&tex, "om_pierced.png", || province::pierced(25))?;
         surfaces::keep_dyed(&tex, &dyed)?;
+        if self.kind == Kind::Safe {
+            surfaces::keep(&tex, &tinted("safe_words"), || province::words(self.tint))?;
+            surfaces::keep(&tex, &tinted("safe_poster"), || province::poster(self.tint))?;
+            surfaces::keep(&tex, &tinted("safe_button"), || province::button(self.tint))?;
+            surfaces::keep(&tex, "om_safe_pin.png", province::pin_sign)?;
+        }
+        if self.kind == Kind::Sheet {
+            surfaces::keep(&tex, "om_zinc.png", || province::zinc(26))?;
+            surfaces::keep(&tex, &tinted("pipe"), || province::pipe(self.tint, 27))?;
+            surfaces::keep(&tex, "om_pipe_white.png", || province::pipe(Tint::White, 28))?;
+        }
         if self.kind == Kind::Platform && self.style.framed() {
             surfaces::keep(&tex, "om_mesh.png", || surfaces::mesh(21))?;
             surfaces::keep(&tex, "om_film.png", || surfaces::film(22, [0.93, 0.89, 0.84], [0.45, 0.20, 0.13]))?;

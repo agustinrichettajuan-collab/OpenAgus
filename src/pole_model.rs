@@ -31,10 +31,28 @@ pub enum Kind {
     Wood,
     /// A post of cast concrete, thinner towards its top.
     Concrete,
+    /// A tall column whose two arms part like a Y, as round Morón's square.
+    Fork,
+    /// A column bent over the road in one piece, as the older avenues have.
+    Curved,
+    /// A round globe on a low column; three of them on one, for squares and boulevards.
+    Globe,
+    Globes,
+    /// A high mast with floodlights round its top, for a motorway or a roundabout.
+    Mast,
+    /// A wooden post with one thick bundle of cables and what the television hangs under it.
+    Bundle,
+    /// A concrete post with three bare cables on standing insulators.
+    Medium,
+    /// Two posts with a transformer on a platform between them.
+    Double,
+    /// A thin wooden post of the telephone's.
+    Phone,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 5] = [Kind::Arm, Kind::Twin, Kind::Lantern, Kind::Wood, Kind::Concrete];
+    /// The lights, then those with cables.
+    pub const ALL: [Kind; 14] = [Kind::Arm, Kind::Curved, Kind::Twin, Kind::Fork, Kind::Lantern, Kind::Globe, Kind::Globes, Kind::Mast, Kind::Wood, Kind::Bundle, Kind::Concrete, Kind::Medium, Kind::Double, Kind::Phone];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -43,11 +61,35 @@ impl Kind {
             Kind::Lantern => tr("Lantern", "Lantern"),
             Kind::Wood => tr("Wooden post with cables", "Wooden post with cables"),
             Kind::Concrete => tr("Concrete post with cables", "Concrete post with cables"),
+            Kind::Fork => tr("Column with two arms in a Y", "Column with two arms in a Y"),
+            Kind::Curved => tr("Column bent over the road", "Column bent over the road"),
+            Kind::Globe => tr("Lamp with a globe", "Lamp with a globe"),
+            Kind::Globes => tr("Lamp with three globes", "Lamp with three globes"),
+            Kind::Mast => tr("High mast with floodlights", "High mast with floodlights"),
+            Kind::Bundle => tr("Wooden post with bundled cable", "Wooden post with bundled cable"),
+            Kind::Medium => tr("Medium-voltage post, three cables", "Medium-voltage post, three cables"),
+            Kind::Double => tr("Two posts with a transformer", "Two posts with a transformer"),
+            Kind::Phone => tr("Telephone post", "Telephone post"),
         }
     }
 
     pub fn cables(self) -> bool {
-        matches!(self, Kind::Wood | Kind::Concrete)
+        matches!(self, Kind::Wood | Kind::Concrete | Kind::Bundle | Kind::Medium | Kind::Double | Kind::Phone)
+    }
+
+    /// A post a transformer can hang from.
+    pub fn tank(self) -> bool {
+        matches!(self, Kind::Wood | Kind::Concrete | Kind::Medium)
+    }
+
+    /// A light whose arm is as long as one likes.
+    pub fn arm(self) -> bool {
+        matches!(self, Kind::Arm | Kind::Twin | Kind::Fork | Kind::Curved) || self.cables()
+    }
+
+    /// An arm to each side: it goes in the middle of an avenue.
+    pub fn both_ways(self) -> bool {
+        matches!(self, Kind::Twin | Kind::Fork)
     }
 
     /// How high it is (m) and how far apart they stand, where nothing else is said.
@@ -58,11 +100,20 @@ impl Kind {
             Kind::Lantern => (4.2, 18.0),
             Kind::Wood => (8.5, 30.0),
             Kind::Concrete => (9.5, 35.0),
+            Kind::Fork => (9.5, 28.0),
+            Kind::Curved => (9.0, 28.0),
+            Kind::Globe => (3.6, 16.0),
+            Kind::Globes => (4.4, 18.0),
+            Kind::Mast => (16.0, 55.0),
+            Kind::Bundle => (7.5, 28.0),
+            Kind::Medium => (11.0, 40.0),
+            Kind::Double => (9.5, 35.0),
+            Kind::Phone => (6.5, 30.0),
         }
     }
 
     fn key(self) -> char {
-        match self { Kind::Arm => 'a', Kind::Twin => 't', Kind::Lantern => 'l', Kind::Wood => 'w', Kind::Concrete => 'c' }
+        match self { Kind::Arm => 'a', Kind::Twin => 't', Kind::Lantern => 'l', Kind::Wood => 'w', Kind::Concrete => 'c', Kind::Fork => 'y', Kind::Curved => 'g', Kind::Globe => 'o', Kind::Globes => 'b', Kind::Mast => 'm', Kind::Bundle => 'p', Kind::Medium => 'd', Kind::Double => 'h', Kind::Phone => 'f' }
     }
 
     /// Where its cables are held: across it, how high, how thick (radius), how far they sag
@@ -71,6 +122,11 @@ impl Kind {
         match self {
             Kind::Wood => vec![[-0.82, tall - 0.12, 0.012, 1.0, 0.135], [-0.30, tall - 0.12, 0.012, 1.0, 0.135], [0.30, tall - 0.12, 0.012, 1.0, 0.135], [0.82, tall - 0.12, 0.012, 1.0, 0.135], [-0.17, tall - 1.35, 0.028, 1.15, 0.0], [0.15, tall - 2.30, 0.016, 1.5, 0.0], [0.15, tall - 2.55, 0.011, 1.7, 0.0]],
             Kind::Concrete => vec![[-0.95, tall - 0.10, 0.012, 1.0, 0.145], [0.0, tall + 0.16, 0.012, 1.0, 0.0], [0.95, tall - 0.10, 0.012, 1.0, 0.145], [-0.20, tall - 1.75, 0.030, 1.15, 0.0], [0.18, tall - 2.75, 0.017, 1.5, 0.0]],
+            // (the bundle carries the street; television and telephone sag under it)
+            Kind::Bundle => vec![[-0.16, tall - 0.45, 0.030, 1.2, 0.0], [0.15, tall - 1.20, 0.017, 1.5, 0.0], [0.15, tall - 1.45, 0.012, 1.7, 0.0], [-0.15, tall - 1.60, 0.009, 1.8, 0.0]],
+            Kind::Medium => vec![[-0.85, tall + 0.06, 0.009, 1.0, 0.0], [0.0, tall + 0.34, 0.009, 1.0, 0.0], [0.85, tall + 0.06, 0.009, 1.0, 0.0], [-0.20, tall - 3.10, 0.030, 1.15, 0.0]],
+            Kind::Double => vec![[-0.85, tall + 0.06, 0.010, 1.0, 0.0], [0.0, tall + 0.06, 0.010, 1.0, 0.0], [0.85, tall + 0.06, 0.010, 1.0, 0.0], [-0.80, tall - 2.60, 0.030, 1.15, 0.0]],
+            Kind::Phone => vec![[-0.13, tall - 0.30, 0.016, 1.3, 0.0], [0.13, tall - 0.42, 0.011, 1.5, 0.0]],
             _ => Vec::new(),
         }
     }
@@ -189,13 +245,46 @@ impl Build {
         let up = 0.10 + arm * 0.16;
         let line: Vec<(Vec3, f32)> = (0..=6).map(|i| { let t = i as f32 / 6.0; (Vec3::new(side * (from + (arm - from) * t), 0.0, z + up * (t * std::f32::consts::FRAC_PI_2).sin()), 0.032 - 0.006 * t) }).collect();
         self.tube(m, &line, 6, false);
-        let e = Vec3::new(side * arm, 0.0, z + up);
+        self.head(Vec3::new(side * arm, 0.0, z + up), side, glow, z * 1.6);
+    }
+
+    /// A lamp's head at the end `e` of an arm, reaching out to `side`, and its light.
+    fn head(&mut self, e: Vec3, side: f32, glow: Glow, range: f32) {
         // (the head: a flat case, thinner outwards, lit underneath)
         let (x0, x1) = if side < 0.0 { (e.x - 0.58, e.x + 0.06) } else { (e.x - 0.06, e.x + 0.58) };
         self.block(DARK, Vec3::new(x0, -0.13, e.z - 0.035), Vec3::new(x1, 0.13, e.z + 0.045));
         let mid = (x0 + x1) / 2.0 + side * 0.05;
         self.block(LIT, Vec3::new(mid - 0.20, -0.095, e.z - 0.047), Vec3::new(mid + 0.20, 0.095, e.z - 0.034));
-        self.light(Vec3::new(mid, 0.0, e.z - 0.10), glow, z * 1.6, 0.8);
+        self.light(Vec3::new(mid, 0.0, e.z - 0.10), glow, range, 0.8);
+    }
+
+    /// A tube along a bend from `p` over `c` to `q`, thinner towards its end.
+    fn bend(&mut self, m: usize, p: Vec3, c: Vec3, q: Vec3, r: (f32, f32)) {
+        let n = 9;
+        let line: Vec<(Vec3, f32)> = (0..=n).map(|i| { let t = i as f32 / n as f32; (p * (1.0 - t) * (1.0 - t) + c * 2.0 * t * (1.0 - t) + q * t * t, r.0 + (r.1 - r.0) * t) }).collect();
+        self.tube(m, &line, 8, true);
+    }
+
+    /// A globe of milk glass on its holder, its middle at `at`.
+    fn globe(&mut self, at: Vec3, r: f32, glow: Glow) {
+        let n = 7;
+        let ring = |i: usize| { let a = i as f32 / n as f32 * std::f32::consts::PI; (at - Vec3::Z * r * a.cos(), (r * a.sin()).max(0.012)) };
+        let line: Vec<(Vec3, f32)> = (0..=n).map(ring).collect();
+        self.tube(LIT, &line, 12, true);
+        self.tube(DARK, &[(at - Vec3::Z * (r + 0.09), 0.045), (at - Vec3::Z * (r + 0.02), 0.085), (at - Vec3::Z * (r - 0.03), 0.075)], 8, true);
+        self.light(at, glow, 9.0, 0.95);
+    }
+
+    /// A transformer: a tank with its fins and bushings, from `lo` up, its fins to +x.
+    fn tank(&mut self, x: f32, z: f32) {
+        self.block(GREY, Vec3::new(x, -0.38, z), Vec3::new(x + 0.56, 0.38, z + 0.85));
+        for i in 0..7 { let y = -0.33 + i as f32 * 0.11; self.block(GREY, Vec3::new(x + 0.56, y - 0.012, z + 0.08), Vec3::new(x + 0.68, y + 0.012, z + 0.74)) }
+        for i in 0..3 { self.insulator(Vec3::new(x + 0.28, -0.22 + i as f32 * 0.22, z + 1.0)) }
+    }
+
+    /// The door for a column's fuse.
+    fn door(&mut self, r: f32) {
+        self.block(DARK, Vec3::new(r - 0.02, -0.045, 0.55), Vec3::new(r + 0.008, 0.045, 0.85));
     }
 
     fn light(&mut self, pos: Vec3, glow: Glow, range: f32, size: f32) {
@@ -298,6 +387,109 @@ impl Look {
                 b.insulator(Vec3::new(0.0, 0.0, held[1][1]));
                 self.lower(&mut b, tall);
             }
+            Kind::Fork => {
+                b.block(STEEL, Vec3::new(-0.20, -0.20, -0.05), Vec3::new(0.20, 0.20, 0.025));
+                let part = tall - 1.55;
+                b.tube(STEEL, &[(Vec3::Z * -0.3, 0.105), (Vec3::Z * 1.3, 0.105), (Vec3::Z * 1.38, 0.085), (Vec3::Z * part, 0.062)], 10, true);
+                b.door(0.105);
+                for s in [-1.0f32, 1.0] {
+                    b.bend(STEEL, Vec3::new(0.0, 0.0, part - 0.12), Vec3::new(s * arm * 0.12, 0.0, tall - 0.62), Vec3::new(s * arm, 0.0, tall), (0.045, 0.028));
+                    b.head(Vec3::new(s * arm, 0.0, tall), s, self.glow, tall * 1.6);
+                }
+            }
+            Kind::Curved => {
+                let from = tall - 1.7;
+                b.tube(STEEL, &[(Vec3::Z * -0.3, 0.098), (Vec3::Z * 1.0, 0.098), (Vec3::Z * 1.07, 0.082), (Vec3::Z * from, 0.056)], 10, true);
+                b.door(0.098);
+                b.bend(STEEL, Vec3::new(0.0, 0.0, from - 0.03), Vec3::new(0.0, 0.0, tall + 0.05), Vec3::new(-arm, 0.0, tall), (0.055, 0.030));
+                b.head(Vec3::new(-arm, 0.0, tall), -1.0, self.glow, tall * 1.6);
+            }
+            Kind::Globe | Kind::Globes => {
+                b.tube(DARK, &[(Vec3::Z * -0.2, 0.13), (Vec3::Z * 0.18, 0.13), (Vec3::Z * 0.24, 0.085), (Vec3::Z * 0.62, 0.07), (Vec3::Z * 0.68, 0.085), (Vec3::Z * 0.73, 0.05), (Vec3::Z * (tall - 0.55), 0.038)], 10, true);
+                if self.kind == Kind::Globe {
+                    b.globe(Vec3::Z * (tall - 0.22), 0.22, self.glow);
+                } else {
+                    let r = 0.19;
+                    b.globe(Vec3::Z * (tall - r), r, self.glow);
+                    for s in [-1.0f32, 1.0] {
+                        let e = Vec3::new(s * 0.52, 0.0, tall - 0.95);
+                        b.bend(DARK, Vec3::new(0.0, 0.0, tall - 1.25), Vec3::new(s * 0.52, 0.0, tall - 1.42), e - Vec3::Z * 0.10, (0.024, 0.020));
+                        b.globe(e + Vec3::Z * r, r, self.glow);
+                    }
+                    b.tube(DARK, &[(Vec3::Z * (tall - 0.60), 0.034), (Vec3::Z * (tall - 2.0 * r - 0.02), 0.030)], 8, true);
+                }
+            }
+            Kind::Mast => {
+                b.block(CONCRETE, Vec3::new(-0.45, -0.45, -0.3), Vec3::new(0.45, 0.45, 0.10));
+                b.tube(STEEL, &[(Vec3::Z * 0.0, 0.20), (Vec3::Z * (tall * 0.5), 0.145), (Vec3::Z * tall, 0.085)], 12, true);
+                b.door(0.195);
+                let z = tall - 0.35;
+                let n = 16;
+                let ring: Vec<(Vec3, f32)> = (0..=n).map(|i| { let a = i as f32 / n as f32 * std::f32::consts::TAU; (Vec3::new(a.cos() * 0.75, a.sin() * 0.75, z), 0.03) }).collect();
+                b.tube(STEEL, &ring, 5, false);
+                for i in 0..6 {
+                    let a = i as f32 / 6.0 * std::f32::consts::TAU;
+                    let q = glam::Quat::from_rotation_z(a);
+                    b.tube(STEEL, &[(Vec3::Z * z, 0.022), (q * Vec3::X * 0.75 + Vec3::Z * z, 0.022)], 5, false);
+                    // (a floodlight leaning out: its case, its glass under it)
+                    let out = q * Vec3::X;
+                    let side = q * Vec3::Y;
+                    let c = out * 0.98 + Vec3::Z * (z - 0.06);
+                    let (d, up) = (out * 0.24 - Vec3::Z * 0.08, Vec3::new(out.x * 0.30, out.y * 0.30, 0.95).normalize() * 0.07);
+                    let p = |a: f32, b: f32, h: f32| c + d * a + side * 0.21 * b + up * h;
+                    let corner = [p(-1.0, -1.0, 1.0), p(1.0, -1.0, 1.0), p(1.0, 1.0, 1.0), p(-1.0, 1.0, 1.0)];
+                    let low = [p(-1.0, 1.0, -1.0), p(1.0, 1.0, -1.0), p(1.0, -1.0, -1.0), p(-1.0, -1.0, -1.0)];
+                    let uv = [Vec2::ZERO, Vec2::X, Vec2::ONE, Vec2::Y];
+                    b.face(DARK, &corner, &uv, false);
+                    b.face(LIT, &low, &uv, false);
+                    for k in 0..4 { let j = (k + 1) % 4; let l = [low[3], low[2], low[1], low[0]]; b.face(DARK, &[l[k], l[j], corner[j], corner[k]], &uv, false) }
+                    if i % 2 == 0 { b.light(c + out * 0.2 - Vec3::Z * 0.15, self.glow, 18.0, 1.1) }
+                }
+            }
+            Kind::Bundle => {
+                b.tube(WOOD, &[(Vec3::Z * -0.4, 0.125), (Vec3::Z * (tall * 0.5), 0.105), (Vec3::Z * tall, 0.085)], 9, true);
+                // (the clamp the bundle hangs from, and a box with the houses' cables)
+                b.block(GREY, Vec3::new(-0.16, -0.05, tall - 0.42), Vec3::new(-0.08, 0.05, tall - 0.30));
+                b.block(DARK, Vec3::new(-0.11, 0.08, tall - 0.95), Vec3::new(0.11, 0.21, tall - 0.62));
+                self.lower(&mut b, tall);
+            }
+            Kind::Medium => {
+                b.tube(CONCRETE, &[(Vec3::Z * -0.4, 0.200), (Vec3::Z * (tall * 0.5), 0.155), (Vec3::Z * tall, 0.110)], 10, true);
+                b.block(GREY, Vec3::new(-0.98, 0.11, tall - 0.30), Vec3::new(0.98, 0.20, tall - 0.20));
+                for s in [-1.0f32, 1.0] { b.tube(GREY, &[(Vec3::new(0.70 * s, 0.155, tall - 0.24), 0.018), (Vec3::new(0.09 * s, 0.12, tall - 0.85), 0.018)], 4, false) }
+                for h in self.kind.held(tall).iter().take(3) {
+                    let y = if h[0] == 0.0 { 0.0 } else { 0.155 };
+                    let at = Vec3::new(h[0], y, h[1] - 0.01);
+                    // (three skirts of china, one over the other)
+                    b.tube(CHINA, &[(at - Vec3::Z * 0.27, 0.030), (at - Vec3::Z * 0.24, 0.075), (at - Vec3::Z * 0.20, 0.032), (at - Vec3::Z * 0.17, 0.070), (at - Vec3::Z * 0.13, 0.030), (at - Vec3::Z * 0.10, 0.062), (at - Vec3::Z * 0.05, 0.026), (at, 0.022)], 10, true);
+                }
+                self.lower(&mut b, tall);
+            }
+            Kind::Double => {
+                for s in [-1.0f32, 1.0] { b.tube(CONCRETE, &[(Vec3::new(s, 0.0, -0.4), 0.180), (Vec3::new(s, 0.0, tall * 0.5), 0.145), (Vec3::new(s, 0.0, tall), 0.110)], 10, true) }
+                b.block(GREY, Vec3::new(-1.20, 0.11, tall - 0.30), Vec3::new(1.20, 0.20, tall - 0.20));
+                for h in self.kind.held(tall).iter().take(3) { b.insulator(Vec3::new(h[0], 0.155, h[1])); }
+                // the platform, the transformer on it, its switches over it
+                let z = tall - 5.2;
+                for y in [-0.20f32, 0.20] { b.block(GREY, Vec3::new(-1.15, y - 0.05, z - 0.12), Vec3::new(1.15, y + 0.05, z)) }
+                b.block(GREY, Vec3::new(-0.75, -0.42, z), Vec3::new(0.75, 0.42, z + 0.04));
+                b.tank(-0.34, z + 0.05);
+                b.block(GREY, Vec3::new(-1.10, 0.10, z + 2.35), Vec3::new(1.10, 0.17, z + 2.43));
+                for i in 0..3 {
+                    let x = (i as f32 - 1.0) * 0.55;
+                    b.insulator(Vec3::new(x, 0.135, z + 2.62));
+                    b.tube(DARK, &[(Vec3::new(x, 0.12, z + 2.62), 0.007), (Vec3::new(x * 0.4 - 0.06, -0.22 + i as f32 * 0.22, z + 1.12), 0.007)], 3, false);
+                    b.tube(DARK, &[(Vec3::new(x, 0.135, z + 2.64), 0.007), (Vec3::new(x * 1.5, 0.155, tall + 0.04), 0.007)], 3, false);
+                }
+                b.block(GREY, Vec3::new(0.86, 0.16, 1.3), Vec3::new(1.14, 0.36, 1.9));
+                b.tube(DARK, &[(Vec3::new(-0.86, 0.0, tall - 2.56), 0.012), (Vec3::new(-0.80, 0.0, tall - 2.57), 0.014)], 4, true);
+                if self.lamp { b.lamp(tall - 1.6, 1.08, self.arm as f32 + 1.0, -1.0, self.glow, GREY) }
+            }
+            Kind::Phone => {
+                b.tube(WOOD, &[(Vec3::Z * -0.4, 0.105), (Vec3::Z * (tall * 0.5), 0.088), (Vec3::Z * tall, 0.070)], 8, true);
+                b.block(GREY, Vec3::new(-0.09, 0.06, tall - 1.05), Vec3::new(0.09, 0.17, tall - 0.75));
+                self.lower(&mut b, tall);
+            }
         }
         b
     }
@@ -306,19 +498,17 @@ impl Look {
     /// transformer.
     fn lower(&self, b: &mut Build, tall: f32) {
         let held = self.kind.held(tall);
-        for h in held.iter().filter(|h| h[1] < tall - 1.0) {
-            let r = h[0].signum() * 0.09;
+        for h in held.iter().filter(|h| h[1] < tall - if matches!(self.kind, Kind::Bundle | Kind::Phone) { 0.0 } else { 1.0 }) {
+            let r = h[0].signum() * 0.07;
             b.tube(DARK, &[(Vec3::new(r, 0.0, h[1] + 0.05), 0.012), (Vec3::new(h[0], 0.0, h[1] + 0.03), 0.014)], 4, true);
         }
         if self.lamp { b.lamp(tall - 2.05, 0.10, self.arm as f32, -1.0, self.glow, GREY) }
-        if self.transformer {
-            // (a tank with its fins and bushings, on the side away from the road)
+        if self.transformer && self.kind.tank() {
+            // (on the side away from the road)
             let z = tall - 3.9;
-            b.block(GREY, Vec3::new(0.24, -0.38, z), Vec3::new(0.80, 0.38, z + 0.85));
-            for i in 0..7 { let y = -0.33 + i as f32 * 0.11; b.block(GREY, Vec3::new(0.80, y - 0.012, z + 0.08), Vec3::new(0.92, y + 0.012, z + 0.74)) }
+            b.tank(0.24, z);
             b.block(DARK, Vec3::new(0.08, -0.42, z - 0.10), Vec3::new(0.86, -0.32, z));
             b.block(DARK, Vec3::new(0.08, 0.32, z - 0.10), Vec3::new(0.86, 0.42, z));
-            for i in 0..3 { b.insulator(Vec3::new(0.52, -0.22 + i as f32 * 0.22, z + 1.0)) }
         }
     }
 
@@ -326,7 +516,7 @@ impl Look {
     pub fn file(&self, content: &Path) -> anyhow::Result<String> {
         let glow = match self.glow { Glow::White => 'w', Glow::Sodium => 's' };
         let lit = !self.kind.cables() || self.lamp;
-        let stem = format!("{}_{}{}{}{}", if self.kind.cables() { "post" } else { "light" }, self.kind.key(), (self.tall * 10.0).round() as i64, if lit { format!("_{}{glow}", (self.arm * 10.0).round() as i64) } else { String::new() }, if self.transformer { "_t" } else { "" });
+        let stem = format!("{}_{}{}{}{}", if self.kind.cables() { "post" } else { "light" }, self.kind.key(), (self.tall * 10.0).round() as i64, if lit { format!("_{}{glow}", (self.arm * 10.0).round() as i64) } else { String::new() }, if self.transformer && self.kind.tank() { "_t" } else { "" });
         write(content, &stem, || source(self.kind.name().to_string(), self.build(), self.glow, true))
     }
 }
@@ -347,7 +537,7 @@ pub fn own(file: &str) -> Option<Own> {
     match (p.next()?, p.next()?) {
         ("light", _) => Some(Own::Light),
         ("post", w) => {
-            let kind = if w.starts_with('w') { Kind::Wood } else { Kind::Concrete };
+            let kind = Kind::ALL.into_iter().find(|k| k.cables() && w.starts_with(k.key())).unwrap_or(Kind::Concrete);
             Some(Own::Post(kind, w.get(1..)?.parse::<f64>().ok()? / 10.0))
         }
         ("cables", l) => Some(Own::Cables(l.parse::<f64>().ok()? / 100.0)),

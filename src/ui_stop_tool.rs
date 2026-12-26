@@ -33,7 +33,10 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         let set = &mut ed.stops.settings;
         egui::ComboBox::from_id_salt("stop kind").selected_text(set.kind.name()).show_ui(ui, |ui| {
             for k in Kind::ALL {
-                ui.selectable_value(&mut set.kind, k, k.name());
+                if ui.selectable_label(set.kind == k, k.name()).clicked() && set.kind != k {
+                    set.kind = k;
+                    if let Some(t) = k.usual() { set.tint = t }
+                }
             }
         });
         egui::Grid::new("stop numbers").num_columns(2).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {
@@ -68,7 +71,8 @@ pub fn options(ui: &mut egui::Ui, ed: &mut Editor) {
         }
         match set.kind {
             Kind::Platform => totem(ui, &mut set.totem),
-            Kind::Shelter => { check(ui, &mut set.totem, tr("Pole with the bus sign", "Pole with the bus sign")); }
+            Kind::Safe => { check(ui, &mut set.totem, tr("Round sign with the bus on its roof", "Round sign with the bus on its roof")); }
+            Kind::Shelter | Kind::Sheet => { check(ui, &mut set.totem, tr("Pole with the bus sign", "Pole with the bus sign")); }
             Kind::Pole => {}
         }
         // (where its room comes from)

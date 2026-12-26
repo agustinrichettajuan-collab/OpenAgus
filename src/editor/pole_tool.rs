@@ -64,12 +64,14 @@ impl Settings {
     /// Another kind, with its own height and distance; two arms go in the middle.
     pub fn choose(&mut self, k: Kind) {
         (self.tall, self.apart) = k.usual();
-        if k == Kind::Twin { self.side = Side::Middle } else if self.side == Side::Middle { self.side = Side::Clicked }
+        if k.both_ways() { self.side = Side::Middle } else if self.side == Side::Middle && self.kind.both_ways() { self.side = Side::Clicked }
+        // (few streets want every phone post lit)
+        self.lamp = !matches!(k, Kind::Phone | Kind::Medium);
         self.kind = k;
     }
 
     fn look(&self, transformer: bool) -> Look {
-        Look { kind: self.kind, tall: self.tall, arm: self.arm.min(self.tall * 0.5), glow: self.glow, lamp: self.lamp, transformer: transformer && self.transformer && self.kind.cables() }
+        Look { kind: self.kind, tall: self.tall, arm: self.arm.min(self.tall * 0.5), glow: self.glow, lamp: self.lamp, transformer: transformer && self.transformer && self.kind.tank() }
     }
 }
 
@@ -217,6 +219,7 @@ impl Editor {
         let mut out: Vec<Vec<Place>> = Vec::new();
         let mut sides: HashMap<(String, bool), Option<[(f64, f64, f64, i32); 2]>> = Default::default();
         for (_, of, _) in &lines { for q in of { if !sides.contains_key(&(q.2.clone(), q.3)) { let v = self.sides_of(assets, &q.2); sides.insert((q.2.clone(), q.3), v); } } }
+        let islands: HashMap<String, Option<(f64, f64, f64)>> = lines.iter().flat_map(|l| l.1.iter().map(|q| q.2.clone())).collect::<std::collections::HashSet<_>>().into_iter().map(|f| { let i = std::fs::read(assets.resolve(&f)).ok().and_then(|b| crate::boulevard::island(&crate::sli::Sli::from_bytes(&b))); (f, i) }).collect();
         let stops: Vec<(DVec2, f64, f64)> = doc.tiles.iter().flat_map(|(k, t)| t.tile.objects.iter().filter(|o| crate::stop_model::is_own(&o.file)).map(move |o| (tile_origin(*k) + DVec2::new(o.pos[0], o.pos[1]), o.rot[0], crate::stops::StopSettings::read(&o.extra).length / 2.0 + 3.5))).collect();
         let at_stop = |q: DVec2| stops.iter().any(|(c, h, half)| { let d = q - *c; d.dot(roads::dir(*h)).abs() < *half && d.dot(roads::right(*h)).abs() < 4.5 });
         // the side clicked, on the first road
@@ -247,8 +250,11 @@ impl Editor {
                         let z = l.point(s).z;
                         let h = l.heading(s);
                         if side == 0.0 {
-                            let at = l.offset(s, (sd[0].0 + sd[1].0) / 2.0 * ms);
-                            return Some(Place { at: at.extend(z + sd[0].1), heading: h, row: 0 });
+                            let (x, up) = islands.get(&q.2).copied().flatten().map_or(((sd[0].0 + sd[1].0) / 2.0, 0.0), |i| ((i.0 + i.1) / 2.0, i.2));
+                            let at = l.offset(s, x * ms);
+                            // (none before a stop on the boulevard)
+                            if up > 0.0 && stops.iter().any(|(c, h, half)| { let d = at - *c; d.dot(roads::dir(*h)).abs() < *half - 4.0 && d.dot(roads::right(*h)).abs() < 3.0 }) { return None }
+                            return Some(Place { at: at.extend(z + sd[0].1 + up), heading: h, row: 0 });
                         }
                         let (kerb, road, walk, _) = sd[usize::from((side > 0.0) != (ms > 0.0))];
                         let at = l.offset(s, kerb * ms + side * (set.off + if walk > 0.02 { 0.0 } else { 0.6 }));
@@ -526,9 +532,9 @@ impl Editor {
                 if let Some(n) = v.get(i + 1).filter(|n| n.row == p.row && (n.at - p.at).length() < REACH && !set.remove) {
                     shapes::line(&mut x.overlay, cam, top, n.at + DVec3::Z * set.tall, w * 0.3, [color[0], color[1], color[2], 0.6]);
                 }
-            } else if set.kind != Kind::Lantern {
+            } else if set.kind.arm() {
                 shapes::line(&mut x.overlay, cam, top, top - r * set.arm, w * 0.6, color);
-                if set.kind == Kind::Twin { shapes::line(&mut x.overlay, cam, top, top + r * set.arm, w * 0.6, color) }
+                if set.kind.both_ways() { shapes::line(&mut x.overlay, cam, top, top + r * set.arm, w * 0.6, color) }
             }
         }
     }

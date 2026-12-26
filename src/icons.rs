@@ -219,6 +219,19 @@ icons! {
     ChevronRight = "chevron_right" 0xe5cc,
     ExpandMore = "expand_more" 0xe5cf,
     Star = "star" 0xf09a,
+    // the Roads panel as a city builder has it
+    Remove = "remove" 0xe15b,
+    CurveTo = "turn_slight_right" 0xeb9a,
+    StraightOn = "straight" 0xeb95,
+    Gesture = "gesture" 0xe155,
+    Avenue = "view_carousel" 0xe8eb,
+    Footprint = "footprint" 0xf87d,
+    Barrier = "railway_alert" 0xe9d1,
+    BothWays = "sync_alt" 0xea18,
+    DockBottom = "dock_to_bottom" 0xf7e6,
+    SidePanel = "view_sidebar" 0xf114,
+    ExpandLess = "expand_less" 0xe5ce,
+    Tunnel = "subway" 0xe56f,
 }
 
 impl Icon {

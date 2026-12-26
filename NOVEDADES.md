@@ -3,6 +3,20 @@
 Cada versión lleva acá sus notas. Cuando `Cargo.toml` trae una versión nueva, GitHub arma el
 programa y publica el release con el texto de su sección.
 
+## 0.8.0 - 2026-12-25
+
+### Nuevo
+- **Vista de juego para las carreteras.** Un panel abajo, como en un juego de ciudades: las calles y las herramientas en una fila, tarjetas con foto para elegir, y el mapa ocupa el resto de la ventana.
+  - Se activa con el botón **«Vista de juego»**, arriba del panel «Carreteras». Para volver, tocá **«Volver al panel de siempre»**. El editor se acuerda de cuál usás.
+  - Tiene favoritos, calles, avenidas, peatonales, vías, puentes y túneles, cruces, barreras, paradas, postes, sentidos y reemplazar.
+  - «Ver todas» muestra varias filas. Con clic derecho en una calle la marcás como favorita.
+  - A la izquierda quedan los ajustes que más se usan. «Todos los ajustes» muestra el resto.
+  - «Propiedades» muestra u oculta el panel de la derecha.
+- **El sentido de las calles a la vista.** Hay flechas en cada carril mientras dibujás una calle, en las que tenés seleccionadas y en las que están cerca del cursor. Azul es doble mano y naranja es una mano. Se saca con «Ver el sentido de las calles».
+
+### Arreglado
+- El botón para cambiar el sentido y el reemplazo de calles leían al revés el sentido de las calles puestas en espejo.
+
 ## 0.7.9 - 2026-12-25
 
 ### Nuevo

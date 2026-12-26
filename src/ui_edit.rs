@@ -1162,7 +1162,7 @@ pub fn rows_section(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library) {
 }
 
 /// Roads replaced by others with a click: on or off, and how much of a road a click takes.
-fn swap_options(ui: &mut egui::Ui, ed: &mut Editor) {
+pub fn swap_options(ui: &mut egui::Ui, ed: &mut Editor) {
     use crate::editor::road_swap::Reach;
     let mut on = ed.swapping();
     let name = format!("{}{}", tr("Replace roads", "Replace roads"), crate::controls::key_hint(crate::controls::Cmd::SwapRoads));
@@ -1560,7 +1560,7 @@ fn bridge_style(ui: &mut egui::Ui, style: &mut crate::bridge::Style) {
 }
 
 /// How the roads over the ground are held up: what new ones get.
-fn bridge_rows(ui: &mut egui::Ui, ed: &mut Editor) {
+pub fn bridge_rows(ui: &mut egui::Ui, ed: &mut Editor) {
     use crate::editor::bridges::Build;
     let b = &mut ed.bridges;
     egui::Grid::new("bridge grid").num_columns(2).spacing(Vec2::new(6.0, 4.0)).show(ui, |ui| {

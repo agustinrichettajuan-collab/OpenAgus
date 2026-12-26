@@ -26,16 +26,22 @@ pub fn editor(root: &mut egui::Ui, st: &mut UiState, u: EditorUi, actions: &mut 
     // (the panels below fill in the help; the status bar shows last frame's)
     let help_line = st.status_help.take();
     status_bar(root, help_line, st, ed, &status);
-    egui::Panel::left("tool panel").resizable(true).default_size(290.0).size_range(240.0..=480.0).frame(panel_frame()).show(root, |ui| {
-        tool_panel(ui, st, ed, lib, thumbs, wanted, swatches, wanted_swatches, actions);
-    });
-    egui::Panel::right("properties").resizable(true).default_size(270.0).size_range(220.0..=420.0).frame(panel_frame()).show(root, |ui| {
-        // (a road's rows of objects can make it long; a row wider than the panel scrolls
-        // sideways instead of widening it: the map view shrank and slid away under the click)
-        egui::ScrollArea::both().id_salt("properties scroll").auto_shrink([false, false]).show(ui, |ui| {
-            properties(ui, st, ed, lib, actions);
+    // (the Roads tool's panel along the bottom of the view instead: the map has the rest)
+    let docked = st.dock.shown(ed);
+    if !docked {
+        egui::Panel::left("tool panel").resizable(true).default_size(290.0).size_range(240.0..=480.0).frame(panel_frame()).show(root, |ui| {
+            tool_panel(ui, st, ed, lib, thumbs, wanted, swatches, wanted_swatches, actions);
         });
-    });
+    }
+    if !docked || st.dock.sides {
+        egui::Panel::right("properties").resizable(true).default_size(270.0).size_range(220.0..=420.0).frame(panel_frame()).show(root, |ui| {
+            // (a road's rows of objects can make it long; a row wider than the panel scrolls
+            // sideways instead of widening it: the map view shrank and slid away under the click)
+            egui::ScrollArea::both().id_salt("properties scroll").auto_shrink([false, false]).show(ui, |ui| {
+                properties(ui, st, ed, lib, actions);
+            });
+        });
+    }
     let favourites = st.favourites.clone();
     st.assets.panel(root, ed, lib, thumbs, wanted, &favourites, texture_files, swatches, wanted_swatches, actions);
     let mut view = (egui::Rect::NOTHING, false);
@@ -66,6 +72,7 @@ pub fn editor(root: &mut egui::Ui, st: &mut UiState, u: EditorUi, actions: &mut 
             }
         });
     }
+    super::dock::show(&ctx, view.0, st, ed, lib, thumbs, wanted, actions);
     texture_picker(&ctx, st, texture_files, swatches, wanted_swatches, actions);
     controls(&ctx, st, prefs, actions);
     about(&ctx, st);
@@ -224,6 +231,7 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 let icon = if ed.show_technical { Icon::Visible } else { Icon::Hidden };
                 check(ui, &mut ed.show_technical, icons::labelled(icon, tr("What the game does not show", "То, чего не видно в игре")));
                 check(ui, &mut ed.show_lanes, icons::labelled(Icon::Route, tr("AI lanes", "Полосы ИИ")));
+                check(ui, &mut ed.show_ways, icons::labelled(Icon::BothWays, tr("Show the way the cars go", "Show the way the cars go")));
                 check(ui, &mut ed.show_names, icons::labelled(Icon::Label, tr("Names of stops and start points", "Названия остановок и точек старта")));
                 crate::ui_edit::underground(ui, ed);
                 crate::ui_contours::view_menu(ui, &mut ed.contours);
@@ -240,6 +248,9 @@ pub(super) fn menu_bar(root: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, c
                 crate::ui_geo::view_menu(ui, &mut st.geo);
                 ui.separator();
                 check(ui, &mut st.minimap.open, icons::labelled(Icon::Map, &format!("{}{}", tr("Overview map", "Обзорная карта"), crate::controls::key_hint(Cmd::Overview))));
+                if check(ui, &mut st.dock.on, icons::labelled(Icon::DockBottom, tr("Roads panel along the bottom, as in a city builder", "Roads panel along the bottom, as in a city builder"))).changed() && st.dock.on {
+                    ed.set_tool(Tool::Roads);
+                }
                 check(ui, &mut st.assets.open, icons::labelled(Icon::Assets, &format!("{}{}", tr("Assets", "Ассеты"), crate::controls::key_hint(Cmd::Assets))));
                 if menu_item(ui, Icon::Bookmark, tr("Saved views…", "Сохранённые виды…"), "Ctrl+1…9", true) {
                     st.views.open = !st.views.open;

@@ -354,6 +354,8 @@ pub struct UiState {
     pub rule_presets: Vec<crate::path_rules::Preset>,
     /// The top bar's Quick Actions as the settings keep them (written back when changed).
     pub quick: crate::quick::QuickBar,
+    /// The Roads tool's panel as a city builder has it.
+    pub dock: dock::Dock,
     /// The window that changes them.
     pub quick_edit: quick_dialog::Customize,
     /// The selected object's file and whether its textures' PBR maps were made here.
@@ -437,6 +439,7 @@ impl Default for UiState {
             favourites: Vec::new(),
             rule_presets: Vec::new(),
             quick: Default::default(),
+            dock: Default::default(),
             quick_edit: Default::default(),
             recent_assets: Vec::new(),
             road_look: Default::default(),
@@ -735,6 +738,7 @@ fn theme_choice(ui: &mut egui::Ui, actions: &mut Vec<Action>) {
 // (the interface's parts)
 mod dialogs;
 mod editor_view;
+pub mod dock;
 mod left_panel;
 mod quick_bar;
 mod quick_dialog;

@@ -4,6 +4,15 @@ Releases are tagged `v<version>`; the downloads are on the
 [Releases](https://github.com/turbo-devv/openMapper/releases) page, each with the notes of its
 version from this file.
 
+## 0.8.0 - 2026-12-25
+
+### Added
+- The Roads panel along the bottom, as a city builder has it: kinds of road and tools as tabs, their choices as cards, the settings that matter at the left and the map in the rest of the window. "Game view" on the classic panel brings it, "Back to the side panel" takes it away; the choice is kept.
+- Arrows on the lanes of the road being drawn, of the selected ones and of those round the cursor: blue for both ways, orange for one way.
+
+### Fixed
+- The one-way tool and the replacing of roads read the way of a mirrored piece backwards.
+
 ## 0.7.9 - 2026-12-25
 
 ### Added

@@ -100,6 +100,14 @@ impl Editor {
         self.road_bends.clear();
         self.grid_pts.clear();
         if m != RoadMode::Auto {
+            self.road_tools_off();
+        }
+    }
+
+    /// Every tool of the Roads tool that takes the clicks for itself switched off: roads are
+    /// drawn again.
+    pub fn road_tools_off(&mut self) {
+        {
             (self.bus_pocket, self.fork_tool, self.roundabout) = (false, false, false);
             self.insert_crossing.on = false;
             self.level.on = false;

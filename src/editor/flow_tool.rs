@@ -57,7 +57,8 @@ impl Editor {
             let Some(m) = assets.spline(&s.file).filter(|m| m.joinable() && !m.is_track() && !m.is_ai_path()) else { continue };
             let dirs: Vec<i32> = m.def.paths.iter().filter(|p| p.kind == 0).map(|p| p.direction).collect();
             let Some(f) = Flow::of(dirs.iter()) else { continue };
-            let f = if p.flip { f.turned() } else { f };
+            // (a mirrored piece's lanes run the other way)
+            let f = if p.flip != s.mirror { f.turned() } else { f };
             all = Some(match all { None => f, Some(g) if g == f => f, _ => Flow::Both });
         }
         all
@@ -80,7 +81,7 @@ impl Editor {
                 if !done.insert(p.id) { continue }
                 let Some(s) = doc.spline(p.key, p.id) else { continue };
                 if !assets.spline(&s.file).is_some_and(|m| m.joinable() && !m.is_track() && m.def.paths.iter().any(|p| p.kind == 0)) { continue }
-                let own = if p.flip { to.turned() } else { to };
+                let own = if p.flip != s.mirror { to.turned() } else { to };
                 match lane_count::flowed(roots, &s.file, own, doc.global.left_hand_traffic != s.mirror) {
                     Ok(rel) if rel.eq_ignore_ascii_case(&s.file) => {}
                     Ok(rel) => {

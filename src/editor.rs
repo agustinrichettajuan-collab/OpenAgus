@@ -909,6 +909,9 @@ pub struct Editor {
     pub hammer: hammer::HammerState,
     /// The AI's lanes are drawn as arrows (always with the Logic tool).
     pub show_lanes: bool,
+    /// Arrows for the way the cars go on the road being drawn, those selected and those round
+    /// the cursor with the Roads tool.
+    pub show_ways: bool,
     /// The names of bus stops and start points float over them in the view.
     pub show_names: bool,
     /// The view under the ground, for tunnels.
@@ -1165,6 +1168,7 @@ impl Default for Editor {
             view_marks: Default::default(),
             hammer: Default::default(),
             show_lanes: false,
+            show_ways: true,
             show_names: true,
             under: Default::default(),
             contours: Default::default(),
@@ -2094,6 +2098,7 @@ mod stop_tests;
 mod level_crossing_tests;
 pub mod lane_buttons;
 pub mod road_swap;
+mod way_arrows;
 #[cfg(test)]
 mod road_swap_tests;
 mod dead_ends;

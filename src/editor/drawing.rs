@@ -855,6 +855,7 @@ impl Editor {
                 }
             }
         }
+        self.way_extras(&mut x, cam, assets);
         x
     }
 }

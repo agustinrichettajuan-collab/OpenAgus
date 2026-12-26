@@ -269,6 +269,17 @@ impl Minimap {
         img
     }
 
+    /// The room it takes at the view's bottom right corner (nothing while it is hidden).
+    pub fn room(&self, view: Rect) -> Vec2 {
+        let span = (self.max - self.min).max(DVec2::splat(1.0));
+        if !self.open || self.max.x <= self.min.x {
+            return Vec2::ZERO;
+        }
+        let side: f32 = if self.large { 360.0 } else { 200.0 };
+        let scale = side.min(view.width() * 0.45).min(view.height() * 0.6) as f64 / span.x.max(span.y);
+        Vec2::new((span.x * scale) as f32 + 16.0, (span.y * scale) as f32 + 16.0)
+    }
+
     /// Draws it in the view's corner; returns where to move the camera to.
     pub fn show(&mut self, ui: &mut egui::Ui, view: Rect, doc: &Document, lib: &Library, cam: CamView, moving: bool) -> Option<DVec2> {
         if !self.open || doc.tiles.is_empty() {

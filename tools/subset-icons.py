@@ -34,6 +34,8 @@ bug_report terminal data_object description extension add_box electric_bolt arro
 arrow_forward visibility visibility_off check_box check_box_outline_blank
 radio_button_checked radio_button_unchecked chevron_left chevron_right expand_more star
 photo_library grid_4x4
+remove turn_slight_right straight gesture view_carousel footprint
+railway_alert sync_alt dock_to_bottom view_sidebar expand_less subway
 """.split()
 
 fonts = Path(__file__).resolve().parent.parent / "assets" / "fonts"

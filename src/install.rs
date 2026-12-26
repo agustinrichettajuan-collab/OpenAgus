@@ -138,6 +138,12 @@ pub struct Prefs {
     /// The top bar's buttons (Quick Actions) and their named layouts.
     #[serde(default)]
     pub quick: crate::quick::QuickBar,
+    /// No arrows for the way the cars go while roads are drawn and changed.
+    #[serde(default)]
+    pub hide_ways: bool,
+    /// The Roads tool's panel along the bottom, as a city builder has it.
+    #[serde(default)]
+    pub roads_dock: bool,
     /// The folder of objects the buildings of a zone are taken from (empty: they are made).
     #[serde(default)]
     pub zone_folder: String,

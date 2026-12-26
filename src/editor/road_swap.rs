@@ -269,7 +269,7 @@ impl Editor {
                 let Some(old) = assets.spline(&s.file).filter(|m| is_road(m)) else { continue };
                 let mut to = base.clone();
                 if let Some(w) = way {
-                    let w = if p.flip { w.turned() } else { w };
+                    let w = if p.flip != s.mirror { w.turned() } else { w };
                     if Some(w) != new_flow {
                         match lane_count::flowed(&roots, &to, w, left != s.mirror) {
                             Ok(r) => to = r,

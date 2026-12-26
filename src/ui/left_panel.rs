@@ -30,7 +30,11 @@ pub(super) fn tool_panel(
         Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| scrolled(ui, "mesh scroll", |ui| crate::ui_mesh::edit_panel(ui, ed, &mut st.uv_open, &mut st.mesh_pics, actions)));
         return;
     }
+    let top = ui.cursor().top();
     section(ui, ed.tool.icon(), ed.tool.label());
+    if ed.tool == Tool::Roads {
+        super::dock::switch(ui, &mut st.dock, top);
+    }
     Frame::new().inner_margin(Margin::same(8)).show(ui, |ui| {
         // (what the mouse does with the tool; Select says it in its own words further down)
         if ed.tool != Tool::Select {
@@ -353,6 +357,53 @@ fn logic_controls(ui: &mut egui::Ui, ed: &mut Editor, lib: &Library, actions: &m
     ui.add_space(4.0);
 }
 
+/// The arrows for the way the cars go, on or off.
+pub(super) fn ways(ui: &mut egui::Ui, ed: &mut Editor) {
+    check(ui, &mut ed.show_ways, tr("Show the way the cars go", "Show the way the cars go")).on_hover_text(tr("Arrows on the lanes of the road being drawn, of those selected and of those round the cursor. Blue: both ways. Orange: one way", "Arrows on the lanes of the road being drawn, of those selected and of those round the cursor. Blue: both ways. Orange: one way"));
+}
+
+/// All of the Roads tool's settings, one under the other.
+pub(super) fn road_settings(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, actions: &mut Vec<Action>) {
+    if ui.button(icons::labelled(Icon::Road, tr("Road types and junctions…", "Типы дорог и перекрёстки…"))).clicked() {
+        actions.push(Action::RoadTypes);
+    }
+    check(ui, &mut ed.follow_ground, tr("Shape the ground under the road", "Подгонять землю под дорогу"));
+    ways(ui, ed);
+    crate::ui_edit::road_options(ui, ed);
+    crate::ui_edit::pocket_options(ui, ed);
+    crate::ui_edit::fork_options(ui, ed);
+    crate::ui_crossing_insert::options(ui, ed);
+    crate::ui_level_crossing::options(ui, ed, actions);
+    crate::ui_stop_tool::options(ui, ed);
+    crate::ui_busway::options(ui, ed);
+    crate::ui_pole_tool::options(ui, ed);
+    crate::ui_flow_tool::options(ui, ed);
+    crate::ui_multispline::tool_options(ui, ed, lib, &mut st.multi_look);
+    check(ui, &mut ed.keep_drawing, tr("Go on drawing from the end of the road just built", "Продолжать рисовать с конца построенной дороги"));
+    check(ui, &mut ed.snap_roads, tr("Join road ends, roads and junction pieces near the cursor", "Пристыковывать к концам дорог, дорогам и деталям перекрёстков у курсора"));
+    ui.label(RichText::new(tr("Hold Ctrl while drawing to join nothing. Cables, fences and footpaths never join roads or junctions.", "Удерживайте Ctrl при рисовании, чтобы ничего не присоединять. Кабели, заборы и тропы никогда не присоединяются к дорогам и перекрёсткам.")).small().color(pal().text_dim));
+    check(ui, &mut ed.auto_junctions, tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
+    ui.add_enabled_ui(ed.auto_junctions, |ui| {
+        ui.indent("chamfers", |ui| {
+            let mut on = ed.medians.chamfer > 0.0;
+            ui.horizontal_wrapped(|ui| {
+                if check(ui, &mut on, tr("Cut the street corners off", "Срезать углы улиц")).on_hover_text(tr("As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties", "Как в аргентинских городах (очава): тротуар идёт поперёк угла напрямую и там шире. Любой перекрёсток можно потом изменить в его свойствах")).changed() {
+                    ed.medians.chamfer = if on { 5.0 } else { 0.0 };
+                }
+                if on {
+                    ui.add(egui::DragValue::new(&mut ed.medians.chamfer).speed(0.1).range(crate::junction::chamfer::LEGS).suffix(" m"));
+                }
+            });
+        });
+        ui.indent("keep medians", |ui| check(ui, &mut ed.medians.keep, tr("Keep the median whole through new junctions", "Не разрывать разделительную полосу на новых перекрёстках")).on_hover_text(tr("The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties", "Разделительная полоса идёт мимо боковых улиц без разрыва: поперёк неё никто не поворачивает и не едет. Любой перекрёсток можно потом изменить в его свойствах")));
+    });
+    if ui.button(icons::labelled(Icon::Junction, tr("Complex junction editor…", "Редактор сложных перекрёстков…"))).on_hover_text(tr("A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined", "Перекрёсток по мерке там, где сходятся дороги: въезды, скруглённые углы, зебры и стоп-линии, все полосы соединены")).clicked() {
+        actions.push(Action::ComplexJunctions);
+    }
+    check(ui, &mut ed.inherit_type, tr("Go on with the type of the road I start from", "Продолжать типом дороги, от которой начинаю"));
+    crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
+}
+
 /// The asset list (with a Logic tab: only what belongs to it, and no category choice).
 #[allow(clippy::too_many_arguments)]
 pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor, lib: &Library, thumbs: &HashMap<String, Option<Thumb>>, wanted: &mut Vec<(String, bool)>, kind: Kind, logic: Option<LogicMode>, actions: &mut Vec<Action>) {
@@ -415,43 +466,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
     if logic.is_some() {
     } else if kind == Kind::Spline {
         options_above(ui, "road options", |ui| {
-        if ui.button(icons::labelled(Icon::Road, tr("Road types and junctions…", "Типы дорог и перекрёстки…"))).clicked() {
-            actions.push(Action::RoadTypes);
-        }
-        check(ui, &mut ed.follow_ground, tr("Shape the ground under the road", "Подгонять землю под дорогу"));
-        crate::ui_edit::road_options(ui, ed);
-        crate::ui_edit::pocket_options(ui, ed);
-        crate::ui_edit::fork_options(ui, ed);
-        crate::ui_crossing_insert::options(ui, ed);
-        crate::ui_level_crossing::options(ui, ed, actions);
-        crate::ui_stop_tool::options(ui, ed);
-        crate::ui_busway::options(ui, ed);
-        crate::ui_pole_tool::options(ui, ed);
-        crate::ui_flow_tool::options(ui, ed);
-        crate::ui_multispline::tool_options(ui, ed, lib, &mut st.multi_look);
-        check(ui, &mut ed.keep_drawing, tr("Go on drawing from the end of the road just built", "Продолжать рисовать с конца построенной дороги"));
-        check(ui, &mut ed.snap_roads, tr("Join road ends, roads and junction pieces near the cursor", "Пристыковывать к концам дорог, дорогам и деталям перекрёстков у курсора"));
-        ui.label(RichText::new(tr("Hold Ctrl while drawing to join nothing. Cables, fences and footpaths never join roads or junctions.", "Удерживайте Ctrl при рисовании, чтобы ничего не присоединять. Кабели, заборы и тропы никогда не присоединяются к дорогам и перекрёсткам.")).small().color(pal().text_dim));
-        check(ui, &mut ed.auto_junctions, tr("Make junctions where roads meet", "Делать перекрёстки, где дороги встречаются"));
-        ui.add_enabled_ui(ed.auto_junctions, |ui| {
-            ui.indent("chamfers", |ui| {
-                let mut on = ed.medians.chamfer > 0.0;
-                ui.horizontal_wrapped(|ui| {
-                    if check(ui, &mut on, tr("Cut the street corners off", "Срезать углы улиц")).on_hover_text(tr("As in Argentine towns (ochava): the footway runs straight across the corner, wider there. Any junction can be changed afterwards in its properties", "Как в аргентинских городах (очава): тротуар идёт поперёк угла напрямую и там шире. Любой перекрёсток можно потом изменить в его свойствах")).changed() {
-                        ed.medians.chamfer = if on { 5.0 } else { 0.0 };
-                    }
-                    if on {
-                        ui.add(egui::DragValue::new(&mut ed.medians.chamfer).speed(0.1).range(crate::junction::chamfer::LEGS).suffix(" m"));
-                    }
-                });
-            });
-            ui.indent("keep medians", |ui| check(ui, &mut ed.medians.keep, tr("Keep the median whole through new junctions", "Не разрывать разделительную полосу на новых перекрёстках")).on_hover_text(tr("The boulevard runs on past the side streets: nobody turns or drives across it. Any junction can be changed afterwards in its properties", "Разделительная полоса идёт мимо боковых улиц без разрыва: поперёк неё никто не поворачивает и не едет. Любой перекрёсток можно потом изменить в его свойствах")));
-        });
-        if ui.button(icons::labelled(Icon::Junction, tr("Complex junction editor…", "Редактор сложных перекрёстков…"))).on_hover_text(tr("A junction made to measure where roads meet: its arms, rounded corners, zebra crossings and stop lines, with every lane joined", "Перекрёсток по мерке там, где сходятся дороги: въезды, скруглённые углы, зебры и стоп-линии, все полосы соединены")).clicked() {
-            actions.push(Action::ComplexJunctions);
-        }
-        check(ui, &mut ed.inherit_type, tr("Go on with the type of the road I start from", "Продолжать типом дороги, от которой начинаю"));
-        crate::ui_roads::panel_card(ui, &mut st.road_look, ed.road_type.as_deref(), actions);
+            road_settings(ui, st, ed, lib, actions);
         });
         let current = ed.road_type.as_deref().map(|r| lib.find(r).map(|a| a.name.clone()).unwrap_or_else(|| r.to_string()));
         ui.horizontal(|ui| {
@@ -476,6 +491,7 @@ pub(super) fn catalogue_of(ui: &mut egui::Ui, st: &mut UiState, ed: &mut Editor,
         });
     }
     let selected = if logic == Some(LogicMode::Paths) { ed.path_type.clone() } else if kind == Kind::Spline { ed.road_type.clone() } else { ed.object_type.clone() };
+    let cat = if logic.is_some() { &mut none } else if kind == Kind::Spline { &mut st.spline_cat } else { &mut st.object_cat };
     if logic.is_none() {
         if let Some((rel, false)) = ed.reveal.clone() {
             if let Some(a) = lib.find(&rel) {

@@ -112,6 +112,27 @@ fn tools_to_look_at() {
         look(&mut ed, &mut a, &d, &to("flow"), DVec3::new(360., 140., 0.), 150.0, 0.0, 55.0, 13.0);
         let _ = std::fs::remove_dir_all(d);
     }
+    if on("ways") {
+        // (two one-way streets and an avenue, one of them selected, and a road half drawn)
+        let (mut ed, mut a, d, _, _) = streets("lookways");
+        ed.set_tool(crate::editor::Tool::Roads);
+        ed.flows.on = true;
+        for p in [(300., 60.), (420., 60.), (420., 60.)] {
+            ed.cursor = Some(DVec3::new(p.0, p.1, 0.0));
+            ed.flow_click(&mut a);
+            settle(&mut ed, &mut a);
+        }
+        ed.flows.on = false;
+        ed.cursor = Some(DVec3::new(350., 120., 0.0));
+        ed.cursor_in_view = true;
+        look(&mut ed, &mut a, &d, &to("ways_near"), DVec3::new(360., 140., 0.), 150.0, 0.0, 55.0, 13.0);
+        super::aim_tests::click(&mut ed, &mut a, (330., 60.));
+        ed.cursor = Some(DVec3::new(400., 100., 0.0));
+        ed.replan = true;
+        ed.tick(&mut a, 0.0, false);
+        look(&mut ed, &mut a, &d, &to("ways_draw"), DVec3::new(360., 100., 0.), 130.0, 20.0, 50.0, 13.0);
+        let _ = std::fs::remove_dir_all(d);
+    }
     if on("mouth") {
         // (a street of three pictures, as most have, down into a tunnel and up again)
         let (mut ed, mut a, d, _, _) = super::lane_tests::streets("lookmouth", &[(true, [(300., 30.), (300., 270.)])]);

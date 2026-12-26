@@ -385,7 +385,7 @@ impl App {
             crate::ui_vcs::paint(&ctx, &self.ui.vcs, &self.ed, &self.cam, self.view);
             crate::collab::presence::paint(&ctx, &self.collab, &self.ed, &self.cam, self.view);
             crate::ui_menu::show(&ctx, &mut self.ui.view_menu, &mut crate::ctx_menu::Run { ed: &mut self.ed, lib: &self.lib, assets: self.assets.as_mut(), cam: Some(&mut self.cam), actions: &mut actions, clipboard: None }, &self.ui.recent_assets);
-            crate::ui_edit::road_entry(&ctx, &mut self.ed, self.view, &mut actions);
+            crate::ui_edit::road_entry(&ctx, &mut self.ed, self.ui.dock.free(self.view), &mut actions);
             if self.ed.doc.is_some() {
                 if let Some(doc) = self.ed.doc.as_ref() {
                     if let Some(req) = self.drive.window(&ctx, doc, self.roots.as_ref(), &mut self.prefs.drive) {
@@ -582,6 +582,14 @@ impl App {
         let look = self.ed.medians.look.words();
         if look != self.prefs.signal_look {
             self.prefs.signal_look = look;
+            self.prefs.save();
+        }
+        if self.ed.show_ways == self.prefs.hide_ways {
+            self.prefs.hide_ways = !self.ed.show_ways;
+            self.prefs.save();
+        }
+        if self.ui.dock.on != self.prefs.roads_dock {
+            self.prefs.roads_dock = self.ui.dock.on;
             self.prefs.save();
         }
         if self.zone.folder.as_deref().unwrap_or_default() != self.prefs.zone_folder {
